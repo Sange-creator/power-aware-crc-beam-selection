@@ -4,6 +4,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 10: hard-request benefit does not hold on independent groups (pre-registered, dev sites)
+- Groups not used by d(x): strongest-beam power, off-axis angle, day/night. 5 min.
+- H1 CONFIRMED: one fixed length misses 13-21% on some groups (strongest-signal third at site 7: 20%).
+- H2, H3 NOT CONFIRMED: difficulty-aware lists do not lower weak-signal or worst-group misses. H4 FAIL: group B weak-signal misses rise 4.9% -> 10.5%.
+- Per protocol: paper drops "serves hard requests better"; far-from-sweep result labelled built-in; Table on independent groups added; limitation stated. Normalised-conformal citations added (review point 2).
+- Files: `Week10/`.
+
 ### Internal review of paper draft v0
 - `paper/REVIEW.md`: TCCN/TWC 4/10 now (major revision or reject), WCL 5.5, ICC 6. Main gaps: hard-request stratum uses the method's own feature (distance to fit sweep), so C3 is partly circular; method is normalised split conformal (uncited); no adaptive-set, Mondrian or beam-search baselines; one independent site; too short.
 - Plan: fix on dev sites first, freeze, then confirm on College Ave (32–34).

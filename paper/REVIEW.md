@@ -20,6 +20,11 @@ Reviewed as a strict IEEE TCCN/TWC reviewer would. Draft: `paper/main.tex` at co
 3. **Clear negative result.** Weighted conformal (Tibshirani 2019, as in SCAN-BEST) does not repair site shift because P(best beam | position) changes between sites. This is a useful, citable point.
 4. **Correct guarantee.** Validity at the new site does not depend on the source sites.
 
+## Progress
+
+- Point 1 (circular hard-request result): tested in Week 10 (pre-registered). The claim did not survive; dropped from the paper (D18), table of independent groups added, limit stated.
+- Point 2 (normalised conformal): cited (Lei et al. 2018, Papadopoulos 2008, APS, RAPS); contribution reframed as the cross-site split.
+
 ## Must fix (a reviewer would reject on these)
 
 1. **The hard-request result is partly circular.** "Hardest third" = farthest from any fit sweep (`Week8/confirm.py:96`, feature column 1). The method's difficulty d(x) uses exactly that feature. Reducing misses on a group the method was built to target is expected. **Fix:** report misses on strata the method does not use, e.g. range bins, blocked or low-power samples, top-1/top-2 margin quantiles held out of d(x), or day vs night. Also report a worst-stratum miss rate.

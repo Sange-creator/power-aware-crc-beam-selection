@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-Position-aided beam selection lets a millimeter-wave base station try a short list of beams instead of sweeping all of them, but a model or a list length tuned at one site may fail at another. We study how to keep a guaranteed miss rate---the probability that no listed beam is within 1~dB of the strongest---when a base station is deployed at a new site and only a few full beam sweeps can be measured there. On measured 60~GHz data from the DeepSense 6G dataset, we first show that list lengths calibrated at other sites are unsafe: their miss rate reaches 26\% against a 10\% target, and reweighting by estimated feature shift, as in recent conformal beam-selection work, does not repair this. We then propose difficulty-aware power-aware conformal risk control: the \emph{shape} of the list length, i.e., which requests are hard, is learned at other sites, while its \emph{scale} is calibrated only on the new site's sweeps, so the finite-sample guarantee holds under any site shift. We also give a simple budget rule: spend the minimum number of sweeps that permits a finite cutoff ($\lceil 1/\alpha\rceil-1$) on calibration and the rest on the ranker. In pre-registered development experiments and a one-shot confirmation on a held-out site, the method kept the miss rate at 8.8\%, shortened lists from 34.9 to 26.4 of 64 beams, and reduced misses on the hardest third of requests from 19.8\% to 13.4\%.
+Position-aided beam selection lets a millimeter-wave base station try a short list of beams instead of sweeping all of them, but a model or a list length tuned at one site may fail at another. We study how to keep a guaranteed miss rate---the probability that no listed beam is within 1~dB of the strongest---when a base station is deployed at a new site and only a few full beam sweeps can be measured there. On measured 60~GHz data from the DeepSense 6G dataset, we first show that list lengths calibrated at other sites are unsafe: their miss rate reaches 26\% against a 10\% target, and reweighting by estimated feature shift, as in recent conformal beam-selection work, does not repair this. We then propose difficulty-aware power-aware conformal risk control: the \emph{shape} of the list length, i.e., which requests are hard, is learned at other sites, while its \emph{scale} is calibrated only on the new site's sweeps, so the finite-sample guarantee holds under any site shift. We also give a simple budget rule: spend the minimum number of sweeps that permits a finite cutoff ($\lceil 1/\alpha\rceil-1$) on calibration and the rest on the ranker. In pre-registered development experiments and a one-shot confirmation on a held-out site, the method kept the miss rate at 8.8\%, and shortened lists from 34.9 to 26.4 of 64 beams. We also show a limit that neither method removes: one list length that meets 10\% on average misses 13--21\% for some groups of requests, and difficulty-aware lists do not lower the worst group's miss rate.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -136,14 +136,33 @@ E & transfer & 37.0 & 34.9 & \textbf{33.5}\\
 \subsection{Difficulty-aware lists on development sites}
 At 6+9 sweeps, difficulty-aware lists kept every miss rate within the target and were shorter than fixed-length lists by 5.7/2.9 beams (lookup/transfer) in group A and 3.4/5.8 in group E; group B was unchanged ($-0.4$/$-0.2$, not significant). With 25 sweeps (16+9) they used 17.5--30.6 beams. Across all fitted difficulty models, distance to the nearest fit sweep raised the predicted difficulty and range from the base station lowered it (exploratory).
 
-A single list length reaches 10\% on average by over-serving easy requests: on the third of requests farthest from any fit sweep it missed 13--17\% (Fig.~\ref{fig:hard}). Difficulty-aware lists reduced this to 6--10\% in all three groups with both rankers.
+On the third of requests farthest from any fit sweep, a single list length missed 13--17\%, and difficulty-aware lists reduced this to 6--10\% (Fig.~\ref{fig:hard}). This group is defined by a feature of $d(x)$, so the gain is partly built in. We therefore pre-registered a second test on groups that $d(x)$ does not use: strongest-beam power, off-axis angle, and day versus night (Table~\ref{tab:strata}). A single list length again missed more than 10\% in some groups, up to 20--21\% on the strongest-signal third at site~7, typically requests close to the base station where the best beam changes quickly with position. Difficulty-aware lists did not lower the worst group's miss rate in any site group, and in group B they raised misses on the weakest-signal third from 4.9\% to 10.5\% (lookup). Group-wise reliability therefore remains open; we return to it in Section~\ref{sec:disc}.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/hard.pdf}
-\caption{Miss rate on the hardest third of requests (farthest from any fit sweep), lookup ranker, 6 fit + 9 calibration sweeps, development sites.}
+\caption{Miss rate on the third of requests farthest from any fit sweep (a feature used by $d(x)$), lookup ranker, 6 fit + 9 calibration sweeps, development sites.}
 \label{fig:hard}
 \end{figure}
+
+
+\begin{table}[t]
+\centering
+\caption{Miss rate on groups not used by $d(x)$, development sites, 6+9 sweeps, lookup ranker (fixed length / ours). Pre-registered; worst group in bold.}
+\label{tab:strata}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Group of requests & A & B & E\\
+\midrule
+Strongest signal & 8.1 / 5.8 & 11.0 / 3.6 & \textbf{20.0 / 19.8}\\
+Weakest signal & 8.4 / 8.1 & 4.9 / \textbf{10.5} & 1.3 / 1.3\\
+Smallest off-axis angle & 9.5 / 9.6 & 9.6 / 11.6 & 15.6 / 17.6\\
+Night & 8.7 / 8.1 & 9.1 / 8.8 & ---\\
+All requests & 8.6 / 7.9 & 8.6 / 8.9 & 11.3 / 11.1\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Weighted borrowed calibration}
 Table~\ref{tab:weighted} compares borrowed cutoffs, with and without feature reweighting, against our method. Reweighting moved the borrowed cutoff toward the target in some cases and away in others; with the transfer ranker it missed 12--20\% in every group.
@@ -165,15 +184,15 @@ Ours (6+9) & 8.2\% / 27.9 & 9.1\% / 36.7 & 9.7\% / 27.8\\
 \end{table}
 
 \subsection{Confirmation on a held-out site}
-The confirmation protocol fixed the lookup ranker, 6+9 sweeps and four criteria before any held-out data was read. On site $\{8,9\}$ all three method criteria passed (Table~\ref{tab:confirm}, Fig.~\ref{fig:confirm}): the miss rate was 8.8\% (SE 0.4\%); lists were 26.4 instead of 34.9 beams; misses on the hardest third fell from 19.8\% to 13.4\%. The reweighted borrowed cutoff missed 11.8\%. With 25 sweeps, difficulty-aware lists used 17.7 (lookup) and 16.0 (transfer) beams at 8.7\% and 8.2\% misses. On the non-independent scenario~5 the lookup ranker gave 8.3\% misses and 29.9 instead of 33.9 beams.
+The confirmation protocol fixed the lookup ranker, 6+9 sweeps and four criteria before any held-out data was read. On site $\{8,9\}$ all three method criteria passed (Table~\ref{tab:confirm}, Fig.~\ref{fig:confirm}): the miss rate was 8.8\% (SE 0.4\%); lists were 26.4 instead of 34.9 beams; misses on the third farthest from any fit sweep fell from 19.8\% to 13.4\% (a group defined by a feature of $d(x)$). The reweighted borrowed cutoff missed 11.8\%. With 25 sweeps, difficulty-aware lists used 17.7 (lookup) and 16.0 (transfer) beams at 8.7\% and 8.2\% misses. On the non-independent scenario~5 the lookup ranker gave 8.3\% misses and 29.9 instead of 33.9 beams.
 
 \begin{table}[t]
 \centering
-\caption{Held-out site $\{8,9\}$, 15 sweeps, lookup ranker (pre-registered primary analysis)}
+\caption{Held-out site $\{8,9\}$, 15 sweeps, lookup ranker (pre-registered primary analysis). $^\dagger$Third of requests farthest from any fit sweep, a feature of $d(x)$.}
 \label{tab:confirm}
 \begin{tabular}{lccc}
 \toprule
-Method & Miss & Hardest third & List length\\
+Method & Miss & Far third$^\dagger$ & List length\\
 \midrule
 Top 8 & 39.1\% & 69.2\% & 8\\
 Fixed-length conformal & 9.1\% & 19.8\% & 34.9\\
@@ -191,18 +210,18 @@ Borrowed, reweighted & 11.8\% & 29.2\% & 33.5\\
 \label{fig:confirm}
 \end{figure*}
 
-\section{Discussion and Limitations}
+\section{Discussion and Limitations}\label{sec:disc}
 
 \textbf{One independent held-out site.} Only site $\{8,9\}$ was both eligible and independent. All sites come from one measurement campaign; temporal drift was not tested.
 
-\textbf{Marginal guarantee.} The guarantee averages over requests. Difficulty-aware lists narrowed but did not close the gap for hard requests (13.4\% on the hardest third at the held-out site).
+\textbf{Marginal guarantee only.} The guarantee averages over requests. On groups not used by $d(x)$, both methods miss up to about 20\% in the worst group, and difficulty-aware lists can shift misses onto weak-signal requests (group B). Per-group (Mondrian) calibration on a group known before the sweep, such as range, is a natural next step, but with nine calibration sweeps per site per-group cutoffs will often fall back to the full codebook.
 
 \textbf{Cost of the guarantee.} Our method spends nine more full sweeps at the new site than borrowed cutoffs. Below $\lceil 1/\alpha\rceil-1$ calibration sweeps no distribution-free guarantee is available at an arbitrary new site; going lower needs an assumption linking sites, for example sites drawn from a common population, which requires many sites.
 
 \textbf{Simulation.} We tried to reproduce development sites with ray tracing on OpenStreetMap buildings~\cite{sionna}. The pre-registered agreement criterion failed: routes were line-of-sight dominated, tower height was not identifiable, and the criterion exceeded the agreement achieved by neighbouring measurements themselves. We therefore make no claim from simulated data here. \todo{decide whether to include as an appendix}
 
 \section{Conclusion}
-Borrowed calibration is not safe when a base station moves to a new site, and feature reweighting does not fix it. Taking the guarantee from a minimum number of sweeps at the new site, while borrowing only the difficulty structure from other sites, keeps the miss rate at target, shortens beam lists and serves hard requests better, as confirmed on a held-out measured site.
+Borrowed calibration is not safe when a base station moves to a new site, and feature reweighting does not fix it. Taking the guarantee from a minimum number of sweeps at the new site, while borrowing only the difficulty structure from other sites, keeps the miss rate at target and shortens beam lists, as confirmed on a held-out measured site. Guarantees for every group of requests remain open.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
