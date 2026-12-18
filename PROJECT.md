@@ -31,6 +31,7 @@ We give each approach the same measurement budget. On separate vehicle sequences
 - **The promising lead** came at just three evenly spaced sweeps. Recalibration followed by fine-tuning the last layer beat lookup by 0.37–0.64 dB across the three groups. We noticed this after reviewing the results, so it needs independent confirmation.
 
 - [Week 5](Week5/REPORT.md) (pre-registered): with a fixed budget of 15 sweeps, local power-aware conformal lists keep the 10% miss target; a cutoff carried over from other sites misses up to 26%; power-aware scoring saves 13–18 beams; spending 6 sweeps on the ranking and 9 on calibration gives the shortest lists. Lists are still 30–40 of 64 beams.
+- [Week 6](Week6/REPORT.md) (pre-registered): difficulty-aware lists (difficulty learned at other sites, guarantee from the new site's 9 sweeps) are 3–7 beams shorter at two of three site groups with the 10% guarantee intact; budget 25 gives 17–31 beams.
 - [Gate 0](Sim/gate0/REPORT.md) (pre-registered): Sionna twins of DeepSense development sites failed the realism bar; simulation is used only as a labelled stress test.
 
 ## Next research decision

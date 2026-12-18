@@ -2,6 +2,14 @@
 
 Newest first. One entry per run, result, data change or decision. Each entry: what was done, result in one or two lines, where the files are, what it changed.
 
+## 2026-12-19
+
+### Week 6: difficulty-aware list lengths (measured, dev)
+- Protocol committed first (fbb4800). List length k(x) = ceil(q·d(x)); d learned on source sites only from label-free features; q from target calibration only, so the target guarantee is unchanged. 10 min.
+- H1 PASS (all methods ≤10% misses). H2 primary CONFIRMED: 3–7 beams shorter than one fixed length at 6+9 in groups A and E, both rankers; no change in B. H3 (adjacent-beam windows) NOT CONFIRMED.
+- Best so far: budget 25 (16+9) difficulty-aware, 17–31 beams at ≤10% misses. Distance to nearest fit sweep is the main difficulty signal.
+- Files: `Week6/`.
+
 ## 2026-12-18
 
 ### Gate 0: Sionna twins of DeepSense dev sites — FAILED (pre-registered)
