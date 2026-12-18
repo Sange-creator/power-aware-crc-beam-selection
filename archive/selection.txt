@@ -1,0 +1,14 @@
+               selected  success
+n  site                         
+10 bias    0.000000e+00      200
+   mixed   1.108717e+00      140
+   slope   0.000000e+00      200
+   small   3.778501e-07      200
+   stable  0.000000e+00      200
+   switch  2.804867e-01      194
+25 bias    0.000000e+00      200
+   mixed   7.537591e-02      196
+   slope   0.000000e+00      200
+   small   3.778501e-07      200
+   stable  0.000000e+00      200
+   switch  3.129973e-03      200

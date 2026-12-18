@@ -1,0 +1,34 @@
+# Recalibrating or retraining a beam predictor at a new site
+
+Research code for a paper in progress on GPS-aided mmWave beam prediction: when a
+predictor moves to a new site, how many beam sweeps are needed, and is a cheap
+calibration enough or does the model need retraining?
+
+Start with [SUPERVISOR_REVIEW.md](SUPERVISOR_REVIEW.md): current status, review and plan.
+
+## Layout
+
+| Folder | What it holds |
+|---|---|
+| `Week1/` | Measured-data study of where to take pilot sweeps (DeepSense scenarios 3 and 7). Calibrated GPS; old raw-GPS results in `Week1/raw_gps/`. |
+| `Week2/` | Transfer test: train on scenario 1, adapt at scenarios 3, 4, 7. Rules in `PROTOCOL.md`, results in `REPORT.md`. |
+| `archive/` | Earlier synthetic studies (Discovery05, D07, selector) and the first roadmap. Kept for reference, not for claims. |
+
+## Data
+
+Measured data comes from the code release of Morais and Alkhateeb, "Position Aided
+Beam Prediction in the Real World" (ICC 2023), built on the DeepSense 6G dataset.
+It is not stored here. Fetch it once:
+
+    git clone https://github.com/jmoraispk/Position-Beam-Prediction.git Week1/data
+    git -C Week1/data checkout a95188eb527b94cc93d83e0b56d0f8cc27ae4dbf
+
+That code and data are licensed CC BY-NC-SA 4.0. Cite the article and the DeepSense 6G dataset.
+
+## Reproduce
+
+    pip install -r requirements.txt
+    cd Week1 && python3 measured.py > measured.txt && python3 rescue.py > rescue.txt && python3 check.py > folds.txt && python3 synthetic.py > synthetic.txt
+    cd ../Week2 && python3 transfer.py > run.log
+
+Week2 takes about 2.5 minutes on a laptop CPU. Archive scripts run from inside `archive/`.

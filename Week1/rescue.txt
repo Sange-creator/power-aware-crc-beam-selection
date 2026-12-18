@@ -1,0 +1,26 @@
+                            db  over1    hit
+site n  policy model                        
+3    25 even   center    0.973  0.304  0.537
+               nearest   0.890  0.288  0.547
+               weighted  0.940  0.298  0.542
+        fill   center    1.147  0.362  0.476
+               nearest   1.044  0.338  0.480
+               weighted  1.116  0.354  0.459
+        local  center    2.798  0.764  0.151
+               nearest   2.637  0.730  0.154
+               weighted  2.570  0.712  0.179
+        rescue center    1.112  0.343  0.504
+               nearest   1.029  0.322  0.507
+               weighted  1.051  0.326  0.503
+7    25 even   center    0.688  0.233  0.607
+               nearest   0.669  0.225  0.593
+               weighted  0.703  0.249  0.567
+        fill   center    0.756  0.256  0.584
+               nearest   0.739  0.251  0.577
+               weighted  0.735  0.252  0.546
+        local  center    1.676  0.569  0.200
+               nearest   1.627  0.556  0.201
+               weighted  1.597  0.545  0.202
+        rescue center    0.761  0.263  0.586
+               nearest   0.744  0.257  0.579
+               weighted  0.725  0.254  0.564

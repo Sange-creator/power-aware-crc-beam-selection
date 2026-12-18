@@ -1,0 +1,6 @@
+# Third-party data: cloned separately, licence CC BY-NC-SA (see README)
+Week1/data/
+# Duplicate archives of folders already in the repo
+archive/zips/
+__pycache__/
+.DS_Store

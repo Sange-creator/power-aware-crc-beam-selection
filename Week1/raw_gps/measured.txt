@@ -1,0 +1,50 @@
+                             db  over1    hit
+site n  policy  model                        
+3    10 cluster center    2.948  0.793  0.128
+                nearest   2.813  0.765  0.130
+                weighted  2.832  0.765  0.143
+        gap     center    1.663  0.486  0.379
+                nearest   1.498  0.450  0.377
+                weighted  1.457  0.442  0.381
+        random  center    1.940  0.561  0.299
+                nearest   1.791  0.525  0.302
+                weighted  1.807  0.531  0.299
+        uniform center    1.721  0.514  0.367
+                nearest   1.507  0.464  0.367
+                weighted  1.483  0.458  0.368
+     25 cluster center    2.887  0.780  0.139
+                nearest   2.759  0.749  0.143
+                weighted  2.851  0.770  0.144
+        gap     center    1.443  0.434  0.421
+                nearest   1.313  0.405  0.418
+                weighted  1.208  0.377  0.433
+        random  center    1.509  0.456  0.387
+                nearest   1.382  0.425  0.389
+                weighted  1.282  0.399  0.402
+        uniform center    1.413  0.429  0.424
+                nearest   1.336  0.413  0.423
+                weighted  1.235  0.388  0.442
+7    10 cluster center    1.706  0.581  0.186
+                nearest   1.657  0.567  0.188
+                weighted  1.595  0.543  0.203
+        gap     center    0.994  0.353  0.491
+                nearest   0.985  0.349  0.478
+                weighted  0.951  0.340  0.478
+        random  center    0.982  0.340  0.477
+                nearest   0.960  0.333  0.475
+                weighted  0.944  0.330  0.450
+        uniform center    1.019  0.344  0.464
+                nearest   1.012  0.341  0.461
+                weighted  0.951  0.310  0.468
+     25 cluster center    1.676  0.569  0.200
+                nearest   1.627  0.556  0.201
+                weighted  1.597  0.545  0.202
+        gap     center    0.668  0.229  0.628
+                nearest   0.654  0.223  0.617
+                weighted  0.640  0.222  0.605
+        random  center    0.685  0.229  0.618
+                nearest   0.662  0.223  0.614
+                weighted  0.640  0.219  0.594
+        uniform center    0.717  0.240  0.601
+                nearest   0.683  0.234  0.606
+                weighted  0.688  0.235  0.579

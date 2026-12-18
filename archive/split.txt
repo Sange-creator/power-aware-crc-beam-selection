@@ -1,0 +1,28 @@
+           frozen  linear  split
+n  site                         
+10 bias    13.732   0.000  0.000
+   mixed   13.722   4.995  0.229
+   slope    7.051   0.000  5.815
+   small    0.001   0.000  0.000
+   stable   0.000   0.000  0.000
+   switch  13.725  10.500  0.094
+25 bias    13.732   0.000  0.000
+   mixed   13.722   4.156  0.023
+   slope    7.051   0.000  5.491
+   small    0.001   0.000  0.000
+   stable   0.000   0.000  0.000
+   switch  13.725  11.240  0.003
+           linear  split
+n  site                 
+10 bias       200    200
+   mixed        0    188
+   slope      200      0
+   small      200    200
+   stable     200    200
+   switch       0    198
+25 bias       200    200
+   mixed        0    199
+   slope      200      0
+   small      200    200
+   stable     200    200
+   switch       0    200

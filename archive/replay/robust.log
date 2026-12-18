@@ -1,0 +1,26 @@
+                      loss  success  update
+n  method                                  
+10 always_linear  2.579614      800    1200
+   cap_only       2.596717      797     797
+   choose         2.493517      797     755
+   frozen         8.026330      400       0
+   median         3.526487      600    1200
+   robust         2.354149      783     797
+   screen         4.326698      797     428
+   simple         4.376144      797     422
+25 always_linear  2.556510      800    1200
+   cap_only       2.556681      800     800
+   choose         2.523034      800     753
+   frozen         8.026330      400       0
+   median         3.291662      600    1200
+   robust         2.265364      800     800
+   screen         4.510657      800     407
+   simple         4.571054      800     400
+method  always_linear  cap_only  choose  frozen  median  robust  screen  simple
+site                                                                           
+bias            0.000     0.000   0.000  13.705   0.000   0.000   0.000   0.000
+mixed           3.998     3.998   3.722  13.702   3.575   3.575  13.339  13.702
+slope           0.000     0.000   0.000   7.027   7.077   0.000   0.000   0.000
+small           0.000     0.001   0.001   0.001   0.000   0.001   0.001   0.001
+stable          0.000     0.000   0.000   0.000   0.000   0.000   0.000   0.000
+switch         11.341    11.341  11.415  13.723   9.098  10.016  13.723  13.723
