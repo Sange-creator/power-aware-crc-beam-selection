@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 7: hard vs easy requests; SCAN-BEST-style weighted calibration (measured, dev)
+- Protocol committed first (ad76df6). 8 min.
+- H1 PASS. H2a CONFIRMED: one fixed length misses 13–17% on the far third of requests. H2b CONFIRMED in all 3 groups and both rankers: difficulty-aware brings the far third to 6–10%.
+- H3 CONFIRMED: feature-weighted source calibration (SCAN-BEST style) still misses 12–20% with the transfer ranker; weighting does not fix site shift.
+- Files: `Week7/`.
+
 ### Week 6: difficulty-aware list lengths (measured, dev)
 - Protocol committed first (fbb4800). List length k(x) = ceil(q·d(x)); d learned on source sites only from label-free features; q from target calibration only, so the target guarantee is unchanged. 10 min.
 - H1 PASS (all methods ≤10% misses). H2 primary CONFIRMED: 3–7 beams shorter than one fixed length at 6+9 in groups A and E, both rankers; no change in B. H3 (adjacent-beam windows) NOT CONFIRMED.

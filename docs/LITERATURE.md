@@ -51,3 +51,4 @@ Working notes for the related-work section. "Read" says how deeply each item was
 2. Measured evidence that a transferred conformal cutoff breaks under site shift (Week 4).
 3. Splitting a few target sweeps between adapting the ranker and calibrating the list.
 4. Map input pretrained on many simulated sites, tested on real sites.
+5. Measured evidence (Week 7) that feature-weighted calibration, the shift fix used by SCAN-BEST-type methods, does not restore the guarantee across real sites; difficulty-aware lists with target-only calibration do.
