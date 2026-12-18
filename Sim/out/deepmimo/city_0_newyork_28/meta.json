@@ -1,0 +1,40 @@
+{
+  "label": "SIMULATED, not measured",
+  "source": "DeepMIMO v4",
+  "scenario": "city_0_newyork_28",
+  "frequency_hz": 28000000000.0,
+  "raytracer": "Remcom Wireless InSite 3.3",
+  "codebook": "16-element ULA, 64 beams over (-60.0, 60.0) deg",
+  "noise_floor_rel_db": -25.0,
+  "map_resolution_m": 1.0,
+  "footprint": "convex hull of building vertices",
+  "stats": [
+    {
+      "bs": 0,
+      "tx_height_m": 6.0,
+      "users_with_paths": 16303,
+      "inside_codebook": 0.3688891615040177,
+      "los_share": 0.18872630528766213,
+      "adjacent_corr": 0.9027471299179874,
+      "peak_over_median_db": 18.483779873251898
+    },
+    {
+      "bs": 1,
+      "tx_height_m": 6.0,
+      "users_with_paths": 15023,
+      "inside_codebook": 0.5753844105704586,
+      "los_share": 0.25960203609440075,
+      "adjacent_corr": 0.9094561688906542,
+      "peak_over_median_db": 17.56989337702592
+    },
+    {
+      "bs": 2,
+      "tx_height_m": 6.0,
+      "users_with_paths": 17337,
+      "inside_codebook": 0.5405779546634366,
+      "los_share": 0.3393085787451985,
+      "adjacent_corr": 0.9019734105852354,
+      "peak_over_median_db": 20.765585389435355
+    }
+  ]
+}

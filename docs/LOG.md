@@ -4,6 +4,34 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-18
 
+### Noise floor matched to DeepSense (SIMULATED side)
+- Measured, dev scenarios 1, 2, 3, 4, 7 only: median peak/median 7.1, 6.7, 3.5, 3.1, 2.1 dB; beams within 1 dB of best 4–6; adjacent corr 0.92–0.94. Strongest beam varies only 3.6–7.1 dB (p90/p10) across samples; weakest beam is almost constant (0.2–0.8 dB), i.e. a flat receiver floor.
+- New York grid at 28 GHz: strongest beam varies 71 dB across users. With one constant floor the median can be matched but the shape cannot (at −1 dB: 33% of users pure noise, p90 24 dB).
+- Fix: keep only users whose strongest beam is within 10 dB of the site's 95th-percentile level (4,885 of about 48,000 user-BS links; nearly all line of sight, like DeepSense routes). Then floors from 0 to −6 dB below the median strongest beam reproduce the measured range of sites (−6 dB ≈ scenarios 1–2, about −1 dB ≈ 3–4, 0 dB ≈ 7). No users fully flat. Adjacent corr 0.90 (measured 0.92–0.94). Upper tail still sharper than measured (p90 about 14 vs 9 dB at −6 dB).
+- Proposal (not yet decided): during pretraining draw the floor per simulated site from 0 to −6 dB rather than one value.
+- Files: `Sim/noise_floor_fit.py` (new), `Sim/deepmimo_check.py` (now saves clean powers; floor via `NOISE_REL_DB`), `Sim/out/deepmimo/city_0_newyork_28/noise_floor_fit.json`.
+- Limit: fitted on one city at 28 GHz. Selection rule and floor range chosen after looking at dev data; exploratory.
+
+### DeepMIMO sample downloaded and checked: city_0_newyork_28 (SIMULATED)
+- Download 31.9 MB zip, 188 MB unpacked, about 10 s. In `data/deepmimo/` (gitignored).
+- Contents confirmed: per path power, **phase**, AoD/AoA azimuth and elevation, delay, interactions; up to 25 paths per user; LoS flag; 3 BSs at 6 m; 31,719 grid points (2.5 m) at 28 GHz; scene with 282 building meshes plus terrain.
+- `Sim/deepmimo_check.py` (new): rasterises buildings into a 1 m height map (footprint = convex hull of each mesh, an approximation), applies our 16-element, 64-beam ±60° codebook, BS faces the centre of its served users. About 50 s.
+- Result: about half the grid has any path (rest inside buildings or blocked). Inside ±60°: 37–58% of users; LoS 19–34%. Adjacent-beam correlation 0.90–0.91 (DeepSense 0.92–0.94). Peak/median 17.6–20.8 dB with a −25 dB relative floor (DeepSense 2–8 dB): the floor assumption, not the scene, sets this number; must be matched to DeepSense before use.
+- Outputs: `Sim/out/deepmimo/city_0_newyork_28/` (height map, per-BS beam powers, meta.json).
+- Verdict: DeepMIMO supplies what map-input pretraining needs (map, phase, angles). Open issues: 28 vs 60 GHz, noise-floor matching, grid users vs road users, convex-hull footprints.
+
+### DeepMIMO catalogue checked (no scenario downloaded)
+- Python package `deepmimo` 4.0.5 installed in `Sim/.venv`. Public catalogue (deepmimo.net/api/scenarios): 233 entries, about 200 city-related.
+- 106 city scenarios at 3.5 GHz worldwide; **20 US city scenarios at 28 GHz** (e.g. `city_0_newyork_28`: Wireless InSite, 3 BSs at 6 m, about 17,000 active users on a 2.5 m grid at 2 m, up to 3 reflections, 1 diffraction, 1 scattering); `o1_60` is a synthetic two-street scene at 60 GHz (18 BSs, 1.18 M users).
+- Scene geometry is listed per scenario (objects, faces), so building maps should be recoverable. Users are on grids everywhere, not only roads.
+- Software licence Apache-2.0; no separate data licence found; cite arXiv 1902.06435. Download size not shown.
+- Not yet verified: per-path phase and angles in v4 files, map export, file size. Needs one small scenario download.
+
+### WAIR-D download blocked
+- User reports the 9.3 GB download does not start. The page lists FTP host 106.120.244.219, path `/公共用户下载/Wireless_AI_Research`.
+- From this machine the host refuses connections on ports 21, 22, 990, 2121 and 8021, while the website itself (port 443) works. Likely the FTP server is down, restricted by network, or opened only after login. Not resolved.
+- Options logged: email CAICT (mobileaidataset@caict.ac.cn), DeepMIMO v4 (Python download, 150+ scenarios incl. city scenarios; frequency and map availability unverified), our own Sionna generator.
+
 ### WAIR-D download page checked
 - Host: China Academy of Information and Communications Technology (mobileai-dataset.com). One zip, `Wireless_AI_Research_Dataset.zip`, 9.27 GB, dated 2024-04-03. FTP address hidden, likely needs a login.
 - No formal licence: page asks users to cite the source and follow Chinese IP law. To confirm publication use by email (mobileaidataset@caict.ac.cn).

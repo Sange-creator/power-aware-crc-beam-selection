@@ -1,5 +1,11 @@
 # Simulation (SIMULATED data, never pooled with measured DeepSense results)
 
+## DeepMIMO check (SIMULATED)
+
+`Sim/.venv/bin/python Sim/deepmimo_check.py city_0_newyork_28` loads a DeepMIMO v4 scenario from `data/deepmimo/` (get it with `deepmimo.download`), writes a 1 m building-height map and 64-beam powers per base station to `Sim/out/deepmimo/<scenario>/`, and prints realism checks against DeepSense.
+
+Then `Sim/.venv/bin/python Sim/noise_floor_fit.py city_0_newyork_28` fits the noise floor to DeepSense development scenarios (1, 2, 3, 4, 7 only), after keeping users within 10 dB of strong coverage. Result for New York: floors 0 to −6 dB below the median strongest beam span the measured sites.
+
 ## Sionna RT pilot (current)
 
 Setup once, from `Sim/`:

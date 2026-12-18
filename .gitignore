@@ -8,3 +8,5 @@ Sim/.venv/
 # Large datasets kept outside git
 data/
 .claude/settings.local.json
+# Regenerable simulated beam arrays (rebuild with Sim/deepmimo_check.py)
+Sim/out/deepmimo/**/*_beams.npz
