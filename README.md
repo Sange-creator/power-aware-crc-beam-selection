@@ -1,10 +1,10 @@
-# Recalibrating or retraining a beam predictor at a new site
+# Power-Aware Conformal Risk Control Under Deployment Shift
 
 Research code for a paper in progress on GPS-aided mmWave beam prediction: when a
 predictor moves to a new site, how many beam sweeps are needed, and is a cheap
 calibration enough or does the model need retraining?
 
-Start with [SUPERVISOR_REVIEW.md](SUPERVISOR_REVIEW.md): current status, review and plan.
+Agents: read [CLAUDE.md](CLAUDE.md) first. People: start with [PROJECT.md](PROJECT.md) for the research question, latest findings and next experiment. See [SUPERVISOR_REVIEW.md](SUPERVISOR_REVIEW.md) for the earlier review and plan.
 
 ## Layout
 
@@ -12,6 +12,11 @@ Start with [SUPERVISOR_REVIEW.md](SUPERVISOR_REVIEW.md): current status, review 
 |---|---|
 | `Week1/` | Measured-data study of where to take pilot sweeps (DeepSense scenarios 3 and 7). Calibrated GPS; old raw-GPS results in `Week1/raw_gps/`. |
 | `Week2/` | Transfer test: train on scenario 1, adapt at scenarios 3, 4, 7. Rules in `PROTOCOL.md`, results in `REPORT.md`. |
+| `Week3/` | Multi-site transfer, orientation calibration and fine-tuning. See [results](Week3/REPORT.md). |
+| `Week4/` | Variable-length lists with split conformal calibration; cutoff transfer between sites. See [report](Week4/REPORT.md). |
+| `Sim/` | Sionna ray tracing on OpenStreetMap buildings (SIMULATED). See [Sim/README.md](Sim/README.md). |
+| `docs/` | Research log, decisions, data register, literature notes. |
+| `data/` | Large downloaded datasets such as WAIR-D (not in git). |
 | `archive/` | Earlier synthetic studies (Discovery05, D07, selector) and the first roadmap. Kept for reference, not for claims. |
 
 ## Data

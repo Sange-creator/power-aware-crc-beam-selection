@@ -1,0 +1,45 @@
+# Power-Aware Conformal Risk Control Under Deployment Shift
+
+**Current focus** — [Power-aware conformal risk control under deployment shift](Week4/REPORT.md). We now allow the beam list to grow or shrink and study how to split limited sweeps between learning the ranking and calibrating its size. The fixed eight-beam experiments below are the baseline.
+
+**Direction update (2026-12-18)** — The model will see the site's building map, not only GPS. GPS alone cannot tell a model where buildings are at a new site, which is the likely reason transfer failed in Weeks 2–3. Plan: pretrain on many simulated layouts (Sionna ray tracing on OpenStreetMap buildings, including Kathmandu), deploy at real DeepSense sites with a few sweeps, and keep the miss-rate guarantee with conformal risk control. Real measured data remains the final test; simulated results are always labelled and never pooled with measured ones.
+
+**What we are building** is a way to decide how to adapt a GPS-based wireless beam predictor at a new base station when only a few measurements are available.
+
+## The problem in plain language
+
+A base station can point its radio signal in 64 directions, called beams. Given a vehicle’s GPS position, our predictor recommends eight beams to try. At a new site, the antenna may face a different direction and buildings may reflect signals differently. The old recommendations can miss the strongest beam.
+
+One **pilot sweep** measures all 64 beams at one location. If we can afford only three sweeps, should we reuse a model trained elsewhere? If we can afford 10 or 25, is a simple local map already good enough?
+
+## What we compare
+
+| Approach | What changes at the new site |
+|---|---|
+| Local lookup | Use nearby pilot measurements to recommend beams without training a model. |
+| Recalibration | Correct the antenna direction and beam ordering while keeping the model weights fixed. |
+| Fine-tuning | Update some existing model weights using the new measurements. |
+| Retraining from scratch | Learn a new model using only the new site’s measurements. |
+
+We give each approach the same measurement budget. On separate vehicle sequences, we measure how much signal power we lose by trying the recommended eight beams instead of searching all 64. **Lower loss in dB is better.** Zero means the eight included a strongest beam.
+
+## What we know so far
+
+- [Week 1](Week1/REPORT.md) studied where to collect measurements. Clustering them in one area can leave the rest of the route poorly represented.
+- [Week 2](Week2/REPORT.md) found no clear advantage from transferring the single-site model over simple local lookup.
+- [Week 3](Week3/REPORT.md) tested a model trained across sites. At 10 evenly spaced sweeps, recalibration alone missed the planned improvement of 0.3 dB over lookup in all three development groups.
+- **The promising lead** came at just three evenly spaced sweeps. Recalibration followed by fine-tuning the last layer beat lookup by 0.37–0.64 dB across the three groups. We noticed this after reviewing the results, so it needs independent confirmation.
+
+## Next research decision
+
+Test whether a model trained elsewhere helps most when measurements are scarce, and when local lookup becomes sufficient. Agree on the primary comparison, success threshold and analysis before evaluating new sites. A reliable decision rule remains the goal.
+
+## Records
+
+Research log: [docs/LOG.md](docs/LOG.md). Decisions: [docs/DECISIONS.md](docs/DECISIONS.md). Data: [docs/DATA.md](docs/DATA.md). Related work: [docs/LITERATURE.md](docs/LITERATURE.md). Agent rules: [CLAUDE.md](CLAUDE.md).
+
+## Before changing code or running experiments
+
+1. Read the [current protocol](Week3/PROTOCOL.md) and [results](Week3/REPORT.md). The [README](README.md) covers setup and data sources.
+2. Keep DeepSense scenarios **5, 6, 8 and 9 locked** until the confirmation protocol is finalized. Keep sequences separate and group scenarios that share a base station.
+3. Preserve prior results and report failed comparisons. Label simulations separately from measured DeepSense data.

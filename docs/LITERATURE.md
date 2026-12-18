@@ -1,0 +1,53 @@
+# Related work
+
+Working notes for the related-work section. "Read" says how deeply each item was checked: **full** (paper read), **abstract** (abstract or summary only), **memory** (known but not re-checked). Verify anything not marked full before citing details.
+
+## Closest work: conformal beam selection
+
+| Paper | What it does | Shift | Data | Read |
+|---|---|---|---|---|
+| SCAN-BEST, Deng, Shi, Li, Simeone, IEEE TCCN 2026, arXiv 2503.13801 | Wraps any predictor; conformal risk control gives a beam set meeting a suboptimality guarantee; then limited in-band training | Weighted CRC for calibration/deployment shift | Simulated, sub-6 GHz-aided near field | abstract |
+| Few-Shot Beam Selection via ICL and Conformal Prediction, arXiv 2611.07306 (ISIT 2026 workshop) | In-context transformer adapts from 19 samples, no fine-tuning; cross-validation conformal sets | New site via few-shot | Simulated, QuaDRiGa, 28 GHz, 128 beams | abstract + HTML body |
+| Post-Hoc Conformal Prediction for Reliable Wireless Communications, Su, Zhu, Simeone, Fischione, arXiv 2609.26625 | Fix set size, estimate miscoverage after the fact (BCP, ST-BCP, δ-PAC) | Not discussed | Simulated, DeepMIMO | HTML body, partly truncated |
+| Meta-learned context-dependent conformal prediction (ML-WCP), Yoo, Park, Popovski, Kang, Simeone, arXiv 2501.14566 | Meta-learns covariate likelihood ratios from context; zero-shot weighted CP | Yes, main topic | Mostly simulated; one real 5G traffic set | HTML body |
+| Transition-aware conformal prediction for GPS-aided UAV beam tracking (SCP-ETP) | Sequential conformal sets; coverage 0.945, set size 3.61 | — | DeepSense scenario 23 (UAV) | search summary only; arXiv ID not found |
+
+## Transfer and generalization of beam prediction
+
+| Paper | What it does | Data | Read |
+|---|---|---|---|
+| Morais and Alkhateeb, ICC 2023, arXiv 2205.09054 | Real GPS beam prediction baselines (kNN, lookup, NN) | DeepSense 1–9 | README + abstract |
+| Tosi et al., arXiv 2503.14287 | Fine-tune a reference-gNB model with 5% of target data; ~80% top-1 | Wireless InSite, 27 gNBs Frankfurt, 27 Seoul | HTML body, partly summary |
+| WAIR-D, arXiv 2212.02159 | Dataset; also pretrain on 1,000 maps and fine-tune at new environment for spatial beam prediction | PyLayers on OSM, 10,000 environments | **full** |
+| Beam index map prediction in unseen environments from geospatial data, arXiv 2510.17738 | CNN predicts beam maps from BS position and geospatial data | — | search summary only |
+| Wireless dataset similarity, arXiv 2601.01023 | Predicting cross-dataset transferability | — | memory (cited in Week1 report) |
+| TUNE (Gu et al.) | Transfer for beam selection in unseen environments | — | memory |
+
+## Simulation practice
+
+| Source | How simulations were built | Read |
+|---|---|---|
+| DeepMIMO, arXiv 1902.06435 | Wireless InSite on fixed scenes; reproducible from scenario + parameters | search summary |
+| ViWi, arXiv 1911.06257 | 3D modelling tool scenes imported into Wireless InSite; images + channels | search summary |
+| Sionna RT, arXiv 2303.11103 | Differentiable ray tracing; Blender-OSM add-on for scenes | search summary |
+| Multi-city Sionna pipeline, arXiv 2501.06945 | Blender Python API with OSM, building footprints, terrain | search summary |
+| 3GPP TR 38.843 (Rel-18 AI/ML air interface) | Beam management evaluated mainly with TR 38.901 statistical models; map-based hybrid option proposed; generalization results in clause 6.3.2.4 | drafts only |
+
+## Conformal methods under shift (ML side)
+
+| Paper | Relevance | Read |
+|---|---|---|
+| Tibshirani et al., Conformal prediction under covariate shift, arXiv 1904.06019 | Likelihood-ratio weighting; fails when overlap is poor | search summary |
+| Cross-validation conformal risk control, arXiv 2401.11974 | Efficient with scarce data; no shift | search summary |
+| Conformal risk control (Angelopoulos et al.) | Base method for monotone losses | memory |
+| Robust conformal under f-divergence shift (Cauchois et al.) | Guarantee within a shift ball | memory |
+| Jackknife+ (Barber et al.) | Reuse data for fitting and calibration | memory |
+| Adaptive conformal inference (Gibbs and Candès) | Online drift | memory |
+| Wang and Qiao, arXiv 2502.17744 | Weighted conformal with source and target samples | search summary |
+
+## How we differ (current claim, not yet proven)
+
+1. Real measured multi-site test (DeepSense), where closest work is simulated.
+2. Measured evidence that a transferred conformal cutoff breaks under site shift (Week 4).
+3. Splitting a few target sweeps between adapting the ranker and calibrating the list.
+4. Map input pretrained on many simulated sites, tested on real sites.

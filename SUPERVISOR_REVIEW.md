@@ -138,5 +138,5 @@ Structure for a Q1 wireless paper: abstract, introduction (problem, gap, three c
 1. Commit and tag the current state; create `archive/`.
 2. Write a one-page pre-registration for Phase 2 and 3.
 3. Build the site table (base station, array facing, codebook) from the data and the DeepSense documentation, flag anything unverified.
-4. Reimplement the source network with range and bearing inputs and per-site yaw augmentation; rerun Week2 with leave-one-site-out over sites 1, 2, 5, 6 as sources and 3, 4, 7 as development targets.
+4. Reimplement the source network with range and bearing inputs and per-site yaw augmentation; rerun Week2 leaving one site group out at a time over {1, 2}, {3, 4} and {7}. Sites 5, 6, 8, 9 stay locked for the final test (see Week3/).
 5. Start a proper literature table (20 to 30 papers, what data, what budget, what baseline).

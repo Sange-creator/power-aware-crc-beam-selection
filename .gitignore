@@ -4,3 +4,7 @@ Week1/data/
 archive/zips/
 __pycache__/
 .DS_Store
+Sim/.venv/
+# Large datasets kept outside git
+data/
+.claude/settings.local.json

@@ -1,0 +1,16 @@
+# Decision record
+
+Each decision: date, what, why, who decided, what would change it. Newest last. Do not delete; supersede with a new entry.
+
+| # | Date | Decision | Why | By | Revisit if |
+|---|---|---|---|---|---|
+| D1 | 2026-12-18 | Use calibrated GPS (`unit2_loc_cal`) for scenarios 3, 4, 8, 9 | Authors' code does; raw GPS inflated loss | Agent, user approved fix | — |
+| D2 | 2026-12-18 | Lock scenarios 5, 6, 8, 9 as final test | Sites 1–4 and 7 already used for development | Agent proposal, kept in PROJECT.md | A written confirmation protocol is approved |
+| D3 | 2026-12-18 | Treat {1,2}, {3,4}, {8,9} as single sites | Shared base-station coordinates | Agent | Evidence they are physically different setups |
+| D4 | 2026-12-18 | Title: "Power-Aware Conformal Risk Control Under Deployment Shift" | Week 4 direction: variable-length lists with a guaranteed miss rate under site shift | **User** | — |
+| D5 | 2026-12-18 | Primary venue: IEEE TCCN or TWC; NeurIPS only if a theorem emerges by about week 10 | Real-data strength fits wireless reviewers; no theory yet | Agent recommendation, user asked about both | Theorem on adapt-vs-calibrate budget or few-label shift guarantee |
+| D6 | 2026-12-18 | Add the site building map as model input | GPS alone cannot reveal buildings at a new site; Weeks 2–3 transfer failed | **User** | Map input gives no gain on development sites |
+| D7 | 2026-12-18 | Simulation with Sionna RT (free, Python), not MATLAB | MATLAB unavailable (Coursera licence likely course-only); Sionna runs on the M1 | **User** | — |
+| D8 | 2026-12-18 | Check and use WAIR-D for many-map pretraining | 10,000 OpenStreetMap environments, 60 GHz, per-path angles, map images | **User** | Licence forbids publication use, or data lacks phase |
+| D9 | 2026-12-18 | Novelty claim rests on: guarantee under site shift, sweep-budget split, real measured multi-site test | Map-based transfer (WAIR-D paper) and power-aware CRC under shift (SCAN-BEST) already exist | Agent, from literature | New closer work appears |
+| D10 | 2026-12-18 | Simulated results always labelled and never pooled with measured | Sim-to-real gap; reviewers distrust simulation-only claims | Agent, user agreed | — |

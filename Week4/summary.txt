@@ -1,0 +1,22 @@
+Target 3 other-site cutoff failure 0.20866666666666667
+Target 7 other-site cutoff failure 0.05075
+                 beams  failure
+site n  rule                   
+3    3  exact   64.000   0.0000
+        fixed8   8.000   0.6392
+        power   64.000   0.0000
+     9  exact   54.460   0.0180
+        fixed8   8.000   0.6392
+        power   39.865   0.0935
+     19 exact   54.800   0.0087
+        fixed8   8.000   0.6392
+        power   39.465   0.0877
+7    3  exact   64.000   0.0000
+        fixed8   8.000   0.4828
+        power   64.000   0.0000
+     9  exact   51.845   0.0121
+        fixed8   8.000   0.4828
+        power   32.040   0.0935
+     19 exact   52.160   0.0044
+        fixed8   8.000   0.4828
+        power   31.115   0.0898
