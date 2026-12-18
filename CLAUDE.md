@@ -12,7 +12,7 @@ Research code and records for a paper on beam selection at a new mmWave site. Re
 
 ## Rules that must not be broken
 
-1. **Locked sites.** DeepSense scenarios **5, 6, 8, 9** are the final test. Do not load them until a confirmation protocol is written and the user approves. Loaders should refuse them (see `Week3/calibrate.py`).
+1. **Locked sites.** DeepSense scenarios 5, 8, 9 were used once for the approved confirmation (Week 8, 2026-12-19) and are no longer unseen; 6 is still unread. Do not tune anything on them. Any new method needs new unseen data to confirm.
 2. **Sites, not scenarios.** Scenarios sharing a base station are one site: {1, 2}, {3, 4}, {8, 9}. Never train on one and test on the other as if independent.
 3. **Calibrated GPS** (`unit2_loc_cal`) for scenarios 3, 4, 8, 9.
 4. **Split by whole sequences** (drives), never random rows.

@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 8: CONFIRMED on locked site 8/9 (one-shot)
+- Approved protocol (D16); audit first (c390817): 8/9 independent and eligible; 5 is 39 m from a development tower (separate analysis); 6 has 12 sequences (scarcity case, not loaded). Code frozen at d01f935. 6 min.
+- Sites 8/9, lookup, 6+9: misses 8.8%; lists 26.4 vs 34.9 beams; far-third misses 13.4% vs 19.8%; SCAN-BEST-style weighted cutoff 11.8% misses. C1–C3 PASS, C4 YES: **CONFIRMED** (single site).
+- Budget 25: 16–18 beams at ≤10% misses. Locked sites now used.
+- Files: `Week8/`.
+
 ### Week 8 confirmation protocol drafted (locked sites untouched)
 - `Week8/PROTOCOL.md`: frozen recipe (lookup ranker, difficulty-aware power-aware conformal, 6 fit + 9 calibration), eligibility audit first, criteria C1–C4, reporting rules. Awaiting user approval; no locked data read.
 

@@ -1,0 +1,61 @@
+Per group: miss (MC SE), far-third miss, mean list size. Splits reuse sequences.
+
+[5 (not independent)] budget 15, ranker lookup
+  fixed8             miss 0.453 (0.010)  far 0.633  size   8.0  readings H=10/100/1000: 1040/1760/8960
+  full64             miss 0.000 (0.000)  far 0.000  size  64.0  readings H=10/100/1000: 1600/7360/64960
+  norm_cp            miss 0.083 (0.008)  far 0.097  size  29.9  readings H=10/100/1000: 1259/3951/30871
+  power_cp           miss 0.101 (0.010)  far 0.179  size  33.9  readings H=10/100/1000: 1299/4352/34880
+  source_cp          miss 0.079 (0.007)  far 0.176  size  35.0  readings H=10/100/1000: 734/3884/35384
+  weighted_source_cp miss 0.102 (0.007)  far 0.224  size  31.3  readings H=10/100/1000: 697/3519/31733
+
+[5 (not independent)] budget 15, ranker transfer
+  fixed8             miss 0.378 (0.011)  far 0.498  size   8.0  readings H=10/100/1000: 1040/1760/8960
+  full64             miss 0.000 (0.000)  far 0.000  size  64.0  readings H=10/100/1000: 1600/7360/64960
+  norm_cp            miss 0.099 (0.008)  far 0.111  size  27.9  readings H=10/100/1000: 1239/3745/28814
+  power_cp           miss 0.102 (0.009)  far 0.135  size  28.9  readings H=10/100/1000: 1249/3854/29900
+  source_cp          miss 0.092 (0.007)  far 0.125  size  24.7  readings H=10/100/1000: 631/2851/25054
+  weighted_source_cp miss 0.114 (0.007)  far 0.162  size  21.0  readings H=10/100/1000: 594/2486/21401
+
+[8/9] budget 15, ranker lookup
+  fixed8             miss 0.391 (0.006)  far 0.692  size   8.0  readings H=10/100/1000: 1040/1760/8960
+  full64             miss 0.000 (0.000)  far 0.000  size  64.0  readings H=10/100/1000: 1600/7360/64960
+  norm_cp            miss 0.088 (0.004)  far 0.134  size  26.4  readings H=10/100/1000: 1224/3600/27363
+  power_cp           miss 0.091 (0.005)  far 0.198  size  34.9  readings H=10/100/1000: 1309/4448/35835
+  source_cp          miss 0.093 (0.004)  far 0.234  size  35.0  readings H=10/100/1000: 734/3884/35384
+  weighted_source_cp miss 0.118 (0.005)  far 0.292  size  33.5  readings H=10/100/1000: 719/3734/33888
+
+[8/9] budget 15, ranker transfer
+  fixed8             miss 0.351 (0.005)  far 0.609  size   8.0  readings H=10/100/1000: 1040/1760/8960
+  full64             miss 0.000 (0.000)  far 0.000  size  64.0  readings H=10/100/1000: 1600/7360/64960
+  norm_cp            miss 0.087 (0.004)  far 0.129  size  22.2  readings H=10/100/1000: 1182/3183/23192
+  power_cp           miss 0.095 (0.005)  far 0.178  size  25.2  readings H=10/100/1000: 1212/3484/26198
+  source_cp          miss 0.077 (0.004)  far 0.167  size  24.7  readings H=10/100/1000: 631/2851/25054
+  weighted_source_cp miss 0.048 (0.004)  far 0.104  size  32.7  readings H=10/100/1000: 711/3659/33131
+
+[8/9] budget 25, ranker lookup
+  fixed8             miss 0.202 (0.004)  far 0.369  size   8.0  readings H=10/100/1000: 1680/2400/9600
+  full64             miss 0.000 (0.000)  far 0.000  size  64.0  readings H=10/100/1000: 2240/8000/65600
+  norm_cp            miss 0.087 (0.004)  far 0.133  size  17.7  readings H=10/100/1000: 1777/3371/19306
+  power_cp           miss 0.096 (0.005)  far 0.180  size  21.2  readings H=10/100/1000: 1812/3723/22830
+  source_cp          miss 0.051 (0.003)  far 0.120  size  25.0  readings H=10/100/1000: 1274/3525/26034
+  weighted_source_cp miss 0.041 (0.002)  far 0.099  size  32.4  readings H=10/100/1000: 1348/4267/33453
+
+[8/9] budget 25, ranker transfer
+  fixed8             miss 0.199 (0.004)  far 0.333  size   8.0  readings H=10/100/1000: 1680/2400/9600
+  full64             miss 0.000 (0.000)  far 0.000  size  64.0  readings H=10/100/1000: 2240/8000/65600
+  norm_cp            miss 0.082 (0.004)  far 0.118  size  16.0  readings H=10/100/1000: 1760/3205/17646
+  power_cp           miss 0.091 (0.004)  far 0.151  size  17.4  readings H=10/100/1000: 1774/3339/18988
+  source_cp          miss 0.047 (0.002)  far 0.093  size  19.7  readings H=10/100/1000: 1221/2991/20694
+  weighted_source_cp miss 0.025 (0.002)  far 0.055  size  31.1  readings H=10/100/1000: 1335/4137/32151
+
+Confirmation criteria (primary: lookup ranker, budget 15, groups ('8/9',))
+  [8/9] (PRIMARY)
+    lookup (primary):   C1 validity PASS (miss 0.088, SE 0.004); C2 shorter PASS (size diff -8.5, SE 0.5); C3 hard requests PASS (far-miss diff -0.064, SE 0.007); C4 problem replicates YES; -> CONFIRMED
+    transfer (secondary): C1 validity PASS (miss 0.087, SE 0.004); C2 shorter PASS (size diff -3.0, SE 0.3); C3 hard requests PASS (far-miss diff -0.049, SE 0.005); C4 problem replicates NO; -> CONFIRMED
+  [5 (not independent)] (separate analysis, no confirmation claim)
+    lookup (primary):   C1 validity PASS (miss 0.083, SE 0.008); C2 shorter PASS (size diff -4.0, SE 0.9); C3 hard requests PASS (far-miss diff -0.082, SE 0.015); C4 problem replicates NO; -> CONFIRMED
+    transfer (secondary): C1 validity PASS (miss 0.099, SE 0.008); C2 shorter FAIL (size diff -1.1, SE 0.6); C3 hard requests PASS (far-miss diff -0.024, SE 0.009); C4 problem replicates YES; -> NOT CONFIRMED
+
+Scenario 6: 12 sequences; not loaded. Scarcity case: fewer than 9 calibration sweeps + test units available, so the method returns all 64 beams by design.
+
+Runtime 383 s
