@@ -4,6 +4,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 12: baselines — model-free coarse search beats all lists (pre-registered, dev sites)
+- H1 PASS (APS/RAPS valid); H2 CONFIRMED (ours 3-9 beams shorter than APS/RAPS in A and E).
+- **H3 NOT CONFIRMED: every-4th-beam + refine ±2 (20 readings, no model) misses 0-0.2%.** Codebook ~4x oversampled; 5-18 beams within 1 dB per request. Smoke run saw this before the full run; hypotheses unchanged.
+- Ablation: distance-to-fit-sweep feature carries most of d(x)'s gain. α sensitivity as expected.
+- Exploratory: conformal over 16 coarse beams + refine = 13-17 readings at 2-4% misses (vs 20).
+- Per protocol: paper must drop the "fewer readings" practical claim and reframe. Paper expansion on hold pending user decision.
+
 ### Week 11: per-group (Mondrian) calibration by range — trade-off (pre-registered, dev sites)
 - Near/far halves by tower distance; calibrate each half. 6 min.
 - H1 PASS (each half 3.4-7.6% at 6+19). H2 CONFIRMED all groups, both rankers (worst group 16.8-22.7% -> 11.0-15.9%). H3 NOT CONFIRMED (lists 39-46 vs 20-32 beams).
