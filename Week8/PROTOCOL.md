@@ -1,6 +1,6 @@
 # Week 8: confirmation on locked DeepSense sites 5, 6, 8, 9
 
-Written 2026-12-19, before any locked data is loaded. **Status: DRAFT, awaiting user approval.** Nothing in scenarios 5, 6, 8, 9 (power, positions, sequence indices or tower coordinates) may be read until the user approves this file in chat and the approval is recorded in `docs/DECISIONS.md`.
+Written 2026-12-19, before any locked data is loaded. **Status: APPROVED by the user in chat on 2026-12-19 ("Approve and run"), decision D16.** Nothing in scenarios 5, 6, 8, 9 (power, positions, sequence indices or tower coordinates) may be read until the user approves this file in chat and the approval is recorded in `docs/DECISIONS.md`.
 
 ## Purpose
 
