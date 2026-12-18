@@ -54,6 +54,14 @@ Splits are by city, never by tower within a city.
 - mmWave cells are small cells on poles or walls beside roads, which is also how DeepSense was recorded.
 - Plan: **primary** placement by rule (poles along roads, randomised as above); **variant** placement at OpenCelliD macro positions as a stress test. Cell IDs add regional realism, not scientific strength.
 
+## 5b. Making Kathmandu streets credible
+
+- Heights: Google Open Buildings 2.5D Temporal (CC BY 4.0 / ODbL; covers Nepal; 2016–2023; stated height error about 1.5 m but little evaluation in the Global South) to replace the 9 m default.
+- Materials: Kathmandu brick needs custom 60 GHz parameters from published measurements (ITU brick is undefined at 60 GHz in Sionna).
+- Missing objects: trees, vehicles, poles and overhead wires; at least test with random blockers.
+- Sensitivity: rerun a subset with heights, materials and reflection depth varied; claims must hold across the range.
+- Framing: "train on grid cities, test on irregular old-city streets" is a site-shift test; it is not evidence of real-world performance in Kathmandu.
+
 ## 6. Order of work
 
 1. Week 5 on real data (does not need simulation): shift-aware conformal list method on DeepSense dev sites with the existing ranker. This is the paper's core and is not yet built.

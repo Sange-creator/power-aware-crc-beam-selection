@@ -4,6 +4,9 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-18
 
+### Kathmandu ray tracing: strength assessed
+- Google Open Buildings 2.5D Temporal covers Nepal with building heights (2016–2023); added to `docs/SIM_PLAN.md` §5b with materials, blockers and sensitivity plan. Not downloaded.
+
 ### Simulation plan drafted (`docs/SIM_PLAN.md`, awaiting approval)
 - Roles: pretrain map ranker; many-site test of the guarantee; stress tests. Not final evidence.
 - Gate 0 first: Sionna twins of DeepSense dev sites (Tempe towers 33.42035,−111.92915 and 33.41821,−111.92610; Chandler 33.25875,−111.85918) compared with measured beams.
