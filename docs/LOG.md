@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 11: per-group (Mondrian) calibration by range — trade-off (pre-registered, dev sites)
+- Near/far halves by tower distance; calibrate each half. 6 min.
+- H1 PASS (each half 3.4-7.6% at 6+19). H2 CONFIRMED all groups, both rankers (worst group 16.8-22.7% -> 11.0-15.9%). H3 NOT CONFIRMED (lists 39-46 vs 20-32 beams).
+- Per protocol: report as a trade-off; paper discussion updated. At 6+9 it gives 64 beams.
+- Files: `Week11/`.
+
 ### Week 10: hard-request benefit does not hold on independent groups (pre-registered, dev sites)
 - Groups not used by d(x): strongest-beam power, off-axis angle, day/night. 5 min.
 - H1 CONFIRMED: one fixed length misses 13-21% on some groups (strongest-signal third at site 7: 20%).

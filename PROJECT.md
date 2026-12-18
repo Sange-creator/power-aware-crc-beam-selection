@@ -39,7 +39,7 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 **2026-12-19: CONFIRMED on locked site 8/9** ([Week8 report](Week8/REPORT.md)): 8.8% misses, lists 26.4 vs 34.9 beams, hard-request misses 13.4% vs 19.8% (single independent site). Next: write the paper; optional new unseen data for multi-site confirmation.
 
-**2026-12-19, Week 10:** on groups the method does not use, difficulty-aware lists do not lower worst-group misses (one fixed length misses up to 20% in some groups; ours too). Claim narrowed to validity + shorter lists (D18). College Ave (DeepSense 32–34) downloading for a second confirmation site.
+**2026-12-19, Week 10:** on groups the method does not use, difficulty-aware lists do not lower worst-group misses (one fixed length misses up to 20% in some groups; ours too). Claim narrowed to validity + shorter lists (D18). **Week 11:** per-group calibration by tower distance cuts worst-group misses (to 11–16%) but needs 6+19 sweeps and about 40-beam lists: a stated trade-off. College Ave (DeepSense 32–34) downloading for a second confirmation site.
 
 
 Test whether a model trained elsewhere helps most when measurements are scarce, and when local lookup becomes sufficient. Agree on the primary comparison, success threshold and analysis before evaluating new sites. A reliable decision rule remains the goal.

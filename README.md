@@ -19,6 +19,7 @@ Agents: read [CLAUDE.md](CLAUDE.md) first. People: start with [PROJECT.md](PROJE
 | `Week7/` | Hard vs easy miss rates; SCAN-BEST-style weighted calibration. See [report](Week7/REPORT.md). |
 | `Week8/` | One-shot confirmation on locked sites (8/9 primary). See [report](Week8/REPORT.md). |
 | `Week10/` | Misses on request groups the method does not use (dev sites): hard-request claim dropped. See [report](Week10/REPORT.md). |
+| `Week11/` | Per-group calibration by distance from tower: group reliability at a price in list length. See [report](Week11/REPORT.md). |
 | `paper/` | Paper draft (IEEE format), figures from committed results. See [paper/README.md](paper/README.md). |
 | `Sim/` | Sionna ray tracing on OpenStreetMap buildings (SIMULATED). See [Sim/README.md](Sim/README.md). |
 | `docs/` | Research log, decisions, data register, literature notes. |
