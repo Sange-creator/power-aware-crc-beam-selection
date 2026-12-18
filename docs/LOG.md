@@ -4,6 +4,9 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 8 confirmation protocol drafted (locked sites untouched)
+- `Week8/PROTOCOL.md`: frozen recipe (lookup ranker, difficulty-aware power-aware conformal, 6 fit + 9 calibration), eligibility audit first, criteria C1–C4, reporting rules. Awaiting user approval; no locked data read.
+
 ### Week 7: hard vs easy requests; SCAN-BEST-style weighted calibration (measured, dev)
 - Protocol committed first (ad76df6). 8 min.
 - H1 PASS. H2a CONFIRMED: one fixed length misses 13–17% on the far third of requests. H2b CONFIRMED in all 3 groups and both rankers: difficulty-aware brings the far third to 6–10%.

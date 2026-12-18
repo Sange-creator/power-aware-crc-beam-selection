@@ -37,6 +37,9 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
+**2026-12-19:** confirmation protocol for locked sites drafted in [Week8/PROTOCOL.md](Week8/PROTOCOL.md); waiting for user approval before any locked data is read.
+
+
 Test whether a model trained elsewhere helps most when measurements are scarce, and when local lookup becomes sufficient. Agree on the primary comparison, success threshold and analysis before evaluating new sites. A reliable decision rule remains the goal.
 
 ## Records
