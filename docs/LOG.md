@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Search for new unseen measured data
+- DeepSense site lists 40+ scenarios. Vehicle-to-tower with vehicle GPS and 64-beam sweeps: 31 (McAllister Ave), 32–34 (College Ave, new street), 35 (Rural Road = site 3/4 road). 13–15 have no vehicle GPS.
+- Best candidate: 32–34 on College Ave (10,655 samples, testbed 5). Licence CC BY-NC-ND 4.0. Sign-in needed to download; user to download. Details in `docs/DATA.md` §6.
+- No non-DeepSense open measured dataset with full sweeps + GPS found.
+
 ### References verified
 - All 12 arXiv references checked against arXiv API metadata; fixed SCAN-BEST author (Binpu Shi), few-shot paper title/authors/venue, ML-WCP title, Tosi et al. authors/title, Post-hoc CP first names. DeepSense: Commun. Mag. 61(9):122-128, doi 10.1109/MCOM.006.2200730. Morais: ICC 2023 pp. 1824-1829. CRC: ICLR 2024.
 - SCAN-BEST read from TeX source: weighted CRC with classifier weights; one simulated indoor room (73 GHz, Remcom), shift = LoS ratio within the room. Our weighted baseline matches its mechanism; related-work text made precise; unverified "19 samples" claim removed from paper.

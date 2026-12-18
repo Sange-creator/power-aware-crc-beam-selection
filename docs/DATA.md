@@ -57,3 +57,23 @@ Every dataset used or planned. Large data stays outside git (`data/`, `Week1/dat
 | Location | `data/deepmimo/deepmimo_scenarios/<scenario>/` (gitignored); derived beams in `Sim/out/deepmimo/` |
 | Status | 2026-12-18: `city_0_newyork_28` downloaded (31.9 MB zip, 188 MB unpacked) and checked: phase, angles, delays and building meshes present |
 | To verify | Whether 28 GHz is close enough to DeepSense's 60 GHz; noise-floor matching; exact footprints (convex hull used now) |
+
+## 6. DeepSense 6G scenarios 31–35 (MEASURED, candidate new unseen sites; not downloaded)
+
+Checked 2026-12-19 on deepsense6g.net scenario pages (site renders with JavaScript; read in a browser).
+
+| Scenario | Location (page) | Samples | Vehicle GPS | Testbed | Relation to 1–9 | Use |
+|---|---|---|---|---|---|---|
+| 31 | McAllister Ave, Tempe (day) | 7,012 | yes, RTK | 5 | Same street as 1/2 and 8/9: independence unknown until base-station GPS is read | Only if audit shows a new tower position far from all used towers |
+| **32** | **College Ave, Tempe** (day) | 3,235 | yes, RTK | 5 | **Street not used in 1–9** | **Primary candidate** |
+| **33** | **College Ave, Tempe** (night) | 3,981 | yes, RTK | 5 | Same street as 32 (maybe same tower) | **Candidate**, group with 32 if same tower |
+| **34** | **College Ave, Tempe** (night) | 4,439 | yes, RTK | 5 | Same street as 32 | **Candidate**, group with 32 if same tower |
+| 35 | Rural Road, Tempe (day) | 3,045 | yes, RTK | 1 | Same road as development site 3/4 | Likely not independent; audit |
+| 13–15 | McAllister Ave / University Dr | 1,650 | **no** (unit 2 has no GPS) | 1 | — | Not usable (position is our input) |
+
+- Content per sample: 64-beam receive power vector at 60 GHz (16-element array, oversampled codebook), unit 1 and unit 2 RTK GPS, sequence index, camera, LiDAR, radar. Fewer than 1% of power vectors contain NaNs (page says treat as zero).
+- Licence: **CC BY-NC-ND 4.0** (scenarios 31–34 pages). Research use and publishing results is fine; do not redistribute modified data. Cite per the site's Paper Citation Matrix.
+- Download: **sign-in required** on deepsense6g.net; one zip per scenario; sizes not shown before sign-in (large: images, LiDAR, radar included).
+- Testbed 5 differs from testbed 1 used for 1–9 (hardware, beam codebook alignment may differ): a stronger shift test, but check codebook and power scale at audit.
+- Plan: user downloads 32, 33, 34 (and 31, 35 for audit only) into `data/deepsense_new/`. Before any beam power is read: metadata audit (base-station GPS, distances to all used towers, sequence counts), then a confirmation protocol, frozen code, one run (as Week 8).
+- Other measured datasets searched (2026-12-19): none found outside DeepSense with full 60 GHz sweeps and vehicle GPS that is openly downloadable.
