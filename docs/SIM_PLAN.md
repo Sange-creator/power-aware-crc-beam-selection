@@ -1,4 +1,4 @@
-# Simulation plan (DRAFT, 2026-12-18, awaiting user approval)
+# Simulation plan (APPROVED by user 2026-12-18, decision D11)
 
 Purpose: say before generating anything what simulation is for, how much we make, how it is split, and what would make us stop trusting it. Simulated data is always labelled and never pooled with measured results.
 
