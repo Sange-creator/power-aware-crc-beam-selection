@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-18
 
+### Simulation plan drafted (`docs/SIM_PLAN.md`, awaiting approval)
+- Roles: pretrain map ranker; many-site test of the guarantee; stress tests. Not final evidence.
+- Gate 0 first: Sionna twins of DeepSense dev sites (Tempe towers 33.42035,−111.92915 and 33.41821,−111.92610; Chandler 33.25875,−111.85918) compared with measured beams.
+- Size: pretraining ladder 10/30/100/300 sites; 30 dev sites; 150 held-out test sites (Pokhara among held-out cities), about 1,000 road points each.
+- Tower placement: rule-based poles along roads; OpenCelliD macro sites only as a variant (Nepal has no commercial 5G or mmWave yet).
+
 ### Noise floor matched to DeepSense (SIMULATED side)
 - Measured, dev scenarios 1, 2, 3, 4, 7 only: median peak/median 7.1, 6.7, 3.5, 3.1, 2.1 dB; beams within 1 dB of best 4–6; adjacent corr 0.92–0.94. Strongest beam varies only 3.6–7.1 dB (p90/p10) across samples; weakest beam is almost constant (0.2–0.8 dB), i.e. a flat receiver floor.
 - New York grid at 28 GHz: strongest beam varies 71 dB across users. With one constant floor the median can be matched but the shape cannot (at −1 dB: 33% of users pure noise, p90 24 dB).
