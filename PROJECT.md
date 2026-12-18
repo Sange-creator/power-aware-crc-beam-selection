@@ -33,7 +33,7 @@ We give each approach the same measurement budget. On separate vehicle sequences
 - [Week 5](Week5/REPORT.md) (pre-registered): with a fixed budget of 15 sweeps, local power-aware conformal lists keep the 10% miss target; a cutoff carried over from other sites misses up to 26%; power-aware scoring saves 13–18 beams; spending 6 sweeps on the ranking and 9 on calibration gives the shortest lists. Lists are still 30–40 of 64 beams.
 - [Week 6](Week6/REPORT.md) (pre-registered): difficulty-aware lists (difficulty learned at other sites, guarantee from the new site's 9 sweeps) are 3–7 beams shorter at two of three site groups with the 10% guarantee intact; budget 25 gives 17–31 beams.
 - [Week 7](Week7/REPORT.md) (pre-registered): a fixed list length misses 13–17% on the hardest third of requests; difficulty-aware lists bring that to 6–10% in all groups. SCAN-BEST-style feature reweighting of borrowed calibration still misses 12–20%.
-- [Gate 0](Sim/gate0/REPORT.md) (pre-registered): Sionna twins of DeepSense development sites failed the realism bar; simulation is used only as a labelled stress test.
+- [Gate 0](Sim/gate0/REPORT.md) (pre-registered): Sionna twins of DeepSense development sites failed the realism bar; simulation is used only as a labelled stress test. Fairer [Gate 0b](Sim/gate0b/PROTOCOL.md) approved; run pending.
 
 ## Next research decision
 

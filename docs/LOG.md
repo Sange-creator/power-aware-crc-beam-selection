@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Gate 0b protocol drafted (simulation realism, fairer bar) — approved by user
+- User asked to rerun Gate 0. Same test would be rule-shopping, so a new protocol: bar relative to measured nearest-neighbour ceiling (R = A_sim/A_ceil), height/span fitted leave-one-tower-out with fixed tie rule, pass if R >= 0.90 at 2 of 3 towers and >= 0.80 at all 3.
+- Labelled not blind (designed after Gate 0 diagnosis). Cannot test reflections (LoS routes). If it fails: no more gate variants on these routes.
+- Approved by user ("Approve and run"); protocol committed before code. Files: `Sim/gate0b/PROTOCOL.md`.
+
 ### Week 12: baselines — model-free coarse search beats all lists (pre-registered, dev sites)
 - H1 PASS (APS/RAPS valid); H2 CONFIRMED (ours 3-9 beams shorter than APS/RAPS in A and E).
 - **H3 NOT CONFIRMED: every-4th-beam + refine ±2 (20 readings, no model) misses 0-0.2%.** Codebook ~4x oversampled; 5-18 beams within 1 dB per request. Smoke run saw this before the full run; hypotheses unchanged.
