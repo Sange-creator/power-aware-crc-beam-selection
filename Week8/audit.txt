@@ -1,0 +1,5 @@
+Eligibility audit (metadata only). Primary needs >= 20 sequences, secondary >= 30.
+scenario 5 (group 5): 29 sequences; primary ELIGIBLE, secondary NOT eligible; tower [33.42069, -111.92918]; nearest development tower: scenario 1 at 39 m -> NOT independent
+scenario 6 (group 6): 12 sequences; primary NOT eligible, secondary NOT eligible; tower [33.42613, -111.92967]; nearest development tower: scenario 1 at 646 m -> independent
+scenario 8 (group 8/9): 83 sequences; primary ELIGIBLE, secondary ELIGIBLE; tower [33.41932, -111.92902]; nearest development tower: scenario 1 at 115 m -> independent
+scenario 9 (group 8/9): 136 sequences; primary ELIGIBLE, secondary ELIGIBLE; tower [33.41932, -111.92902]; nearest development tower: scenario 1 at 115 m -> independent
