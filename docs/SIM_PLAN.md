@@ -15,6 +15,8 @@ Purpose: say before generating anything what simulation is for, how much we make
 
 ## 2. Gate 0: is the simulator close enough to reality? (do first)
 
+**Result 2026-12-18: FAILED as pre-registered** (see `Sim/gate0/REPORT.md`, decision D13). Measured cost: about 8 s per 800 positions at depth 3, so 500 sites of 1,000 positions take roughly 1.5 h, not 5–25 h.
+
 Build digital twins of DeepSense **development** sites from OpenStreetMap and the recorded tower GPS:
 - Sites 1–2: tower at 33.42035, −111.92915 (Tempe); sites 3–4: 33.41821, −111.92610 (Tempe); site 7: 33.25875, −111.85918 (Chandler).
 - Replay the measured car GPS positions in Sionna at 60 GHz with the same 64-beam codebook; unknowns (tower height, array yaw, codebook span) fitted on site 1 only, then frozen.

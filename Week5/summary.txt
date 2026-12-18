@@ -1,0 +1,179 @@
+held A seed 0 sources [3, 4, 7] source cutoffs {('lookup', 3): 37, ('lookup', 5): 35, ('lookup', 6): 35, ('lookup', 10): 33, ('lookup', 16): 28, ('transfer', 3): 26, ('transfer', 5): 23, ('transfer', 6): 22, ('transfer', 10): 20, ('transfer', 16): 19} (41 s)
+held A seed 1 sources [3, 4, 7] source cutoffs {('lookup', 3): 35, ('lookup', 5): 35, ('lookup', 6): 35, ('lookup', 10): 32, ('lookup', 16): 28, ('transfer', 3): 31, ('transfer', 5): 25, ('transfer', 6): 23, ('transfer', 10): 20, ('transfer', 16): 18} (93 s)
+held A seed 2 sources [3, 4, 7] source cutoffs {('lookup', 3): 36, ('lookup', 5): 36, ('lookup', 6): 35, ('lookup', 10): 30, ('lookup', 16): 24, ('transfer', 3): 29, ('transfer', 5): 27, ('transfer', 6): 27, ('transfer', 10): 24, ('transfer', 16): 19} (135 s)
+held B seed 0 sources [1, 2, 7] source cutoffs {('lookup', 3): 35, ('lookup', 5): 32, ('lookup', 6): 31, ('lookup', 10): 28, ('lookup', 16): 23, ('transfer', 3): 20, ('transfer', 5): 18, ('transfer', 6): 18, ('transfer', 10): 17, ('transfer', 16): 15} (184 s)
+held B seed 1 sources [1, 2, 7] source cutoffs {('lookup', 3): 35, ('lookup', 5): 33, ('lookup', 6): 32, ('lookup', 10): 27, ('lookup', 16): 22, ('transfer', 3): 21, ('transfer', 5): 19, ('transfer', 6): 19, ('transfer', 10): 16, ('transfer', 16): 14} (252 s)
+held B seed 2 sources [1, 2, 7] source cutoffs {('lookup', 3): 35, ('lookup', 5): 34, ('lookup', 6): 33, ('lookup', 10): 30, ('lookup', 16): 20, ('transfer', 3): 19, ('transfer', 5): 18, ('transfer', 6): 19, ('transfer', 10): 17, ('transfer', 16): 15} (326 s)
+held E seed 0 sources [1, 2, 3, 4] source cutoffs {('lookup', 3): 39, ('lookup', 5): 36, ('lookup', 6): 37, ('lookup', 10): 33, ('lookup', 16): 28, ('transfer', 3): 26, ('transfer', 5): 26, ('transfer', 6): 27, ('transfer', 10): 24, ('transfer', 16): 20} (430 s)
+held E seed 1 sources [1, 2, 3, 4] source cutoffs {('lookup', 3): 38, ('lookup', 5): 37, ('lookup', 6): 37, ('lookup', 10): 31, ('lookup', 16): 25, ('transfer', 3): 24, ('transfer', 5): 23, ('transfer', 6): 22, ('transfer', 10): 19, ('transfer', 16): 18} (533 s)
+held E seed 2 sources [1, 2, 3, 4] source cutoffs {('lookup', 3): 40, ('lookup', 5): 38, ('lookup', 6): 37, ('lookup', 10): 29, ('lookup', 16): 23, ('transfer', 3): 27, ('transfer', 5): 23, ('transfer', 6): 23, ('transfer', 10): 20, ('transfer', 16): 17} (611 s)
+
+Failure rate and list size by group: mean (MC SE over splits; splits reuse sequences)
+B=15 3+12 lookup   exact_cp  | A: fail 0.015 (0.004), k 53.7 | B: fail 0.007 (0.001), k 55.7 | E: fail 0.005 (0.002), k 54.5
+B=15 3+12 lookup   fixed8    | A: fail 0.590 (0.011), k 8.0 | B: fail 0.632 (0.007), k 8.0 | E: fail 0.484 (0.010), k 8.0
+B=15 3+12 lookup   full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=15 3+12 lookup   power_cp  | A: fail 0.070 (0.008), k 41.5 | B: fail 0.065 (0.005), k 43.2 | E: fail 0.068 (0.008), k 34.3
+B=15 3+12 lookup   source_cp | A: fail 0.123 (0.008), k 36.0 | B: fail 0.151 (0.006), k 35.0 | E: fail 0.032 (0.004), k 39.0
+B=15 3+12 transfer exact_cp  | A: fail 0.018 (0.003), k 51.0 | B: fail 0.016 (0.002), k 54.8 | E: fail 0.014 (0.003), k 53.3
+B=15 3+12 transfer fixed8    | A: fail 0.534 (0.011), k 8.0 | B: fail 0.520 (0.010), k 8.0 | E: fail 0.385 (0.011), k 8.0
+B=15 3+12 transfer full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=15 3+12 transfer power_cp  | A: fail 0.075 (0.006), k 37.7 | B: fail 0.082 (0.006), k 40.1 | E: fail 0.066 (0.007), k 37.0
+B=15 3+12 transfer source_cp | A: fail 0.130 (0.008), k 28.6 | B: fail 0.269 (0.009), k 20.0 | E: fail 0.126 (0.007), k 25.7
+B=15 5+10 lookup   exact_cp  | A: fail 0.018 (0.004), k 50.7 | B: fail 0.013 (0.002), k 52.8 | E: fail 0.009 (0.002), k 51.5
+B=15 5+10 lookup   fixed8    | A: fail 0.477 (0.011), k 8.0 | B: fail 0.558 (0.008), k 8.0 | E: fail 0.419 (0.009), k 8.0
+B=15 5+10 lookup   full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=15 5+10 lookup   power_cp  | A: fail 0.079 (0.008), k 37.5 | B: fail 0.074 (0.006), k 39.7 | E: fail 0.091 (0.009), k 33.1
+B=15 5+10 lookup   source_cp | A: fail 0.097 (0.008), k 35.3 | B: fail 0.136 (0.007), k 33.0 | E: fail 0.050 (0.005), k 37.0
+B=15 5+10 transfer exact_cp  | A: fail 0.018 (0.003), k 48.7 | B: fail 0.023 (0.003), k 53.3 | E: fail 0.021 (0.005), k 52.1
+B=15 5+10 transfer fixed8    | A: fail 0.450 (0.010), k 8.0 | B: fail 0.486 (0.008), k 8.0 | E: fail 0.355 (0.010), k 8.0
+B=15 5+10 transfer full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=15 5+10 transfer power_cp  | A: fail 0.087 (0.008), k 32.8 | B: fail 0.081 (0.006), k 39.5 | E: fail 0.095 (0.010), k 34.9
+B=15 5+10 transfer source_cp | A: fail 0.118 (0.007), k 25.0 | B: fail 0.260 (0.007), k 18.3 | E: fail 0.137 (0.007), k 24.0
+B=15 6+9 lookup   exact_cp  | A: fail 0.025 (0.004), k 47.7 | B: fail 0.016 (0.003), k 51.9 | E: fail 0.011 (0.003), k 49.8
+B=15 6+9 lookup   fixed8    | A: fail 0.431 (0.011), k 8.0 | B: fail 0.533 (0.007), k 8.0 | E: fail 0.384 (0.008), k 8.0
+B=15 6+9 lookup   full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=15 6+9 lookup   power_cp  | A: fail 0.085 (0.008), k 35.3 | B: fail 0.084 (0.007), k 38.2 | E: fail 0.113 (0.011), k 30.4
+B=15 6+9 lookup   source_cp | A: fail 0.084 (0.007), k 35.0 | B: fail 0.132 (0.006), k 32.0 | E: fail 0.043 (0.004), k 37.0
+B=15 6+9 transfer exact_cp  | A: fail 0.023 (0.004), k 46.8 | B: fail 0.025 (0.004), k 52.4 | E: fail 0.027 (0.005), k 50.6
+B=15 6+9 transfer fixed8    | A: fail 0.413 (0.010), k 8.0 | B: fail 0.467 (0.008), k 8.0 | E: fail 0.327 (0.009), k 8.0
+B=15 6+9 transfer full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=15 6+9 transfer power_cp  | A: fail 0.087 (0.009), k 30.8 | B: fail 0.097 (0.007), k 37.0 | E: fail 0.105 (0.011), k 33.5
+B=15 6+9 transfer source_cp | A: fail 0.117 (0.008), k 24.0 | B: fail 0.241 (0.006), k 18.7 | E: fail 0.129 (0.006), k 24.0
+B=25 3+22 lookup   exact_cp  | A: fail 0.016 (0.004), k 52.8 | B: fail 0.009 (0.002), k 54.7 | E: fail 0.007 (0.004), k 53.7
+B=25 3+22 lookup   fixed8    | A: fail 0.585 (0.015), k 8.0 | B: fail 0.630 (0.008), k 8.0 | E: fail 0.482 (0.010), k 8.0
+B=25 3+22 lookup   full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 3+22 lookup   power_cp  | A: fail 0.087 (0.010), k 39.3 | B: fail 0.075 (0.004), k 41.2 | E: fail 0.074 (0.007), k 32.5
+B=25 3+22 lookup   source_cp | A: fail 0.144 (0.012), k 36.0 | B: fail 0.148 (0.006), k 35.0 | E: fail 0.035 (0.005), k 39.0
+B=25 3+22 transfer exact_cp  | A: fail 0.019 (0.005), k 49.7 | B: fail 0.017 (0.002), k 54.1 | E: fail 0.011 (0.002), k 52.4
+B=25 3+22 transfer fixed8    | A: fail 0.536 (0.016), k 8.0 | B: fail 0.519 (0.010), k 8.0 | E: fail 0.385 (0.012), k 8.0
+B=25 3+22 transfer full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 3+22 transfer power_cp  | A: fail 0.081 (0.010), k 35.3 | B: fail 0.077 (0.005), k 38.6 | E: fail 0.078 (0.006), k 33.6
+B=25 3+22 transfer source_cp | A: fail 0.122 (0.011), k 28.6 | B: fail 0.266 (0.009), k 20.0 | E: fail 0.124 (0.007), k 25.7
+B=25 6+19 lookup   exact_cp  | A: fail 0.019 (0.004), k 47.7 | B: fail 0.009 (0.001), k 51.9 | E: fail 0.007 (0.002), k 49.5
+B=25 6+19 lookup   fixed8    | A: fail 0.426 (0.016), k 8.0 | B: fail 0.529 (0.008), k 8.0 | E: fail 0.387 (0.009), k 8.0
+B=25 6+19 lookup   full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 6+19 lookup   power_cp  | A: fail 0.092 (0.010), k 33.0 | B: fail 0.085 (0.005), k 37.3 | E: fail 0.096 (0.008), k 30.7
+B=25 6+19 lookup   source_cp | A: fail 0.085 (0.010), k 35.0 | B: fail 0.131 (0.007), k 32.0 | E: fail 0.044 (0.005), k 37.0
+B=25 6+19 transfer exact_cp  | A: fail 0.024 (0.006), k 45.7 | B: fail 0.020 (0.002), k 52.4 | E: fail 0.022 (0.004), k 51.0
+B=25 6+19 transfer fixed8    | A: fail 0.420 (0.015), k 8.0 | B: fail 0.467 (0.008), k 8.0 | E: fail 0.328 (0.010), k 8.0
+B=25 6+19 transfer full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 6+19 transfer power_cp  | A: fail 0.099 (0.009), k 28.3 | B: fail 0.096 (0.005), k 34.8 | E: fail 0.103 (0.009), k 32.1
+B=25 6+19 transfer source_cp | A: fail 0.109 (0.010), k 24.0 | B: fail 0.241 (0.007), k 18.7 | E: fail 0.129 (0.007), k 24.0
+B=25 10+15 lookup   exact_cp  | A: fail 0.015 (0.004), k 47.9 | B: fail 0.010 (0.002), k 53.4 | E: fail 0.009 (0.003), k 52.5
+B=25 10+15 lookup   fixed8    | A: fail 0.347 (0.016), k 8.0 | B: fail 0.449 (0.008), k 8.0 | E: fail 0.332 (0.008), k 8.0
+B=25 10+15 lookup   full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 10+15 lookup   power_cp  | A: fail 0.062 (0.008), k 34.1 | B: fail 0.051 (0.005), k 40.1 | E: fail 0.068 (0.007), k 35.4
+B=25 10+15 lookup   source_cp | A: fail 0.065 (0.009), k 31.7 | B: fail 0.115 (0.006), k 28.3 | E: fail 0.091 (0.006), k 31.0
+B=25 10+15 transfer exact_cp  | A: fail 0.004 (0.002), k 45.7 | B: fail 0.009 (0.002), k 56.3 | E: fail 0.014 (0.004), k 55.6
+B=25 10+15 transfer fixed8    | A: fail 0.328 (0.014), k 8.0 | B: fail 0.412 (0.007), k 8.0 | E: fail 0.309 (0.008), k 8.0
+B=25 10+15 transfer full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 10+15 transfer power_cp  | A: fail 0.058 (0.007), k 30.1 | B: fail 0.058 (0.005), k 40.0 | E: fail 0.064 (0.008), k 41.0
+B=25 10+15 transfer source_cp | A: fail 0.101 (0.009), k 21.3 | B: fail 0.228 (0.007), k 16.7 | E: fail 0.147 (0.007), k 21.0
+B=25 16+9 lookup   exact_cp  | A: fail 0.032 (0.006), k 35.2 | B: fail 0.025 (0.004), k 45.6 | E: fail 0.029 (0.005), k 43.5
+B=25 16+9 lookup   fixed8    | A: fail 0.248 (0.014), k 8.0 | B: fail 0.384 (0.007), k 8.0 | E: fail 0.280 (0.009), k 8.0
+B=25 16+9 lookup   full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 16+9 lookup   power_cp  | A: fail 0.083 (0.009), k 23.0 | B: fail 0.094 (0.007), k 30.6 | E: fail 0.093 (0.009), k 28.2
+B=25 16+9 lookup   source_cp | A: fail 0.050 (0.007), k 26.7 | B: fail 0.137 (0.005), k 21.7 | E: fail 0.094 (0.006), k 25.4
+B=25 16+9 transfer exact_cp  | A: fail 0.034 (0.006), k 33.0 | B: fail 0.022 (0.003), k 47.8 | E: fail 0.020 (0.004), k 49.7
+B=25 16+9 transfer fixed8    | A: fail 0.239 (0.013), k 8.0 | B: fail 0.361 (0.007), k 8.0 | E: fail 0.275 (0.009), k 8.0
+B=25 16+9 transfer full64    | A: fail 0.000 (0.000), k 64.0 | B: fail 0.000 (0.000), k 64.0 | E: fail 0.000 (0.000), k 64.0
+B=25 16+9 transfer power_cp  | A: fail 0.094 (0.010), k 19.5 | B: fail 0.092 (0.006), k 30.6 | E: fail 0.088 (0.010), k 32.4
+B=25 16+9 transfer source_cp | A: fail 0.064 (0.007), k 18.7 | B: fail 0.217 (0.007), k 14.7 | E: fail 0.133 (0.008), k 18.4
+
+Per scenario, budget 15, power_cp: failure / mean k
+                       failure      k
+scenario ranker   fit                
+1        lookup   3      0.070  42.77
+                  5      0.074  39.15
+                  6      0.084  36.87
+         transfer 3      0.074  39.73
+                  5      0.091  34.53
+                  6      0.084  32.84
+2        lookup   3      0.071  40.18
+                  5      0.083  35.84
+                  6      0.087  33.69
+         transfer 3      0.075  35.76
+                  5      0.084  31.09
+                  6      0.091  28.75
+3        lookup   3      0.066  44.33
+                  5      0.073  41.07
+                  6      0.078  39.88
+         transfer 3      0.079  41.94
+                  5      0.079  41.30
+                  6      0.085  39.40
+4        lookup   3      0.064  42.17
+                  5      0.075  38.26
+                  6      0.091  36.56
+         transfer 3      0.086  38.20
+                  5      0.082  37.72
+                  6      0.109  34.56
+7        lookup   3      0.068  34.33
+                  5      0.091  33.07
+                  6      0.113  30.45
+         transfer 3      0.066  37.03
+                  5      0.095  34.92
+                  6      0.105  33.54
+
+Pre-registered hypotheses
+H1 validity (power_cp failure <= 0.10 + 2 SE everywhere): PASS
+H2 shift (source_cp breaks target in >=1 group): CONFIRMED [('A', 'lookup'), ('A', 'transfer'), ('B', 'lookup'), ('B', 'transfer'), ('E', 'transfer')]
+H3 power-aware shorter than exact (5+10, all groups, both rankers): CONFIRMED {('A', 'lookup'): -13.22, ('A', 'transfer'): -15.84, ('B', 'lookup'): -13.18, ('B', 'transfer'): -13.79, ('E', 'lookup'): -18.47, ('E', 'transfer'): -17.15}
+H4 budget split at 15: 
+  A lookup  : k by fit {3+12: 41.5, 5+10: 37.5, 6+9: 35.3}; vs 5+10 {3: +4.0 (0.9), 6: -2.2 (0.6)}; winner 6+9
+  A transfer: k by fit {3+12: 37.7, 5+10: 32.8, 6+9: 30.8}; vs 5+10 {3: +4.9 (1.0), 6: -2.0 (0.8)}; winner 6+9
+  B lookup  : k by fit {3+12: 43.2, 5+10: 39.7, 6+9: 38.2}; vs 5+10 {3: +3.6 (0.7), 6: -1.4 (0.6)}; winner 6+9
+  B transfer: k by fit {3+12: 40.1, 5+10: 39.5, 6+9: 37.0}; vs 5+10 {3: +0.6 (1.2), 6: -2.5 (0.9)}; winner 6+9
+  E lookup  : k by fit {3+12: 34.3, 5+10: 33.1, 6+9: 30.4}; vs 5+10 {3: +1.3 (1.0), 6: -2.6 (1.0)}; winner 6+9
+  E transfer: k by fit {3+12: 37.0, 5+10: 34.9, 6+9: 33.5}; vs 5+10 {3: +2.1 (1.6), 6: -1.4 (1.3)}; winner 6+ (none clear)
+H5 transfer shorter than lookup at 3+12 in >=2 groups: CONFIRMED (2/3)
+  A B=15 3+12: transfer - lookup k -3.7 (0.9)
+  A B=15 5+10: transfer - lookup k -4.7 (1.0)
+  A B=15 6+9: transfer - lookup k -4.5 (1.0)
+  A B=25 3+22: transfer - lookup k -4.0 (0.8)
+  A B=25 6+19: transfer - lookup k -4.7 (0.8)
+  A B=25 10+15: transfer - lookup k -3.9 (1.0)
+  A B=25 16+9: transfer - lookup k -3.4 (0.8)
+  B B=15 3+12: transfer - lookup k -3.2 (1.1)
+  B B=15 5+10: transfer - lookup k -0.2 (1.0)
+  B B=15 6+9: transfer - lookup k -1.2 (1.1)
+  B B=25 3+22: transfer - lookup k -2.6 (0.9)
+  B B=25 6+19: transfer - lookup k -2.5 (0.9)
+  B B=25 10+15: transfer - lookup k -0.1 (1.1)
+  B B=25 16+9: transfer - lookup k +0.1 (0.9)
+  E B=15 3+12: transfer - lookup k +2.7 (1.5)
+  E B=15 5+10: transfer - lookup k +1.9 (1.6)
+  E B=15 6+9: transfer - lookup k +3.1 (1.6)
+  E B=25 3+22: transfer - lookup k +1.1 (1.2)
+  E B=25 6+19: transfer - lookup k +1.4 (1.3)
+  E B=25 10+15: transfer - lookup k +5.6 (1.7)
+  E B=25 16+9: transfer - lookup k +4.2 (1.5)
+
+Total beam readings for H future requests (budget 15, 5+10)
+                               k   fail  readings_H10  readings_H100  readings_H1000
+group ranker   rule                                                                 
+A     lookup   fixed8      8.000  0.477        1040.0         1760.0          8960.0
+               full64     64.000  0.000        1600.0         7360.0         64960.0
+               power_cp   37.495  0.079        1335.0         4710.0         38455.0
+               source_cp  35.330  0.097         673.0         3853.0         35650.0
+      transfer fixed8      8.000  0.450        1040.0         1760.0          8960.0
+               full64     64.000  0.000        1600.0         7360.0         64960.0
+               power_cp   32.810  0.087        1288.0         4241.0         33770.0
+               source_cp  24.980  0.118         570.0         2818.0         25300.0
+B     lookup   fixed8      8.000  0.558        1040.0         1760.0          8960.0
+               full64     64.000  0.000        1600.0         7360.0         64960.0
+               power_cp   39.665  0.074        1357.0         4926.0         40625.0
+               source_cp  32.990  0.136         650.0         3619.0         33310.0
+      transfer fixed8      8.000  0.486        1040.0         1760.0          8960.0
+               full64     64.000  0.000        1600.0         7360.0         64960.0
+               power_cp   39.510  0.081        1355.0         4911.0         40470.0
+               source_cp  18.330  0.260         503.0         2153.0         18650.0
+E     lookup   fixed8      8.000  0.419        1040.0         1760.0          8960.0
+               full64     64.000  0.000        1600.0         7360.0         64960.0
+               power_cp   33.070  0.091        1291.0         4267.0         34030.0
+               source_cp  36.990  0.050         690.0         4019.0         37310.0
+      transfer fixed8      8.000  0.355        1040.0         1760.0          8960.0
+               full64     64.000  0.000        1600.0         7360.0         64960.0
+               power_cp   34.920  0.095        1309.0         4452.0         35880.0
+               source_cp  24.020  0.137         560.0         2722.0         24340.0
+
+Runtime 1287 s

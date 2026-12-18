@@ -30,6 +30,9 @@ We give each approach the same measurement budget. On separate vehicle sequences
 - [Week 3](Week3/REPORT.md) tested a model trained across sites. At 10 evenly spaced sweeps, recalibration alone missed the planned improvement of 0.3 dB over lookup in all three development groups.
 - **The promising lead** came at just three evenly spaced sweeps. Recalibration followed by fine-tuning the last layer beat lookup by 0.37–0.64 dB across the three groups. We noticed this after reviewing the results, so it needs independent confirmation.
 
+- [Week 5](Week5/REPORT.md) (pre-registered): with a fixed budget of 15 sweeps, local power-aware conformal lists keep the 10% miss target; a cutoff carried over from other sites misses up to 26%; power-aware scoring saves 13–18 beams; spending 6 sweeps on the ranking and 9 on calibration gives the shortest lists. Lists are still 30–40 of 64 beams.
+- [Gate 0](Sim/gate0/REPORT.md) (pre-registered): Sionna twins of DeepSense development sites failed the realism bar; simulation is used only as a labelled stress test.
+
 ## Next research decision
 
 Test whether a model trained elsewhere helps most when measurements are scarce, and when local lookup becomes sufficient. Agree on the primary comparison, success threshold and analysis before evaluating new sites. A reliable decision rule remains the goal.

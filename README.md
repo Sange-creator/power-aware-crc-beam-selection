@@ -14,6 +14,7 @@ Agents: read [CLAUDE.md](CLAUDE.md) first. People: start with [PROJECT.md](PROJE
 | `Week2/` | Transfer test: train on scenario 1, adapt at scenarios 3, 4, 7. Rules in `PROTOCOL.md`, results in `REPORT.md`. |
 | `Week3/` | Multi-site transfer, orientation calibration and fine-tuning. See [results](Week3/REPORT.md). |
 | `Week4/` | Variable-length lists with split conformal calibration; cutoff transfer between sites. See [report](Week4/REPORT.md). |
+| `Week5/` | Fixed sweep budget split between ranking and calibration; source cutoff vs local cutoff. See [report](Week5/REPORT.md). |
 | `Sim/` | Sionna ray tracing on OpenStreetMap buildings (SIMULATED). See [Sim/README.md](Sim/README.md). |
 | `docs/` | Research log, decisions, data register, literature notes. |
 | `data/` | Large downloaded datasets such as WAIR-D (not in git). |

@@ -1,0 +1,49 @@
+tempe_bs12 h=2.0 traced 800 rx in 29 s; no path 0
+tempe_bs12 h=4.0 traced 800 rx in 9 s; no path 0
+tempe_bs12 h=6.0 traced 800 rx in 7 s; no path 0
+tempe_bs12 h=8.0 traced 800 rx in 7 s; no path 0
+tempe_bs12 {'height': 0, 'levels': 24, 'default': 26, 'skipped': 0, 'contains_tower': 0, 'rx_inside_building': 0, 'osm_snapshot': '2026-12-18T17:41:26Z'}
+tempe_bs34 h=2.0 traced 800 rx in 19 s; no path 0
+tempe_bs34 h=4.0 traced 800 rx in 9 s; no path 0
+tempe_bs34 h=6.0 traced 800 rx in 7 s; no path 0
+tempe_bs34 h=8.0 traced 800 rx in 7 s; no path 0
+tempe_bs34 {'height': 0, 'levels': 8, 'default': 35, 'skipped': 0, 'contains_tower': 0, 'rx_inside_building': 0, 'osm_snapshot': '2026-12-18T17:42:29Z'}
+chandler_bs7 h=2.0 traced 400 rx in 8 s; no path 0
+chandler_bs7 h=4.0 traced 400 rx in 2 s; no path 0
+chandler_bs7 h=6.0 traced 400 rx in 3 s; no path 0
+chandler_bs7 h=8.0 traced 400 rx in 3 s; no path 0
+chandler_bs7 {'height': 0, 'levels': 0, 'default': 112, 'skipped': 0, 'contains_tower': 0, 'rx_inside_building': 0, 'osm_snapshot': '2026-12-18T17:43:30Z'}
+fit h=2.0 S=40.0: ray-traced 0.397, geometry 0.444
+fit h=2.0 S=45.0: ray-traced 0.728, geometry 0.781
+fit h=2.0 S=50.0: ray-traced 0.940, geometry 0.927
+fit h=2.0 S=55.0: ray-traced 0.762, geometry 0.728
+fit h=2.0 S=60.0: ray-traced 0.536, geometry 0.536
+fit h=4.0 S=40.0: ray-traced 0.450, geometry 0.470
+fit h=4.0 S=45.0: ray-traced 0.788, geometry 0.815
+fit h=4.0 S=50.0: ray-traced 0.934, geometry 0.921
+fit h=4.0 S=55.0: ray-traced 0.722, geometry 0.709
+fit h=4.0 S=60.0: ray-traced 0.530, geometry 0.523
+fit h=6.0 S=40.0: ray-traced 0.497, geometry 0.503
+fit h=6.0 S=45.0: ray-traced 0.854, geometry 0.861
+fit h=6.0 S=50.0: ray-traced 0.914, geometry 0.914
+fit h=6.0 S=55.0: ray-traced 0.669, geometry 0.675
+fit h=6.0 S=60.0: ray-traced 0.523, geometry 0.523
+fit h=8.0 S=40.0: ray-traced 0.570, geometry 0.576
+fit h=8.0 S=45.0: ray-traced 0.940, geometry 0.934
+fit h=8.0 S=50.0: ray-traced 0.868, geometry 0.868
+fit h=8.0 S=55.0: ray-traced 0.589, geometry 0.589
+fit h=8.0 S=60.0: ray-traced 0.503, geometry 0.503
+Shared fit on scenario 1 (calibration sequences): ray-traced h=2.0 m, S=±50.0°; geometry h=8.0 m, S=±45.0°
+Scene info: {"tempe_bs12": {"height": 0, "levels": 24, "default": 26, "skipped": 0, "contains_tower": 0, "rx_inside_building": 0, "osm_snapshot": "2026-12-18T17:41:26Z"}, "tempe_bs34": {"height": 0, "levels": 8, "default": 35, "skipped": 0, "contains_tower": 0, "rx_inside_building": 0, "osm_snapshot": "2026-12-18T17:42:29Z"}, "chandler_bs7": {"height": 0, "levels": 0, "default": 112, "skipped": 0, "contains_tower": 0, "rx_inside_building": 0, "osm_snapshot": "2026-12-18T17:43:30Z"}}
+
+ scenario         site role  n_test   h    S  yaw_deg  mirror  within2  exact  median_abs_err  no_path  sim_best_in_measured_1db  geom_within2  geom_yaw_deg  profile_corr_floor+0  profile_corr_floor-1  profile_corr_floor-6
+        1   tempe_bs12  fit     249 2.0 50.0      6.0   False    0.888  0.265             1.0      0.0                     0.795         0.892           6.0                 0.800                 0.802                 0.814
+        2   tempe_bs12 test     280 2.0 50.0     52.0    True    0.068  0.025            15.0      0.0                     0.079         0.421         355.0                -0.050                -0.050                -0.041
+        3   tempe_bs34 test     269 2.0 50.0    194.0   False    0.346  0.059             5.0      0.0                     0.353         0.405         191.0                 0.247                 0.248                 0.271
+        4   tempe_bs34 test     262 2.0 50.0    155.0   False    0.084  0.019            21.0      0.0                     0.084         0.531         176.0                -0.121                -0.122                -0.128
+        7 chandler_bs7 test     230 2.0 50.0    213.0   False    0.430  0.117             3.0      0.0                     0.522         0.452         216.0                 0.425                 0.427                 0.437
+
+Gate 0 (within ±2 beams >= 0.60 on >= 3 of scenarios 2, 3, 4, 7): 0/4 -> FAIL
+Ray tracing vs geometry (test, within ±2): 0.232 vs 0.452
+Runtime 239 s
+

@@ -4,6 +4,18 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-18
 
+### Gate 0: Sionna twins of DeepSense dev sites — FAILED (pre-registered)
+- Protocol committed first (035746d). OSM around Tempe ×2 and Chandler towers; Sionna 60 GHz, LoS + 3 reflections; measured car positions; height/span fitted on scenario 1, yaw/mirror per scenario on first 30% of sequences.
+- Within ±2 beams on test scenarios 2, 3, 4, 7: 0.07, 0.35, 0.08, 0.43 (needed ≥0.60 on 3 of 4): **FAIL**. Plain line-of-sight geometry: 0.42, 0.41, 0.53, 0.45.
+- Exploratory diagnosis: reflections change nothing (LoS-only equal); height 2 m vs 8 m tied on scenario 1 and the tie broke the wrong way; even measured nearest-neighbour beams agree only 0.41–0.88 within ±2, so the bar was above the measurement ceiling.
+- Consequence (per D11): no realism claim for simulation; it stays a labelled stress-test tool. Cost measured: about 8 s per 800 positions at depth 3 on the M1.
+- Files: `Sim/gate0/` (PROTOCOL, gate0.py, diagnose.py, REPORT, results).
+
+### Week 5: budget split between ranking and calibration (measured, dev)
+- Protocol committed first (5120166). 100 splits per scenario, budgets 15 and 25, lookup vs transfer ranker, 5 list rules. 21 min.
+- H1 PASS (local power-aware conformal holds 10%); H2 CONFIRMED (source cutoff up to 26% misses); H3 CONFIRMED (power-aware 13–18 beams shorter than exact-best); H4: 6 fit + 9 calibration best in 5 of 6 cells; H5 CONFIRMED in A and B, reversed in E.
+- Lists still 30–40 of 64 beams: the gap the new method must close. Files: `Week5/`.
+
 ### Kathmandu ray tracing: strength assessed
 - Google Open Buildings 2.5D Temporal covers Nepal with building heights (2016–2023); added to `docs/SIM_PLAN.md` §5b with materials, blockers and sensitivity plan. Not downloaded.
 

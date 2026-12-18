@@ -1,0 +1,22 @@
+EXPLORATORY (written after Gate 0 failed). h=2 m, S=±50° for ray tracing; geometry h=8 m, S=±45°.
+ scenario  depth yaw_fit  within2_test   yaw  mirror  geom_within2_test  geom_yaw  median_paths
+        1      0     cal         0.888   6.0   False              0.892       6.0           1.0
+        1      0  oracle         0.912   7.0   False              0.904       7.0           1.0
+        2      0     cal         0.075  54.0    True              0.421     355.0           1.0
+        2      0  oracle         0.136  64.0    True              0.582      -3.0           1.0
+        1      3     cal         0.888   6.0   False              0.892       6.0           5.0
+        1      3  oracle         0.908   7.0   False              0.904       7.0           5.0
+        2      3     cal         0.068  52.0    True              0.421     355.0           5.0
+        2      3  oracle         0.154  64.0    True              0.582      -3.0           5.0
+        3      0     cal         0.346 194.0   False              0.405     191.0           1.0
+        3      0  oracle         0.375 192.0   False              0.405     191.0           1.0
+        4      0     cal         0.080 150.0    True              0.531     176.0           1.0
+        4      0  oracle         0.092 154.0   False              0.531     176.0           1.0
+        3      3     cal         0.346 194.0   False              0.405     191.0           7.0
+        3      3  oracle         0.375 192.0   False              0.405     191.0           7.0
+        4      3     cal         0.084 155.0   False              0.531     176.0           7.0
+        4      3  oracle         0.084 155.0   False              0.531     176.0           7.0
+        7      0     cal         0.435 213.0   False              0.452     216.0           1.0
+        7      0  oracle         0.435 213.0   False              0.474     217.0           1.0
+        7      3     cal         0.430 213.0   False              0.452     216.0          11.0
+        7      3  oracle         0.430 213.0   False              0.474     217.0          11.0
