@@ -4,6 +4,9 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Paper draft v0
+- `paper/main.tex` (IEEEtran, 4 pages), `refs.bib`, three figures from committed results (`paper/figures.py`). Compiles with tectonic. Open items in `paper/README.md` (authors, reference checks, SCAN-BEST full read, venue).
+
 ### Week 8: CONFIRMED on locked site 8/9 (one-shot)
 - Approved protocol (D16); audit first (c390817): 8/9 independent and eligible; 5 is 39 m from a development tower (separate analysis); 6 has 12 sequences (scarcity case, not loaded). Code frozen at d01f935. 6 min.
 - Sites 8/9, lookup, 6+9: misses 8.8%; lists 26.4 vs 34.9 beams; far-third misses 13.4% vs 19.8%; SCAN-BEST-style weighted cutoff 11.8% misses. C1–C3 PASS, C4 YES: **CONFIRMED** (single site).

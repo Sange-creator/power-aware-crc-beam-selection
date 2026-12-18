@@ -1,0 +1,208 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% DRAFT 2026-12-19. Every number comes from Week5-Week8 REPORT.md / summary.txt.
+% Figures: python3 paper/figures.py. Compile: tectonic paper/main.tex
+
+\begin{document}
+
+\title{Power-Aware Conformal Risk Control\\ Under Deployment Shift}
+\author{\todo{Authors and affiliations}}
+\maketitle
+
+\begin{abstract}
+Position-aided beam selection lets a millimeter-wave base station try a short list of beams instead of sweeping all of them, but a model or a list length tuned at one site may fail at another. We study how to keep a guaranteed miss rate---the probability that no listed beam is within 1~dB of the strongest---when a base station is deployed at a new site and only a few full beam sweeps can be measured there. On measured 60~GHz data from the DeepSense 6G dataset, we first show that list lengths calibrated at other sites are unsafe: their miss rate reaches 26\% against a 10\% target, and reweighting by estimated feature shift, as in recent conformal beam-selection work, does not repair this. We then propose difficulty-aware power-aware conformal risk control: the \emph{shape} of the list length, i.e., which requests are hard, is learned at other sites, while its \emph{scale} is calibrated only on the new site's sweeps, so the finite-sample guarantee holds under any site shift. We also give a simple budget rule: spend the minimum number of sweeps that permits a finite cutoff ($\lceil 1/\alpha\rceil-1$) on calibration and the rest on the ranker. In pre-registered development experiments and a one-shot confirmation on a held-out site, the method kept the miss rate at 8.8\%, shortened lists from 34.9 to 26.4 of 64 beams, and reduced misses on the hardest third of requests from 19.8\% to 13.4\%.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Beam selection, conformal prediction, conformal risk control, distribution shift, millimeter wave, position-aided beam prediction.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Millimeter-wave links need narrow beams, and finding the best one by sweeping a full codebook costs time and overhead. Position-aided beam prediction replaces the sweep with a short list of candidate beams predicted from the user's location~\cite{morais2023}. A list is only useful if it rarely misses: if no listed beam is close in power to the best one, the link falls back to a full sweep or runs at a loss.
+
+Conformal prediction offers a way to size the list so that the miss probability stays below a target $\alpha$ with a finite-sample guarantee~\cite{gentle,crc}. Recent wireless work applies it to beam selection with reliability guarantees~\cite{scanbest,fewshoticl,posthoccp}. These guarantees rest on exchangeability between calibration data and deployment data. In practice a base station is installed at a \emph{new site} with a different array orientation, street layout and buildings, and the operator can afford only a few full sweeps there.
+
+This paper asks three questions on real measurements: (i) does a list length calibrated at other sites keep its guarantee at a new site; (ii) can information from other sites shorten lists without giving up a guarantee at the new site; and (iii) how should a small sweep budget be split between adapting the ranker and calibrating the list?
+
+\textbf{Contributions.}
+\begin{itemize}
+\item \emph{Measured evidence of the failure mode.} Across three development site groups of the DeepSense 6G dataset~\cite{deepsense}, list lengths borrowed from other sites miss up to 26\% of requests at a 10\% target. A covariate-shift reweighting in the style of~\cite{scanbest,tibshirani2019} still misses 12--20\%.
+\item \emph{Difficulty-aware power-aware conformal risk control.} A per-request list length $k(x)=\lceil q\,d(x)\rceil$, with difficulty $d$ learned at other sites and scale $q$ calibrated only at the new site. Validity at the new site holds under arbitrary site shift (Proposition~\ref{prop:valid}).
+\item \emph{A budget rule.} With $\alpha=0.1$, calibration needs at least nine sweeps; every further sweep is better spent on the ranker.
+\item \emph{Pre-registered evaluation.} Every hypothesis was written and committed before the run that tested it, and the final method was frozen and tested once on a held-out site.
+\end{itemize}
+
+\section{Related Work}
+
+\textbf{Position-aided beam prediction.} Morais \emph{et al.}~\cite{morais2023} evaluate GPS-based beam prediction on DeepSense 6G and show that simple lookup and nearest-neighbour methods are strong baselines. Cross-environment transfer has been studied mainly in simulation, e.g., by fine-tuning a model trained at reference base stations~\cite{tosi} or pretraining on many ray-traced maps~\cite{waird}.
+
+\textbf{Conformal beam selection.} SCAN-BEST~\cite{scanbest} wraps a beam predictor with conformal risk control to guarantee a bound on beam suboptimality and uses weighted conformal risk control for calibration--deployment shift; its evaluation is simulated. Few-shot in-context learning combined with cross-validation conformal prediction adapts to a new site from 19 samples in simulation~\cite{fewshoticl}. Post-hoc conformal prediction estimates miscoverage for a fixed set size~\cite{posthoccp}, and meta-learned weighting targets context-dependent shift~\cite{mlwcp}.
+
+\textbf{Conformal prediction under shift.} Weighted conformal prediction corrects for covariate shift by likelihood-ratio weights~\cite{tibshirani2019}; it assumes that the conditional distribution of labels given features does not change. Between base-station sites this assumption fails because array orientation and buildings change which beam is best at a given position.
+
+\textbf{Difference.} We test on measured multi-site data, show that feature reweighting does not restore the guarantee across sites, and keep validity by taking the guarantee only from the new site while borrowing only the \emph{shape} of the list length from other sites.
+
+\section{Problem Setup}
+
+A base station has a codebook of $N=64$ beams. For a request with features $x$ (here, GPS position relative to the base station), the received powers are $p\in\mathbb{R}_+^{N}$. A ranker $\pi(x)$, fitted on $f$ full sweeps at the new site, orders the beams. The \emph{power-aware score} of a request is
+\begin{equation}
+S(x,p)=\min\{r: p_{\pi_r(x)} \ge 10^{-0.1}\max_j p_j\},
+\end{equation}
+the first rank whose beam is within 1~dB of the strongest. A list of length $k$ misses if $S>k$. The goal is
+\begin{equation}
+\Pr\{S(X,P)>k(X)\}\le\alpha
+\end{equation}
+at the new site, with small expected list length. The new site's sweep budget is $B=f+c$: $f$ sweeps fit the ranker and $c$ sweeps calibrate the list length. Data from $m$ other (source) sites are available with labels.
+
+\section{Method}
+
+\subsection{Baselines}
+\emph{Fixed-length conformal} sets $k=S_{(\lceil(1-\alpha)(c+1)\rceil)}$, the order statistic of the $c$ calibration scores, and $k=N$ if that index exceeds $c$. \emph{Borrowed cutoff} uses the same rule on source-site scores. \emph{Weighted borrowed cutoff} reweights source scores by an estimated ratio $w(x)=p_{\text{new}}(x)/p_{\text{source}}(x)$ from a logistic classifier on unlabelled features~\cite{tibshirani2019}.
+
+\subsection{Difficulty-aware conformal list length}
+Let $d:\mathcal{X}\to[1,\infty)$ be a difficulty function learned on source sites only. We use four features available without labels: distance to the nearest fit sweep, range from the base station, and the ranker's top-1/top-2 margin and entropy. We fit $\log S$ on these features by least squares and set $d(x)=\max\{1,\exp(\hat\beta^\top\phi(x))\}$. At the new site, with calibration requests $(x_i,p_i)_{i=1}^{c}$,
+\begin{align}
+q &= \big(S_i/d(x_i)\big)_{(\lceil(1-\alpha)(c+1)\rceil)},\\
+k(x) &= \min\{N,\lceil q\,d(x)\rceil\}.
+\end{align}
+
+\begin{proposition}\label{prop:valid}
+Fix the ranker and $d$ using only the fit sweeps and source data. If the $c$ calibration requests and a test request at the new site are exchangeable, then $\Pr\{S>k(X)\}\le\alpha$, whatever the source sites are.
+\end{proposition}
+\begin{proof}
+$s=S/d(x)$ is a fixed nonconformity score, so by split conformal prediction~\cite{gentle} $\Pr\{s_{\text{test}}>q\}\le\alpha$. Since $S$ is an integer, $S/d(x)\le q$ implies $S\le\lceil q\,d(x)\rceil$; capping at $N$ never creates a miss.
+\end{proof}
+
+\begin{remark}[Minimum calibration]
+If $c<\lceil 1/\alpha\rceil-1$, then $\lceil(1-\alpha)(c+1)\rceil>c$ and the rule returns the full codebook. Source data can change which requests receive long lists but cannot replace target calibration without an assumption linking sites. This motivates the budget rule: $c^\star=\lceil 1/\alpha\rceil-1$ (nine for $\alpha=0.1$), and $f=B-c^\star$.
+\end{remark}
+
+\section{Experimental Protocol}
+
+\textbf{Data.} DeepSense 6G scenarios 1--9~\cite{deepsense} as released with~\cite{morais2023}: 64 received powers per sample at 60~GHz and the vehicle's GPS position. We use calibrated GPS for scenarios 3, 4, 8, 9. Scenarios sharing a base station form one site: $\{1,2\}$, $\{3,4\}$, $\{8,9\}$.
+
+\textbf{Development and held-out sites.} Methods were developed on site groups A $=\{1,2\}$, B $=\{3,4\}$, E $=\{7\}$ in leave-one-group-out fashion. Scenarios 5, 6, 8, 9 were locked until a confirmation protocol was approved. A metadata-only audit then classified $\{8,9\}$ (219 sequences, 115~m from the nearest development base station) as the independent held-out site; scenario~5 lies 39~m from a development base station and is reported separately; scenario~6 has 12 sequences and was not loaded.
+
+\textbf{Splits.} The unit is a sequence (one drive). For each split one sample per sequence is drawn and the sequences are shuffled; the first $f$ are fit sweeps, the next $c$ calibration sweeps and the rest test requests. 100 splits per development scenario and 200 per held-out scenario. Uncertainties are Monte Carlo standard errors over splits, which reuse sequences.
+
+\textbf{Rankers.} \emph{Lookup}: distance-weighted average of the fit sweeps' normalised powers, weights $1/(1+d^2)$. \emph{Transfer}: a network on bearing and range trained on source sites, with the new site's array yaw and mirroring estimated from the fit sweeps and the last layer fine-tuned on them.
+
+\textbf{Pre-registration.} Each experiment's protocol, including hypotheses and decision rules, was committed to version control before the experiment ran; results observed afterwards are labelled exploratory. The held-out run used code frozen at a recorded commit and ran once. \todo{public repository link}
+
+\section{Results}
+
+\subsection{Borrowed calibration breaks under site shift}
+Fig.~\ref{fig:shift} compares the miss rate when the list length is calibrated at the new site with the length borrowed from the other development sites. Local calibration stayed at or below the 10\% target in all groups (5.1--11.3\% across allocations, within two standard errors). Borrowed lengths missed up to 26\% (group B, transfer ranker). With the lookup ranker at site 7 the borrowed length was instead over-cautious (3--5\%): the direction of the error depends on the site.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/shift.pdf}
+\caption{Miss rate at the new site, transfer ranker, 15 sweeps (5 fit + 10 calibration). Error bars: $\pm2$ Monte Carlo standard errors.}
+\label{fig:shift}
+\end{figure}
+
+\subsection{Budget split}
+Table~\ref{tab:budget} reports the mean list length of fixed-length conformal lists with 15 sweeps. Moving sweeps from calibration to the ranker shortened lists in 5 of 6 cases, down to the minimum of nine calibration sweeps. Power-aware scoring (within 1~dB) gave lists 13--18 beams shorter than requiring the exact best beam.
+
+\begin{table}[t]
+\centering
+\caption{Mean list length (of 64), fixed-length conformal, 15 sweeps}
+\label{tab:budget}
+\begin{tabular}{llccc}
+\toprule
+Group & Ranker & 3+12 & 5+10 & 6+9\\
+\midrule
+A & lookup & 41.5 & 37.5 & \textbf{35.3}\\
+A & transfer & 37.7 & 32.8 & \textbf{30.8}\\
+B & lookup & 43.2 & 39.7 & \textbf{38.2}\\
+B & transfer & 40.1 & 39.5 & \textbf{37.0}\\
+E & lookup & 34.3 & 33.1 & \textbf{30.4}\\
+E & transfer & 37.0 & 34.9 & \textbf{33.5}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Difficulty-aware lists on development sites}
+At 6+9 sweeps, difficulty-aware lists kept every miss rate within the target and were shorter than fixed-length lists by 5.7/2.9 beams (lookup/transfer) in group A and 3.4/5.8 in group E; group B was unchanged ($-0.4$/$-0.2$, not significant). With 25 sweeps (16+9) they used 17.5--30.6 beams. Across all fitted difficulty models, distance to the nearest fit sweep raised the predicted difficulty and range from the base station lowered it (exploratory).
+
+A single list length reaches 10\% on average by over-serving easy requests: on the third of requests farthest from any fit sweep it missed 13--17\% (Fig.~\ref{fig:hard}). Difficulty-aware lists reduced this to 6--10\% in all three groups with both rankers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/hard.pdf}
+\caption{Miss rate on the hardest third of requests (farthest from any fit sweep), lookup ranker, 6 fit + 9 calibration sweeps, development sites.}
+\label{fig:hard}
+\end{figure}
+
+\subsection{Weighted borrowed calibration}
+Table~\ref{tab:weighted} compares borrowed cutoffs, with and without feature reweighting, against our method. Reweighting moved the borrowed cutoff toward the target in some cases and away in others; with the transfer ranker it missed 12--20\% in every group.
+
+\begin{table}[t]
+\centering
+\caption{Miss rate / mean list length, 15 sweeps, transfer ranker, development sites. Borrowed cutoffs use no calibration sweeps at the new site.}
+\label{tab:weighted}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Method & A & B & E\\
+\midrule
+Borrowed & 11.7\% / 24.0 & 24.6\% / 18.3 & 12.9\% / 24.0\\
+Reweighted & 15.2\% / 20.8 & 20.1\% / 21.9 & 12.3\% / 25.4\\
+Ours (6+9) & 8.2\% / 27.9 & 9.1\% / 36.7 & 9.7\% / 27.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Confirmation on a held-out site}
+The confirmation protocol fixed the lookup ranker, 6+9 sweeps and four criteria before any held-out data was read. On site $\{8,9\}$ all three method criteria passed (Table~\ref{tab:confirm}, Fig.~\ref{fig:confirm}): the miss rate was 8.8\% (SE 0.4\%); lists were 26.4 instead of 34.9 beams; misses on the hardest third fell from 19.8\% to 13.4\%. The reweighted borrowed cutoff missed 11.8\%. With 25 sweeps, difficulty-aware lists used 17.7 (lookup) and 16.0 (transfer) beams at 8.7\% and 8.2\% misses. On the non-independent scenario~5 the lookup ranker gave 8.3\% misses and 29.9 instead of 33.9 beams.
+
+\begin{table}[t]
+\centering
+\caption{Held-out site $\{8,9\}$, 15 sweeps, lookup ranker (pre-registered primary analysis)}
+\label{tab:confirm}
+\begin{tabular}{lccc}
+\toprule
+Method & Miss & Hardest third & List length\\
+\midrule
+Top 8 & 39.1\% & 69.2\% & 8\\
+Fixed-length conformal & 9.1\% & 19.8\% & 34.9\\
+Borrowed cutoff & 9.3\% & 23.4\% & 35.0\\
+Borrowed, reweighted & 11.8\% & 29.2\% & 33.5\\
+\textbf{Ours} & \textbf{8.8\%} & \textbf{13.4\%} & \textbf{26.4}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/confirm.pdf}
+\caption{Held-out site $\{8,9\}$: mean list length (left) and miss rate on the hardest third of requests (right). Error bars: $\pm2$ Monte Carlo standard errors.}
+\label{fig:confirm}
+\end{figure*}
+
+\section{Discussion and Limitations}
+
+\textbf{One independent held-out site.} Only site $\{8,9\}$ was both eligible and independent. All sites come from one measurement campaign; temporal drift was not tested.
+
+\textbf{Marginal guarantee.} The guarantee averages over requests. Difficulty-aware lists narrowed but did not close the gap for hard requests (13.4\% on the hardest third at the held-out site).
+
+\textbf{Cost of the guarantee.} Our method spends nine more full sweeps at the new site than borrowed cutoffs. Below $\lceil 1/\alpha\rceil-1$ calibration sweeps no distribution-free guarantee is available at an arbitrary new site; going lower needs an assumption linking sites, for example sites drawn from a common population, which requires many sites.
+
+\textbf{Simulation.} We tried to reproduce development sites with ray tracing on OpenStreetMap buildings~\cite{sionna}. The pre-registered agreement criterion failed: routes were line-of-sight dominated, tower height was not identifiable, and the criterion exceeded the agreement achieved by neighbouring measurements themselves. We therefore make no claim from simulated data here. \todo{decide whether to include as an appendix}
+
+\section{Conclusion}
+Borrowed calibration is not safe when a base station moves to a new site, and feature reweighting does not fix it. Taking the guarantee from a minimum number of sweeps at the new site, while borrowing only the difficulty structure from other sites, keeps the miss rate at target, shortens beam lists and serves hard requests better, as confirmed on a held-out measured site.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
