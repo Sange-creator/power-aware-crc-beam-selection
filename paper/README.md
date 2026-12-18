@@ -15,7 +15,7 @@ Build, from the project root:
 | Difficulty-aware lists | `Week6/REPORT.md` |
 | Hard requests, weighted baseline | `Week7/REPORT.md` |
 | Held-out confirmation | `Week8/REPORT.md`, `Week8/results.csv.gz` |
-| Simulation (failed gate) | `Sim/gate0/REPORT.md` |
+| Simulation (failed gates) | `Sim/gate0/REPORT.md`, `Sim/gate0b/REPORT.md` |
 
 ## Open items before submission
 

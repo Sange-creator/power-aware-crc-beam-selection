@@ -58,3 +58,7 @@ Purpose: a small pilot (one tower, one street, 20 positions) to see whether ray-
 - Tower position and facing are hypothetical.
 
 The script was written without access to MATLAB and has **not been run**. Expect to fix small errors on the first run.
+
+## Gate 0b (2026-12-19)
+
+A fairer realism check (`gate0b/`): agreement relative to the measured nearest-neighbour ceiling, with height and span fitted leave-one-tower-out. It **failed** as pre-registered (ray-traced R = 0.39 / 0.56 / 0.70). The routes are all line of sight, so reflections never matter, and ray tracing reduces to geometry with a more fragile yaw fit. No further gate variants on these routes (decision D20).

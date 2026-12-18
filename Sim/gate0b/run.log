@@ -1,0 +1,42 @@
+tempe_bs12 h=2.0 traced 800 rx in 7 s; no path 0, LoS blocked 0
+tempe_bs12 h=4.0 traced 800 rx in 6 s; no path 0, LoS blocked 0
+tempe_bs12 h=6.0 traced 800 rx in 6 s; no path 0, LoS blocked 0
+tempe_bs12 h=8.0 traced 800 rx in 7 s; no path 0, LoS blocked 0
+tempe_bs12 {'height': 0, 'levels': 24, 'default': 26, 'skipped': 0, 'contains_tower': 0, 'rx_inside_building': 0, 'osm_snapshot': '2026-12-18T17:41:26Z'}
+tempe_bs34 h=2.0 traced 800 rx in 7 s; no path 0, LoS blocked 0
+tempe_bs34 h=4.0 traced 800 rx in 7 s; no path 0, LoS blocked 0
+tempe_bs34 h=6.0 traced 800 rx in 7 s; no path 0, LoS blocked 0
+tempe_bs34 h=8.0 traced 800 rx in 6 s; no path 0, LoS blocked 0
+tempe_bs34 {'height': 0, 'levels': 8, 'default': 35, 'skipped': 0, 'contains_tower': 0, 'rx_inside_building': 0, 'osm_snapshot': '2026-12-18T17:42:29Z'}
+chandler_bs7 h=2.0 traced 400 rx in 2 s; no path 0, LoS blocked 0
+chandler_bs7 h=4.0 traced 400 rx in 2 s; no path 0, LoS blocked 0
+chandler_bs7 h=6.0 traced 400 rx in 2 s; no path 0, LoS blocked 0
+chandler_bs7 h=8.0 traced 400 rx in 2 s; no path 0, LoS blocked 0
+chandler_bs7 {'height': 0, 'levels': 0, 'default': 112, 'skipped': 0, 'contains_tower': 0, 'rx_inside_building': 0, 'osm_snapshot': '2026-12-18T17:43:30Z'}
+fitted scenario 1 (125 s)
+fitted scenario 2 (174 s)
+fitted scenario 3 (231 s)
+fitted scenario 4 (293 s)
+fitted scenario 7 (390 s)
+Gate 0b (SIMULATED vs MEASURED, development scenarios 1, 2, 3, 4, 7). Rules: PROTOCOL.md.
+Leave-one-tower-out (h, S): {"tempe_bs12/rt": [8.0, 40.0], "tempe_bs12/geo": [2.0, 45.0], "tempe_bs34/rt": [8.0, 45.0], "tempe_bs34/geo": [8.0, 45.0], "chandler_bs7/rt": [8.0, 45.0], "chandler_bs7/geo": [8.0, 45.0]}
+Scene info: {"tempe_bs12": {"height": 0, "levels": 24, "default": 26, "skipped": 0, "contains_tower": 0, "rx_inside_building": 0, "osm_snapshot": "2026-12-18T17:41:26Z"}, "tempe_bs34": {"height": 0, "levels": 8, "default": 35, "skipped": 0, "contains_tower": 0, "rx_inside_building": 0, "osm_snapshot": "2026-12-18T17:42:29Z"}, "chandler_bs7": {"height": 0, "levels": 0, "default": 112, "skipped": 0, "contains_tower": 0, "rx_inside_building": 0, "osm_snapshot": "2026-12-18T17:43:30Z"}}
+
+Per scenario (eligible test samples = nearest calibration sample within 1 m):
+ scenario        tower  n_test  n_eligible  A_ceil  P_ceil  rt_h  rt_S  rt_yaw_deg  rt_mirror  A_rt  P_rt  exact_rt  median_err_rt  geo_h  geo_S  geo_yaw_deg  geo_mirror  A_geo  P_geo  exact_geo  median_err_geo  no_los_frac_test  n_no_los_eligible  A_rt_no_los
+        1   tempe_bs12     249         245   0.922   0.898   8.0  40.0         6.0      False 0.567 0.310     0.090            2.0    2.0   45.0          6.0       False  0.784  0.571      0.176             1.0               0.0                  0          NaN
+        2   tempe_bs12     280         278   0.665   0.691   8.0  40.0        49.0       True 0.083 0.072     0.014           16.0    2.0   45.0          3.0       False  0.514  0.421      0.061             2.0               0.0                  0          NaN
+        3   tempe_bs34     269         251   0.510   0.558   8.0  45.0       191.0      False 0.418 0.454     0.112            3.0    8.0   45.0        191.0       False  0.418  0.450      0.116             4.0               0.0                  0          NaN
+        4   tempe_bs34     262         196   0.429   0.469   8.0  45.0       150.0       True 0.071 0.061     0.015           20.0    8.0   45.0        176.0       False  0.500  0.500      0.138             2.5               0.0                  0          NaN
+        7 chandler_bs7     230         216   0.620   0.708   8.0  45.0       216.0      False 0.435 0.546     0.111            3.0    8.0   45.0        216.0       False  0.435  0.542      0.111             3.0               0.0                  0          NaN
+
+Per tower (pooled; scenarios counted: [1, 2, 3, 4, 7]), 95% bootstrap over sequences:
+       tower   n  n_seq scenarios     R  R_lo  R_hi  R_geo  R_geo_lo  R_geo_hi  R_power  R_power_lo  R_power_hi  R_power_geo  R_power_geo_lo  R_power_geo_hi  A_rt  A_geo  A_ceil
+chandler_bs7 216     42         7 0.701 0.548 0.856  0.701     0.541     0.859    0.771       0.657       0.880        0.765           0.637           0.885 0.435  0.435   0.620
+  tempe_bs12 523     43       1,2 0.394 0.303 0.483  0.815     0.725     0.920    0.233       0.179       0.291        0.624           0.514           0.736 0.310  0.641   0.786
+  tempe_bs34 447     80       3,4 0.561 0.390 0.727  0.958     0.830     1.095    0.543       0.396       0.683        0.909           0.803           1.017 0.266  0.454   0.474
+
+Gate 0b (R >= 0.90 at >= 2 of 3 towers and R >= 0.80 at all 3): FAIL
+Geometry only under the same rule: FAIL
+Runtime 391 s
+

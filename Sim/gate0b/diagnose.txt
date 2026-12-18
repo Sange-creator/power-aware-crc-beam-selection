@@ -1,0 +1,7 @@
+EXPLORATORY (after Gate 0b FAIL). h=8 m, S=±45°, eligible test samples.
+ scenario  n_eligible  median_paths  median_los_power_share  A_all_paths  A_los_only  A_geometry
+        1         245           4.0                   0.996        0.894       0.898       0.894
+        2         278           4.0                   0.996        0.054       0.058       0.417
+        3         251           7.0                   0.978        0.418       0.410       0.418
+        4         196           7.0                   0.978        0.071       0.102       0.500
+        7         216          11.0                   0.990        0.435       0.435       0.435

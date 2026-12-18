@@ -22,7 +22,7 @@ Agents: read [CLAUDE.md](CLAUDE.md) first. People: start with [PROJECT.md](PROJE
 | `Week11/` | Per-group calibration by distance from tower: group reliability at a price in list length. See [report](Week11/REPORT.md). |
 | `Week12/` | Baselines: APS/RAPS, coarse-to-fine search (wins on readings), ablations. See [report](Week12/REPORT.md). |
 | `paper/` | Paper draft (IEEE format), figures from committed results. See [paper/README.md](paper/README.md). |
-| `Sim/` | Sionna ray tracing on OpenStreetMap buildings (SIMULATED). See [Sim/README.md](Sim/README.md). |
+| `Sim/` | Sionna ray tracing on OpenStreetMap buildings (SIMULATED). Gate 0 and Gate 0b realism checks both failed. See [Sim/README.md](Sim/README.md). |
 | `docs/` | Research log, decisions, data register, literature notes. |
 | `data/` | Large downloaded datasets such as WAIR-D (not in git). |
 | `archive/` | Earlier synthetic studies (Discovery05, D07, selector) and the first roadmap. Kept for reference, not for claims. |

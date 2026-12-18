@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Gate 0b: fairer simulation realism check — FAILED (pre-registered, not blind)
+- Ceiling-relative R (simulated ±2-beam agreement ÷ measured nearest-neighbour agreement), height/span leave-one-tower-out. Ray-traced R = 0.39 / 0.56 / 0.70 (Tempe 1–2, Tempe 3–4, Chandler 7); needed ≥0.90 at 2 of 3 and ≥0.80 at all: **FAIL**. Geometry only 0.82 / 0.96 / 0.70: also FAIL.
+- Exploratory: LoS path carries 98–99.6% of simulated power, so reflections are irrelevant; ray tracing equals geometry at the right yaw (99.5%); failures on scenarios 2 and 4 are wrong mirrored yaw fits from poorly fitting calibration sequences; Chandler is a shared shortfall.
+- Consequence: no further gate variants on these routes (per protocol). Simulation realism cannot be certified with available measured data; simulation stays a labelled stress test. Runtime 391 s. Files: `Sim/gate0b/`.
+
 ### Gate 0b protocol drafted (simulation realism, fairer bar) — approved by user
 - User asked to rerun Gate 0. Same test would be rule-shopping, so a new protocol: bar relative to measured nearest-neighbour ceiling (R = A_sim/A_ceil), height/span fitted leave-one-tower-out with fixed tie rule, pass if R >= 0.90 at 2 of 3 towers and >= 0.80 at all 3.
 - Labelled not blind (designed after Gate 0 diagnosis). Cannot test reflections (LoS routes). If it fails: no more gate variants on these routes.

@@ -15,7 +15,7 @@ Purpose: say before generating anything what simulation is for, how much we make
 
 ## 2. Gate 0: is the simulator close enough to reality? (do first)
 
-**Result 2026-12-18: FAILED as pre-registered** (see `Sim/gate0/REPORT.md`, decision D13). A fairer Gate 0b (ceiling-relative, leave-one-tower-out; line-of-sight only, not blind) approved in `Sim/gate0b/PROTOCOL.md` (D19). Measured cost: about 8 s per 800 positions at depth 3, so 500 sites of 1,000 positions take roughly 1.5 h, not 5–25 h.
+**Result 2026-12-18: FAILED as pre-registered** (see `Sim/gate0/REPORT.md`, decision D13). A fairer Gate 0b (ceiling-relative, leave-one-tower-out; line-of-sight only, not blind) approved in `Sim/gate0b/PROTOCOL.md` (D19) and also **FAILED** 2026-12-19 (`Sim/gate0b/REPORT.md`, D20); no further variants on these routes. Measured cost: about 8 s per 800 positions at depth 3, so 500 sites of 1,000 positions take roughly 1.5 h, not 5–25 h.
 
 Build digital twins of DeepSense **development** sites from OpenStreetMap and the recorded tower GPS:
 - Sites 1–2: tower at 33.42035, −111.92915 (Tempe); sites 3–4: 33.41821, −111.92610 (Tempe); site 7: 33.25875, −111.85918 (Chandler).
