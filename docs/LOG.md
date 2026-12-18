@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Internal review of paper draft v0
+- `paper/REVIEW.md`: TCCN/TWC 4/10 now (major revision or reject), WCL 5.5, ICC 6. Main gaps: hard-request stratum uses the method's own feature (distance to fit sweep), so C3 is partly circular; method is normalised split conformal (uncited); no adaptive-set, Mondrian or beam-search baselines; one independent site; too short.
+- Plan: fix on dev sites first, freeze, then confirm on College Ave (32–34).
+
 ### Search for new unseen measured data
 - DeepSense site lists 40+ scenarios. Vehicle-to-tower with vehicle GPS and 64-beam sweeps: 31 (McAllister Ave), 32–34 (College Ave, new street), 35 (Rural Road = site 3/4 road). 13–15 have no vehicle GPS.
 - Best candidate: 32–34 on College Ave (10,655 samples, testbed 5). Licence CC BY-NC-ND 4.0. Sign-in needed to download; user to download. Details in `docs/DATA.md` §6.
