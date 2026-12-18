@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### References verified
+- All 12 arXiv references checked against arXiv API metadata; fixed SCAN-BEST author (Binpu Shi), few-shot paper title/authors/venue, ML-WCP title, Tosi et al. authors/title, Post-hoc CP first names. DeepSense: Commun. Mag. 61(9):122-128, doi 10.1109/MCOM.006.2200730. Morais: ICC 2023 pp. 1824-1829. CRC: ICLR 2024.
+- SCAN-BEST read from TeX source: weighted CRC with classifier weights; one simulated indoor room (73 GHz, Remcom), shift = LoS ratio within the room. Our weighted baseline matches its mechanism; related-work text made precise; unverified "19 samples" claim removed from paper.
+
 ### Paper draft v0
 - `paper/main.tex` (IEEEtran, 4 pages), `refs.bib`, three figures from committed results (`paper/figures.py`). Compiles with tectonic. Open items in `paper/README.md` (authors, reference checks, SCAN-BEST full read, venue).
 

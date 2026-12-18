@@ -20,8 +20,8 @@ Build, from the project root:
 ## Open items before submission
 
 - Authors, affiliations, funding; public code link.
-- Verify every reference marked VERIFY in `refs.bib` (several are from abstracts or memory).
-- Read SCAN-BEST in full; check that our "SCAN-BEST style" baseline matches its weighted CRC, or rename it.
+- References checked 2026-12-19: all arXiv entries against arXiv API metadata; DeepSense, ICC 2023 and ICLR 2024 venue details from publisher/proceedings pages. Re-check `posthoccp` and `mlwcp` for published versions before submission.
+- SCAN-BEST read in full (TeX source): our weighted baseline is the same mechanism (classifier likelihood ratio, test weight at +∞ ≡ threshold α − ω′ for 0/1 loss), applied to our score and GPS features. Its evaluation is one simulated indoor room with LoS-ratio shift, not a new site.
 - Decide on a simulation appendix.
 - Target venue format and page limit (IEEE TCCN or TWC).
 - Consider more unseen measured sites (current confirmation is one independent site).
