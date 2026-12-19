@@ -4,6 +4,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-20 G0-a D4 sketch + numerical check: kill rule FAIL as stated
+- Statement/predictions committed first (cc55550). Check `Paper2/G0/d4_check.py`.
+- Kill rule fails: model-free search/bound 2.7–3.4; model bound ~1 reading (overlap double-counting) → ratio up to 44. P4 holds (bound valid, never beaten).
+- P2 false: for fixed angular error, the fraction saved by a calibrated list shrinks with narrower beams (σ=5°: 0.54→0.88 synthetic; 0.49→0.82 DeepMIMO); adaptive search grows only 1.6×/doubling.
+- Findings: model must reach σ ≲ 2–3° at 256 beams; method should be model-guided adaptive search with conformal stopping; synthetic matches DeepMIMO.
+- Next: D4′ (union-measure bound + refinement term; adaptive achievability), pre-registered before checking.
+
 ### 2026-12-20 G0-c headroom pilot (SIMULATED, DeepMIMO New York + Phoenix): gate PASS, with sanity flag explained
 - Downloaded `city_4_phoenix_28` (36.6 MB, user approved).
 - Coarse calibrated search 18/32/55 readings at 64/128/256 beams; near-perfect model (σ=2 dB) 3–4; headroom 0.87–0.93 at 128/256 → PASS.

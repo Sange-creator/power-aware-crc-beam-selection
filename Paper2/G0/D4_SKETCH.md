@@ -73,4 +73,37 @@ So a **model-free search costs at least about (1 − α) × (number of resolvabl
 
 ## 5. Numerical check: results
 
-(Appended after running `d4_check.py`.)
+Run 2026-12-20 (`d4_check.py`, 10 s; output in `d4_check.txt`). Synthetic single path, plus SIMULATED DeepMIMO beams from G0-c.
+
+### Verdicts against the pre-registered rules
+
+| Rule | Result |
+|---|---|
+| **Kill rule** (best practical search ≤ 3× bound, synthetic) | **FAIL.** Model-free ratio is 2.7–3.4 (just over 3 at N = 16 and 32). With a model the ratio is 3–44, because the model bound stays at about 1 reading whatever σ is. |
+| **P4** (no search beats the bound) | **PASS.** The bound held in every synthetic and DeepMIMO case (18 DeepMIMO towers × regimes). It is valid but loose. |
+| **P1** (model-free cost grows about with N) | **Partly.** Best search reads 14.9 → 23.9 → 37.5 (synthetic) and about 14 → 23 → 39 (DeepMIMO). That is 1.6× per doubling, below the predicted 2×, because adaptive climbing uses power feedback. |
+| **P2** (fixed angular error ⇒ fraction saved independent of N) | **FALSE.** The fraction saved *shrinks* as beams narrow, in both synthetic and DeepMIMO. Calibrated list / best search at σ = 5° is 0.54 → 0.67 → 0.88 (synthetic) and 0.49 → 0.67 → 0.82 (DeepMIMO). At σ = 10° the list loses to search at every N. |
+
+**As stated, D4 is killed by its own rule.**
+
+### Why (diagnosis, so the next version is not a guess)
+
+1. **The bound is loose by construction.** It sums the masses of the t largest windows. Windows overlap (about 9 beams each), so the same predictive mass is counted many times. A valid and much tighter bound is the predictive mass of the best region of total width t × (window width), which for a unimodal predictive is a central interval.
+2. **The bound ignores the refinement cost.** Touching the main lobe is not hitting the 1 dB set (about 3 beams). With noisy reads, some further readings are always needed.
+3. **The calibrated list does not use power feedback.** Its cost grows with σ / beam spacing, which is linear in N. Adaptive search grows slower (1.6×). That is why P2 fails: a list with fixed angular error loses ground as beams narrow.
+
+### What this teaches (useful, reportable findings)
+
+- **F1 (design rule).** At narrow beams, a model only beats adaptive search if its angular error shrinks with the beamwidth. Required accuracy at 256 beams for a ≥ 30% saving with a list: σ ≲ 2–3° (ratio 0.30–0.35 at 2°). This is a concrete accuracy target for G2's map model.
+- **F2 (method).** Paper 2's method should be **model-guided adaptive search**: read where the model points, then climb on measured power, with conformal calibration of the stopping or list length. It should not be a pure list.
+  - This agrees with the G0-c finding that coarse-first search breaks.
+  - It agrees with D26 (model-first).
+- **F3.** Synthetic single-path and DeepMIMO agree closely on every trend. A simple local-information model captures the city data, which supports a theory built on A1.
+
+### Next version (D4′), to be pre-registered before any new check
+
+1. **Bound:** the union-measure form F_X(t) ≤ sup over sets of width t·w of the predictive mass, plus a refinement term (at least 1 + reads to resolve the 1 dB set inside a main lobe under read noise).
+2. **Achievability:** model-guided window reading plus climbing, calibrated by conformal stopping. Compare that, not the list, with the bound.
+3. **Kill rule unchanged** (≤ 3× on synthetic).
+
+Any rerun is a new test with its own pre-written rule. This result stands as reported.

@@ -1,0 +1,52 @@
+D4 numerical check (see D4_SKETCH.md). Bounds are valid lower bounds on mean readings under A1.
+PART S — SYNTHETIC single path, 1 dB read noise, floor -25 dB, theta* ~ U(-60, 60) deg, alpha 0.10
+  N=16 K=64: model-free bound   4.38 | best search  14.90 (miss 0.081, (6, 2)) | ratio 3.40
+    sigma  1 deg: model bound   0.90 | calibrated list (n_cal 3000)    3.0 miss 0.053 | n_cal 19 mean    3.1 | ratio 3.33 | list/coarse 0.20
+    sigma  2 deg: model bound   0.90 | calibrated list (n_cal 3000)    4.0 miss 0.074 | n_cal 19 mean    4.3 | ratio 4.44 | list/coarse 0.27
+    sigma  5 deg: model bound   0.90 | calibrated list (n_cal 3000)    8.0 miss 0.055 | n_cal 19 mean    8.2 | ratio 8.88 | list/coarse 0.54
+    sigma 10 deg: model bound   0.94 | calibrated list (n_cal 3000)   15.0 miss 0.092 | n_cal 19 mean   16.8 | ratio 15.89 | list/coarse 1.01
+    sigma 20 deg: model bound   1.14 | calibrated list (n_cal 3000)   28.0 miss 0.094 | n_cal 19 mean   29.1 | ratio 24.52 | list/coarse 1.88
+  N=32 K=128: model-free bound   7.51 | best search  23.85 (miss 0.095, (8, 4)) | ratio 3.18
+    sigma  1 deg: model bound   0.90 | calibrated list (n_cal 3000)    3.0 miss 0.081 | n_cal 19 mean    3.3 | ratio 3.33 | list/coarse 0.13
+    sigma  2 deg: model bound   0.90 | calibrated list (n_cal 3000)    6.0 miss 0.067 | n_cal 19 mean    6.2 | ratio 6.66 | list/coarse 0.25
+    sigma  5 deg: model bound   0.96 | calibrated list (n_cal 3000)   16.0 miss 0.098 | n_cal 19 mean   16.8 | ratio 16.70 | list/coarse 0.67
+    sigma 10 deg: model bound   1.16 | calibrated list (n_cal 3000)   31.0 miss 0.111 | n_cal 19 mean   33.0 | ratio 26.72 | list/coarse 1.30
+    sigma 20 deg: model bound   1.63 | calibrated list (n_cal 3000)   57.0 miss 0.100 | n_cal 19 mean   60.3 | ratio 35.07 | list/coarse 2.39
+  N=64 K=256: model-free bound  13.82 | best search  37.55 (miss 0.089, (12, 8)) | ratio 2.72
+    sigma  1 deg: model bound   0.90 | calibrated list (n_cal 3000)    6.0 miss 0.078 | n_cal 19 mean    6.6 | ratio 6.66 | list/coarse 0.16
+    sigma  2 deg: model bound   0.94 | calibrated list (n_cal 3000)   13.0 miss 0.091 | n_cal 19 mean   13.1 | ratio 13.80 | list/coarse 0.35
+    sigma  5 deg: model bound   1.26 | calibrated list (n_cal 3000)   33.0 miss 0.079 | n_cal 19 mean   34.5 | ratio 26.21 | list/coarse 0.88
+    sigma 10 deg: model bound   1.75 | calibrated list (n_cal 3000)   65.0 miss 0.094 | n_cal 19 mean   68.8 | ratio 37.08 | list/coarse 1.73
+    sigma 20 deg: model bound   2.63 | calibrated list (n_cal 3000)  116.0 miss 0.084 | n_cal 19 mean  125.2 | ratio 44.13 | list/coarse 3.09
+
+PART D — SIMULATED DeepMIMO (G0-c beams, main noise floor); all users; cal/test halves
+  R64 newyork_28 bs0: free bound   1.25 | best search   14.1 (miss 0.059, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.07), 2: np.float64(0.14), 5: np.float64(0.43), 10: np.float64(0.92), 20: np.float64(1.7)}
+  R64 newyork_28 bs1: free bound   1.43 | best search   13.6 (miss 0.081, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.15), 2: np.float64(0.22), 5: np.float64(0.52), 10: np.float64(1.11), 20: np.float64(2.06)}
+  R64 newyork_28 bs2: free bound   1.59 | best search   14.2 (miss 0.029, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.07), 2: np.float64(0.21), 5: np.float64(0.49), 10: np.float64(1.06), 20: np.float64(1.84)}
+  R64 phoenix_28 bs0: free bound   1.25 | best search   17.9 (miss 0.053, (4, 1)) | P4 OK | list/coarse by sigma {1: np.float64(0.11), 2: np.float64(0.17), 5: np.float64(0.45), 10: np.float64(0.89), 20: np.float64(1.56)}
+  R64 phoenix_28 bs1: free bound   1.68 | best search   14.2 (miss 0.056, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.14), 2: np.float64(0.21), 5: np.float64(0.56), 10: np.float64(1.12), 20: np.float64(2.04)}
+  R64 phoenix_28 bs2: free bound   2.36 | best search   14.0 (miss 0.014, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.07), 2: np.float64(0.21), 5: np.float64(0.5), 10: np.float64(1.07), 20: np.float64(1.93)}
+  R128 newyork_28 bs0: free bound   1.50 | best search   25.0 (miss 0.062, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.08), 2: np.float64(0.2), 5: np.float64(0.56), 10: np.float64(1.08), 20: np.float64(2.0)}
+  R128 newyork_28 bs1: free bound   1.72 | best search   24.9 (miss 0.086, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.12), 2: np.float64(0.24), 5: np.float64(0.64), 10: np.float64(1.28), 20: np.float64(2.33)}
+  R128 newyork_28 bs2: free bound   2.11 | best search   24.0 (miss 0.093, (8, 4)) | P4 OK | list/coarse by sigma {1: np.float64(0.13), 2: np.float64(0.25), 5: np.float64(0.63), 10: np.float64(1.25), 20: np.float64(2.21)}
+  R128 phoenix_28 bs0: free bound   1.50 | best search   21.1 (miss 0.072, (12, 6)) | P4 OK | list/coarse by sigma {1: np.float64(0.14), 2: np.float64(0.28), 5: np.float64(0.76), 10: np.float64(1.52), 20: np.float64(2.66)}
+  R128 phoenix_28 bs1: free bound   2.26 | best search   24.9 (miss 0.064, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.12), 2: np.float64(0.24), 5: np.float64(0.68), 10: np.float64(1.33), 20: np.float64(2.29)}
+  R128 phoenix_28 bs2: free bound   2.56 | best search   19.2 (miss 0.088, (8, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.16), 2: np.float64(0.31), 5: np.float64(0.78), 10: np.float64(1.56), 20: np.float64(2.86)}
+  R256 newyork_28 bs0: free bound   2.02 | best search   35.6 (miss 0.091, (8, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.14), 2: np.float64(0.34), 5: np.float64(0.81), 10: np.float64(1.57), 20: np.float64(2.98)}
+  R256 newyork_28 bs1: free bound   1.78 | best search   43.7 (miss 0.098, (8, 6)) | P4 OK | list/coarse by sigma {1: np.float64(0.14), 2: np.float64(0.3), 5: np.float64(0.75), 10: np.float64(1.49), 20: np.float64(2.65)}
+  R256 newyork_28 bs2: free bound   3.22 | best search   37.8 (miss 0.097, (12, 8)) | P4 OK | list/coarse by sigma {1: np.float64(0.16), 2: np.float64(0.32), 5: np.float64(0.85), 10: np.float64(1.67), 20: np.float64(2.88)}
+  R256 phoenix_28 bs0: free bound   1.86 | best search   32.4 (miss 0.042, (12, 6)) | P4 OK | list/coarse by sigma {1: np.float64(0.19), 2: np.float64(0.37), 5: np.float64(0.99), 10: np.float64(1.95), 20: np.float64(3.43)}
+  R256 phoenix_28 bs1: free bound   2.94 | best search   45.9 (miss 0.074, (6, 'climb')) | P4 OK | list/coarse by sigma {1: np.float64(0.15), 2: np.float64(0.28), 5: np.float64(0.74), 10: np.float64(1.46), 20: np.float64(2.55)}
+  R256 phoenix_28 bs2: free bound   3.01 | best search   39.9 (miss 0.092, (8, 4)) | P4 OK | list/coarse by sigma {1: np.float64(0.15), 2: np.float64(0.3), 5: np.float64(0.78), 10: np.float64(1.53), 20: np.float64(2.83)}
+
+VERDICTS (rules fixed in D4_SKETCH.md)
+Kill rule (synthetic best search / bound <= 3): model-free max ratio 3.40; model max ratio 44.13 -> FAIL
+P4 (no search beats the bound): PASS
+P1 synthetic coarse readings N=16/32/64: [14.9 23.9 37.5] (growth 1.60x, 1.57x)
+P2 sigma  1 deg: list/coarse synthetic N=16/32/64 [0.2  0.13 0.16] | DeepMIMO K=64/128/256 [0.1  0.12 0.15]
+P2 sigma  2 deg: list/coarse synthetic N=16/32/64 [0.27 0.25 0.35] | DeepMIMO K=64/128/256 [0.19 0.25 0.32]
+P2 sigma  5 deg: list/coarse synthetic N=16/32/64 [0.54 0.67 0.88] | DeepMIMO K=64/128/256 [0.49 0.67 0.82]
+P2 sigma 10 deg: list/coarse synthetic N=16/32/64 [1.01 1.3  1.73] | DeepMIMO K=64/128/256 [1.03 1.34 1.61]
+P2 sigma 20 deg: list/coarse synthetic N=16/32/64 [1.88 2.39 3.09] | DeepMIMO K=64/128/256 [1.85 2.39 2.89]
+
+Runtime 10 s
