@@ -77,3 +77,7 @@ Checked 2026-12-19 on deepsense6g.net scenario pages (site renders with JavaScri
 - Testbed 5 differs from testbed 1 used for 1–9 (hardware, beam codebook alignment may differ): a stronger shift test, but check codebook and power scale at audit.
 - Plan: user downloads 32, 33, 34 (and 31, 35 for audit only) into `data/deepsense_new/`. Before any beam power is read: metadata audit (base-station GPS, distances to all used towers, sequence counts), then a confirmation protocol, frozen code, one run (as Week 8).
 - Other measured datasets searched (2026-12-19): none found outside DeepSense with full 60 GHz sweeps and vehicle GPS that is openly downloadable.
+
+## Data-quality note: GPS–beam alignment (P0, 2026-12-19)
+
+Scenario 3 (calibrated GPS) is misaligned with its beam data by about 6 samples (≈ 6.5 m): Spearman between bearing and best beam rises from 0.80 to 0.96 when positions are shifted by −6 rows within sequences. Scenarios 1, 2, 4, 7: lags ≤ 2 m. Not corrected in Weeks 1–13 results; P0 shows the borrowed-cutoff finding survives correction. See `P0/REPORT.md`.

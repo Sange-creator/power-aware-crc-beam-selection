@@ -1,0 +1,82 @@
+C1 GPS-beam alignment (|Spearman| bearing vs best beam; lag L: beam[t] with position[t+L])
+  scen 1: rho(L=0) 0.9905; best L +0 (+0.0 m, step 0.44 m) rho 0.9905 -> lag not present
+     rho by L: -6:0.933 -5:0.948 -4:0.961 -3:0.971 -2:0.980 -1:0.986 +0:0.990 +1:0.990 +2:0.989 +3:0.984 +4:0.976 +5:0.966 +6:0.955
+  scen 2: rho(L=0) 0.9751; best L -4 (-1.7 m, step 0.43 m) rho 0.9878 -> lag PRESENT
+     rho by L: -6:0.982 -5:0.986 -4:0.988 -3:0.987 -2:0.985 -1:0.981 +0:0.975 +1:0.966 +2:0.955 +3:0.941 +4:0.925 +5:0.907 +6:0.886
+  scen 3: rho(L=0) 0.8000; best L -6 (-6.5 m, step 1.09 m) rho 0.9557 -> lag PRESENT; 12.2 m claim NOT supported
+     rho by L: -6:0.956 -5:0.955 -4:0.942 -3:0.917 -2:0.883 -1:0.844 +0:0.800 +1:0.725 +2:0.638 +3:0.538 +4:0.431 +5:0.319 +6:0.210
+  scen 4: rho(L=0) 0.9510; best L +1 (+1.3 m, step 1.28 m) rho 0.9645 -> lag PRESENT
+     rho by L: -6:0.433 -5:0.564 -4:0.679 -3:0.777 -2:0.856 -1:0.914 +0:0.951 +1:0.964 +2:0.961 +3:0.936 +4:0.887 +5:0.812 +6:0.710
+  scen 7: rho(L=0) 0.9581; best L -1 (-2.2 m, step 2.18 m) rho 0.9589 -> lag not present
+     rho by L: -6:0.244 -5:0.422 -4:0.627 -3:0.773 -2:0.891 -1:0.959 +0:0.958 +1:0.863 +2:0.698 +3:0.507 +4:0.310 +5:0.128 +6:0.008
+
+C5 time order
+  scen 1: seq_index non-decreasing in file order: True; sequences 29; length median 83 (min 40, max 125); step median 0.44 m (IQR 0.25-0.60)
+  scen 2: seq_index non-decreasing in file order: True; sequences 33; length median 87 (min 49, max 238); step median 0.43 m (IQR 0.25-0.59)
+  scen 3: seq_index non-decreasing in file order: True; sequences 52; length median 27 (min 11, max 51); step median 1.09 m (IQR 0.96-1.24)
+  scen 4: seq_index non-decreasing in file order: True; sequences 72; length median 26 (min 10, max 40); step median 1.28 m (IQR 1.12-1.46)
+  scen 7: seq_index non-decreasing in file order: True; sequences 62; length median 12 (min 3, max 50); step median 2.18 m (IQR 1.77-3.31)
+
+Noise floors (median per-sample weakest beam): 1: 0.01739, 2: 0.05795, 3: 0.06473, 4: 0.06489, 7: 0.06808
+
+C2 robustness (lookup, 6+9): miss (MC SE) per group; A2 = borrowed > a+2SE in >=1 group; A3 = local <= a+2SE all
+  1dB   raw  : A2 holds (1/3), A3 holds (3/3)
+      A: local 0.086(0.008) k 35.3 | borrowed 0.082(0.007) k 35
+      B: local 0.086(0.007) k 38.2 | borrowed 0.138(0.006) k 31
+      E: local 0.113(0.011) k 30.4 | borrowed 0.043(0.004) k 37
+  1dB   floor: A2 holds (1/3), A3 holds (3/3)
+      A: local 0.089(0.008) k 37.1 | borrowed 0.070(0.006) k 39
+      B: local 0.089(0.006) k 42.1 | borrowed 0.129(0.006) k 36
+      E: local 0.106(0.010) k 36.3 | borrowed 0.060(0.005) k 40
+  0.2dB raw  : A2 holds (1/3), A3 holds (3/3)
+      A: local 0.090(0.007) k 45.1 | borrowed 0.081(0.006) k 46
+      B: local 0.081(0.007) k 48.4 | borrowed 0.145(0.006) k 42
+      E: local 0.100(0.010) k 41.8 | borrowed 0.050(0.004) k 47
+  0.2dB floor: A2 holds (1/3), A3 holds (3/3)
+      A: local 0.094(0.008) k 45.8 | borrowed 0.075(0.006) k 48
+      B: local 0.081(0.006) k 49.6 | borrowed 0.130(0.005) k 45
+      E: local 0.091(0.009) k 46.0 | borrowed 0.062(0.005) k 49
+  exact raw  : A2 holds (1/3), A3 holds (3/3)
+      A: local 0.100(0.008) k 47.7 | borrowed 0.072(0.006) k 52
+      B: local 0.086(0.006) k 51.9 | borrowed 0.119(0.004) k 49
+      E: local 0.093(0.009) k 49.8 | borrowed 0.074(0.005) k 52
+  exact floor: A2 holds (1/3), A3 holds (3/3)
+      A: local 0.100(0.008) k 47.7 | borrowed 0.072(0.006) k 52
+      B: local 0.086(0.006) k 51.9 | borrowed 0.119(0.004) k 49
+      E: local 0.093(0.009) k 49.8 | borrowed 0.074(0.005) k 52
+  => claims robust in all 6 variants: YES
+
+C3 sequence-level bootstrap, 1 dB raw (95% interval of group miss; 2,000 draws, seed 0)
+  A local   : 0.086 [0.075, 0.096]  (62 sequences)
+  A borrowed: 0.082 [0.072, 0.092]  (62 sequences)
+  B local   : 0.086 [0.078, 0.093]  (124 sequences)
+  B borrowed: 0.138 [0.128, 0.148]  (124 sequences)
+  E local   : 0.113 [0.101, 0.127]  (62 sequences)
+  E borrowed: 0.043 [0.036, 0.051]  (62 sequences)
+  A2 by interval: holds (1/3); A3 by interval: holds (3/3)
+
+C4 headroom (1 dB raw, 6+9): top-1 acc / list miss, size / search (4,1) miss, readings; reference free_src 12/14/14
+  A lookup     : top1 0.27 | list 0.086 /  35.1 | search 0.069 /  14.7
+  A oracle_s0.5: top1 0.99 | list 0.010 /   1.1 | search 0.012 /   5.2
+  A oracle_s1  : top1 0.91 | list 0.041 /   1.8 | search 0.036 /   5.8
+  A oracle_s2  : top1 0.75 | list 0.063 /   4.1 | search 0.070 /   8.0
+  A oracle_s3  : top1 0.60 | list 0.075 /   6.7 | search 0.074 /  10.5
+  A oracle_s6  : top1 0.31 | list 0.100 /  13.6 | search 0.093 /  13.6
+  A oracle_s10 : top1 0.20 | list 0.092 /  21.1 | search 0.082 /  15.5
+  B lookup     : top1 0.23 | list 0.086 /  37.9 | search 0.081 /  19.2
+  B oracle_s0.5: top1 0.98 | list 0.015 /   1.1 | search 0.033 /  10.4
+  B oracle_s1  : top1 0.87 | list 0.057 /   2.3 | search 0.069 /  11.8
+  B oracle_s2  : top1 0.61 | list 0.078 /   6.4 | search 0.078 /  15.0
+  B oracle_s3  : top1 0.45 | list 0.086 /   9.9 | search 0.074 /  17.0
+  B oracle_s6  : top1 0.25 | list 0.102 /  16.0 | search 0.092 /  18.8
+  B oracle_s10 : top1 0.18 | list 0.098 /  20.4 | search 0.090 /  19.5
+  E lookup     : top1 0.44 | list 0.113 /  30.4 | search 0.096 /  12.1
+  E oracle_s0.5: top1 0.98 | list 0.017 /   1.2 | search 0.030 /   3.6
+  E oracle_s1  : top1 0.84 | list 0.053 /   3.3 | search 0.065 /   6.0
+  E oracle_s2  : top1 0.61 | list 0.083 /   7.1 | search 0.100 /   8.6
+  E oracle_s3  : top1 0.48 | list 0.079 /  10.9 | search 0.089 /  10.2
+  E oracle_s6  : top1 0.37 | list 0.099 /  14.7 | search 0.090 /  12.5
+  E oracle_s10 : top1 0.32 | list 0.093 /  19.9 | search 0.089 /  13.3
+  D7 gate (oracle within +15 pts top-1 of lookup gives >=20% fewer readings than free_src, >=2 groups): FAIL -> no big training on this hardware (1/3; A: qualifying sigmas []; B: qualifying sigmas []; E: qualifying sigmas [3])
+
+Runtime 6 s

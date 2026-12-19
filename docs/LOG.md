@@ -4,6 +4,15 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### P0 checks (pre-registered audits, dev sites) — claims robust; big training gate fails; scenario 3 GPS lag
+- Literature: GHCP covers D2 (dropped; GHCP becomes a letter baseline); OCPQ covers D3 (deferred). Ge/Yang semi-bandit feedback is stronger than ours.
+- C1: scenario 3 GPS–beam misalignment about 6.5 m (Spearman 0.80 → 0.96 at lag −6); others ≤ 2 m. One-way "12.2 m" not supported (consistent if it meant ±6.1 m).
+- C2: local calibration holds in all 6 tolerance/noise-floor variants; borrowed cutoff fails (>α+2SE) only in group B (11.9–14.5%), over-covers in A/E. Exploratory: B failure survives removing scenario 3 (12.6%) or lag-correcting it (13.1%).
+- C3: sequence bootstrap CIs; group E local miss 11.3% [10.1, 12.7] is a flag to show in the letter.
+- C4: D7 (big training) gate FAIL: a ranker would need top-1 0.5–0.9 (lookup 0.23–0.44) to beat free search by 20%.
+- C5: file order consistent with time in all 5 scenarios.
+- Files: `P0/` (protocol acb2fa4, checks.py, REPORT.md, exploratory_lag.py).
+
 ### P0 approved; letter first (plan revision §8)
 - User (pasted direction): approve P0 only; IEEE WCL letter is Deliverable 1 (weeks 1–3, College Ave one-shot before submission); D4 gate only after the letter; NeurIPS/ICML only if a general theorem emerges.
 - Verified via arXiv API: OCPQ (2608.07139, Skalse/Pona/Simeone/Paoletti), GHCP (2608.15500, Mallick/Tchetgen Tchetgen/Dobriban/Lee), Ge et al. ICML 2025 (2405.13268), Yang/Kim/Park (2604.17984). **GHCP overlaps D2 and OCPQ overlaps D3 at their core**; remaining novelty must be beam-specific. Added to LITERATURE.md; full reads pending.
