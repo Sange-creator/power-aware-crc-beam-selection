@@ -107,3 +107,40 @@ Run 2026-12-20 (`d4_check.py`, 10 s; output in `d4_check.txt`). Synthetic single
 3. **Kill rule unchanged** (≤ 3× on synthetic).
 
 Any rerun is a new test with its own pre-written rule. This result stands as reported.
+
+---
+
+## 6. D4′ pre-registration (written 2026-12-20, before any D4′ code)
+
+### Bound B′ (valid under A1; for each request X with predictive density f_X over the best direction θ*)
+
+- For read j, I_j = set of θ* for which j touches a good beam's main lobe. I^G_j ⊆ I_j = set of θ* for which j is itself good. Both are intervals, computed on a 0.005° grid.
+- **Union-measure lemma.** Any t reads made before the first touch cover a θ-set of measure ≤ L_t, the sum of the t largest |I_j|. f_X is unimodal (truncated Gaussian), so the most mass any set of measure L can hold is the highest-density interval of length L. Writing HPD_X(L) for that mass:
+  - F_X(t) ≤ HPD_X(L_t) (touch within t reads);
+  - H_X(t) ≤ HPD_X(L^G_t), using the t largest |I^G_j| (a blind read lands directly in G).
+- **Refinement term.** Success by read t needs either a direct hit among blind reads, or a touch by read t − 1 plus at least one more read. So:
+  S_X(t) ≤ min(1, F_X(t), H_X(t) + F_X(t − 1)).
+- **B′** = min E[t(X)] subject to E[S_X(t(X))] ≥ 1 − α. Randomized budgets are allowed, so this is solved on the per-request concave hull: take the steepest marginal gains first, globally across requests.
+- Model-free version: f is uniform on [−60°, 60°].
+
+### Achievability: guided adaptive search (the method candidate)
+
+1. Probe beams on a grid of stride s centred at the beam nearest the model's θ̂, in the order c0, c0 + s, c0 − s, c0 + 2s, … The model-free version starts at the centre beam.
+2. After k probes, hill-climb from the best probe on measured power (±1 neighbours until no improvement).
+3. The score is the monotonised k* (smallest k from which success holds for all larger k).
+4. k is the conformal quantile on calibration requests.
+5. s ∈ {2, 4, 6, 8, 12} is chosen on the calibration half, for the fewest test-free calibration readings.
+
+Reported with n_cal = 3000 (intrinsic cost) and n_cal = 19 (deployment), each over 200 draws.
+
+### Rules (fixed now)
+
+| Rule | Pass condition |
+|---|---|
+| **Kill rule (unchanged)** | Guided adaptive search (n_cal 3000) ≤ 3 × B′ in **every** synthetic cell: N ∈ {16, 32, 64}, model-free and σ ∈ {1, 2, 5, 10, 20}°. |
+| **Validity P4′** | No method (guided, coarse/climb, list) reads fewer than B′ in any synthetic cell, and no model-free method on DeepMIMO beats the model-free B′. |
+| **P2′ (reported, not a gate)** | At σ = 5°, the guided/coarse ratio rises by < 0.15 from N = 16 to 64. The list rose by 0.34. |
+
+**Outcome:**
+- Kill rule and P4′ both pass → D4′ is kept as the paper's theory candidate, and a full proof follows in G1.
+- Either fails → D4 becomes a characterisation section only (plan §7 kill branch), and the venue target moves to TCCN.
