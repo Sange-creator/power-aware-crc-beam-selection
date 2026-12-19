@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Paper 2 strategic plan proposed (docs/PAPER2_PLAN.md) — awaiting approval
+- User direction: one big TCCN/TWC paper; train on many cities so a new city (Pokhara) does better; fold L2 measured results in.
+- Plan: C1 D4 lower bound; C2 multi-city map-aware pretraining + few-shot calibrated search at unseen cities (SIMULATED, ≥10 held-out cities incl. Pokhara, locked); C3 measured anchor (L2 + College Ave).
+- Answer to "huge cities?": diversity of cities/layouts matters, not city size; tiles from 40–80 cities, scaling curve decides "enough".
+- Gates at weeks 3 (D4 novelty + ≥30% headroom at 128/256 beams), 6, 10; letter is fallback.
+
 ### L1/L2: final development runs for the letter — all 6 hypotheses confirmed (main + scenario 3 lag-corrected)
 - Local calibration valid both rankers, all towers. Borrowed cutoffs unsafe in 4 cells (up to 23.9%) and over-covering in 1 (4.3%); direction flips with ranker and with scenario 3 lag correction. Reweighting unsafe in 3 cells (up to 19.4%).
 - GHCP all-64 at K=2 (w_inf ≈ 0.45 > α), as predicted; GHCP-16 valid but longer (39–41 vs 30–38). Site-level borrowing needs about 1/α towers.
