@@ -144,3 +144,24 @@ Reported with n_cal = 3000 (intrinsic cost) and n_cal = 19 (deployment), each ov
 **Outcome:**
 - Kill rule and P4′ both pass → D4′ is kept as the paper's theory candidate, and a full proof follows in G1.
 - Either fails → D4 becomes a characterisation section only (plan §7 kill branch), and the venue target moves to TCCN.
+
+## 7. D4′ results (run 2026-12-20, `d4p_check.py`, 135 s; output `d4p_check.txt`)
+
+| Rule (pre-registered in §6) | Result |
+|---|---|
+| **Kill rule** (guided search ≤ 3 × B′ in every synthetic cell) | **FAIL.** Ratios are 3.1–7.6. The worst cell is N = 64, σ = 20° (7.58); the best is N = 32, σ = 2° (3.10). No cell is ≤ 3. |
+| **P4′ validity** (no method beats B′) | **PASS.** This holds in all 18 synthetic cells and all 18 DeepMIMO tower × regime cases. |
+| **P2′** (σ = 5°: guided/coarse rises < 0.15 from N = 16 to 64) | **HOLDS.** Guided/coarse goes 0.46 → 0.40 (−0.06), while the list goes 0.54 → 0.82 (+0.29). |
+
+**Outcome as fixed in advance:** D4′ fails the kill rule. D4 becomes a **characterisation section** (a valid but loose lower bound, plus measured scaling), not a theorem contribution, and **the venue target moves to TCCN**.
+
+### Other results (reported; none used to rescue the theory)
+
+- **Guided adaptive search is the better method candidate.** It beats the calibrated list whenever σ ≥ 2° at N ≥ 32: at 256 beams it reads 7.9 vs 13 (σ = 2°), 14.9 vs 31 (σ = 5°) and 26.9 vs 65 (σ = 10°).
+  - Its saving over model-free search stays flat as beams narrow (P2′).
+  - So narrow beams *do* favour learning when the search uses measured power.
+- **Deployment problem found.** With n_cal = 19, the guided search's conformal cutoff is often infinite, which forces a full sweep. Mean readings are then 29–157, against 3.5–52 with large n_cal.
+  - Its score k* has a heavy tail, so 19 sweeps cannot certify a finite cutoff.
+  - The method needs a bounded or normalised score (as norm_cp) before it can be deployed. This goes into G1's method design.
+- **Small calibration slippage.** With n_cal = 3000, guided test misses reach 0.117 at worst (N = 32, σ = 5°). This is likely the effect of choosing the stride on the same calibration half. Final methods must choose the structure on separate data.
+- **Exploratory observation (not a test).** The model-free gap shrinks as N grows (6.96 → 4.26 → 3.16), so a scaling-order statement might hold where a constant-factor one does not. It is not pursued without a new pre-registration and the user's decision.

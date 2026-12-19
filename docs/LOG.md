@@ -4,6 +4,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-20 G0-a D4′ check: kill rule FAIL again → D4 becomes characterisation; TCCN target (pre-registered outcome)
+- Pre-registration 57266c0, code `Paper2/G0/d4p_check.py`.
+- Guided adaptive search / B′ = 3.1–7.6 (no cell ≤ 3) → FAIL. B′ valid everywhere (P4′ PASS). P2′ holds: guided search keeps its saving flat as beams narrow (σ=5°: 0.46→0.40) while list loses ground (0.54→0.82).
+- Guided adaptive search beats calibrated list at σ ≥ 2°, N ≥ 32 (256 beams, σ=5°: 14.9 vs 31 readings).
+- Problem: with n_cal = 19 its k* score has heavy tail → infinite cutoffs, 29–157 readings. Needs bounded/normalised score.
+- Week-3 gate per plan: headroom PASS, theory FAIL → reframe branch.
+
 ### 2026-12-20 G0-a D4 sketch + numerical check: kill rule FAIL as stated
 - Statement/predictions committed first (cc55550). Check `Paper2/G0/d4_check.py`.
 - Kill rule fails: model-free search/bound 2.7–3.4; model bound ~1 reading (overlap double-counting) → ratio up to 44. P4 holds (bound valid, never beaten).

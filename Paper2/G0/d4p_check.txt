@@ -1,0 +1,50 @@
+D4' check (pre-registered, D4_SKETCH.md section 6). SYNTHETIC part then SIMULATED DeepMIMO part. alpha 0.10.
+
+N=16 K=64: model-free B'   4.47 | coarse/climb   14.9 (6, 2) | guided   31.1 (miss 0.082, s=2, n_cal19   43.2) | guided/B' 6.96
+  sigma  1: B'   0.90 | guided    3.5 (miss 0.056, s=2, n_cal19   29.3) | list    1.0 | guided/B' 3.93 | guided/coarse 0.24 list/coarse 0.07
+  sigma  2: B'   0.98 | guided    3.8 (miss 0.078, s=4, n_cal19   33.7) | list    3.0 | guided/B' 3.89 | guided/coarse 0.26 list/coarse 0.20
+  sigma  5: B'   1.74 | guided    6.9 (miss 0.089, s=4, n_cal19   38.6) | list    8.0 | guided/B' 3.94 | guided/coarse 0.46 list/coarse 0.54
+  sigma 10: B'   1.79 | guided    9.9 (miss 0.093, s=4, n_cal19   40.1) | list   15.0 | guided/B' 5.49 | guided/coarse 0.66 list/coarse 1.01
+  sigma 20: B'   2.29 | guided   13.9 (miss 0.100, s=4, n_cal19   38.8) | list   28.0 | guided/B' 6.05 | guided/coarse 0.93 list/coarse 1.88
+
+N=32 K=128: model-free B'   7.96 | coarse/climb   23.9 (8, 4) | guided   33.9 (miss 0.108, s=4, n_cal19   85.8) | guided/B' 4.26
+  sigma  1: B'   0.97 | guided    3.8 (miss 0.088, s=4, n_cal19   61.6) | list    3.0 | guided/B' 3.93 | guided/coarse 0.16 list/coarse 0.13
+  sigma  2: B'   1.71 | guided    5.3 (miss 0.093, s=2, n_cal19   56.3) | list    6.0 | guided/B' 3.10 | guided/coarse 0.22 list/coarse 0.25
+  sigma  5: B'   1.80 | guided    8.3 (miss 0.117, s=6, n_cal19   76.6) | list   15.0 | guided/B' 4.60 | guided/coarse 0.35 list/coarse 0.63
+  sigma 10: B'   2.41 | guided   16.9 (miss 0.108, s=4, n_cal19   80.7) | list   31.0 | guided/B' 7.00 | guided/coarse 0.71 list/coarse 1.30
+  sigma 20: B'   3.74 | guided   25.9 (miss 0.105, s=4, n_cal19   72.6) | list   55.0 | guided/B' 6.92 | guided/coarse 1.08 list/coarse 2.30
+
+N=64 K=256: model-free B'  14.64 | coarse/climb   37.6 (12, 8) | guided   46.3 (miss 0.106, s=6, n_cal19  156.7) | guided/B' 3.16
+  sigma  1: B'   1.71 | guided    5.3 (miss 0.088, s=2, n_cal19  104.4) | list    6.0 | guided/B' 3.12 | guided/coarse 0.14 list/coarse 0.16
+  sigma  2: B'   1.80 | guided    7.9 (miss 0.106, s=4, n_cal19  142.7) | list   13.0 | guided/B' 4.40 | guided/coarse 0.21 list/coarse 0.35
+  sigma  5: B'   2.26 | guided   14.9 (miss 0.106, s=4, n_cal19  139.0) | list   31.0 | guided/B' 6.58 | guided/coarse 0.40 list/coarse 0.82
+  sigma 10: B'   3.77 | guided   26.9 (miss 0.111, s=4, n_cal19  141.7) | list   65.0 | guided/B' 7.13 | guided/coarse 0.72 list/coarse 1.73
+  sigma 20: B'   6.84 | guided   51.9 (miss 0.099, s=4, n_cal19  154.4) | list  113.0 | guided/B' 7.58 | guided/coarse 1.38 list/coarse 3.01
+
+DeepMIMO (SIMULATED) model-free validity: B' with empirical best-beam-angle density vs best model-free search
+  R64 newyork_28 bs0: B'  1.59 | coarse/climb  14.1 | guided  13.0 | OK
+  R64 newyork_28 bs1: B'  1.56 | coarse/climb  13.6 | guided  12.0 | OK
+  R64 newyork_28 bs2: B'  1.69 | coarse/climb  14.1 | guided  11.2 | OK
+  R64 phoenix_28 bs0: B'  0.94 | coarse/climb  17.9 | guided  13.2 | OK
+  R64 phoenix_28 bs1: B'  1.63 | coarse/climb  14.2 | guided  10.3 | OK
+  R64 phoenix_28 bs2: B'  1.66 | coarse/climb  14.0 | guided  12.5 | OK
+  R128 newyork_28 bs0: B'  1.84 | coarse/climb  25.0 | guided  23.4 | OK
+  R128 newyork_28 bs1: B'  1.85 | coarse/climb  24.9 | guided  18.7 | OK
+  R128 newyork_28 bs2: B'  2.03 | coarse/climb  24.0 | guided  21.5 | OK
+  R128 phoenix_28 bs0: B'  1.65 | coarse/climb  21.1 | guided  23.2 | OK
+  R128 phoenix_28 bs1: B'  1.89 | coarse/climb  24.9 | guided  18.6 | OK
+  R128 phoenix_28 bs2: B'  2.49 | coarse/climb  19.2 | guided  18.8 | OK
+  R256 newyork_28 bs0: B'  3.43 | coarse/climb  35.6 | guided  34.0 | OK
+  R256 newyork_28 bs1: B'  4.38 | coarse/climb  43.7 | guided  52.9 | OK
+  R256 newyork_28 bs2: B'  6.72 | coarse/climb  37.8 | guided  39.3 | OK
+  R256 phoenix_28 bs0: B'  1.86 | coarse/climb  32.3 | guided  45.7 | OK
+  R256 phoenix_28 bs1: B'  5.63 | coarse/climb  45.9 | guided  32.4 | OK
+  R256 phoenix_28 bs2: B'  8.05 | coarse/climb  40.0 | guided  40.4 | OK
+
+VERDICTS
+Kill rule (guided <= 3 x B' in every synthetic cell): worst N64 s20 ratio 7.58 -> FAIL
+  all ratios: N16 free:6.96, N16 s1:3.93, N16 s2:3.89, N16 s5:3.94, N16 s10:5.49, N16 s20:6.05, N32 free:4.26, N32 s1:3.93, N32 s2:3.10, N32 s5:4.60, N32 s10:7.00, N32 s20:6.92, N64 free:3.16, N64 s1:3.12, N64 s2:4.40, N64 s5:6.58, N64 s10:7.13, N64 s20:7.58
+P4' validity: PASS
+P2' (sigma 5, guided/coarse rise N16->64 < 0.15): guided 0.46->0.40 (rise -0.06); list 0.54->0.82 (rise +0.29) -> HOLDS
+
+Runtime 135 s
