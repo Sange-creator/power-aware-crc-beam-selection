@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 13 protocol drafted: conformal coarse-to-fine search — approved by user
+- Target set by user: IEEE TWC (NeurIPS/ICML only if a general theorem emerges). Guarantee moves from the list to the search.
+- `conf_search`: source-chosen stride/radius, source-learned difficulty, target-only calibration of a monotonised search score; validity for n ≥ 9 under any shift. Primary H2: ≥30% fewer readings than the best source-tuned model-free search at ≤10% misses (6+9, lookup, 2 of 3 groups).
+- Approved ("Approve and run"); protocol committed before code. Files: `Week13/PROTOCOL.md`.
+
 ### Gate 0b: fairer simulation realism check — FAILED (pre-registered, not blind)
 - Ceiling-relative R (simulated ±2-beam agreement ÷ measured nearest-neighbour agreement), height/span leave-one-tower-out. Ray-traced R = 0.39 / 0.56 / 0.70 (Tempe 1–2, Tempe 3–4, Chandler 7); needed ≥0.90 at 2 of 3 and ≥0.80 at all: **FAIL**. Geometry only 0.82 / 0.96 / 0.70: also FAIL.
 - Exploratory: LoS path carries 98–99.6% of simulated power, so reflections are irrelevant; ray tracing equals geometry at the right yaw (99.5%); failures on scenarios 2 and 4 are wrong mirrored yaw fits from poorly fitting calibration sequences; Chandler is a shared shortfall.
