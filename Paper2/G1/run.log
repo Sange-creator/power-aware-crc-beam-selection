@@ -1,0 +1,75 @@
+size S
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+    step 0 loss 5.544
+    step 1000 loss 3.475
+    step 2000 loss 3.381
+    step 3000 loss 3.420
+    step 3999 loss 3.553
+size M
+    step 0 loss 5.545
+    step 1000 loss 3.499
+    step 2000 loss 3.296
+    step 3000 loss 3.323
+    step 3999 loss 3.503
+size L
+    step 0 loss 5.546
+    step 1000 loss 3.471
+    step 2000 loss 3.262
+    step 3000 loss 3.312
+    step 3999 loss 3.505
+position-only
+    step 0 loss 5.546
+    step 1000 loss 4.545
+    step 2000 loss 4.313
+    step 3000 loss 4.366
+    step 3999 loss 4.392
+val city_9_sanfrancisco_28 bs0 done (396 s)
+val city_9_sanfrancisco_28 bs1 done (411 s)
+val city_9_sanfrancisco_28 bs2 done (428 s)
+val city_13_columbus_28 bs0 done (435 s)
+val city_13_columbus_28 bs1 done (444 s)
+val city_13_columbus_28 bs2 done (453 s)
+G1-a map-model feasibility check. SIMULATED DeepMIMO 28 GHz, 64-element ULA, 256 beams. alpha 0.10.
+Train towers 18 (178644 users), held-out tiles 306; val towers 6
+  map model S: 0.29 M params, held-out CE 3.482 (55 s)
+  map model M: 1.03 M params, held-out CE 3.376 (142 s)
+  map model L: 3.86 M params, held-out CE 3.357 (316 s)
+Chosen map model size: L; position-only model 2.37 M params, held-out CE 4.709
+Guided search settings from train cities (stride, k_cap, model-free reads): {'map': (4, 36, np.float64(39.34250440917108)), 'pos': (4, 36, np.float64(39.34250440917108))}
+  val city_9_sanfrancisco_28 bs0: users 10536, angular error map median 15.5 deg (p90 58.8; NLoS median 25.4), position-only median 22.1 (p90 57.9); top-1 map 0.01 pos 0.09
+  val city_9_sanfrancisco_28 bs1: users 14592, angular error map median 19.8 deg (p90 82.8; NLoS median 28.2), position-only median 26.8 (p90 65.4); top-1 map 0.00 pos 0.10
+  val city_9_sanfrancisco_28 bs2: users 16735, angular error map median 13.6 deg (p90 63.5; NLoS median 22.6), position-only median 16.5 (p90 54.6); top-1 map 0.04 pos 0.13
+  val city_13_columbus_28 bs0: users 4276, angular error map median 27.8 deg (p90 53.6; NLoS median 41.4), position-only median 32.5 (p90 62.1); top-1 map 0.00 pos 0.04
+  val city_13_columbus_28 bs1: users 6805, angular error map median 40.0 deg (p90 67.8; NLoS median 41.9), position-only median 29.2 (p90 64.0); top-1 map 0.00 pos 0.03
+  val city_13_columbus_28 bs2: users 9893, angular error map median 7.1 deg (p90 24.5; NLoS median 10.8), position-only median 9.9 (p90 34.4); top-1 map 0.01 pos 0.14
+
+Results per validation city (all users; miss / SE / reads / fallback share)
+
+city_13_columbus_28
+  free_search  none      0.082 0.004    31.5 0.00
+  guided       lookup19  0.091 0.004    15.4 0.08
+  guided       map       0.091 0.004    31.4 0.88
+  guided       map_ft    0.100 0.004    24.4 0.34
+  guided       pos       0.091 0.004    28.8 0.78
+  list         lookup19  0.086 0.004    50.7 0.00
+  list         map       0.091 0.004   198.3 0.00
+  list         map_ft    0.090 0.004   118.3 0.00
+  list         pos       0.103 0.004   177.3 0.00
+  GATE inputs: map_ft guided saving vs model-free 0.23; miss ok True; beats position-only True
+
+city_9_sanfrancisco_28
+  free_search  none      0.108 0.004    39.5 0.00
+  guided       lookup19  0.114 0.004    31.0 0.37
+  guided       map       0.116 0.004    39.3 0.92
+  guided       map_ft    0.120 0.004    37.5 0.74
+  guided       pos       0.113 0.004    39.1 0.93
+  list         lookup19  0.099 0.004   111.8 0.00
+  list         map       0.095 0.004   202.1 0.00
+  list         map_ft    0.099 0.004   168.4 0.00
+  list         pos       0.098 0.004   196.9 0.00
+  GATE inputs: map_ft guided saving vs model-free 0.05; miss ok False; beats position-only True
+
+G1-a GATE: NO-GO  {'city_13_columbus_28': (np.float64(0.2258382573320632), np.True_, np.True_), 'city_9_sanfrancisco_28': (np.float64(0.05024666318316162), np.False_, np.True_)}
+
+Runtime 453 s
+

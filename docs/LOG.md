@@ -4,6 +4,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-20 G1-a map-model feasibility check (SIMULATED, DeepMIMO R256): NO-GO
+- Downloaded 6 DeepMIMO cities (~192 MB, approved). `Paper2/G1/build.py`, `feasibility.py`.
+- Map CNN (3.86 M params) trained on 18 towers / 6 cities (179k users); tested on San Francisco A and Columbus.
+- Guided search with fine-tuned map model saves 23% (Columbus) and 5% with miss 12.0% (San Francisco) vs model-free search → NO-GO (needed ≥30% both).
+- Model direction error median 7–40° (needs ~2–5°); map beats position-only; local lookup on 19 sweeps saves 51% at Columbus.
+- Miss slippage when structure/fallback chosen on the same 19 sweeps (10.8–12.0% at San Francisco).
+- Per protocol: scaling stopped; decision returns to user.
+
 ### 2026-12-20 G1 started (D29: TCCN): city registry frozen, G1 protocol written
 - `Paper2/G1/CITIES.md` (hash in D30): 21 DeepMIMO + 20 Sionna/OSM cities by layout class; Pokhara + 9 others locked as test.
 - `Paper2/G1/PROTOCOL.md`: G1-a map-model feasibility check (6 DM train → San Francisco A, Columbus; R256; GO if ≥30% fewer readings than model-free search at both val cities and beats position-only), method fix (capped score + model-free fallback), downloads listed.
