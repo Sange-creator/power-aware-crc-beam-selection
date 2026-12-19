@@ -37,6 +37,8 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
+**2026-12-19: reviewer-driven [research plan](docs/RESEARCH_PLAN.md); P0 approved, WCL letter is Deliverable 1 (D23)**: P0 audit of literature, data, time order and headroom before any new method; candidate theories D1–D5 each gated by novelty and feasibility.
+
 **2026-12-19: CONFIRMED on locked site 8/9** ([Week8 report](Week8/REPORT.md)): 8.8% misses, lists 26.4 vs 34.9 beams, hard-request misses 13.4% vs 19.8% (single independent site). Next: write the paper; optional new unseen data for multi-site confirmation.
 
 **2026-12-19, Week 10:** on groups the method does not use, difficulty-aware lists do not lower worst-group misses (one fixed length misses up to 20% in some groups; ours too). Claim narrowed to validity + shorter lists (D18). **Week 11:** per-group calibration by tower distance cuts worst-group misses (to 11–16%) but needs 6+19 sweeps and about 40-beam lists: a stated trade-off. College Ave (DeepSense 32–34) downloading for a second confirmation site.

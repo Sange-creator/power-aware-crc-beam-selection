@@ -12,6 +12,15 @@ Working notes for the related-work section. "Read" says how deeply each item was
 | Meta-learned context-dependent conformal prediction (ML-WCP), Yoo, Park, Popovski, Kang, Simeone, arXiv 2501.14566 | Meta-learns covariate likelihood ratios from context; zero-shot weighted CP | Yes, main topic | Mostly simulated; one real 5G traffic set | HTML body |
 | Transition-aware conformal prediction for GPS-aided UAV beam tracking (SCP-ETP) | Sequential conformal sets; coverage 0.945, set size 3.61 | — | DeepSense scenario 23 (UAV) | search summary only; arXiv ID not found |
 
+## Online, few-shot and hierarchical conformal (added 2026-12-19, P0)
+
+| Paper | What it does | Shift / setting | Data | Read |
+|---|---|---|---|---|
+| OCPQ: Skalse, Pona, Simeone, Paoletti, "Online Conformal Prediction Beyond Feedback," arXiv 2608.07139 (2026) | Each round: output a set **or** query the label, not both; partial-monitoring reduction; coverage ≥ β − O(T^-1/3) with an expected T^-1/3 query fraction | Online, non-i.i.d. streams | General (not beams) | arXiv API abstract; **full read pending (P0)** |
+| GHCP: Mallick, Tchetgen Tchetgen, Dobriban, Lee, "Generalized Hierarchical Conformal Prediction," arXiv 2608.15500 (2026) | Hierarchical conformal for an unseen group that already has a few observations; random "donated" reference group size restores symmetry; beats HCP and within-group split CP at small n | New group with few samples (our new-site setting) | Economic examples | arXiv API abstract; **full read pending (P0)** |
+| Ge, Bastani, Bastani, "Stochastic Online Conformal Prediction with Semi-Bandit Feedback," ICML 2025, PMLR 267:18954–18965 (arXiv 2405.13268) | Label seen only if inside the set; sublinear regret vs optimal conformal predictor | Online | Retrieval, images, auctions | arXiv API abstract |
+| Yang, Kim, Park, "Online Conformal Prediction with Adversarial Semi-bandit Feedback via Regret Minimization," arXiv 2604.17984 (ICLR 2026) | Adversarial semi-bandit online CP (EXP3.P-based) | Online, adaptive adversary | General | arXiv API abstract |
+
 ## Transfer and generalization of beam prediction
 
 | Paper | What it does | Data | Read |

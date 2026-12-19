@@ -4,6 +4,16 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### P0 approved; letter first (plan revision §8)
+- User (pasted direction): approve P0 only; IEEE WCL letter is Deliverable 1 (weeks 1–3, College Ave one-shot before submission); D4 gate only after the letter; NeurIPS/ICML only if a general theorem emerges.
+- Verified via arXiv API: OCPQ (2608.07139, Skalse/Pona/Simeone/Paoletti), GHCP (2608.15500, Mallick/Tchetgen Tchetgen/Dobriban/Lee), Ge et al. ICML 2025 (2405.13268), Yang/Kim/Park (2604.17984). **GHCP overlaps D2 and OCPQ overlaps D3 at their core**; remaining novelty must be beam-specific. Added to LITERATURE.md; full reads pending.
+- The stated "S3 residual 12.2 m GPS lag" is not in our records: to be measured in P0.
+
+### Research plan rewritten reviewer-first — proposal
+- User: plan must be reviewer-proof and aim at NeurIPS/ICML/TWC; acknowledged planning faults (baselines late, no data-sufficiency plan, simulation before realism check).
+- `docs/RESEARCH_PLAN.md`: process rules, reviewer view (assets A1–A4, weaknesses W1–W7), six candidate directions (D1 jackknife+ few-shot; D2 site+sample hierarchical calibration; D3 online calibration with sparse full-sweep probes; D4 lower bound on readings; D5 label-free impossibility + sweep placement; D6 WILDS; D7 big model training gated by headroom check), data gate, baselines, phases P0–P5 with gates, threat list.
+- Nothing run. Next on approval: P0 audit (literature, data, time order, headroom).
+
 ### Week 13: conformal coarse-to-fine search — guarantee holds, no readings win (pre-registered, dev)
 - H1 PASS (≤10% misses everywhere). **H2 NOT CONFIRMED (0/3):** at 6+9 lookup, 34.4/25.8/10.2 readings vs source-tuned model-free search 12/14/14. Cause: 45%/27% full-sweep fallbacks (structure chosen on source fails at full coverage ~12%; one such request among 9 calibration sweeps → infinite cutoff). H3 1/3; H4 CONFIRMED; H5 CONFIRMED (source-tuned top-k misses 11.6–21.8%).
 - Source-tuned model-free search also breaks under shift: 12.3% misses at group A.

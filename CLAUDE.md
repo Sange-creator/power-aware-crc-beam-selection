@@ -30,6 +30,7 @@ Research code and records for a paper on beam selection at a new mmWave site. Re
 | `docs/DECISIONS.md` | Decisions with reasons and dates |
 | `docs/DATA.md` | Every dataset: source, version, licence, location, status |
 | `docs/LITERATURE.md` | Related work and how we differ |
+| `docs/RESEARCH_PLAN.md` | Reviewer-driven plan from 2026-12-19: directions, gates, phases |
 | `docs/SIM_PLAN.md` | Simulation plan: roles, Gate 0, how many sites, splits |
 | `SUPERVISOR_REVIEW.md` | Review and gated plan (2026-12-18) |
 | `Week1/` … `Week4/` | Experiments; each has PROTOCOL/REPORT, code and outputs |
