@@ -1,0 +1,37 @@
+L2 SENSITIVITY: scenario 3 lag-corrected (-6); MEASURED dev towers; miss [95% sequence bootstrap] / mean size or readings / full-sweep share
+
+ranker lookup
+  borrowed        | A: 0.088 [0.079,0.098] /  34.3 / 0.00 | B: 0.123 [0.114,0.133] /  32.0 / 0.00 | E: 0.050 [0.042,0.057] /  36.0 / 0.00
+  conf_search     | A: 0.066 [0.057,0.076] /  45.7 / 0.67 | B: 0.095 [0.086,0.105] /  23.8 / 0.23 | E: 0.117 [0.104,0.131] /  10.3 / 0.00
+  conf_search_s4  | A: 0.092 [0.081,0.104] /  12.8 / 0.03 | B: 0.099 [0.088,0.113] /  17.2 / 0.10 | E: 0.117 [0.104,0.131] /  10.3 / 0.00
+  ghcp            | A: 0.000 [0.000,0.000] /  64.0 / 1.00 | B: 0.000 [0.000,0.000] /  64.0 / 1.00 | E: 0.000 [0.000,0.000] /  64.0 / 1.00
+  ghcp16          | A: 0.047 [0.040,0.053] /  39.7 / 0.00 | B: 0.051 [0.046,0.058] /  40.3 / 0.00 | E: 0.056 [0.048,0.065] /  38.7 / 0.00
+  local           | A: 0.086 [0.076,0.097] /  35.1 / 0.00 | B: 0.095 [0.087,0.104] /  36.2 / 0.00 | E: 0.113 [0.100,0.127] /  30.4 / 0.00
+  local_norm      | A: 0.081 [0.069,0.094] /  28.8 / 0.08 | B: 0.085 [0.071,0.100] /  37.5 / 0.27 | E: 0.110 [0.095,0.125] /  27.2 / 0.09
+  reweighted      | A: 0.117 [0.104,0.130] /  33.8 / 0.12 | B: 0.097 [0.089,0.106] /  34.4 / 0.00 | E: 0.073 [0.063,0.083] /  33.6 / 0.00
+  topk_src        | A: 0.123 [0.108,0.140] /  11.0 / 0.00 | B: 0.107 [0.091,0.124] /  11.0 / 0.00 | E: 0.036 [0.025,0.047] /  13.0 / 0.00
+
+ranker transfer
+  borrowed        | A: 0.045 [0.035,0.057] /  24.3 / 0.00 | B: 0.189 [0.170,0.209] /  18.3 / 0.00 | E: 0.140 [0.123,0.157] /  21.3 / 0.00
+  conf_search     | A: 0.075 [0.065,0.085] /  11.1 / 0.03 | B: 0.097 [0.086,0.109] /  17.0 / 0.10 | E: 0.105 [0.091,0.118] /  10.3 / 0.00
+  conf_search_s4  | A: 0.075 [0.065,0.085] /  11.1 / 0.03 | B: 0.097 [0.086,0.108] /  17.0 / 0.10 | E: 0.105 [0.093,0.117] /  10.3 / 0.00
+  local           | A: 0.083 [0.072,0.093] /  24.0 / 0.00 | B: 0.104 [0.093,0.117] /  32.9 / 0.00 | E: 0.107 [0.095,0.121] /  30.8 / 0.00
+  local_norm      | A: 0.071 [0.060,0.083] /  22.2 / 0.04 | B: 0.088 [0.075,0.101] /  34.4 / 0.21 | E: 0.106 [0.094,0.117] /  25.4 / 0.05
+  reweighted      | A: 0.058 [0.046,0.073] /  21.3 / 0.01 | B: 0.147 [0.130,0.162] /  22.5 / 0.00 | E: 0.130 [0.114,0.147] /  22.5 / 0.00
+  topk_src        | A: 0.045 [0.035,0.056] /  11.0 / 0.00 | B: 0.181 [0.162,0.201] /   8.7 / 0.00 | E: 0.112 [0.094,0.130] /  10.0 / 0.00
+
+ranker none
+  coarse4         | A: 0.001 [0.000,0.002] /  20.0 / 0.00 | B: 0.003 [0.000,0.008] /  20.0 / 0.00 | E: 0.000 [0.000,0.000] /  20.0 / 0.00
+  free_src        | A: 0.123 [0.108,0.140] /  12.0 / 0.00 | B: 0.082 [0.069,0.096] /  14.0 / 0.00 | E: 0.028 [0.017,0.043] /  14.0 / 0.00
+
+Pre-registered hypotheses
+H1 local + local_norm upper <= a+0.03 all: PASS
+H2 borrowed unsafe somewhere AND over-covering somewhere: CONFIRMED (unsafe ['B/lookup', 'B/transfer', 'E/transfer']; over-covering ['A/transfer', 'E/lookup'])
+H3 reweighted unsafe somewhere: CONFIRMED ['A/lookup', 'B/transfer', 'E/transfer']
+H4 ghcp all-64 for >=95% of requests in every group: CONFIRMED {'A': np.float64(1.0), 'B': np.float64(1.0), 'E': np.float64(1.0)}
+H5 ghcp16 valid in all groups and longer than local in >=2: CONFIRMED (invalid []; longer ['A', 'B', 'E'])
+H6 conf_search full-sweep fallback >=20% in >=1 group (lookup): CONFIRMED {'A': np.float64(0.666875), 'B': np.float64(0.23361702127659575), 'E': np.float64(0.0)}
+
+Group E local (lookup) per-split miss: mean 0.113 (MC SE 0.011), SD 0.113, share of splits > 0.10: 0.43, min 0.000, max 0.447. Continuous-score theory for one calibration draw (n=9): miss ~ Beta(1,9), mean 0.100, SD 0.090.
+
+Runtime 236 s

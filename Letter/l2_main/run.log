@@ -1,0 +1,52 @@
+held A seed 0 source ready (19 s)
+held A seed 1 source ready (36 s)
+held A seed 2 source ready (54 s)
+held B seed 0 source ready (71 s)
+held B seed 1 source ready (89 s)
+held B seed 2 source ready (106 s)
+held E seed 0 source ready (128 s)
+held E seed 1 source ready (151 s)
+held E seed 2 source ready (174 s)
+target 1 done (185 s)
+target 2 done (197 s)
+target 3 done (209 s)
+target 4 done (220 s)
+target 7 done (231 s)
+L2 MAIN (data as published); MEASURED dev towers; miss [95% sequence bootstrap] / mean size or readings / full-sweep share
+
+ranker lookup
+  borrowed        | A: 0.082 [0.073,0.092] /  35.0 / 0.00 | B: 0.129 [0.120,0.139] /  32.0 / 0.00 | E: 0.043 [0.036,0.051] /  37.0 / 0.00
+  conf_search     | A: 0.079 [0.067,0.091] /  34.4 / 0.45 | B: 0.086 [0.078,0.095] /  25.8 / 0.27 | E: 0.117 [0.103,0.131] /  10.2 / 0.00
+  conf_search_s4  | A: 0.092 [0.080,0.105] /  12.9 / 0.03 | B: 0.092 [0.082,0.102] /  18.2 / 0.12 | E: 0.117 [0.104,0.131] /  10.2 / 0.00
+  ghcp            | A: 0.000 [0.000,0.000] /  64.0 / 1.00 | B: 0.000 [0.000,0.000] /  64.0 / 1.00 | E: 0.000 [0.000,0.000] /  64.0 / 1.00
+  ghcp16          | A: 0.047 [0.041,0.053] /  39.3 / 0.00 | B: 0.053 [0.048,0.060] /  41.0 / 0.00 | E: 0.056 [0.048,0.064] /  39.4 / 0.00
+  local           | A: 0.086 [0.076,0.097] /  35.1 / 0.00 | B: 0.086 [0.078,0.094] /  37.9 / 0.00 | E: 0.113 [0.100,0.127] /  30.4 / 0.00
+  local_norm      | A: 0.079 [0.067,0.092] /  29.5 / 0.08 | B: 0.089 [0.077,0.103] /  37.7 / 0.28 | E: 0.111 [0.096,0.126] /  27.0 / 0.08
+  reweighted      | A: 0.102 [0.091,0.114] /  34.5 / 0.09 | B: 0.103 [0.094,0.112] /  34.7 / 0.00 | E: 0.063 [0.054,0.073] /  34.8 / 0.00
+  topk_src        | A: 0.123 [0.108,0.140] /  11.0 / 0.00 | B: 0.116 [0.100,0.132] /  11.0 / 0.00 | E: 0.028 [0.016,0.043] /  13.0 / 0.00
+
+ranker transfer
+  borrowed        | A: 0.115 [0.102,0.128] /  24.0 / 0.00 | B: 0.239 [0.223,0.254] /  18.3 / 0.00 | E: 0.129 [0.114,0.144] /  24.0 / 0.00
+  conf_search     | A: 0.080 [0.071,0.089] /  12.9 / 0.03 | B: 0.092 [0.084,0.101] /  18.2 / 0.12 | E: 0.106 [0.096,0.117] /  10.9 / 0.00
+  conf_search_s4  | A: 0.080 [0.071,0.090] /  12.9 / 0.03 | B: 0.092 [0.084,0.100] /  18.2 / 0.12 | E: 0.106 [0.095,0.116] /  10.9 / 0.00
+  local           | A: 0.087 [0.077,0.098] /  30.5 / 0.00 | B: 0.100 [0.092,0.108] /  36.5 / 0.00 | E: 0.105 [0.092,0.118] /  33.5 / 0.00
+  local_norm      | A: 0.082 [0.072,0.091] /  27.8 / 0.05 | B: 0.091 [0.081,0.102] /  36.5 / 0.24 | E: 0.097 [0.086,0.108] /  27.8 / 0.06
+  reweighted      | A: 0.148 [0.133,0.164] /  20.8 / 0.00 | B: 0.194 [0.181,0.207] /  22.0 / 0.00 | E: 0.123 [0.109,0.137] /  25.4 / 0.00
+  topk_src        | A: 0.107 [0.097,0.117] /  10.3 / 0.00 | B: 0.218 [0.203,0.235] /   8.7 / 0.00 | E: 0.119 [0.105,0.133] /  10.3 / 0.00
+
+ranker none
+  coarse4         | A: 0.001 [0.000,0.002] /  20.0 / 0.00 | B: 0.002 [0.000,0.006] /  20.0 / 0.00 | E: 0.000 [0.000,0.000] /  20.0 / 0.00
+  free_src        | A: 0.123 [0.108,0.140] /  12.0 / 0.00 | B: 0.094 [0.080,0.108] /  14.0 / 0.00 | E: 0.028 [0.017,0.043] /  14.0 / 0.00
+
+Pre-registered hypotheses
+H1 local + local_norm upper <= a+0.03 all: PASS
+H2 borrowed unsafe somewhere AND over-covering somewhere: CONFIRMED (unsafe ['A/transfer', 'B/lookup', 'B/transfer', 'E/transfer']; over-covering ['E/lookup'])
+H3 reweighted unsafe somewhere: CONFIRMED ['A/transfer', 'B/transfer', 'E/transfer']
+H4 ghcp all-64 for >=95% of requests in every group: CONFIRMED {'A': np.float64(1.0), 'B': np.float64(1.0), 'E': np.float64(1.0)}
+H5 ghcp16 valid in all groups and longer than local in >=2: CONFIRMED (invalid []; longer ['A', 'B', 'E'])
+H6 conf_search full-sweep fallback >=20% in >=1 group (lookup): CONFIRMED {'A': np.float64(0.448125), 'B': np.float64(0.26904255319148934), 'E': np.float64(0.0)}
+
+Group E local (lookup) per-split miss: mean 0.113 (MC SE 0.011), SD 0.113, share of splits > 0.10: 0.43, min 0.000, max 0.447. Continuous-score theory for one calibration draw (n=9): miss ~ Beta(1,9), mean 0.100, SD 0.090.
+
+Runtime 232 s
+

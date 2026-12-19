@@ -37,7 +37,7 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
-**2026-12-19: reviewer-driven [research plan](docs/RESEARCH_PLAN.md); P0 approved, WCL letter is Deliverable 1 (D23)**. [P0 report](P0/REPORT.md): headline claims robust to tolerance/noise floor; borrowed cutoffs unreliable in both directions; big model training gate failed on this hardware; GHCP/OCPQ cover D2/D3; scenario 3 has ≈6.5 m GPS lag.: P0 audit of literature, data, time order and headroom before any new method; candidate theories D1–D5 each gated by novelty and feasibility.
+**2026-12-19: reviewer-driven [research plan](docs/RESEARCH_PLAN.md); P0 approved, WCL letter is Deliverable 1 (D23)**. [P0 report](P0/REPORT.md): headline claims robust to tolerance/noise floor; borrowed cutoffs unreliable in both directions; big model training gate failed on this hardware; GHCP/OCPQ cover D2/D3; scenario 3 has ≈6.5 m GPS lag. [L2](Letter/L2_REPORT.md): all six letter hypotheses confirmed on dev towers (borrowed unreliable in both directions; GHCP degenerates at K=2). Next: L3 (College Ave audit) when data arrives; L5 drafting can start.: P0 audit of literature, data, time order and headroom before any new method; candidate theories D1–D5 each gated by novelty and feasibility.
 
 **2026-12-19: CONFIRMED on locked site 8/9** ([Week8 report](Week8/REPORT.md)): 8.8% misses, lists 26.4 vs 34.9 beams, hard-request misses 13.4% vs 19.8% (single independent site). Next: write the paper; optional new unseen data for multi-site confirmation.
 

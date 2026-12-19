@@ -4,6 +4,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### L1/L2: final development runs for the letter — all 6 hypotheses confirmed (main + scenario 3 lag-corrected)
+- Local calibration valid both rankers, all towers. Borrowed cutoffs unsafe in 4 cells (up to 23.9%) and over-covering in 1 (4.3%); direction flips with ranker and with scenario 3 lag correction. Reweighting unsafe in 3 cells (up to 19.4%).
+- GHCP all-64 at K=2 (w_inf ≈ 0.45 > α), as predicted; GHCP-16 valid but longer (39–41 vs 30–38). Site-level borrowing needs about 1/α towers.
+- Search: source-tuned searches miss up to 21.8%; calibrated search fallback 45–67% at A; every-4th search 20 readings ≤ 0.2%.
+- Group E: per-split miss SD 11.3%, mean 11.3% (1.2 MC SE above 10%); within Beta(1,9) chance.
+- Files: `Letter/` (protocol ce6568e, l2_runs.py, L2_REPORT.md).
+
 ### Plan after P0 written (RESEARCH_PLAN §9)
 - Weaknesses W1–W8 updated; letter steps L1–L6 (about 3–4 weeks, College Ave one-shot in L4 with final ranker training); big model training not needed for the letter, only in journal step J2 if D4 passes.
 
