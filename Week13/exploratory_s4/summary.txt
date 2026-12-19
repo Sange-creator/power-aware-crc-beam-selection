@@ -1,0 +1,135 @@
+Miss (MC SE) / mean readings per request. Splits reuse sequences. MEASURED, development sites.
+
+alloc 16+9, ranker lookup
+  conf_search        | A: 0.114 (0.009) /   9.5 | B: 0.097 (0.007) /  17.0 | E: 0.091 (0.010) /   9.3
+  conf_search_flat   | A: 0.086 (0.008) /  11.0 | B: 0.086 (0.007) /  18.2 | E: 0.078 (0.009) /  11.2
+  ranker_topk_src    | A: 0.062 (0.008) /  10.7 | B: 0.150 (0.005) /   9.0 | E: 0.075 (0.006) /  11.0
+
+alloc 16+9, ranker none
+  free_s4_r1         | A: 0.004 (0.002) /  18.0 | B: 0.015 (0.001) /  18.0 | E: 0.000 (0.000) /  18.0
+  free_s4_r2         | A: 0.001 (0.001) /  20.0 | B: 0.002 (0.001) /  20.0 | E: 0.000 (0.000) /  20.0
+  free_src           | A: 0.004 (0.002) /  18.0 | B: 0.015 (0.001) /  18.0 | E: 0.000 (0.000) /  18.0
+
+alloc 16+9, ranker transfer
+  conf_search        | A: 0.112 (0.010) /   9.2 | B: 0.097 (0.008) /  17.2 | E: 0.088 (0.009) /   9.9
+  conf_search_flat   | A: 0.096 (0.009) /  10.4 | B: 0.089 (0.007) /  18.2 | E: 0.077 (0.008) /  11.8
+  ranker_topk_src    | A: 0.062 (0.007) /   9.3 | B: 0.204 (0.006) /   7.0 | E: 0.107 (0.006) /   9.3
+
+alloc 6+19, ranker lookup
+  conf_search        | A: 0.109 (0.009) /  10.5 | B: 0.096 (0.005) /  13.4 | E: 0.106 (0.008) /  10.0
+  conf_search@0.05   | A: 0.064 (0.007) /  15.8 | B: 0.044 (0.004) /  25.4 | E: 0.051 (0.006) /  12.5
+  conf_search@0.2    | A: 0.198 (0.011) /   8.2 | B: 0.191 (0.007) /   9.6 | E: 0.216 (0.011) /   7.7
+  conf_search_flat   | A: 0.084 (0.009) /  12.4 | B: 0.079 (0.005) /  14.6 | E: 0.086 (0.007) /  12.0
+  ranker_topk_src    | A: 0.080 (0.007) /  13.3 | B: 0.111 (0.005) /  12.7 | E: 0.036 (0.004) /  14.0
+
+alloc 6+19, ranker none
+  free_s4_r1         | A: 0.004 (0.002) /  18.0 | B: 0.015 (0.001) /  18.0 | E: 0.000 (0.000) /  18.0
+  free_s4_r2         | A: 0.001 (0.001) /  20.0 | B: 0.002 (0.001) /  20.0 | E: 0.000 (0.000) /  20.0
+  free_src           | A: 0.004 (0.002) /  18.0 | B: 0.015 (0.001) /  18.0 | E: 0.000 (0.000) /  18.0
+
+alloc 6+19, ranker transfer
+  conf_search        | A: 0.105 (0.009) /  10.2 | B: 0.096 (0.006) /  13.2 | E: 0.102 (0.008) /  10.4
+  conf_search@0.05   | A: 0.057 (0.007) /  15.8 | B: 0.044 (0.004) /  25.7 | E: 0.050 (0.006) /  12.9
+  conf_search@0.2    | A: 0.198 (0.012) /   7.5 | B: 0.198 (0.007) /   9.0 | E: 0.204 (0.012) /   7.0
+  conf_search_flat   | A: 0.086 (0.008) /  11.4 | B: 0.089 (0.005) /  14.4 | E: 0.095 (0.009) /  12.2
+  ranker_topk_src    | A: 0.113 (0.010) /  10.3 | B: 0.215 (0.005) /   8.7 | E: 0.118 (0.007) /  10.3
+
+alloc 6+9, ranker lookup
+  conf_search        | A: 0.092 (0.007) /  12.9 | B: 0.092 (0.007) /  18.2 | E: 0.117 (0.012) /  10.2
+  conf_search_flat   | A: 0.069 (0.007) /  14.7 | B: 0.081 (0.007) /  19.2 | E: 0.096 (0.011) /  12.1
+  ranker_topk_src    | A: 0.075 (0.006) /  13.3 | B: 0.114 (0.005) /  12.7 | E: 0.032 (0.003) /  14.0
+
+alloc 6+9, ranker none
+  free_s4_r1         | A: 0.004 (0.001) /  18.0 | B: 0.015 (0.001) /  18.0 | E: 0.000 (0.000) /  18.0
+  free_s4_r2         | A: 0.001 (0.001) /  20.0 | B: 0.002 (0.000) /  20.0 | E: 0.000 (0.000) /  20.0
+  free_src           | A: 0.004 (0.001) /  18.0 | B: 0.015 (0.001) /  18.0 | E: 0.000 (0.000) /  18.0
+
+alloc 6+9, ranker transfer
+  conf_search        | A: 0.080 (0.008) /  12.9 | B: 0.092 (0.007) /  18.2 | E: 0.106 (0.011) /  10.9
+  conf_search_flat   | A: 0.067 (0.007) /  14.1 | B: 0.083 (0.007) /  19.3 | E: 0.093 (0.010) /  12.5
+  ranker_topk_src    | A: 0.107 (0.008) /  10.3 | B: 0.218 (0.005) /   8.7 | E: 0.119 (0.006) /  10.3
+
+Chosen structures (s, r): share of splits
+  16+9 lookup   conf_search      A: (4,1) 1.00
+  16+9 lookup   conf_search      B: (4,1) 1.00
+  16+9 lookup   conf_search      E: (4,1) 1.00
+  16+9 lookup   conf_search_flat A: (4,1) 1.00
+  16+9 lookup   conf_search_flat B: (4,1) 1.00
+  16+9 lookup   conf_search_flat E: (4,1) 1.00
+  16+9 lookup   ranker_topk_src  A: (4,1) 1.00
+  16+9 lookup   ranker_topk_src  B: (4,1) 1.00
+  16+9 lookup   ranker_topk_src  E: (4,1) 1.00
+  16+9 none     free_src         A: (4,1) 1.00
+  16+9 none     free_src         B: (4,1) 1.00
+  16+9 none     free_src         E: (4,1) 1.00
+  16+9 transfer conf_search      A: (4,1) 1.00
+  16+9 transfer conf_search      B: (4,1) 1.00
+  16+9 transfer conf_search      E: (4,1) 1.00
+  16+9 transfer conf_search_flat A: (4,1) 1.00
+  16+9 transfer conf_search_flat B: (4,1) 1.00
+  16+9 transfer conf_search_flat E: (4,1) 1.00
+  16+9 transfer ranker_topk_src  A: (4,1) 1.00
+  16+9 transfer ranker_topk_src  B: (4,1) 1.00
+  16+9 transfer ranker_topk_src  E: (4,1) 1.00
+  6+19 lookup   conf_search      A: (4,1) 1.00
+  6+19 lookup   conf_search      B: (4,1) 1.00
+  6+19 lookup   conf_search      E: (4,1) 1.00
+  6+19 lookup   conf_search_flat A: (4,1) 1.00
+  6+19 lookup   conf_search_flat B: (4,1) 1.00
+  6+19 lookup   conf_search_flat E: (4,1) 1.00
+  6+19 lookup   ranker_topk_src  A: (4,1) 1.00
+  6+19 lookup   ranker_topk_src  B: (4,1) 1.00
+  6+19 lookup   ranker_topk_src  E: (4,1) 1.00
+  6+19 none     free_src         A: (4,1) 1.00
+  6+19 none     free_src         B: (4,1) 1.00
+  6+19 none     free_src         E: (4,1) 1.00
+  6+19 transfer conf_search      A: (4,1) 1.00
+  6+19 transfer conf_search      B: (4,1) 1.00
+  6+19 transfer conf_search      E: (4,1) 0.67, (4,2) 0.33
+  6+19 transfer conf_search_flat A: (4,1) 1.00
+  6+19 transfer conf_search_flat B: (4,1) 1.00
+  6+19 transfer conf_search_flat E: (4,1) 0.67, (4,2) 0.33
+  6+19 transfer ranker_topk_src  A: (4,1) 1.00
+  6+19 transfer ranker_topk_src  B: (4,1) 1.00
+  6+19 transfer ranker_topk_src  E: (4,1) 0.67, (4,2) 0.33
+  6+9 lookup   conf_search      A: (4,1) 1.00
+  6+9 lookup   conf_search      B: (4,1) 1.00
+  6+9 lookup   conf_search      E: (4,1) 1.00
+  6+9 lookup   conf_search_flat A: (4,1) 1.00
+  6+9 lookup   conf_search_flat B: (4,1) 1.00
+  6+9 lookup   conf_search_flat E: (4,1) 1.00
+  6+9 lookup   ranker_topk_src  A: (4,1) 1.00
+  6+9 lookup   ranker_topk_src  B: (4,1) 1.00
+  6+9 lookup   ranker_topk_src  E: (4,1) 1.00
+  6+9 none     free_src         A: (4,1) 1.00
+  6+9 none     free_src         B: (4,1) 1.00
+  6+9 none     free_src         E: (4,1) 1.00
+  6+9 transfer conf_search      A: (4,1) 1.00
+  6+9 transfer conf_search      B: (4,1) 1.00
+  6+9 transfer conf_search      E: (4,1) 0.67, (4,2) 0.33
+  6+9 transfer conf_search_flat A: (4,1) 1.00
+  6+9 transfer conf_search_flat B: (4,1) 1.00
+  6+9 transfer conf_search_flat E: (4,1) 0.67, (4,2) 0.33
+  6+9 transfer ranker_topk_src  A: (4,1) 1.00
+  6+9 transfer ranker_topk_src  B: (4,1) 1.00
+  6+9 transfer ranker_topk_src  E: (4,1) 0.67, (4,2) 0.33
+
+Fallback (full sweep) share, conf_search: 16+9/lookup/A 0.03, 16+9/lookup/B 0.13, 16+9/lookup/E 0.00, 16+9/transfer/A 0.03, 16+9/transfer/B 0.13, 16+9/transfer/E 0.00, 6+19/lookup/A 0.00, 6+19/lookup/B 0.02, 6+19/lookup/E 0.00, 6+19/transfer/A 0.00, 6+19/transfer/B 0.02, 6+19/transfer/E 0.00, 6+9/lookup/A 0.03, 6+9/lookup/B 0.12, 6+9/lookup/E 0.00, 6+9/transfer/A 0.03, 6+9/transfer/B 0.12, 6+9/transfer/E 0.00
+
+Pre-registered hypotheses (development sites)
+H1 conf_search validity (all groups, rankers, budgets): PASS
+H2 >=30% fewer readings than free_src, >2 SE, >=2 of 3 groups (6+9, lookup): NOT CONFIRMED (1/3)
+  A: conf_search 12.9 vs free_src 18.0 readings (-29%); diff -5.1 (0.7) -> no
+     vs free_oracle free_s4_r1 18.0: diff -5.1 (0.7)
+     vs conf_search_flat 14.7: diff -1.9 (0.1)
+  B: conf_search 18.2 vs free_src 18.0 readings (+1%); diff +0.2 (1.2) -> no
+     vs free_oracle free_s4_r1 18.0: diff +0.2 (1.2)
+     vs conf_search_flat 19.2: diff -1.0 (0.2)
+  E: conf_search 10.2 vs free_src 18.0 readings (-43%); diff -7.8 (0.3) -> yes
+     vs free_oracle free_s4_r1 18.0: diff -7.8 (0.3)
+     vs conf_search_flat 12.1: diff -1.9 (0.2)
+H3 fewer readings than free_oracle, >=2 groups: CONFIRMED (2/3)
+H4 fewer readings than conf_search_flat, >=2 groups: CONFIRMED (3/3)
+H5 ranker_topk_src misses >10% in >=1 group: CONFIRMED A: 0.075 (0.006); B: 0.114 (0.005); E: 0.032 (0.003)
+
+Runtime 313 s

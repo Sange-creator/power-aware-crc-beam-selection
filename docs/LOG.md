@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Week 13: conformal coarse-to-fine search — guarantee holds, no readings win (pre-registered, dev)
+- H1 PASS (≤10% misses everywhere). **H2 NOT CONFIRMED (0/3):** at 6+9 lookup, 34.4/25.8/10.2 readings vs source-tuned model-free search 12/14/14. Cause: 45%/27% full-sweep fallbacks (structure chosen on source fails at full coverage ~12%; one such request among 9 calibration sweeps → infinite cutoff). H3 1/3; H4 CONFIRMED; H5 CONFIRMED (source-tuned top-k misses 11.6–21.8%).
+- Source-tuned model-free search also breaks under shift: 12.3% misses at group A.
+- Exploratory (stride 4 only): fallbacks 0–12%, readings 12.9/18.2/10.2 = +7%/+30%/−27% vs model-free. Still no clear win.
+- Decision rule triggered: write the letter (Option 2). Runtime 338 s. Files: `Week13/`.
+
 ### Week 13 protocol drafted: conformal coarse-to-fine search — approved by user
 - Target set by user: IEEE TWC (NeurIPS/ICML only if a general theorem emerges). Guarantee moves from the list to the search.
 - `conf_search`: source-chosen stride/radius, source-learned difficulty, target-only calibration of a monotonised search score; validity for n ≥ 9 under any shift. Primary H2: ≥30% fewer readings than the best source-tuned model-free search at ≤10% misses (6+9, lookup, 2 of 3 groups).
