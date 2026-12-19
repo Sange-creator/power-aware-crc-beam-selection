@@ -4,6 +4,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-20 G0-c headroom pilot (SIMULATED, DeepMIMO New York + Phoenix): gate PASS, with sanity flag explained
+- Downloaded `city_4_phoenix_28` (36.6 MB, user approved).
+- Coarse calibrated search 18/32/55 readings at 64/128/256 beams; near-perfect model (σ=2 dB) 3–4; headroom 0.87–0.93 at 128/256 → PASS.
+- Sanity flag: 64-beam headroom 0.85, not small. Explained: P0 on DeepSense also had 50–70% oracle ceiling; P0 failed on achievability. Protocol expectation was mis-stated; disclosed.
+- Realistic position-only lookup is worse than coarse search, more so at narrow beams; crude 8 dB-error oracle still saves 27–55%. Main risk = achievability of a map model.
+- Week 13 coarse-first search falls back 41–97% at narrow beams; Paper 2 method must be model-first.
+- Files: `Paper2/G0/` (headroom.py, results.csv.gz, summary.txt, run.log, REPORT.md).
+
 ### 2026-12-20 G0 started (D25 approved): D4 literature first pass, inventory, headroom-pilot protocol
 - D4 bound in our form (α miss guarantee × oversampling × model spread) not found; ingredients exist (noisy 20 questions / Fano, Tsiligkaridis et al. 2014). Risk medium.
 - New closest competitor for C2: Deng et al. arXiv 2611.07306 (few-shot conformal beam sets, 128 beams, QuaDRiGa simulated) — baseline + cite.

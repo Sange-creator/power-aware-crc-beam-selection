@@ -56,6 +56,7 @@ Every dataset used or planned. Large data stays outside git (`data/`, `Week1/dat
 | Ray tracer | Remcom Wireless InSite 3.3 |
 | Location | `data/deepmimo/deepmimo_scenarios/<scenario>/` (gitignored); derived beams in `Sim/out/deepmimo/` |
 | Status | 2026-12-18: `city_0_newyork_28` downloaded (31.9 MB zip, 188 MB unpacked) and checked: phase, angles, delays and building meshes present |
+| Downloads | 2026-12-20: `city_4_phoenix_28` (36.6 MB zip, 208 MB unpacked; user approved) for G0-c |
 | Inventory 2026-12-20 | 26 outdoor mmWave scenarios, 20 US cities (all US). New York: 3 BS at 6 m, 31,719 users each; LoS 11–18%, NLoS 36–37%, no path 45–53%. OSM in Nepal: footprints good (Pokhara 22k, Kathmandu 26k buildings), heights ≤ 5% tagged |
 | To verify | Whether 28 GHz is close enough to DeepSense's 60 GHz; noise-floor matching; exact footprints (convex hull used now) |
 

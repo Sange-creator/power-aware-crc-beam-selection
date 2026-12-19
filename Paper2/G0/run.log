@@ -1,0 +1,255 @@
+R64 conf structures {'lookup6': (4, 2), 'lookup50': (4, 2), 'oracle0': (4, 2), 'oracle2': (4, 2), 'oracle4': (4, 2), 'oracle8': (4, 2)} (0 s)
+R64 city_0_newyork_28 bs0 done (1 s)
+R64 city_0_newyork_28 bs1 done (2 s)
+R64 city_0_newyork_28 bs2 done (3 s)
+R64 city_4_phoenix_28 bs0 done (3 s)
+R64 city_4_phoenix_28 bs1 done (5 s)
+R64 city_4_phoenix_28 bs2 done (6 s)
+R128 conf structures {'lookup6': (8, 4), 'lookup50': (8, 4), 'oracle0': (8, 4), 'oracle2': (8, 4), 'oracle4': (8, 4), 'oracle8': (8, 4)} (6 s)
+R128 city_0_newyork_28 bs0 done (7 s)
+R128 city_0_newyork_28 bs1 done (9 s)
+R128 city_0_newyork_28 bs2 done (10 s)
+R128 city_4_phoenix_28 bs0 done (11 s)
+R128 city_4_phoenix_28 bs1 done (12 s)
+R128 city_4_phoenix_28 bs2 done (14 s)
+R256 conf structures {'lookup6': (16, 8), 'lookup50': (16, 8), 'oracle0': (16, 8), 'oracle2': (16, 8), 'oracle4': (16, 8), 'oracle8': (16, 8)} (15 s)
+R256 city_0_newyork_28 bs0 done (17 s)
+R256 city_0_newyork_28 bs1 done (21 s)
+R256 city_0_newyork_28 bs2 done (24 s)
+R256 city_4_phoenix_28 bs0 done (24 s)
+R256 city_4_phoenix_28 bs1 done (27 s)
+R256 city_4_phoenix_28 bs2 done (30 s)
+R64 conf structures {'lookup6': (4, 2), 'lookup50': (4, 2), 'oracle0': (4, 2), 'oracle2': (4, 2), 'oracle4': (4, 2), 'oracle8': (4, 2)} (0 s)
+R64 city_0_newyork_28 bs0 done (1 s)
+R64 city_0_newyork_28 bs1 done (2 s)
+R64 city_0_newyork_28 bs2 done (3 s)
+R64 city_4_phoenix_28 bs0 done (3 s)
+R64 city_4_phoenix_28 bs1 done (5 s)
+R64 city_4_phoenix_28 bs2 done (6 s)
+R128 conf structures {'lookup6': (8, 4), 'lookup50': (8, 4), 'oracle0': (8, 4), 'oracle2': (8, 4), 'oracle4': (8, 4), 'oracle8': (8, 4)} (7 s)
+R128 city_0_newyork_28 bs0 done (8 s)
+R128 city_0_newyork_28 bs1 done (9 s)
+R128 city_0_newyork_28 bs2 done (11 s)
+R128 city_4_phoenix_28 bs0 done (11 s)
+R128 city_4_phoenix_28 bs1 done (12 s)
+R128 city_4_phoenix_28 bs2 done (14 s)
+R256 conf structures {'lookup6': (16, 8), 'lookup50': (16, 8), 'oracle0': (16, 8), 'oracle2': (16, 8), 'oracle4': (16, 8), 'oracle8': (16, 8)} (15 s)
+R256 city_0_newyork_28 bs0 done (17 s)
+R256 city_0_newyork_28 bs1 done (19 s)
+R256 city_0_newyork_28 bs2 done (22 s)
+R256 city_4_phoenix_28 bs0 done (22 s)
+R256 city_4_phoenix_28 bs1 done (25 s)
+R256 city_4_phoenix_28 bs2 done (28 s)
+G0-c headroom pilot. SIMULATED (DeepMIMO 28 GHz). alpha=0.10, n_cal=19, 100 splits/site.
+
+[main] R64 city_0_newyork_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.074 0.003    18.5 0.00
+  conf_search  lookup50  0.081 0.004    22.9 0.22
+  conf_search  lookup6   0.080 0.004    25.6 0.22
+  conf_search  oracle0   0.034 0.002    18.1 0.22
+  conf_search  oracle2   0.070 0.003    19.4 0.22
+  conf_search  oracle4   0.075 0.004    20.8 0.22
+  conf_search  oracle8   0.086 0.004    23.0 0.22
+  list_cal     lookup50  0.088 0.004    22.6 0.00
+  list_cal     lookup6   0.088 0.004    35.8 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.061 0.003     2.8 0.00
+  list_cal     oracle4   0.082 0.004     5.4 0.00
+  list_cal     oracle8   0.090 0.004    10.7 0.00
+  HEADROOM near-perfect (oracle2): 0.85; realistic (lookup50): -0.22; coarse_cal readings 18.5
+
+[main] R64 city_4_phoenix_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.063 0.005    16.7 0.00
+  conf_search  lookup50  0.091 0.004    11.2 0.03
+  conf_search  lookup6   0.083 0.005    14.4 0.03
+  conf_search  oracle0   0.011 0.001     6.7 0.03
+  conf_search  oracle2   0.063 0.003     7.8 0.03
+  conf_search  oracle4   0.080 0.004     9.6 0.03
+  conf_search  oracle8   0.086 0.004    12.1 0.03
+  list_cal     lookup50  0.107 0.005    18.1 0.00
+  list_cal     lookup6   0.098 0.005    31.0 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.063 0.003     2.6 0.00
+  list_cal     oracle4   0.081 0.004     5.5 0.00
+  list_cal     oracle8   0.088 0.004    12.0 0.00
+  HEADROOM near-perfect (oracle2): 0.84; realistic (lookup50): 0.33; coarse_cal readings 16.7
+
+[main] R128 city_0_newyork_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.081 0.004    32.1 0.00
+  conf_search  lookup50  0.041 0.004   100.6 0.75
+  conf_search  lookup6   0.041 0.005   101.2 0.75
+  conf_search  oracle0   0.032 0.004    98.6 0.75
+  conf_search  oracle2   0.041 0.005    99.9 0.75
+  conf_search  oracle4   0.043 0.005   100.3 0.75
+  conf_search  oracle8   0.042 0.005   100.9 0.75
+  list_cal     lookup50  0.091 0.004    43.9 0.00
+  list_cal     lookup6   0.093 0.004    69.3 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.070 0.003     3.4 0.00
+  list_cal     oracle4   0.082 0.003     8.4 0.00
+  list_cal     oracle8   0.091 0.004    17.9 0.00
+  HEADROOM near-perfect (oracle2): 0.89; realistic (lookup50): -0.37; coarse_cal readings 32.1
+
+[main] R128 city_4_phoenix_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.075 0.005    26.6 0.00
+  conf_search  lookup50  0.067 0.005    62.3 0.41
+  conf_search  lookup6   0.068 0.005    63.6 0.41
+  conf_search  oracle0   0.037 0.003    57.7 0.41
+  conf_search  oracle2   0.068 0.005    60.4 0.41
+  conf_search  oracle4   0.068 0.005    61.6 0.41
+  conf_search  oracle8   0.069 0.005    62.9 0.41
+  list_cal     lookup50  0.092 0.005    45.9 0.00
+  list_cal     lookup6   0.091 0.004    64.8 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.061 0.003     3.3 0.00
+  list_cal     oracle4   0.089 0.004     8.1 0.00
+  list_cal     oracle8   0.101 0.005    19.3 0.00
+  HEADROOM near-perfect (oracle2): 0.87; realistic (lookup50): -0.72; coarse_cal readings 26.6
+
+[main] R256 city_0_newyork_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.080 0.004    55.6 0.00
+  conf_search  lookup50  0.008 0.003   248.4 0.97
+  conf_search  lookup6   0.009 0.003   248.4 0.97
+  conf_search  oracle0   0.008 0.003   248.0 0.97
+  conf_search  oracle2   0.010 0.003   248.3 0.97
+  conf_search  oracle4   0.009 0.003   248.3 0.97
+  conf_search  oracle8   0.010 0.003   248.3 0.97
+  list_cal     lookup50  0.094 0.004    90.1 0.00
+  list_cal     lookup6   0.100 0.004   136.4 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.074 0.003     4.0 0.00
+  list_cal     oracle4   0.085 0.004    11.3 0.00
+  list_cal     oracle8   0.101 0.004    25.1 0.00
+  HEADROOM near-perfect (oracle2): 0.93; realistic (lookup50): -0.62; coarse_cal readings 55.6
+
+[main] R256 city_4_phoenix_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.068 0.005    53.5 0.00
+  conf_search  lookup50  0.022 0.005   229.7 0.89
+  conf_search  lookup6   0.022 0.004   229.9 0.89
+  conf_search  oracle0   0.020 0.004   228.5 0.89
+  conf_search  oracle2   0.024 0.005   229.5 0.89
+  conf_search  oracle4   0.024 0.005   229.6 0.89
+  conf_search  oracle8   0.023 0.005   229.7 0.89
+  list_cal     lookup50  0.097 0.005    98.8 0.00
+  list_cal     lookup6   0.098 0.005   126.6 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.069 0.003     4.2 0.00
+  list_cal     oracle4   0.089 0.004    12.5 0.00
+  list_cal     oracle8   0.097 0.005    36.0 0.00
+  HEADROOM near-perfect (oracle2): 0.92; realistic (lookup50): -0.84; coarse_cal readings 53.5
+
+[sens] R64 city_0_newyork_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.078 0.004    17.8 0.00
+  conf_search  lookup50  0.079 0.003    19.7 0.17
+  conf_search  lookup6   0.081 0.004    22.6 0.17
+  conf_search  oracle0   0.031 0.002    14.7 0.17
+  conf_search  oracle2   0.077 0.003    16.6 0.17
+  conf_search  oracle4   0.083 0.004    18.5 0.17
+  conf_search  oracle8   0.087 0.004    20.7 0.17
+  list_cal     lookup50  0.088 0.004    21.9 0.00
+  list_cal     lookup6   0.088 0.004    34.9 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.070 0.003     3.0 0.00
+  list_cal     oracle4   0.084 0.004     6.4 0.00
+  list_cal     oracle8   0.089 0.004    12.9 0.00
+  HEADROOM near-perfect (oracle2): 0.83; realistic (lookup50): -0.11; coarse_cal readings 17.8
+
+[sens] R64 city_4_phoenix_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.063 0.005    16.3 0.00
+  conf_search  lookup50  0.093 0.004    10.2 0.01
+  conf_search  lookup6   0.081 0.005    13.6 0.01
+  conf_search  oracle0   0.008 0.001     5.8 0.01
+  conf_search  oracle2   0.075 0.003     8.1 0.01
+  conf_search  oracle4   0.079 0.004    10.1 0.01
+  conf_search  oracle8   0.085 0.004    12.2 0.01
+  list_cal     lookup50  0.111 0.005    17.8 0.00
+  list_cal     lookup6   0.099 0.005    30.7 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.076 0.003     3.5 0.00
+  list_cal     oracle4   0.083 0.004     7.6 0.00
+  list_cal     oracle8   0.086 0.004    14.1 0.00
+  HEADROOM near-perfect (oracle2): 0.79; realistic (lookup50): 0.37; coarse_cal readings 16.3
+
+[sens] R128 city_0_newyork_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.079 0.004    30.5 0.00
+  conf_search  lookup50  0.051 0.005    93.5 0.69
+  conf_search  lookup6   0.050 0.005    94.4 0.69
+  conf_search  oracle0   0.038 0.004    91.1 0.69
+  conf_search  oracle2   0.051 0.005    92.5 0.69
+  conf_search  oracle4   0.052 0.005    93.2 0.69
+  conf_search  oracle8   0.051 0.005    94.2 0.69
+  list_cal     lookup50  0.095 0.004    42.1 0.00
+  list_cal     lookup6   0.095 0.005    66.8 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.074 0.003     3.9 0.00
+  list_cal     oracle4   0.089 0.004    10.2 0.00
+  list_cal     oracle8   0.099 0.004    21.8 0.00
+  HEADROOM near-perfect (oracle2): 0.87; realistic (lookup50): -0.38; coarse_cal readings 30.5
+
+[sens] R128 city_4_phoenix_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.081 0.005    25.5 0.00
+  conf_search  lookup50  0.073 0.005    53.3 0.33
+  conf_search  lookup6   0.076 0.005    54.8 0.33
+  conf_search  oracle0   0.040 0.003    48.2 0.33
+  conf_search  oracle2   0.081 0.005    51.8 0.33
+  conf_search  oracle4   0.076 0.005    53.2 0.33
+  conf_search  oracle8   0.075 0.005    54.7 0.33
+  list_cal     lookup50  0.093 0.005    45.3 0.00
+  list_cal     lookup6   0.089 0.004    64.1 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.091 0.004     5.6 0.00
+  list_cal     oracle4   0.095 0.005    13.4 0.00
+  list_cal     oracle8   0.100 0.005    24.5 0.00
+  HEADROOM near-perfect (oracle2): 0.78; realistic (lookup50): -0.78; coarse_cal readings 25.5
+
+[sens] R256 city_0_newyork_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.082 0.004    52.5 0.00
+  conf_search  lookup50  0.011 0.003   244.5 0.95
+  conf_search  lookup6   0.013 0.003   244.6 0.95
+  conf_search  oracle0   0.011 0.003   244.0 0.95
+  conf_search  oracle2   0.013 0.003   244.5 0.95
+  conf_search  oracle4   0.013 0.003   244.6 0.95
+  conf_search  oracle8   0.013 0.003   244.6 0.95
+  list_cal     lookup50  0.094 0.004    87.5 0.00
+  list_cal     lookup6   0.100 0.005   132.2 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.077 0.003     5.6 0.00
+  list_cal     oracle4   0.095 0.004    16.0 0.00
+  list_cal     oracle8   0.104 0.004    35.4 0.00
+  HEADROOM near-perfect (oracle2): 0.89; realistic (lookup50): -0.67; coarse_cal readings 52.5
+
+[sens] R256 city_4_phoenix_28  (miss / SE / readings / fallback share)
+  coarse_cal   none      0.088 0.006    49.9 0.00
+  conf_search  lookup50  0.037 0.006   210.0 0.80
+  conf_search  lookup6   0.036 0.005   210.4 0.80
+  conf_search  oracle0   0.031 0.005   208.2 0.80
+  conf_search  oracle2   0.039 0.006   209.9 0.80
+  conf_search  oracle4   0.040 0.006   210.0 0.80
+  conf_search  oracle8   0.038 0.006   210.4 0.80
+  list_cal     lookup50  0.097 0.005    97.5 0.00
+  list_cal     lookup6   0.097 0.005   124.5 0.00
+  list_cal     oracle0   0.000 0.000     1.0 0.00
+  list_cal     oracle2   0.086 0.004     8.5 0.00
+  list_cal     oracle4   0.098 0.005    23.5 0.00
+  list_cal     oracle8   0.102 0.005    44.0 0.00
+  HEADROOM near-perfect (oracle2): 0.83; realistic (lookup50): -0.96; coarse_cal readings 49.9
+
+NLoS-only headroom (oracle2 vs coarse_cal):
+  [main] R64 city_0_newyork_28: 0.85 (coarse 18.4, coarse NLoS miss 0.074)
+  [main] R64 city_4_phoenix_28: 0.84 (coarse 16.8, coarse NLoS miss 0.066)
+  [main] R128 city_0_newyork_28: 0.89 (coarse 32.0, coarse NLoS miss 0.084)
+  [main] R128 city_4_phoenix_28: 0.87 (coarse 26.7, coarse NLoS miss 0.073)
+  [main] R256 city_0_newyork_28: 0.93 (coarse 55.6, coarse NLoS miss 0.086)
+  [main] R256 city_4_phoenix_28: 0.92 (coarse 53.6, coarse NLoS miss 0.077)
+  [sens] R64 city_0_newyork_28: 0.83 (coarse 17.7, coarse NLoS miss 0.073)
+  [sens] R64 city_4_phoenix_28: 0.79 (coarse 16.3, coarse NLoS miss 0.059)
+  [sens] R128 city_0_newyork_28: 0.87 (coarse 30.5, coarse NLoS miss 0.079)
+  [sens] R128 city_4_phoenix_28: -1.03 (coarse 25.5, coarse NLoS miss 0.069)
+  [sens] R256 city_0_newyork_28: 0.89 (coarse 52.4, coarse NLoS miss 0.083)
+  [sens] R256 city_4_phoenix_28: -3.21 (coarse 49.9, coarse NLoS miss 0.087)
+
+GATE (main noise, all users): PASS
+Sanity (R64 headroom, expected small): {'city_0_newyork_28': np.float64(0.849705334673421), 'city_4_phoenix_28': np.float64(0.8424038733685814)}
+
+Runtime 58 s
+
