@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-20 G1 started (D29: TCCN): city registry frozen, G1 protocol written
+- `Paper2/G1/CITIES.md` (hash in D30): 21 DeepMIMO + 20 Sionna/OSM cities by layout class; Pokhara + 9 others locked as test.
+- `Paper2/G1/PROTOCOL.md`: G1-a map-model feasibility check (6 DM train → San Francisco A, Columbus; R256; GO if ≥30% fewer readings than model-free search at both val cities and beats position-only), method fix (capped score + model-free fallback), downloads listed.
+- Waiting: approval to download 6 DeepMIMO cities (~210 MB).
+
 ### 2026-12-20 G0-a D4′ check: kill rule FAIL again → D4 becomes characterisation; TCCN target (pre-registered outcome)
 - Pre-registration 57266c0, code `Paper2/G0/d4p_check.py`.
 - Guided adaptive search / B′ = 3.1–7.6 (no cell ≤ 3) → FAIL. B′ valid everywhere (P4′ PASS). P2′ holds: guided search keeps its saving flat as beams narrow (σ=5°: 0.46→0.40) while list loses ground (0.54→0.82).
