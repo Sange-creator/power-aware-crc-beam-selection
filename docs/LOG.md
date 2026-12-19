@@ -4,6 +4,9 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### Plan after P0 written (RESEARCH_PLAN §9)
+- Weaknesses W1–W8 updated; letter steps L1–L6 (about 3–4 weeks, College Ave one-shot in L4 with final ranker training); big model training not needed for the letter, only in journal step J2 if D4 passes.
+
 ### P0 checks (pre-registered audits, dev sites) — claims robust; big training gate fails; scenario 3 GPS lag
 - Literature: GHCP covers D2 (dropped; GHCP becomes a letter baseline); OCPQ covers D3 (deferred). Ge/Yang semi-bandit feedback is stronger than ours.
 - C1: scenario 3 GPS–beam misalignment about 6.5 m (Spearman 0.80 → 0.96 at lag −6); others ≤ 2 m. One-way "12.2 m" not supported (consistent if it meant ±6.1 m).

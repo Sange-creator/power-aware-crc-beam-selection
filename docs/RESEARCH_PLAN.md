@@ -217,3 +217,43 @@ Each new direction is compared against all relevant baselines, with paired diffe
 
 No proofs start until this mapping is written.
 
+
+---
+
+## 9. Plan after P0 (2026-12-19)
+
+### Weaknesses now (reviewer view, after P0)
+| # | Weakness | Severity | Fix in plan |
+|---|---|---|---|
+| W1 | 4 real towers; 1 locked confirmation used | Fatal for a journal, major for the letter | College Ave one-shot (L4); 31/35 audit |
+| W2 | Method is standard conformal; GHCP already targets the same setting | Major | Letter claims a measured finding, not a new method; GHCP as a baseline |
+| W3 | No efficiency win (coarse search as cheap) | Major | Stated as a finding (oversampled codebook); D4 later |
+| W4 | Borrowed-cutoff failure appears in 1 of 3 development groups | Major | Wording "unreliable in both directions"; locked 8/9 and College Ave as independent evidence |
+| W5 | Group E local miss slightly above 10% (CI 10.1–12.7%) | Moderate | Show it; explain finite-sample variation; College Ave tests it again |
+| W6 | Scenario 3 GPS misaligned about 6.5 m | Moderate | Report; show conclusions survive correction |
+| W7 | Short, line-of-sight routes; one hardware type | Moderate | College Ave is testbed 5 (different hardware); state the limit |
+| W8 | Simulation not validated | Minor for the letter (not used) | Gates reported in one sentence |
+
+### When training is needed
+- **Small ranker training** (the `transfer` network: pretrain on source towers, fine-tune the last layer on 6 local sweeps) is part of every run. It is needed again in L2 (all baselines on all development towers) and in **L4, the final training**: pretrain on all 5 development scenarios, freeze, deploy once at College Ave.
+- **Big model training** (multimodal, maps, large networks) is **not needed for the letter**. The D7 gate failed on 64-beam data. It returns only in the journal route (J2), if D4 shows a narrow-beam regime where a better ranker pays, or if new data with narrower beams appears.
+
+### Deliverable 1: IEEE WCL letter
+| Step | Week | Work | Done when |
+|---|---|---|---|
+| L1 | 1 | Protocol for the letter's final development runs. Add GHCP (adapted to rank scores) next to local, borrowed, reweighted (SCAN-BEST-style), APS/RAPS and coarse search. Sequence bootstrap CIs. Scenario 3 lag-corrected sensitivity. | Protocol committed before code |
+| L2 | 1–2 | Run on development towers (lookup + transfer; includes ranker training) | Report written |
+| L3 | 2 | College Ave location audit (positions only) → locked confirmation protocol with frozen code | Protocol approved by user |
+| L4 | 2–3 | **Final training** on all development data, then one-shot run at College Ave | Pass/fail per pre-set criteria |
+| L5 | 3 | Write the 4–5 page letter; every figure explainable on a whiteboard; three mock reviews | Mock reviews addressed |
+| L6 | 3–4 | References re-checked, authors, code release, submit | Submitted |
+
+Blocker: College Ave files (user download). L1–L2 proceed without them.
+
+### Deliverable 2 (only after submission): journal gate on D4
+| Step | Work | Gate |
+|---|---|---|
+| J1 | Literature check and proof attempt: lower bound on readings for any guaranteed search (codebook overlap, ranker uncertainty) | Bound new and non-trivial? |
+| J2 | Labelled narrow-beam simulation (128/256 beams) to show where calibrated search and a stronger ranker (big training) pay | Effect ≥ 20% fewer readings |
+| J3 | ≥ 6 real towers (DeepSense 31–35 audit) | Count met |
+| J4 | TCCN/TWC paper if J1–J3 pass; otherwise stop at the letter | — |
