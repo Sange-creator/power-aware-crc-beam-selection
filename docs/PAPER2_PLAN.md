@@ -1,7 +1,7 @@
 # Paper 2 strategic plan: many cities to a new city (Pokhara), with a guarantee
 
 Written 2026-12-19 at the user's request ("one big TCCN/TWC paper; train on big cities, enough that a new city like Pokhara does better").
-Status: **PROPOSED** until the user approves it (decision D25). It supersedes "letter first" (D23) only on approval.
+Status: **APPROVED** 2026-12-19 (decision D25); supersedes "letter first" (D23). Letter results kept as fallback.
 Every section answers two readers:
 - **Reviewer (R):** is it new, correct and fairly tested?
 - **Supervisor (S):** is it feasible, scoped, on time, and does it have a fallback?

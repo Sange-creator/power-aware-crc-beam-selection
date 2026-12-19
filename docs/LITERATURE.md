@@ -61,3 +61,10 @@ Working notes for the related-work section. "Read" says how deeply each item was
 3. Splitting a few target sweeps between adapting the ranker and calibrating the list.
 4. Map input pretrained on many simulated sites, tested on real sites.
 5. Measured evidence (Week 7) that feature-weighted calibration, the shift fix used by SCAN-BEST-type methods, does not restore the guarantee across real sites; difficulty-aware lists with target-only calibration do.
+
+## Paper 2 (G0-a, 2026-12-20): D4 and few-shot conformal beams
+- **Deng, Li, Xu, Li (arXiv 2611.07306, ISIT 2026 workshop).** Few-shot beam selection: in-context learning plus leave-one-out conformal sets from 19 support samples in a new environment; 128-beam DFT; QuaDRiGa 28 GHz (simulated). **Closest to Paper 2's C2.** Differences: no power-aware (1 dB) target, no search/readings cost, no lower bound, no measured data or site-shift failure analysis. Must be a baseline.
+- **Sun & Zhou (arXiv 2601.16799).** Noisy-20-questions adaptive beam alignment with trained questioner; no guarantee, no bound.
+- **Tsiligkaridis, Sadler, Hero (IEEE T-IT 2014, arXiv 1306.1922).** Noisy 20 questions: entropy reduction ≤ capacity per query; tool for a D4 proof, but bounds entropy/MSE, not miss probability, no beamwidth term.
+- Seen, to read: Chiu–Ronquillo–Javidi (JSAC 2019) hierarchical posterior matching; Hussain & Michelusi beam-alignment latency bounds; large-deviation hierarchical-search miss bounds (arXiv 1611.04212).
+

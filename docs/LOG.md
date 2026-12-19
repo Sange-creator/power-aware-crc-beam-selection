@@ -4,7 +4,15 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
-### Paper 2 strategic plan proposed (docs/PAPER2_PLAN.md) — awaiting approval
+### 2026-12-20 G0 started (D25 approved): D4 literature first pass, inventory, headroom-pilot protocol
+- D4 bound in our form (α miss guarantee × oversampling × model spread) not found; ingredients exist (noisy 20 questions / Fano, Tsiligkaridis et al. 2014). Risk medium.
+- New closest competitor for C2: Deng et al. arXiv 2611.07306 (few-shot conformal beam sets, 128 beams, QuaDRiGa simulated) — baseline + cite.
+- DeepMIMO: 20 US cities at 28 GHz (all US); New York has 3 BS, LoS 11–18%, NLoS 36–37%, no path 45–53%.
+- OSM: Pokhara 22,076 buildings (1.1% with height), Kathmandu 25,940 (5.1%); heights needed from Google Open Buildings.
+- G0-c protocol (narrow-beam headroom pilot, New York + Phoenix) written before code: `Paper2/G0/PROTOCOL.md`. Phoenix download awaits approval.
+- Files: `Paper2/G0/INVENTORY.md`.
+
+### Paper 2 strategic plan proposed (docs/PAPER2_PLAN.md) — approved 2026-12-19 (D25)
 - User direction: one big TCCN/TWC paper; train on many cities so a new city (Pokhara) does better; fold L2 measured results in.
 - Plan: C1 D4 lower bound; C2 multi-city map-aware pretraining + few-shot calibrated search at unseen cities (SIMULATED, ≥10 held-out cities incl. Pokhara, locked); C3 measured anchor (L2 + College Ave).
 - Answer to "huge cities?": diversity of cities/layouts matters, not city size; tiles from 40–80 cities, scaling curve decides "enough".
