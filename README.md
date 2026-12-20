@@ -1,48 +1,134 @@
 # Power-Aware Conformal Risk Control Under Deployment Shift
 
-Research code for a paper in progress on GPS-aided mmWave beam prediction: when a
-predictor moves to a new site, how many beam sweeps are needed, and is a cheap
-calibration enough or does the model need retraining?
+Research code and records for a paper in progress on **mmWave beam selection at a new
+base-station site when only a few full beam sweeps are allowed**.
 
-Agents: read [CLAUDE.md](CLAUDE.md) first. People: start with [PROJECT.md](PROJECT.md) for the research question, latest findings and next experiment. See [SUPERVISOR_REVIEW.md](SUPERVISOR_REVIEW.md) for the earlier review and plan.
+> **New collaborator? Start here:** read the plain-language status report
+> [docs/STATUS_REPORT.pdf](docs/STATUS_REPORT.pdf) (same text in
+> [docs/STATUS_REPORT.md](docs/STATUS_REPORT.md)). It explains what has been done, what
+> worked, what failed, and what happens next. Then read [PROJECT.md](PROJECT.md) and the
+> rules below.
 
-## Layout
+## The idea in five lines
 
-| Folder | What it holds |
+1. A base station can point its signal in 64 directions (beams). Trying all 64 is slow.
+2. From a vehicle's position, a model ranks the beams; the tower tries a short list from the top.
+3. The list length is chosen so that the **miss rate** (no tried beam within 1 dB of the best)
+   stays at or below a target, e.g. 10%. The tool that gives this guarantee is
+   **conformal risk control**.
+4. The hard part: at a **new site** the model and the list length learned elsewhere can be wrong,
+   and we may measure only a few full sweeps there.
+5. Real measured data (DeepSense 6G, 60 GHz) is the final judge. Simulation (DeepMIMO,
+   Sionna) gives breadth and is always labelled as simulated.
+
+## Status (2026-12-20)
+
+| Part | State |
 |---|---|
-| `Week1/` | Measured-data study of where to take pilot sweeps (DeepSense scenarios 3 and 7). Calibrated GPS; old raw-GPS results in `Week1/raw_gps/`. |
-| `Week2/` | Transfer test: train on scenario 1, adapt at scenarios 3, 4, 7. Rules in `PROTOCOL.md`, results in `REPORT.md`. |
-| `Week3/` | Multi-site transfer, orientation calibration and fine-tuning. See [results](Week3/REPORT.md). |
-| `Week4/` | Variable-length lists with split conformal calibration; cutoff transfer between sites. See [report](Week4/REPORT.md). |
-| `Week5/` | Fixed sweep budget split between ranking and calibration; source cutoff vs local cutoff. See [report](Week5/REPORT.md). |
-| `Week6/` | Difficulty-aware conformal list lengths. See [report](Week6/REPORT.md). |
-| `Week7/` | Hard vs easy miss rates; SCAN-BEST-style weighted calibration. See [report](Week7/REPORT.md). |
-| `Week8/` | One-shot confirmation on locked sites (8/9 primary). See [report](Week8/REPORT.md). |
-| `Week10/` | Misses on request groups the method does not use (dev sites): hard-request claim dropped. See [report](Week10/REPORT.md). |
-| `Week11/` | Per-group calibration by distance from tower: group reliability at a price in list length. See [report](Week11/REPORT.md). |
-| `Week13/` | Conformal coarse-to-fine search: guarantee holds, no readings win over model-free search; letter route (D22). See [report](Week13/REPORT.md). |
-| `Week12/` | Baselines: APS/RAPS, coarse-to-fine search (wins on readings), ablations. See [report](Week12/REPORT.md). |
-| `paper/` | Paper draft (IEEE format), figures from committed results. See [paper/README.md](paper/README.md). |
-| `Sim/` | Sionna ray tracing on OpenStreetMap buildings (SIMULATED). Gate 0 and Gate 0b realism checks both failed. See [Sim/README.md](Sim/README.md). |
-| `docs/` | Research log, decisions, data register, literature notes. |
-| `data/` | Large downloaded datasets such as WAIR-D (not in git). |
-| `archive/` | Earlier synthetic studies (Discovery05, D07, selector) and the first roadmap. Kept for reference, not for claims. |
+| Real-data method and results (Weeks 1–13, P0, Letter L1–L2) | Done. Main finding: calibrating at the new site keeps the 10% guarantee; borrowing calibration from other sites is unsafe (up to 24% misses) or wasteful. |
+| One-shot confirmation on locked real site 8/9 (Week 8) | Done: 8.8% misses, lists 26 vs 35 beams. |
+| Big simulated multi-city plan (Paper 2: G0, G1) | G0 passed; **G1 map-model check failed (NO-GO)**; scaling stopped. |
+| Second unseen real site (College Ave, DeepSense 32–34) | **Waiting for download** (needs sign-in on deepsense6g.net). |
+| Paper direction | **Open decision**: short letter now, or a site-calibration journal paper (TCCN). |
 
-## Data
+Details and the plan: [docs/STATUS_REPORT.md](docs/STATUS_REPORT.md).
 
-Measured data comes from the code release of Morais and Alkhateeb, "Position Aided
-Beam Prediction in the Real World" (ICC 2023), built on the DeepSense 6G dataset.
-It is not stored here. Fetch it once:
+## Project tree
 
-    git clone https://github.com/jmoraispk/Position-Beam-Prediction.git Week1/data
-    git -C Week1/data checkout a95188eb527b94cc93d83e0b56d0f8cc27ae4dbf
+```
+.
+├── README.md                 ← this file
+├── PROJECT.md                ← research question, current focus, next decision
+├── CLAUDE.md / AGENTS.md     ← rules for AI coding agents (also good rules for people)
+├── SUPERVISOR_REVIEW.md      ← supervisor-style review and gated plan (2026-12-18)
+├── requirements.txt          ← Python packages for measured-data experiments
+│
+├── docs/                     ← the project's memory
+│   ├── STATUS_REPORT.md/.pdf ← plain-language status for collaborators (start here)
+│   ├── build_status_pdf.py   ← rebuilds the PDF from the markdown
+│   ├── LOG.md                ← dated research log: every run and result
+│   ├── DECISIONS.md          ← decisions D1–D31 with reasons and dates
+│   ├── DATA.md               ← every dataset: source, licence, location, status
+│   ├── LITERATURE.md         ← related work and how we differ
+│   ├── RESEARCH_PLAN.md      ← reviewer-driven plan (2026-12-19)
+│   ├── PAPER2_PLAN.md        ← big-paper plan (multi-city → Pokhara)
+│   └── SIM_PLAN.md           ← simulation plan
+│
+├── Week1/ … Week13/          ← real-data experiments, one folder each
+│   ├── PROTOCOL.md           ← written BEFORE running (pre-registration)
+│   ├── REPORT.md             ← what was run, what came out, what it means
+│   ├── *.py                  ← the code
+│   └── results.csv.gz, summary.txt, run.log
+│
+├── P0/                       ← audit: claim robustness, GPS lag, literature (2026-12-19)
+├── Letter/                   ← letter experiments L1 (protocol) and L2 (results)
+├── Paper2/
+│   ├── G0/                   ← headroom pilot (PASS) and lower-bound theory checks (D4, D4′)
+│   └── G1/                   ← frozen city list, map-model feasibility check (NO-GO)
+├── Sim/                      ← simulation code (Sionna, DeepMIMO), realism gates 0 and 0b
+├── paper/                    ← earlier IEEE draft (main.tex, figures from committed results)
+├── archive/                  ← early synthetic studies; reference only, not for claims
+└── data/                     ← downloaded datasets (NOT in git; see docs/DATA.md)
+```
 
-That code and data are licensed CC BY-NC-SA 4.0. Cite the article and the DeepSense 6G dataset.
+Experiment folders, briefly:
 
-## Reproduce
+| Folder | Question | Answer in one line |
+|---|---|---|
+| `Week1` | Where to take pilot sweeps? | Spread them along the route; clustering hurts. |
+| `Week2–3` | Does a model trained elsewhere beat local lookup? | Mostly no; small hint at 3 sweeps (exploratory). |
+| `Week4–5` | Variable-length conformal lists; how to split sweeps | Local calibration keeps 10%; borrowed cutoff misses up to 26%; 6 fit + 9 cal best. |
+| `Week6–7` | Difficulty-aware lists | 3–7 beams shorter, guarantee kept. |
+| `Week8` | One-shot test on locked site 8/9 | Confirmed: 8.8% misses, 26 vs 35 beams. |
+| `Week9` | Metadata audit script for new DeepSense scenarios 31–35 (no report) | College Ave (32–34) picked as next unseen site (see docs/DATA.md). |
+| `Week10–11` | Misses within request groups | Hard-request claim dropped; per-group calibration costs list length. |
+| `Week12–13` | Baselines and calibrated search | Model-free coarse search uses fewer readings than any list. |
+| `P0` | Audit before new theory | Claims robust; scenario 3 has ~6.5 m GPS lag. |
+| `Letter` | Six pre-registered letter claims | All six confirmed. |
+| `Paper2/G0` | Is there room to improve at 128/256 beams? | Yes (PASS); theory bound valid but 3–8× loose. |
+| `Paper2/G1` | Can a city-map model aim well in an unseen city? | No (7–40° error vs 2–5° needed): NO-GO. |
 
-    pip install -r requirements.txt
-    cd Week1 && python3 measured.py > measured.txt && python3 rescue.py > rescue.txt && python3 check.py > folds.txt && python3 synthetic.py > synthetic.txt
-    cd ../Week2 && python3 transfer.py > run.log
+## Rules everyone follows
 
-Week2 takes about 2.5 minutes on a laptop CPU. Archive scripts run from inside `archive/`.
+1. **Locked sites.** DeepSense scenarios 5, 8, 9 were used once for confirmation; never tune on them. Scenario 6 is still unread.
+2. **Sites, not scenarios.** {1,2}, {3,4}, {8,9} share a tower: treat each pair as one site.
+3. **Split by whole drives (sequences)**, never random rows.
+4. **Protocol before results.** Every experiment folder has a `PROTOCOL.md` committed before the run. Anything found after looking is labelled exploratory.
+5. **Simulated results are always labelled** and never pooled with measured results.
+6. **Report failures; never silently overwrite a reported number.**
+7. **Update the records** (`docs/LOG.md`, `docs/DECISIONS.md`, `docs/DATA.md`, `PROJECT.md`) after every experiment or decision.
+
+## Setup
+
+Measured-data experiments (system Python 3, CPU is enough):
+
+```bash
+pip install -r requirements.txt
+```
+
+Simulation (Python 3.12 virtual environment `Sim/.venv`, not in git): sionna-rt 2.2.1,
+mitsuba 3.9.1, trimesh, shapely; the Paper 2 map model uses torch (runs on an Apple M1 GPU via
+MPS, set `PYTORCH_ENABLE_MPS_FALLBACK=1`).
+
+## Data (not in this repository)
+
+| Data | Where to get it | Put it in | Licence |
+|---|---|---|---|
+| DeepSense 6G scenarios 1–9 (via Morais & Alkhateeb code release) | `git clone https://github.com/jmoraispk/Position-Beam-Prediction.git Week1/data` then `git -C Week1/data checkout a95188eb527b94cc93d83e0b56d0f8cc27ae4dbf` | `Week1/data/` | CC BY-NC-SA 4.0 |
+| DeepSense 6G scenarios 32–34 (College Ave) | deepsense6g.net scenario pages (free sign-in) | `data/deepsense/` | CC BY-NC-ND |
+| DeepMIMO v4 city scenarios | deepmimo.net | `data/deepmimo/` | see deepmimo.net |
+| OpenStreetMap buildings | Overpass API (small extracts are in `Sim/osm/`) | `Sim/osm/` | ODbL |
+
+Full details, versions and status: [docs/DATA.md](docs/DATA.md). Cite DeepSense 6G and the
+Morais & Alkhateeb paper ("Position Aided Beam Prediction in the Real World", ICC 2023)
+when using these results.
+
+## Reproduce an experiment
+
+Each experiment folder runs on its own, e.g.
+
+```bash
+cd Week5 && python3 budget.py
+```
+
+The exact command, runtime and seed are in each folder's `REPORT.md`.

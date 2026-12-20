@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-20 Collaborator onboarding: README, status report, GitHub
+- Rewrote `README.md` (status, project tree, experiment table, rules, setup, data sources).
+- Added `docs/STATUS_REPORT.md` and `docs/STATUS_REPORT.pdf` (plain-language: what was done, splits, hardware, honest assessment, next steps, how to collaborate); PDF built by `docs/build_status_pdf.py` (headless Chrome, no extra packages).
+- Repository pushed to a private GitHub repository for a collaborator. No data pushed (`data/`, `Week1/data/` stay gitignored). No results changed.
+
 ### 2026-12-20 G1-a map-model feasibility check (SIMULATED, DeepMIMO R256): NO-GO
 - Downloaded 6 DeepMIMO cities (~192 MB, approved). `Paper2/G1/build.py`, `feasibility.py`.
 - Map CNN (3.86 M params) trained on 18 towers / 6 cities (179k users); tested on San Francisco A and Columbus.
