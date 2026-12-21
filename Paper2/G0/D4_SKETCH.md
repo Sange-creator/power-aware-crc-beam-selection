@@ -1,5 +1,7 @@
 # G0-a: D4 proof sketch — the cost of a guaranteed beam search
 
+> **Correction 2026-12-22:** see [docs/ERRATA.md](../../docs/ERRATA.md) — E10 (D4/D4′ bound withdrawn: assumption A1 false). Numbers below are kept as originally reported.
+
 Written 2026-12-20. **The statement, the predictions and the kill rule were written before the numerical check was run.** Results are appended at the end.
 
 ## 1. Setup

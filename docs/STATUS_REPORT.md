@@ -6,6 +6,8 @@ Date: 2026-12-22 (updated after G2-a). Written for a new collaborator, in plain 
 comes from a `REPORT.md` in the experiment folder named next to it (for example `Week8/`,
 `Letter/`, `Paper2/G1/`).
 
+> **Audit 2026-12-22:** a whole-project audit corrected several claims below (efficiency vs full sweep, "borrowed unsafe" on the held-out site, D4 bound, L2 "confirmed", G2 numbers provisional). See [ERRATA.md](ERRATA.md) and [Paper2/AUDIT/SYNTHESIS.md](../Paper2/AUDIT/SYNTHESIS.md).
+
 ## 1. The problem in plain words
 
 A 5G/6G millimetre-wave (mmWave) base station sends its signal as a narrow beam. Our real

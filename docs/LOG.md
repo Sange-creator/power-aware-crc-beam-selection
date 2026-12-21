@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 Whole-project audit (17 agents: 8 auditors, 8 verifiers, 1 synthesis)
+- 48 findings, all confirmed or partly confirmed by verifiers: 1 CRITICAL, 14 MAJOR (deduplicated), 21 MINOR. No bug breaks a conformal guarantee.
+- CRITICAL: conformal lists dominated by coarse-to-fine search on readings and misses (MEASURED dev).
+- Errata E1–E15 in `docs/ERRATA.md`; correction notes added to 13 reports; README/STATUS/PROJECT flagged. Files: `Paper2/AUDIT/`.
+- Recommended reformulation and venue odds in SYNTHESIS §5 (awaiting user decision).
+
 ### 2026-12-22 G2-c product certificate (SIMULATED 51 towers + MEASURED dev, descriptive)
 - C1 FAIL (2/27 cells beyond bound+2SE; 17/27 point estimates above bound), C2 PASS, C3 FAIL, C4 PASS (by construction), C5 PASS (local conformal V 0.212 at ε=0.05).
 - Diagnosis (exploratory): source-rank term inflated because 9 fresh cities are harder (oracle 36.5 vs 30.9 beams); all-51 exchangeable pooling within bound; city permutation p=0.07.

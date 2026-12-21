@@ -1,0 +1,35 @@
+# Errata and corrections (from the 2026-12-22 whole-project audit)
+
+The audit ran across 8 areas, and an adversarial verifier checked every finding. Details are in
+[Paper2/AUDIT/SYNTHESIS.md](../Paper2/AUDIT/SYNTHESIS.md); each finding is in `Paper2/AUDIT/<area>.md` and `<area>_verify.md`.
+
+**Rule:** original reports are not rewritten. Each affected report now carries a dated correction note pointing here. Re-analyses needed to replace a number will be pre-registered as new experiments.
+
+**What did not break:** no coding bug invalidates a conformal guarantee. Quantile indices, weighted conformal prediction, the G2 certificates and the G2 proofs were all checked and are correct.
+
+## Retractions and rewordings
+
+| ID | Claim (where) | Correction |
+|---|---|---|
+| E1 (C1) | "72–75% fewer beam readings than a full sweep" (`Week8/REPORT.md`); efficiency claims in `paper/main.tex` (abstract, line 187) | **Retracted as an efficiency claim.** Comparing against a full sweep is a strawman. A model-free coarse search (every 4th beam, then ±2) needs 20 readings with 0–0.5% misses on MEASURED dev (Week 12). That beats every conformal list on both readings and misses. List lengths are calibration statistics, not efficiency results. |
+| E2 (M1) | "Borrowed calibration is unsafe" as a held-out result (`Week8/REPORT.md`, `paper/main.tex:224`, STATUS_REPORT) | On held-out site 8/9 the plain borrowed cutoff was **valid in all 4 cells** (0.093 / 0.077 / 0.051 / 0.047). Borrowed failure is shown on **development towers only**. |
+| E3 (M2) | Within-site "validity PASS/CONFIRMED" in Weeks 5–13, L2, Week 8 C1, G2-c C5 | These checks **hold by construction** under within-site random splits, so they are sanity/code checks, not evidence. The per-site spread at n = 9 is the known Beta law (Vovk 2012; Wilks 1941): P(miss > 0.2) = 0.134, P(miss > 0.15) = 0.232. |
+| E4 (M3) | L2 intervals and tower-E flag (`Letter/L2_REPORT.md`; P0 C3) | The sequence-only bootstrap over 100 fixed splits **under-covers (75–80%)**. Tower E's long-run local miss is about **9.3%, not 11.3%**. With a correct interval, H1 at E would likely fail its tolerance. |
+| E5 (M4) | "All six pre-registered hypotheses confirmed" (L2, README, STATUS_REPORT) | L2 re-reads the **same random splits** as Weeks 5–6, with the E tolerance set after P0. It is a **consolidation, not a confirmation**. |
+| E6 (M5) | Transfer-ranker "borrowed / reweighted unsafe" (L2 H2/H3, Week 5 H2, Week 7 H3, Week 8 C4) | Source scores were computed **in-sample** (the pretrained model saw the source rows). Cross-fitted, transfer A and E probably over-cover and B falls to about 0.14. The lookup-ranker results are unaffected. "Unsafe" then rests on lookup B and transfer B. |
+| E7 (M6) | "Local calibration holds at all towers" (L2 claim 4); "site 7 is easy" (Weeks 12–13); Week 13 site-7 "−27% readings" | Much of the MEASURED data is near the noise floor (median peak-to-floor −0.4 dB at scenario 7). Local conformal misses **15.9%** on samples with a clear peak at scenario 7, and **14%** at scenario 4 (peak ≥ 6 dB). The marginal guarantee holds, but it hides an SNR-conditional failure. The site-7 readings win came with 11.7% vs 2.8% misses. |
+| E8 (M10) | G2-c "per-site guarantee from 1–16 towers + 9 sweeps" | PC returns the local list in **80–92%** of runs at ε = 0.1. The lower violation rate comes mechanically from slightly longer lists. Any comparison must be at **matched length**. |
+| E9 (M11, M12) | All G2-a / G2-c list, miss and V numbers; tower heterogeneity (ICC 0.58) | SIMULATED users below the −25 dB floor score as automatic hits: median 6.4% of users, maximum 42% (Columbus bs2). The "64 beams" are max-of-4 narrow beams from a 64-element array, not a 16-element codebook; on the true codebook q90 is up to 51% larger. All G2 numbers are **provisional** until rebuilt. The G2-c city-shift diagnosis is robust to both issues. |
+| E10 (M13) | D4 / D4′ "bound valid in all 36 cases" (`Paper2/G0/D4_SKETCH.md`, D28) | **Withdrawn.** Assumption A1 (off-lobe reads carry no information) is false. A Bayesian sidelobe search needs fewer reads than the "lower bound" (3.75 / 5.28 / 7.76 vs 4.47 / 7.96 / 14.64 at N = 16 / 32 / 64). |
+| E11 (M14) | Week 8 "CONFIRMED", "strongest real result", "arbitrary site shift" | Site 8/9 is **one held-out tower from the same campaign**, 115 m from dev tower 1/2. The 100 m independence rule was set after the coordinates were known. No site-level generalisation is claimed. College Ave is the first real cross-site test. |
+| E12 (m4, m5) | "Product frontier", sharp/exact (`LIT_FRONTIER.md`, `REPORT_G2c.md`) | Scope it to the scale-free model or class A0. At M = 64 a scaled rule beats it (0.0559 < 0.0671). b_k is Wilks' (1941) tolerance-limit probability. Present it as a lemma with citations (Wilks; Krishnamoorthy & Mathew; Duchi et al.; Vovk). |
+| E13 (m1) | Normalised (difficulty-aware) list length, Weeks 6–12, L2 | The code used `ceil(q·d)`; the exact rule is `floor(q·d)`. It is conservative: about +1 beam and about 1 pp lower miss. Week 8 lists are about 0.9 beam longer than needed. |
+| E14 (m16) | "Scenario 6 unread" | Week 1 loops loaded shape and metadata for scenarios 5, 6, 8 and 9 (no beam analysis). The statement is literally false; disclosed here. |
+| E15 (m18, m19) | README pre-registration wording; ranges "13–17%" and "up to 24%" | Weeks 1–4 and 9 were not pre-registered in the strict sense. The ranges should read 11.2–15.2% and 26.9%. |
+
+## What still stands
+
+- Borrowed calibration has **no per-site control**. On development towers it was unsafe for lookup B and transfer B; on the held-out site it was valid. Its direction is not predictable.
+- Local calibration is **marginally valid**, but the **per-site** spread at 9 sweeps is large. This is known theory, confirmed on data.
+- The G2-c **city-shift** finding: borrowing for a per-site guarantee broke when new cities differed from source cities. This is SIMULATED and robust to E9.
+- The G2 certificates and proofs are correct as stated within their assumptions.

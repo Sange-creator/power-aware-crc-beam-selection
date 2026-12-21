@@ -1,3 +1,5 @@
+> **2026-12-22 audit:** read [docs/ERRATA.md](docs/ERRATA.md) and [Paper2/AUDIT/SYNTHESIS.md](Paper2/AUDIT/SYNTHESIS.md) first; several claims below are corrected.
+
 # Power-Aware Conformal Risk Control Under Deployment Shift
 
 **Current focus** — [Power-aware conformal risk control under deployment shift](Week4/REPORT.md). We now allow the beam list to grow or shrink and study how to split limited sweeps between learning the ranking and calibrating its size. The fixed eight-beam experiments below are the baseline.

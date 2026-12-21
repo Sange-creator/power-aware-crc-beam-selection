@@ -1,5 +1,7 @@
 # Literature novelty check: the (n, K) product frontier (theory.md §3)
 
+> **Correction 2026-12-22:** see [docs/ERRATA.md](../../docs/ERRATA.md) — E12 (scope frontier to scale-free model; cite Wilks 1941). Numbers below are kept as originally reported.
+
 Written 2026-12-22. This is a literature check only. No data was opened (no DeepSense, College Ave or DeepMIMO), nothing was downloaded except paper PDFs and pages, and nothing was committed.
 
 **Claim under test** (theory.md §3):

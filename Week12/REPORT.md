@@ -1,5 +1,7 @@
 # Week 12 report: stronger baselines and ablations
 
+> **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E7. Numbers below are kept as originally reported.
+
 Run 2026-12-19, 5 min. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before the full run. **A 6-split smoke run had already shown the coarse-search result**; hypotheses were not changed. MEASURED data, development sites only (development evidence). 100 splits per scenario.
 
 ## Pre-registered results (6+9 sweeps)

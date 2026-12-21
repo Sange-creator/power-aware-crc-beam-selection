@@ -1,5 +1,7 @@
 # Paper draft
 
+> **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E1, E2, E11 (draft efficiency and borrowed-unsafe claims must change before any submission). Numbers below are kept as originally reported.
+
 `main.tex` (IEEEtran journal), `refs.bib`, figures in `figs/` built by `figures.py` from committed results.
 
 Build, from the project root:

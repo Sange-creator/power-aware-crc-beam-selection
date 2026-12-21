@@ -1,5 +1,7 @@
 # Week 5 report: splitting a fixed sweep budget between ranking and calibration
 
+> **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E3, E6. Numbers below are kept as originally reported.
+
 Run 2026-12-18, 21 min. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before the run (commit 5120166). MEASURED data, development groups A = {1, 2}, B = {3, 4}, E = {7}; 5, 6, 8, 9 locked. 100 splits per scenario (splits reuse sequences, so the ± values are Monte Carlo errors, not independent-trial intervals).
 
 ## What was run

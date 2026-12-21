@@ -1,5 +1,7 @@
 # G2-c report: product certificate (PC) for per-site guarantees
 
+> **Correction 2026-12-22:** see [docs/ERRATA.md](../../docs/ERRATA.md) — E3, E8, E9, E12 (PC equals local list in 80–92% of runs; numbers provisional; C5 holds by construction). Numbers below are kept as originally reported.
+
 Date: 2026-12-22. Protocol: [PROTOCOL_G2c.md](PROTOCOL_G2c.md), committed before code (3fb7456).
 
 **Labels:** simulated results are **SIMULATED** (DeepMIMO v4, 28 GHz, 51 towers in 17 cities). Measured results are **MEASURED** (DeepSense development towers, descriptive only).

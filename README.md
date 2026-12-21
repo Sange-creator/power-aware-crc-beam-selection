@@ -21,6 +21,8 @@ base-station site when only a few full beam sweeps are allowed**.
 5. Real measured data (DeepSense 6G, 60 GHz) is the final judge. Simulation (DeepMIMO,
    Sionna) gives breadth and is always labelled as simulated.
 
+> **2026-12-22 audit:** several earlier claims are corrected or withdrawn; read [docs/ERRATA.md](docs/ERRATA.md) first.
+
 ## Status (2026-12-20)
 
 | Part | State |

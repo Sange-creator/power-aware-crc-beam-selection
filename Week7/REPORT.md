@@ -1,5 +1,7 @@
 # Week 7 report: hard vs easy requests, and SCAN-BEST-style weighted calibration
 
+> **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E3, E6. Numbers below are kept as originally reported.
+
 Run 2026-12-19, 8 min. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before the run (ad76df6). MEASURED data, development groups A = {1, 2}, B = {3, 4}, E = {7}; 5, 6, 8, 9 locked. Same splits as Weeks 5–6 (± = Monte Carlo error over splits that reuse sequences).
 
 ## Pre-registered results
