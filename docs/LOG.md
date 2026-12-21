@@ -4,6 +4,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 G2-a run (SIMULATED, 24 towers, development) + theory + College Ave L3
+- `Paper2/G2/g2a.py`, 150 s. Primary (64 beams, lookup, ε=0.1, δ=0.1, K=21): SC-PAC per-site violation 0.058–0.068, lists 31–43; local conformal n=9: V 0.097, list 35.8; borrowed V 0.104; one-point-per-tower V 0.140; site-CRC V ≤ 0.013, lists 45–50.
+- Verdicts: H1 PASS (weak), H2 FAIL (borderline), H3 FAIL, H4 FAIL, H5 PASS (by construction), H6 PASS → valid, not efficient (D33).
+- ε=0.05 (descriptive): local conformal V 0.177, borrowed 0.181, SC-PAC 0.057 (43.9 beams).
+- Theory (`theory.md`): Theorems A, B proved (credited, not new); A3 refuted; product frontier (1−α−ε)^n/(K+1) ≤ δ proved (scale-free), sharpness at M=64 open.
+- Adversarial review (`REVIEW.md`): independent reimplementation matched 2,520/2,520 rows; no FATAL; major limits: city clustering, tile vs user weighting, low-power H1 rule.
+- College Ave L3 (`L3_AUDIT.md`): blind audit, one independent site, 64 sequences.
+
 ### 2026-12-21 G2 scoping (4 parallel agents) and G2 protocol
 - Scoping notes in `Paper2/G2/scoping/` (literature, reviewer, data, method). All exploratory; data note used the 24 simulated dev towers (SIMULATED).
 - Key: Shafiei, Zhou, Zeng arXiv 2612.30613 (18 Dec 2026, verified) uses the same 1 dB rank score with a single-site PAC rule, simulated, one tower, no shift. Per-site guarantees across towers remain open.

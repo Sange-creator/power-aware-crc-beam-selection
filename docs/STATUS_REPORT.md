@@ -2,7 +2,7 @@
 
 **Power-Aware Conformal Risk Control Under Deployment Shift**
 
-Date: 2026-12-20. Written for a new collaborator, in plain language. Every number below
+Date: 2026-12-22 (updated after G2-a). Written for a new collaborator, in plain language. Every number below
 comes from a `REPORT.md` in the experiment folder named next to it (for example `Week8/`,
 `Letter/`, `Paper2/G1/`).
 
@@ -171,6 +171,21 @@ laptop GPU) on 6 simulated cities. We tested it on 2 held-out cities (Columbus, 
 
 Per the pre-set rule, **scaling to 40–80 cities was stopped** (decision D31).
 
+### 4.8 G2 (2026-12-21/22): per-site guarantees from K towers + n local sweeps
+
+The user chose the strongest-paper path (decision D32). Four scoping agents checked the literature, the reviewer view, the data and the method:
+
+- **A very close new paper exists.** Shafiei et al., arXiv 2612.30613 (18 Dec 2026), uses the same 1 dB rank score and a per-site guarantee, but at one simulated tower with no new-site test. Our novelty must be the **multi-site** question.
+
+**G2-a** (protocol committed first; 24 SIMULATED towers; development evidence) tested a new rule, SC-PAC, that borrows from other towers to give a **per-site** guarantee:
+
+- **Valid:** per-site violation 0.058–0.068 (target 0.1).
+- **Not shorter** than plain local calibration at 9 sweeps. So, by the pre-set rule, **no efficiency claim**.
+- **The main new finding is theory (proved):** a per-site guarantee needs roughly (1 − α − ε)^n / (K + 1) ≤ δ, a *product* of local sweeps and source towers. For example, 1 source tower plus 9 local sweeps is already enough. The novelty still has to be checked against the literature.
+- **College Ave audit (blind):** intact, 64 sequences, at least 539 m from every earlier tower, so it is **independent**. Treat it as one site.
+
+Details: [Paper2/G2/REPORT.md](../Paper2/G2/REPORT.md).
+
 ## 5. Is it good enough? Honest assessment
 
 | Aspect | Good enough? | Comment |
@@ -181,6 +196,7 @@ Per the pre-set rule, **scaling to 40–80 cities was stopped** (decision D31).
 | Theory | **Supporting only** | Valid bound but loose; not a headline |
 | Big map model | **No** | Failed its gate |
 | Simulation realism | **Not claimed** | Gates 0 and 0b failed; simulation is labelled breadth only |
+| Per-site method (G2-a) | **Valid, not more efficient** | Theory (product frontier) is the stronger part |
 | Paper text | **Not written** | An older draft exists in `paper/`; it needs rewriting |
 
 ## 6. Hardware and run time
@@ -193,28 +209,18 @@ Per the pre-set rule, **scaling to 40–80 cities was stopped** (decision D31).
 
 ## 7. What to do next
 
-**Step 1 (needed for any direction): download College Ave.**
+College Ave is downloaded (2026-12-20) and audited blind (L3). Direction: site-calibration paper (D32).
 
-- Sign in at deepsense6g.net and download scenarios 32, 33, 34.
-- They go in `data/deepsense/`.
-- Then run L3: check the beam codebook and GPS lag using only positions, not beam labels.
-- Then run L4: one-shot test with the frozen method, exactly like Week 8.
-
-**Step 2: choose the paper direction (open decision).**
-
-| Option | What it is | Time | Recommendation |
-|---|---|---|---|
-| A. Letter now | 4–5 page IEEE letter: L2 results + College Ave | About 3 weeks | Safe, fast |
-| B. Site-calibration journal paper (TCCN) | Real results + many simulated towers testing *when* borrowing from other sites becomes safe (theory says about 10 towers) + guided search with local data (saved 51%) | About 2–3 months | **Recommended** |
-| C. Push the map model further | More cities, bigger model | Unknown | Not recommended (error 3–8× too high) |
-
-Option B needs a new protocol written and committed before any run, as always.
-
-**Step 3: write, then attack our own paper.**
-
-- Write the paper.
-- Run three mock reviews.
-- Make sure every number traces to a committed report.
+1. **Literature check of the product frontier (T3).**
+   - Compare with Duchi et al. 2024, Bian & Barber 2023, Lee–Barber–Willett and Park et al.
+   - If it is new, it is the paper's theory contribution.
+2. **G2-c protocol, then run: the product-certificate method.**
+   - It works with 1–3 source towers, so it can also run on the real development towers.
+3. **More simulated towers.** Download the 9 remaining DeepMIMO train cities (about 51 towers in total). This **needs user approval**.
+4. **One-shot confirmation with frozen code (needs user approval):**
+   - the 4 locked DeepMIMO test cities;
+   - **College Ave L4** (spends the last unseen real site).
+5. **Write the paper**, run three mock reviews, and check that every number traces to a committed report.
 
 ## 8. How to collaborate on this repository
 

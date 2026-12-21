@@ -1,0 +1,41 @@
+L3 audit, MEASURED College Ave (DeepSense 32/33/34). No beam/power/mmWave values read.
+
+scenario 32: 3235 rows; columns (20): ['index', 'unit1_rgb', 'unit1_pwr_60ghz', 'unit1_lidar', 'unit1_radar', 'unit1_loc', 'unit2_loc', 'unit1_beam', 'unit1_max_pwr', 'time_stamp', 'seq_index', 'unit2_spd_over_grnd_kmph', 'unit2_num_sats', 'unit2_altitude', 'unit2_geo_sep', 'unit2_mode_fix_type', 'unit2_pdop', 'unit2_hdop', 'unit2_vdop', 'unit2_interpolated_position']
+  index 1..3507, strictly increasing True, gaps (missing index values) 272
+  sequences 15 (ids 1..17), seq_index non-decreasing True
+  length per sequence: min 104, median 184, mean 215.7, max 405; lengths [144, 160, 104, 109, 405, 197, 136, 313, 345, 123, 258, 122, 376, 184, 259]
+  time_stamp range 01:22:30-405771 .. 01:51:17-107762 (hours UTC-like: 1.38..1.85)
+  tower (unit1 gps_location.txt) [33.4238662, -111.9351729]; unit2 rows with NaN position 0
+scenario 33: 3981 rows; columns (20): ['index', 'unit1_rgb', 'unit1_pwr_60ghz', 'unit1_lidar', 'unit1_radar', 'unit1_loc', 'unit2_loc', 'unit1_beam', 'unit1_max_pwr', 'time_stamp', 'seq_index', 'unit2_spd_over_grnd_kmph', 'unit2_num_sats', 'unit2_altitude', 'unit2_geo_sep', 'unit2_mode_fix_type', 'unit2_pdop', 'unit2_hdop', 'unit2_vdop', 'unit2_interpolated_position']
+  index 1..4685, strictly increasing True, gaps (missing index values) 704
+  sequences 18 (ids 1..21), seq_index non-decreasing True
+  length per sequence: min 119, median 190, mean 221.2, max 399; lengths [296, 168, 119, 399, 173, 173, 199, 188, 345, 154, 191, 140, 260, 157, 258, 296, 302, 163]
+  time_stamp range 04:09:06-325991 .. 04:45:07-438602 (hours UTC-like: 4.15..4.75)
+  tower (unit1 gps_location.txt) [33.4238845, -111.9351199]; unit2 rows with NaN position 0
+scenario 34: 4439 rows; columns (20): ['index', 'unit1_rgb', 'unit1_pwr_60ghz', 'unit1_lidar', 'unit1_radar', 'unit1_loc', 'unit2_loc', 'unit1_beam', 'unit1_max_pwr', 'time_stamp', 'seq_index', 'unit2_spd_over_grnd_kmph', 'unit2_num_sats', 'unit2_altitude', 'unit2_geo_sep', 'unit2_mode_fix_type', 'unit2_pdop', 'unit2_hdop', 'unit2_vdop', 'unit2_interpolated_position']
+  index 154..5107, strictly increasing True, gaps (missing index values) 515
+  sequences 31 (ids 2..35), seq_index non-decreasing True
+  length per sequence: min 77, median 130, mean 143.2, max 374; lengths [205, 153, 158, 260, 184, 149, 101, 117, 267, 130, 166, 131, 374, 128, 98, 126, 96, 213, 83, 90, 84, 158, 85, 77, 147, 102, 140, 78, 79, 147, 113]
+  time_stamp range 06:36:42-766040 .. 07:27:01-456014 (hours UTC-like: 6.61..7.45)
+  tower (unit1 gps_location.txt) [33.4244787, -111.9351221]; unit2 rows with NaN position 0
+
+Tower distances (same site if < 100 m, Week 8 rule):
+  32-33: 5.3 m
+  32-34: 68.3 m
+  33-34: 66.2 m
+  32 nearest old tower: 6 (locked) at 570 m; all: 1/2 683 m, 3/4 1052 m, 7 19695 m, 5 (locked) 660 m, 6 (locked) 570 m, 8/9 (locked) 764 m
+  33 nearest old tower: 6 (locked) at 565 m; all: 1/2 680 m, 3/4 1049 m, 7 19695 m, 5 (locked) 657 m, 6 (locked) 565 m, 8/9 (locked) 761 m
+  34 nearest old tower: 6 (locked) at 539 m; all: 1/2 721 m, 3/4 1091 m, 7 19757 m, 5 (locked) 695 m, 6 (locked) 539 m, 8/9 (locked) 807 m
+
+Vehicle tracks (metres east/north of tower 32) and range/bearing from own tower:
+  32: east 2..19, north -3..53; range to own tower min/med/max 14/39/53 m; bearing (deg from north) 5/50/95% 6/27/78
+  33: east -4..20, north -0..54; range to own tower min/med/max 10/39/52 m; bearing (deg from north) 5/50/95% -2/21/71
+  34: east -0..49, north -30..66; range to own tower min/med/max 11/30/99 m; bearing (deg from north) 5/50/95% -171/156/170
+
+GPS sampling and quality:
+  32: frame dt median 91.7 ms (5/95% 89/183 ms, negative 0, >1 s 0); interpolated-position rows 0.093; step median 0.28 m (zero steps 0.005); speed col median 10.1 km/h; hdop median 0.54; fix type values [0.0, 3.0]; sats median 12
+     speed-consistency lag (pos-derived speed vs reported speed): best L -2 samples, rho 0.972 vs L=0 0.958
+  33: frame dt median 91.8 ms (5/95% 89/183 ms, negative 0, >1 s 0); interpolated-position rows 0.076; step median 0.26 m (zero steps 0.004); speed col median 9.6 km/h; hdop median 0.53; fix type values [0.0, 3.0]; sats median 12
+     speed-consistency lag (pos-derived speed vs reported speed): best L -2 samples, rho 0.961 vs L=0 0.955
+  34: frame dt median 93.8 ms (5/95% 90/183 ms, negative 0, >1 s 0); interpolated-position rows 0.089; step median 0.39 m (zero steps 0.004); speed col median 14.0 km/h; hdop median 0.49; fix type values [0.0, 3.0]; sats median 12
+     speed-consistency lag (pos-derived speed vs reported speed): best L -2 samples, rho 0.957 vs L=0 0.949

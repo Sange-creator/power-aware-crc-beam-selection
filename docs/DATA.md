@@ -76,7 +76,9 @@ Checked 2026-12-19 on deepsense6g.net scenario pages (site renders with JavaScri
 
 - Content per sample: 64-beam receive power vector at 60 GHz (16-element array, oversampled codebook), unit 1 and unit 2 RTK GPS, sequence index, camera, LiDAR, radar. Fewer than 1% of power vectors contain NaNs (page says treat as zero).
 - Licence: **CC BY-NC-ND 4.0** (scenarios 31–34 pages). Research use and publishing results is fine; do not redistribute modified data. Cite per the site's Paper Citation Matrix.
-- Download: **sign-in required** on deepsense6g.net; one zip per scenario; sizes not shown before sign-in (large: images, LiDAR, radar included).
+- Download: **sign-in required** on deepsense6g.net; one zip per scenario.
+- **Downloaded by the user 2026-12-20:** `~/Downloads/scenario32.zip` (4.07 GB, sha256 0112209528545c78…), `scenario33.zip` (5.16 GB, ebd9d1fd996c279c…), `scenario34_new.zip` (5.66 GB, 220dccd7832f3111…). Symlinked into `data/deepsense/` (disk too full to copy). All pass `unzip -t`.
+- **L3 audit (blind, 2026-12-22, `Paper2/G2/L3_AUDIT.md`):** 64 beams (testbed 5); 15/18/31 sequences; 32 and 33 share a mast, 34 is ~67 m away on the same street; ≥539 m from all towers of scenarios 1–9 → one independent site. Only CSVs and unit2 GPS extracted to `data/deepsense/extract/`; no beam/power values read. Status: **locked until L4 is approved**.
 - Testbed 5 differs from testbed 1 used for 1–9 (hardware, beam codebook alignment may differ): a stronger shift test, but check codebook and power scale at audit.
 - Plan: user downloads 32, 33, 34 (and 31, 35 for audit only) into `data/deepsense_new/`. Before any beam power is read: metadata audit (base-station GPS, distances to all used towers, sequence counts), then a confirmation protocol, frozen code, one run (as Week 8).
 - Other measured datasets searched (2026-12-19): none found outside DeepSense with full 60 GHz sweeps and vehicle GPS that is openly downloadable.
