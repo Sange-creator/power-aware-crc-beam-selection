@@ -1,0 +1,35 @@
+[      0 s] self-checks passed (Week6/7/12 checks, PAC thresholds, floor identity, guard, bins, bootstrap toy)
+[      0 s] SMOKE=False; splits lookup 2000, transfer 2000; bootstrap 1000
+[      0 s] time-order scenario 1: time_stamp present=False; files 4; seq_index non-decreasing in file (row) order=True; each sequence contiguous=True; 29 sequences -> time order NOT checkable, seq_index order used
+[      0 s] time-order scenario 2: time_stamp present=False; files 4; seq_index non-decreasing in file (row) order=True; each sequence contiguous=True; 33 sequences -> time order NOT checkable, seq_index order used
+[      0 s] time-order scenario 3: time_stamp present=False; files 5; seq_index non-decreasing in file (row) order=True; each sequence contiguous=True; 52 sequences -> time order NOT checkable, seq_index order used
+[      0 s] time-order scenario 4: time_stamp present=False; files 5; seq_index non-decreasing in file (row) order=True; each sequence contiguous=True; 72 sequences -> time order NOT checkable, seq_index order used
+[      0 s] time-order scenario 7: time_stamp present=False; files 4; seq_index non-decreasing in file (row) order=True; each sequence contiguous=True; 62 sequences -> time order NOT checkable, seq_index order used
+[     74 s] source held A seed 0 lookup: 3360 cross-fitted source scores, borrowed cutoff 35
+[     82 s] source held A seed 0 transfer: 3360 cross-fitted source scores, borrowed cutoff 34
+[     82 s] source held A seed 1 lookup: 3360 cross-fitted source scores, borrowed cutoff 35
+[     89 s] source held A seed 1 transfer: 3360 cross-fitted source scores, borrowed cutoff 34
+[     89 s] source held A seed 2 lookup: 3360 cross-fitted source scores, borrowed cutoff 35
+[     96 s] source held A seed 2 transfer: 3360 cross-fitted source scores, borrowed cutoff 35
+[     96 s] source held B seed 0 lookup: 2120 cross-fitted source scores, borrowed cutoff 31
+[    102 s] source held B seed 0 transfer: 2120 cross-fitted source scores, borrowed cutoff 25
+[    102 s] source held B seed 1 lookup: 2120 cross-fitted source scores, borrowed cutoff 32
+[    109 s] source held B seed 1 transfer: 2120 cross-fitted source scores, borrowed cutoff 26
+[    109 s] source held B seed 2 lookup: 2120 cross-fitted source scores, borrowed cutoff 33
+[    116 s] source held B seed 2 transfer: 2120 cross-fitted source scores, borrowed cutoff 28
+[    116 s] source held E seed 0 lookup: 3240 cross-fitted source scores, borrowed cutoff 37
+[    126 s] source held E seed 0 transfer: 3240 cross-fitted source scores, borrowed cutoff 31
+[    126 s] source held E seed 1 lookup: 3240 cross-fitted source scores, borrowed cutoff 37
+[    135 s] source held E seed 1 transfer: 3240 cross-fitted source scores, borrowed cutoff 34
+[    135 s] source held E seed 2 lookup: 3240 cross-fitted source scores, borrowed cutoff 37
+[    145 s] source held E seed 2 transfer: 3240 cross-fitted source scores, borrowed cutoff 31
+[    145 s] source side ready
+[    760 s] scenario 1 done in 614 s (worker peak RSS 0.25 GB); feasible {('R', 9): True, ('R', 19): True, ('T', 9): True, ('T', 19): False}
+[    760 s] scenario 2 done in 606 s (worker peak RSS 0.25 GB); feasible {('R', 9): True, ('R', 19): True, ('T', 9): True, ('T', 19): False}
+[    761 s] scenario 3 done in 614 s (worker peak RSS 0.26 GB); feasible {('R', 9): True, ('R', 19): True, ('T', 9): True, ('T', 19): True}
+[    761 s] scenario 4 done in 611 s (worker peak RSS 0.26 GB); feasible {('R', 9): True, ('R', 19): True, ('T', 9): True, ('T', 19): True}
+[    766 s] scenario 7 done in 619 s (worker peak RSS 0.26 GB); feasible {('R', 9): True, ('R', 19): True, ('T', 9): True, ('T', 19): True}
+[    789 s] per-split rows: 432000
+[    802 s] aggregation done
+[    802 s] self-check: mean LOC miss over arm-R cells = 0.0938
+[    802 s] runtime 802 s; peak parent 0.66 GB; worker peaks sum 1.27 GB

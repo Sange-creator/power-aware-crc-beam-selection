@@ -33,3 +33,10 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 - Local calibration is **marginally valid**, but the **per-site** spread at 9 sweeps is large. This is known theory, confirmed on data.
 - The G2-c **city-shift** finding: borrowing for a per-site guarantee broke when new cities differed from source cities. This is SIMULATED and robust to E9.
 - The G2 certificates and proofs are correct as stated within their assumptions.
+
+## Corrected numbers (E0, 2026-12-22, MEASURED dev, [BM/E0/REPORT.md](../BM/E0/REPORT.md))
+
+- **E4:** tower E local miss is 0.090 (two-level CI [0.081, 0.099]), not 0.113.
+- **E6:** cross-fitted transfer borrowed miss is 0.058 / 0.148 / 0.082 (A / B / E). It was 0.115 / 0.239 / 0.129 in-sample. It still misses α in both directions, so K2 does not trigger.
+- **E7:** with lookup and local conformal, tower E misses 0.152 in the 3–6 dB bin and 0.179 in the ≥ 6 dB bin; tower B misses 0.123 in the ≥ 6 dB bin.
+- **New:** under drive-order splits, tower B with the transfer ranker misses 0.145. This is an order-dependent shift, since there are no timestamps.

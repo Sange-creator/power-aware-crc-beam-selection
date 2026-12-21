@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E0 corrections re-analysis (MEASURED dev) — BM/E0
+- Fixes: cross-fit, floor rounding, 2000 splits, two-level CI; new seeds. 13.4 min. Independent check reproduced 30,000 values.
+- H1/K2 PASS: borrowed misses α both ways for both rankers (lookup B .137, E .048; transfer A .058, B .148). H2 PASS (sanity). H3 FAIL: order-forward tower B transfer .145. H4 PASS thin (E ≥6 dB .179, 3% of samples). H5 FAIL uninformative (mis-specified reference).
+- Coarse4 0–0.2% miss at 20 readings beats all lists. Next: E1 (BM-Case1, kill rule K1).
+
 ### 2026-12-22 Whole-project audit (17 agents: 8 auditors, 8 verifiers, 1 synthesis)
 - 48 findings, all confirmed or partly confirmed by verifiers: 1 CRITICAL, 14 MAJOR (deduplicated), 21 MINOR. No bug breaks a conformal guarantee.
 - CRITICAL: conformal lists dominated by coarse-to-fine search on readings and misses (MEASURED dev).
