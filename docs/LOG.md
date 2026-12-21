@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 G2-c product certificate (SIMULATED 51 towers + MEASURED dev, descriptive)
+- C1 FAIL (2/27 cells beyond bound+2SE; 17/27 point estimates above bound), C2 PASS, C3 FAIL, C4 PASS (by construction), C5 PASS (local conformal V 0.212 at ε=0.05).
+- Diagnosis (exploratory): source-rank term inflated because 9 fresh cities are harder (oracle 36.5 vs 30.9 beams); all-51 exchangeable pooling within bound; city permutation p=0.07.
+- MEASURED dev towers (K=2, n=9): local conformal exceeds β in 12–22% of splits on all 3 towers; PC 2–11.5% for +0.1–5.3 beams. Descriptive.
+- Files: Paper2/G2/g2c*.py, g2c*_summary.txt, REPORT_G2c.md, REVIEW_G2c.md. Decision D35.
+
 ### 2026-12-22 DeepMIMO extension: 9 more train cities (SIMULATED)
 - User approved. Downloaded city_1, 6, 7, 8, 10, 12, 14, 15, 18 (28 GHz); built 256-beam files with `Paper2/G1/build.py` (now takes extra city names as arguments). 51 towers in 17 cities. New towers unanalysed (fresh for G2-c). Disk 17 GB free.
 

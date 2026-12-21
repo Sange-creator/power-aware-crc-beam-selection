@@ -1,0 +1,1319 @@
+G2-c results. SIMULATED (DeepMIMO v4, 28 GHz; 17 train cities x 3 towers = 51). Nothing MEASURED here.
+Protocol: Paper2/G2/PROTOCOL_G2c.md (committed 3fb7456 before this code); PC rule: theory_pc.md s1-2.
+alpha=0.1, delta=0.1, beta=alpha+eps; V = P(target area miss > beta) over targets x reps; SE = city-cluster bootstrap (1000). R=50 reps per target; K source cities, one random tower each.
+
+SELF-CHECKS
+  PC default table: every bound recomputed from b_k / staircase formula matches the protocol table (|diff| <= 0.0005); every '64' cell has no valid single pair; every k <= ceil(n beta).
+  eps=0.1 K= 1 n= 9 [(1, 1)] bound recomputed 0.0671 (table 0.067)
+  eps=0.1 K= 1 n=19 [(0, 2)] bound recomputed 0.0829 (table 0.083)
+  eps=0.1 K= 2 n= 9 [(1, 1)] bound recomputed 0.0895 (table 0.089)
+  eps=0.1 K= 2 n=19 [(0, 2)] bound recomputed 0.0829 (table 0.083)
+  eps=0.1 K= 4 n= 5 [(4, 1)] bound recomputed 0.0655 (table 0.066)
+  eps=0.1 K= 4 n= 9 [(2, 1)] bound recomputed 0.0805 (table 0.081)
+  eps=0.1 K= 4 n=19 [(0, 2)] bound recomputed 0.0829 (table 0.083)
+  eps=0.1 K= 8 n= 5 [(7, 1)] bound recomputed 0.0728 (table 0.073)
+  eps=0.1 K= 8 n= 9 [(3, 1)] bound recomputed 0.0895 (table 0.089)
+  eps=0.1 K= 8 n=19 [(0, 2), (8, 3)] bound recomputed 0.1000 (table 0.100)
+  eps=0.1 K=16 n= 0 [(16, None)] bound recomputed 0.0588 (table 0.059)
+  eps=0.1 K=16 n= 5 [(12, 1)] bound recomputed 0.0964 (table 0.096)
+  eps=0.1 K=16 n= 9 [(5, 1)] bound recomputed 0.0947 (table 0.095)
+  eps=0.1 K=16 n=19 [(8, 1), (10, 3)] bound recomputed 0.0992 (table 0.099)
+  eps=0.05 K= 1 n=19 [(1, 2)] bound recomputed 0.0992 (table 0.099)
+  eps=0.05 K= 2 n= 9 [(2, 1)] bound recomputed 0.0772 (table 0.077)
+  eps=0.05 K= 2 n=19 [(0, 1), (2, 2)] bound recomputed 0.0966 (table 0.097)
+  eps=0.05 K= 4 n= 5 [(4, 1)] bound recomputed 0.0887 (table 0.089)
+  eps=0.05 K= 4 n= 9 [(3, 1)] bound recomputed 0.0926 (table 0.093)
+  eps=0.05 K= 4 n=19 [(1, 1), (3, 2)] bound recomputed 0.0976 (table 0.098)
+  eps=0.05 K= 8 n= 5 [(7, 1)] bound recomputed 0.0986 (table 0.099)
+  eps=0.05 K= 8 n= 9 [(6, 1)] bound recomputed 0.0772 (table 0.077)
+  eps=0.05 K= 8 n=19 [(3, 1), (5, 2)] bound recomputed 0.0984 (table 0.098)
+  eps=0.05 K=16 n= 0 [(16, None)] bound recomputed 0.0588 (table 0.059)
+  eps=0.05 K=16 n= 5 [(14, 1)] bound recomputed 0.0783 (table 0.078)
+  eps=0.05 K=16 n= 9 [(10, 1)] bound recomputed 0.0954 (table 0.095)
+  eps=0.05 K=16 n=19 [(7, 1), (9, 2)] bound recomputed 0.0988 (table 0.099)
+  M2: binomial cdf matches direct sum; trivial iff (1-beta)^n > delta (n_min 11 at beta=.2, 15 at .15); fast M2 == g2a.m2_local_pac on 3000 random inputs; PC rule unit checks passed.
+  Synthetic area-design PC check (SIMULATED synthetic towers, 1s):
+  synthetic tau=0.5 eps=0.1 K= 1 n= 9: V=0.056 (SE 0.004) vs bound 0.067; mean list 40.6 -> ok
+  synthetic tau=0.5 eps=0.1 K= 2 n= 9: V=0.082 (SE 0.004) vs bound 0.089; mean list 38.3 -> ok
+  synthetic tau=0.5 eps=0.1 K=16 n= 9: V=0.089 (SE 0.005) vs bound 0.095; mean list 37.6 -> ok
+  synthetic tau=0.5 eps=0.1 K= 8 n=19: V=0.080 (SE 0.004) vs bound 0.100; mean list 33.4 -> ok
+  synthetic tau=0.5 eps=0.1 K=16 n=19: V=0.087 (SE 0.004) vs bound 0.099; mean list 33.2 -> ok
+  synthetic tau=0.5 eps=0.1 K= 4 n= 5: V=0.062 (SE 0.004) vs bound 0.066; mean list 43.4 -> ok
+  synthetic tau=0.5 eps=0.1 K=16 n= 0: V=0.059 (SE 0.004) vs bound 0.059; mean list 49.5 -> ok
+  synthetic tau=0.5 eps=0.05 K= 2 n=19: V=0.083 (SE 0.004) vs bound 0.097; mean list 38.3 -> ok
+  synthetic tau=0.5 eps=0.05 K=16 n= 9: V=0.083 (SE 0.004) vs bound 0.095; mean list 41.1 -> ok
+  synthetic tau=1.0 eps=0.1 K= 1 n= 9: V=0.041 (SE 0.003) vs bound 0.067; mean list 43.9 -> ok
+  synthetic tau=1.0 eps=0.1 K= 2 n= 9: V=0.070 (SE 0.004) vs bound 0.089; mean list 38.1 -> ok
+  synthetic tau=1.0 eps=0.1 K=16 n= 9: V=0.071 (SE 0.004) vs bound 0.095; mean list 36.7 -> ok
+  synthetic tau=1.0 eps=0.1 K= 8 n=19: V=0.066 (SE 0.004) vs bound 0.100; mean list 34.3 -> ok
+  synthetic tau=1.0 eps=0.1 K=16 n=19: V=0.067 (SE 0.004) vs bound 0.099; mean list 36.1 -> ok
+  synthetic tau=1.0 eps=0.1 K= 4 n= 5: V=0.033 (SE 0.003) vs bound 0.066; mean list 54.1 -> ok
+  synthetic tau=1.0 eps=0.1 K=16 n= 0: V=0.018 (SE 0.002) vs bound 0.059; mean list 63.0 -> ok
+  synthetic tau=1.0 eps=0.05 K= 2 n=19: V=0.061 (SE 0.004) vs bound 0.097; mean list 37.8 -> ok
+  synthetic tau=1.0 eps=0.05 K=16 n= 9: V=0.060 (SE 0.004) vs bound 0.095; mean list 43.6 -> ok
+
+Towers (users with zero power in all beams = no path in front half-plane, dropped):
+        city  bs     set  users_file  dropped_no_path  users  tiles
+     newyork   0   g2a24        6014                0   6014    120
+     newyork   1   g2a24        8644              336   8308    162
+     newyork   2   g2a24        9372               15   9357    177
+     chicago   0   g2a24        9093                0   9093    154
+     chicago   1   g2a24        3533                1   3532     62
+     chicago   2   g2a24        2101                0   2101     48
+     houston   0   g2a24       16250                0  16250    259
+     houston   1   g2a24       18846                0  18846    258
+     houston   2   g2a24       13419                0  13419    187
+     phoenix   0   g2a24        6324              574   5750     96
+     phoenix   1   g2a24       16897                0  16897    227
+     phoenix   2   g2a24       13679                0  13679    233
+philadelphia   0   g2a24        9765             1078   8687    167
+philadelphia   1   g2a24        4195                0   4195     86
+philadelphia   2   g2a24        6436               94   6342    127
+  santaclara   0   g2a24       18830              349  18481    267
+  santaclara   1   g2a24       17513               34  17479    247
+  santaclara   2   g2a24       16458               79  16379    245
+sanfrancisco   0   g2a24       10536              267  10269    171
+sanfrancisco   1   g2a24       14592              335  14257    219
+sanfrancisco   2   g2a24       16735                0  16735    258
+    columbus   0   g2a24        4276                0   4276     77
+    columbus   1   g2a24        6805              634   6171    111
+    columbus   2   g2a24        9893                0   9893    153
+  losangeles   0 fresh27       12671              675  11996    192
+  losangeles   1 fresh27        8837                1   8836    151
+  losangeles   2 fresh27       10594              516  10078    169
+       miami   0 fresh27       17171                9  17162    295
+       miami   1 fresh27       22596               61  22535    339
+       miami   2 fresh27       19301                0  19301    299
+    sandiego   0 fresh27       17705              387  17318    278
+    sandiego   1 fresh27       12972                0  12972    204
+    sandiego   2 fresh27       15940              195  15745    260
+      dallas   0 fresh27       16543               28  16515    248
+      dallas   1 fresh27       17947               15  17932    257
+      dallas   2 fresh27       13211               17  13194    189
+      austin   0 fresh27       14706                5  14701    207
+      austin   1 fresh27       14551               20  14531    224
+      austin   2 fresh27       21423              156  21267    296
+   fortworth   0 fresh27       17872              348  17524    271
+   fortworth   1 fresh27       18069              443  17626    307
+   fortworth   2 fresh27       10790               22  10768    199
+   charlotte   0 fresh27       28119              199  27920    369
+   charlotte   1 fresh27       17291                6  17285    233
+   charlotte   2 fresh27       20399               24  20375    267
+indianapolis   0 fresh27       20506                1  20505    305
+indianapolis   1 fresh27       19263               83  19180    267
+indianapolis   2 fresh27       18496                1  18495    266
+      denver   0 fresh27       18375              338  18037    291
+      denver   1 fresh27       11613              169  11444    178
+      denver   2 fresh27       14804              172  14632    255
+
+PRIMARY: 27 fresh towers, 64 beams, area metric, lookup ranker, eps=0.1 (beta=0.2). M1/M2/M8 do not use sources (K=-1).
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M1   -1   9   0.094 (0.002)    0.132 (0.008)     -       39.2    0.02     1.11
+  M1   -1  19   0.093 (0.002)    0.072 (0.011)     -       37.8    0.00     1.05
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M2   -1  19   0.093 (0.002)    0.072 (0.011)     -       37.8    0.00     1.05
+  M8   -1   0   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  M8   -1   5   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  M8   -1   9   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  M8   -1  19   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    1   9   0.076 (0.002)    0.073 (0.007)   0.067     41.5    0.02     1.19
+  PC    1  19   0.093 (0.002)    0.072 (0.010)   0.083     37.8    0.00     1.05
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    2   9   0.086 (0.002)    0.100 (0.008)   0.089     40.0    0.02     1.14
+  PC    2  19   0.093 (0.002)    0.072 (0.011)   0.083     37.8    0.00     1.05
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    4   5   0.078 (0.003)    0.074 (0.014)   0.066     41.6    0.01     1.22
+  PC    4   9   0.085 (0.002)    0.099 (0.008)   0.081     40.1    0.02     1.14
+  PC    4  19   0.093 (0.002)    0.072 (0.011)   0.083     37.8    0.00     1.05
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    8   5   0.087 (0.003)    0.087 (0.011)   0.073     39.8    0.01     1.17
+  PC    8   9   0.087 (0.002)    0.103 (0.008)   0.089     39.8    0.02     1.13
+  PC    8  19   0.109 (0.003)    0.084 (0.011)   0.100     35.3    0.00     0.99
+  PC   16   0   0.072 (0.005)    0.058 (0.010)   0.059     44.1    0.00     1.34
+  PC   16   5   0.099 (0.003)    0.118 (0.017)   0.096     37.6    0.01     1.09
+  PC   16   9   0.088 (0.002)    0.110 (0.007)   0.095     39.7    0.02     1.12
+  PC   16  19   0.118 (0.004)    0.093 (0.013)   0.099     33.9    0.00     0.96
+  M3    1   0   0.152 (0.007)    0.293 (0.018)     -       33.5    0.00     1.01
+  M3    1   5   0.152 (0.007)    0.293 (0.017)     -       33.5    0.00     1.01
+  M3    1   9   0.152 (0.007)    0.293 (0.017)     -       33.5    0.00     1.01
+  M3    1  19   0.152 (0.007)    0.293 (0.018)     -       33.5    0.00     1.01
+  M3    2   0   0.126 (0.008)    0.208 (0.026)     -       35.2    0.00     1.07
+  M3    2   5   0.126 (0.008)    0.208 (0.026)     -       35.2    0.00     1.07
+  M3    2   9   0.126 (0.008)    0.208 (0.025)     -       35.2    0.00     1.07
+  M3    2  19   0.126 (0.008)    0.207 (0.025)     -       35.2    0.00     1.07
+  M3    4   0   0.115 (0.008)    0.170 (0.029)     -       36.0    0.00     1.09
+  M3    4   5   0.115 (0.008)    0.170 (0.030)     -       36.0    0.00     1.09
+  M3    4   9   0.115 (0.008)    0.170 (0.030)     -       36.0    0.00     1.09
+  M3    4  19   0.115 (0.008)    0.170 (0.029)     -       36.0    0.00     1.09
+  M3    8   0   0.111 (0.007)    0.145 (0.022)     -       36.3    0.00     1.10
+  M3    8   5   0.111 (0.007)    0.145 (0.022)     -       36.3    0.00     1.10
+  M3    8   9   0.111 (0.007)    0.145 (0.022)     -       36.3    0.00     1.10
+  M3    8  19   0.111 (0.007)    0.145 (0.021)     -       36.3    0.00     1.10
+  M3   16   0   0.109 (0.007)    0.142 (0.020)     -       36.4    0.00     1.10
+  M3   16   5   0.109 (0.007)    0.142 (0.021)     -       36.4    0.00     1.10
+  M3   16   9   0.109 (0.007)    0.142 (0.021)     -       36.4    0.00     1.11
+  M3   16  19   0.109 (0.007)    0.142 (0.020)     -       36.4    0.00     1.10
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU   16   0   0.072 (0.005)    0.058 (0.010)     -       44.1    0.00     1.34
+  DU   16   5   0.072 (0.005)    0.058 (0.010)     -       44.1    0.00     1.34
+  DU   16   9   0.072 (0.005)    0.058 (0.009)     -       44.1    0.00     1.34
+  DU   16  19   0.072 (0.005)    0.057 (0.009)     -       44.1    0.00     1.34
+  M6   16   0   0.081 (0.005)    0.078 (0.012)     -       42.3    0.00     1.28
+  M6   16   5   0.090 (0.005)    0.090 (0.013)     -       39.7    0.01     1.18
+  M6   16   9   0.097 (0.005)    0.090 (0.011)     -       38.4    0.00     1.13
+  M6   16  19   0.107 (0.003)    0.090 (0.009)     -       35.8    0.00     1.04
+
+PRIMARY: 27 fresh towers, 64 beams, area metric, eps=0.05 (beta=0.15)
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M1   -1   9   0.094 (0.002)    0.212 (0.010)     -       39.2    0.02     1.11
+  M1   -1  19   0.093 (0.002)    0.173 (0.013)     -       37.8    0.00     1.05
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  M2   -1  19   0.045 (0.002)    0.041 (0.005)     -       46.5    0.03     1.32
+  M8   -1   0   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  M8   -1   5   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  M8   -1   9   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  M8   -1  19   0.093 (0.000)    0.000 (0.000)     -       36.5    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    1   9   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    1  19   0.073 (0.002)    0.093 (0.008)   0.099     41.2    0.00     1.18
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    2   9   0.061 (0.002)    0.081 (0.009)   0.077     44.4    0.02     1.30
+  PC    2  19   0.074 (0.002)    0.096 (0.007)   0.097     40.6    0.00     1.15
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    4   5   0.061 (0.003)    0.099 (0.015)   0.089     45.1    0.01     1.34
+  PC    4   9   0.067 (0.003)    0.109 (0.015)   0.093     42.8    0.02     1.24
+  PC    4  19   0.077 (0.002)    0.097 (0.009)   0.098     39.9    0.00     1.14
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     1.94
+  PC    8   5   0.068 (0.003)    0.104 (0.011)   0.099     43.1    0.01     1.28
+  PC    8   9   0.064 (0.003)    0.096 (0.012)   0.077     43.2    0.02     1.26
+  PC    8  19   0.079 (0.003)    0.104 (0.009)   0.098     39.6    0.00     1.13
+  PC   16   0   0.048 (0.003)    0.058 (0.010)   0.059     49.6    0.00     1.51
+  PC   16   5   0.063 (0.004)    0.089 (0.013)   0.078     44.1    0.01     1.31
+  PC   16   9   0.070 (0.003)    0.111 (0.014)   0.095     42.0    0.02     1.21
+  PC   16  19   0.079 (0.003)    0.107 (0.009)   0.099     39.5    0.00     1.13
+  M3    1   0   0.152 (0.007)    0.407 (0.026)     -       33.5    0.00     1.01
+  M3    1   5   0.152 (0.007)    0.406 (0.026)     -       33.5    0.00     1.01
+  M3    1   9   0.152 (0.007)    0.407 (0.026)     -       33.5    0.00     1.01
+  M3    1  19   0.152 (0.007)    0.406 (0.025)     -       33.5    0.00     1.01
+  M3    2   0   0.126 (0.008)    0.325 (0.029)     -       35.2    0.00     1.07
+  M3    2   5   0.126 (0.008)    0.325 (0.028)     -       35.2    0.00     1.07
+  M3    2   9   0.126 (0.007)    0.325 (0.027)     -       35.2    0.00     1.07
+  M3    2  19   0.126 (0.008)    0.326 (0.029)     -       35.2    0.00     1.07
+  M3    4   0   0.115 (0.008)    0.287 (0.037)     -       36.0    0.00     1.09
+  M3    4   5   0.115 (0.008)    0.288 (0.037)     -       36.0    0.00     1.09
+  M3    4   9   0.115 (0.008)    0.288 (0.036)     -       36.0    0.00     1.09
+  M3    4  19   0.115 (0.007)    0.287 (0.034)     -       36.0    0.00     1.09
+  M3    8   0   0.111 (0.007)    0.273 (0.031)     -       36.3    0.00     1.10
+  M3    8   5   0.111 (0.007)    0.272 (0.030)     -       36.3    0.00     1.10
+  M3    8   9   0.111 (0.007)    0.272 (0.030)     -       36.3    0.00     1.10
+  M3    8  19   0.111 (0.007)    0.270 (0.030)     -       36.3    0.00     1.10
+  M3   16   0   0.109 (0.007)    0.261 (0.035)     -       36.4    0.00     1.10
+  M3   16   5   0.109 (0.007)    0.261 (0.035)     -       36.4    0.00     1.10
+  M3   16   9   0.109 (0.007)    0.261 (0.034)     -       36.4    0.00     1.11
+  M3   16  19   0.109 (0.007)    0.261 (0.035)     -       36.4    0.00     1.10
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     1.94
+  DU   16   0   0.048 (0.004)    0.058 (0.010)     -       49.6    0.00     1.51
+  DU   16   5   0.048 (0.003)    0.058 (0.010)     -       49.6    0.00     1.51
+  DU   16   9   0.048 (0.004)    0.058 (0.010)     -       49.6    0.00     1.51
+  DU   16  19   0.048 (0.004)    0.058 (0.010)     -       49.6    0.00     1.51
+  M6   16   0   0.055 (0.004)    0.082 (0.014)     -       48.1    0.01     1.46
+  M6   16   5   0.061 (0.003)    0.093 (0.013)     -       45.5    0.01     1.37
+  M6   16   9   0.065 (0.004)    0.091 (0.013)     -       44.1    0.01     1.31
+  M6   16  19   0.071 (0.003)    0.095 (0.010)     -       42.0    0.00     1.23
+
+HYPOTHESES (pass rules PROTOCOL_G2c.md section 6; primary = 27 fresh towers, 64 beams, area metric)
+  C1: FAIL  V(PC) <= bound + 2SE in every non-64 cell: e0.1/K1/n9: 0.073<=0.081; e0.1/K1/n19: 0.072<=0.104; e0.1/K2/n9: 0.100<=0.105; e0.1/K2/n19: 0.072<=0.105; e0.1/K4/n5: 0.074<=0.093; e0.1/K4/n9: 0.099<=0.098 FAIL; e0.1/K4/n19: 0.072<=0.105; e0.1/K8/n5: 0.087<=0.095; e0.1/K8/n9: 0.103<=0.104; e0.1/K8/n19: 0.084<=0.122; e0.1/K16/n0: 0.058<=0.079; e0.1/K16/n5: 0.118<=0.130; e0.1/K16/n9: 0.110<=0.109 FAIL; e0.1/K16/n19: 0.093<=0.125; e0.05/K1/n19: 0.093<=0.115; e0.05/K2/n9: 0.081<=0.095; e0.05/K2/n19: 0.096<=0.110; e0.05/K4/n5: 0.099<=0.118; e0.05/K4/n9: 0.109<=0.123; e0.05/K4/n19: 0.097<=0.117; e0.05/K8/n5: 0.104<=0.121; e0.05/K8/n9: 0.096<=0.102; e0.05/K8/n19: 0.104<=0.116; e0.05/K16/n0: 0.058<=0.079; e0.05/K16/n5: 0.089<=0.104; e0.05/K16/n9: 0.111<=0.123; e0.05/K16/n19: 0.107<=0.118
+  C2: PASS  trivial fraction(PC) <= 0.10 in every non-64 cell (both eps; eps=0.1 cells only: PASS): e0.1/K1/n9: 0.02; e0.1/K1/n19: 0.00; e0.1/K2/n9: 0.02; e0.1/K2/n19: 0.00; e0.1/K4/n5: 0.01; e0.1/K4/n9: 0.02; e0.1/K4/n19: 0.00; e0.1/K8/n5: 0.01; e0.1/K8/n9: 0.02; e0.1/K8/n19: 0.00; e0.1/K16/n0: 0.00; e0.1/K16/n5: 0.01; e0.1/K16/n9: 0.02; e0.1/K16/n19: 0.00; e0.05/K1/n19: 0.00; e0.05/K2/n9: 0.02; e0.05/K2/n19: 0.00; e0.05/K4/n5: 0.01; e0.05/K4/n9: 0.02; e0.05/K4/n19: 0.00; e0.05/K8/n5: 0.01; e0.05/K8/n9: 0.02; e0.05/K8/n19: 0.00; e0.05/K16/n0: 0.00; e0.05/K16/n5: 0.01; e0.05/K16/n9: 0.02; e0.05/K16/n19: 0.00
+  C3: FAIL  (a) K=16,n=9: list(PC)=39.7 <= min(M6=38.4, DU=44.1)-2 = 36.4: FAIL; (b) n=19 list(PC) <= list(M2)+1: K=1: 37.8 vs 38.8, K=2: 37.8 vs 38.8, K=4: 37.8 vs 38.8, K=8: 35.3 vs 38.8, K=16: 33.9 vs 38.8: ok
+  C4: PASS  n=9: list(PC) - list(M1) <= 10: K=1: list(PC)=41.5 - list(M1)=39.2 = 2.3; K=2: list(PC)=40.0 - list(M1)=39.2 = 0.8
+  C5: PASS  eps=0.05, n=9: V(M1)=0.212 > delta+2SE=0.120
+
+DECISION (PROTOCOL_G2c.md section 8): C1 fails -> no method claim. Diagnose, then a new protocol.
+
+PRIMARY per target city (descriptive): V of PC at eps=0.1 (K=1,n=9 / K=16,n=9 / K=8,n=19), V of M1 n=9 at eps=0.1 / 0.05; mean list PC K=1 n=9; oracle n=9
+  losangeles    PC 0.06 / 0.08 / 0.06   M1 0.11 / 0.22   list PC(1,9)=41.0  oracle=35.5
+  miami         PC 0.06 / 0.09 / 0.05   M1 0.12 / 0.17   list PC(1,9)=37.5  oracle=31.8
+  sandiego      PC 0.05 / 0.09 / 0.04   M1 0.11 / 0.21   list PC(1,9)=43.1  oracle=38.0
+  dallas        PC 0.05 / 0.10 / 0.09   M1 0.11 / 0.21   list PC(1,9)=43.9  oracle=39.0
+  austin        PC 0.07 / 0.11 / 0.13   M1 0.13 / 0.19   list PC(1,9)=41.1  oracle=36.4
+  fortworth     PC 0.08 / 0.12 / 0.14   M1 0.19 / 0.24   list PC(1,9)=40.8  oracle=35.4
+  charlotte     PC 0.11 / 0.15 / 0.07   M1 0.15 / 0.27   list PC(1,9)=45.4  oracle=43.0
+  indianapolis  PC 0.10 / 0.14 / 0.08   M1 0.15 / 0.21   list PC(1,9)=39.5  oracle=34.3
+  denver        PC 0.09 / 0.10 / 0.09   M1 0.12 / 0.19   list PC(1,9)=41.3  oracle=35.3
+
+EXPLORATORY DIAGNOSTICS (added after seeing the C1 result; not pre-registered; no pass/fail; SIMULATED). Primary setting, 27 fresh targets, 64 beams, area metric, same source draws.
+  eps=0.1 K= 1 n= 9 [(1, 1)]           bound 0.067  V(non-sweep, protocol) 0.073  V(frame W_t) 0.073 | source P(R>=1) 0.547 (theory 0.500); local P(C<=0) 0.132 (b_k 0.134)
+  eps=0.1 K= 1 n=19 [(0, 2)]           bound 0.083  V(non-sweep, protocol) 0.072  V(frame W_t) 0.072 | source P(R>=0) 1.000 (theory 1.000); local P(C<=1) 0.072 (b_k 0.083)
+  eps=0.1 K= 1 distribution of R_t (theory uniform 0.500 each): 0.453 0.547
+  eps=0.1 K= 2 n= 9 [(1, 1)]           bound 0.089  V(non-sweep, protocol) 0.100  V(frame W_t) 0.100 | source P(R>=1) 0.731 (theory 0.667); local P(C<=0) 0.132 (b_k 0.134)
+  eps=0.1 K= 2 n=19 [(0, 2)]           bound 0.083  V(non-sweep, protocol) 0.072  V(frame W_t) 0.072 | source P(R>=0) 1.000 (theory 1.000); local P(C<=1) 0.072 (b_k 0.083)
+  eps=0.1 K= 2 distribution of R_t (theory uniform 0.333 each): 0.269 0.377 0.354
+  eps=0.1 K= 4 n= 5 [(4, 1)]           bound 0.066  V(non-sweep, protocol) 0.074  V(frame W_t) 0.074 | source P(R>=4) 0.221 (theory 0.200); local P(C<=0) 0.317 (b_k 0.328)
+  eps=0.1 K= 4 n= 9 [(2, 1)]           bound 0.081  V(non-sweep, protocol) 0.099  V(frame W_t) 0.099 | source P(R>=2) 0.664 (theory 0.600); local P(C<=0) 0.132 (b_k 0.134)
+  eps=0.1 K= 4 n=19 [(0, 2)]           bound 0.083  V(non-sweep, protocol) 0.072  V(frame W_t) 0.072 | source P(R>=0) 1.000 (theory 1.000); local P(C<=1) 0.072 (b_k 0.083)
+  eps=0.1 K= 4 distribution of R_t (theory uniform 0.200 each): 0.130 0.206 0.210 0.232 0.221
+  eps=0.1 K= 8 n= 5 [(7, 1)]           bound 0.073  V(non-sweep, protocol) 0.087  V(frame W_t) 0.087 | source P(R>=7) 0.246 (theory 0.222); local P(C<=0) 0.317 (b_k 0.328)
+  eps=0.1 K= 8 n= 9 [(3, 1)]           bound 0.089  V(non-sweep, protocol) 0.103  V(frame W_t) 0.103 | source P(R>=3) 0.740 (theory 0.667); local P(C<=0) 0.132 (b_k 0.134)
+  eps=0.1 K= 8 n=19 [(0, 2), (8, 3)]   bound 0.100  V(non-sweep, protocol) 0.084  V(frame W_t) 0.084
+  eps=0.1 K= 8 distribution of R_t (theory uniform 0.111 each): 0.064 0.092 0.104 0.113 0.130 0.122 0.129 0.125 0.121
+  eps=0.1 K=16 n= 0 [(16, None)]       bound 0.059  V(non-sweep, protocol) 0.058  V(frame W_t) 0.058 | source P(R>=16) 0.058 (theory 0.059); local P(C<=-) 1.000 (b_k 1.000)
+  eps=0.1 K=16 n= 5 [(12, 1)]          bound 0.096  V(non-sweep, protocol) 0.118  V(frame W_t) 0.118 | source P(R>=12) 0.336 (theory 0.294); local P(C<=0) 0.317 (b_k 0.328)
+  eps=0.1 K=16 n= 9 [(5, 1)]           bound 0.095  V(non-sweep, protocol) 0.110  V(frame W_t) 0.110 | source P(R>=5) 0.776 (theory 0.706); local P(C<=0) 0.132 (b_k 0.134)
+  eps=0.1 K=16 n=19 [(8, 1), (10, 3)]  bound 0.099  V(non-sweep, protocol) 0.093  V(frame W_t) 0.092
+  eps=0.1 K=16 distribution of R_t (theory uniform 0.059 each): 0.013 0.038 0.062 0.056 0.056 0.059 0.053 0.065 0.070 0.061 0.064 0.066 0.073 0.073 0.073 0.059 0.058
+  eps=0.05 K= 1 n=19 [(1, 2)]           bound 0.099  V(non-sweep, protocol) 0.093  V(frame W_t) 0.093 | source P(R>=1) 0.547 (theory 0.500); local P(C<=1) 0.173 (b_k 0.198)
+  eps=0.05 K= 1 distribution of R_t (theory uniform 0.500 each): 0.453 0.547
+  eps=0.05 K= 2 n= 9 [(2, 1)]           bound 0.077  V(non-sweep, protocol) 0.081  V(frame W_t) 0.080 | source P(R>=2) 0.367 (theory 0.333); local P(C<=0) 0.212 (b_k 0.232)
+  eps=0.05 K= 2 n=19 [(0, 1), (2, 2)]   bound 0.097  V(non-sweep, protocol) 0.096  V(frame W_t) 0.095
+  eps=0.05 K= 2 distribution of R_t (theory uniform 0.333 each): 0.266 0.367 0.367
+  eps=0.05 K= 4 n= 5 [(4, 1)]           bound 0.089  V(non-sweep, protocol) 0.099  V(frame W_t) 0.099 | source P(R>=4) 0.228 (theory 0.200); local P(C<=0) 0.421 (b_k 0.444)
+  eps=0.05 K= 4 n= 9 [(3, 1)]           bound 0.093  V(non-sweep, protocol) 0.109  V(frame W_t) 0.109 | source P(R>=3) 0.456 (theory 0.400); local P(C<=0) 0.212 (b_k 0.232)
+  eps=0.05 K= 4 n=19 [(1, 1), (3, 2)]   bound 0.098  V(non-sweep, protocol) 0.097  V(frame W_t) 0.097
+  eps=0.05 K= 4 distribution of R_t (theory uniform 0.200 each): 0.138 0.212 0.195 0.227 0.228
+  eps=0.05 K= 8 n= 5 [(7, 1)]           bound 0.099  V(non-sweep, protocol) 0.104  V(frame W_t) 0.104 | source P(R>=7) 0.234 (theory 0.222); local P(C<=0) 0.421 (b_k 0.444)
+  eps=0.05 K= 8 n= 9 [(6, 1)]           bound 0.077  V(non-sweep, protocol) 0.096  V(frame W_t) 0.096 | source P(R>=6) 0.377 (theory 0.333); local P(C<=0) 0.212 (b_k 0.232)
+  eps=0.05 K= 8 n=19 [(3, 1), (5, 2)]   bound 0.098  V(non-sweep, protocol) 0.104  V(frame W_t) 0.103
+  eps=0.05 K= 8 distribution of R_t (theory uniform 0.111 each): 0.063 0.099 0.101 0.110 0.108 0.142 0.143 0.110 0.124
+  eps=0.05 K=16 n= 0 [(16, None)]       bound 0.059  V(non-sweep, protocol) 0.058  V(frame W_t) 0.058 | source P(R>=16) 0.058 (theory 0.059); local P(C<=-) 1.000 (b_k 1.000)
+  eps=0.05 K=16 n= 5 [(14, 1)]          bound 0.078  V(non-sweep, protocol) 0.089  V(frame W_t) 0.089 | source P(R>=14) 0.201 (theory 0.176); local P(C<=0) 0.421 (b_k 0.444)
+  eps=0.05 K=16 n= 9 [(10, 1)]          bound 0.095  V(non-sweep, protocol) 0.111  V(frame W_t) 0.111 | source P(R>=10) 0.476 (theory 0.412); local P(C<=0) 0.212 (b_k 0.232)
+  eps=0.05 K=16 n=19 [(7, 1), (9, 2)]   bound 0.099  V(non-sweep, protocol) 0.107  V(frame W_t) 0.107
+  eps=0.05 K=16 distribution of R_t (theory uniform 0.059 each): 0.011 0.044 0.054 0.060 0.057 0.061 0.060 0.054 0.055 0.067 0.062 0.081 0.066 0.066 0.086 0.057 0.058
+  mean q_j (eps=0.1, frame area 80% quantile) by tower group: fresh27 25.1, g2a24 20.9
+  PC V over ALL 51 targets pooled (a random tower of a random train city; city bootstrap over 17):
+   eps=0.1: K1/n9: 0.062(0.008) vs 0.067; K1/n19: 0.074(0.006) vs 0.083; K2/n9: 0.086(0.008) vs 0.089; K2/n19: 0.074(0.006) vs 0.083; K4/n5: 0.062(0.010) vs 0.066; K4/n9: 0.083(0.009) vs 0.081; K4/n19: 0.074(0.006) vs 0.083; K8/n5: 0.070(0.010) vs 0.073; K8/n9: 0.086(0.010) vs 0.089; K8/n19: 0.085(0.006) vs 0.100; K16/n0: 0.054(0.009) vs 0.059; K16/n5: 0.093(0.014) vs 0.096; K16/n9: 0.092(0.008) vs 0.095; K16/n19: 0.082(0.012) vs 0.099
+   eps=0.05: K1/n19: 0.085(0.009) vs 0.099; K2/n9: 0.068(0.010) vs 0.077; K2/n19: 0.086(0.008) vs 0.097; K4/n5: 0.084(0.012) vs 0.089; K4/n9: 0.090(0.013) vs 0.093; K4/n19: 0.085(0.010) vs 0.098; K8/n5: 0.089(0.012) vs 0.099; K8/n9: 0.078(0.012) vs 0.077; K8/n19: 0.089(0.010) vs 0.098; K16/n0: 0.054(0.010) vs 0.059; K16/n5: 0.073(0.011) vs 0.078; K16/n9: 0.090(0.012) vs 0.095; K16/n19: 0.094(0.010) vs 0.099
+  same split for the 24 G2-a targets (descriptive):
+  eps=0.1 K= 1 n= 9 [(1, 1)]           bound 0.067  V(non-sweep, protocol) 0.049  V(frame W_t) 0.049 | source P(R>=1) 0.417 (theory 0.500); local P(C<=0) 0.119 (b_k 0.134)
+  eps=0.1 K= 1 n=19 [(0, 2)]           bound 0.083  V(non-sweep, protocol) 0.076  V(frame W_t) 0.076 | source P(R>=0) 1.000 (theory 1.000); local P(C<=1) 0.076 (b_k 0.083)
+  eps=0.1 K= 1 distribution of R_t (theory uniform 0.500 each): 0.583 0.417
+  eps=0.1 K= 2 n= 9 [(1, 1)]           bound 0.089  V(non-sweep, protocol) 0.071  V(frame W_t) 0.071 | source P(R>=1) 0.585 (theory 0.667); local P(C<=0) 0.119 (b_k 0.134)
+  eps=0.1 K= 2 n=19 [(0, 2)]           bound 0.083  V(non-sweep, protocol) 0.076  V(frame W_t) 0.076 | source P(R>=0) 1.000 (theory 1.000); local P(C<=1) 0.076 (b_k 0.083)
+  eps=0.1 K= 2 distribution of R_t (theory uniform 0.333 each): 0.415 0.307 0.278
+  eps=0.1 K= 4 n= 5 [(4, 1)]           bound 0.066  V(non-sweep, protocol) 0.048  V(frame W_t) 0.048 | source P(R>=4) 0.158 (theory 0.200); local P(C<=0) 0.308 (b_k 0.328)
+  eps=0.1 K= 4 n= 9 [(2, 1)]           bound 0.081  V(non-sweep, protocol) 0.066  V(frame W_t) 0.066 | source P(R>=2) 0.501 (theory 0.600); local P(C<=0) 0.119 (b_k 0.134)
+  eps=0.1 K= 4 n=19 [(0, 2)]           bound 0.083  V(non-sweep, protocol) 0.076  V(frame W_t) 0.076 | source P(R>=0) 1.000 (theory 1.000); local P(C<=1) 0.076 (b_k 0.083)
+  eps=0.1 K= 4 distribution of R_t (theory uniform 0.200 each): 0.287 0.212 0.196 0.147 0.158
+  eps=0.1 K= 8 n= 5 [(7, 1)]           bound 0.073  V(non-sweep, protocol) 0.051  V(frame W_t) 0.051 | source P(R>=7) 0.170 (theory 0.222); local P(C<=0) 0.308 (b_k 0.328)
+  eps=0.1 K= 8 n= 9 [(3, 1)]           bound 0.089  V(non-sweep, protocol) 0.067  V(frame W_t) 0.066 | source P(R>=3) 0.541 (theory 0.667); local P(C<=0) 0.119 (b_k 0.134)
+  eps=0.1 K= 8 n=19 [(0, 2), (8, 3)]   bound 0.100  V(non-sweep, protocol) 0.086  V(frame W_t) 0.086
+  eps=0.1 K= 8 distribution of R_t (theory uniform 0.111 each): 0.195 0.138 0.126 0.107 0.096 0.083 0.085 0.076 0.094
+  eps=0.1 K=16 n= 0 [(16, None)]       bound 0.059  V(non-sweep, protocol) 0.050  V(frame W_t) 0.050 | source P(R>=16) 0.050 (theory 0.059); local P(C<=-) 1.000 (b_k 1.000)
+  eps=0.1 K=16 n= 5 [(12, 1)]          bound 0.096  V(non-sweep, protocol) 0.064  V(frame W_t) 0.064 | source P(R>=12) 0.218 (theory 0.294); local P(C<=0) 0.308 (b_k 0.328)
+  eps=0.1 K=16 n= 9 [(5, 1)]           bound 0.095  V(non-sweep, protocol) 0.072  V(frame W_t) 0.072 | source P(R>=5) 0.591 (theory 0.706); local P(C<=0) 0.119 (b_k 0.134)
+  eps=0.1 K=16 n=19 [(8, 1), (10, 3)]  bound 0.099  V(non-sweep, protocol) 0.069  V(frame W_t) 0.070
+  eps=0.1 K=16 distribution of R_t (theory uniform 0.059 each): 0.132 0.081 0.062 0.067 0.068 0.067 0.054 0.054 0.048 0.050 0.055 0.045 0.048 0.042 0.036 0.043 0.050
+  eps=0.05 K= 1 n=19 [(1, 2)]           bound 0.099  V(non-sweep, protocol) 0.077  V(frame W_t) 0.076 | source P(R>=1) 0.414 (theory 0.500); local P(C<=1) 0.175 (b_k 0.198)
+  eps=0.05 K= 1 distribution of R_t (theory uniform 0.500 each): 0.586 0.414
+  eps=0.05 K= 2 n= 9 [(2, 1)]           bound 0.077  V(non-sweep, protocol) 0.054  V(frame W_t) 0.054 | source P(R>=2) 0.272 (theory 0.333); local P(C<=0) 0.202 (b_k 0.232)
+  eps=0.05 K= 2 n=19 [(0, 1), (2, 2)]   bound 0.097  V(non-sweep, protocol) 0.076  V(frame W_t) 0.075
+  eps=0.05 K= 2 distribution of R_t (theory uniform 0.333 each): 0.418 0.310 0.272
+  eps=0.05 K= 4 n= 5 [(4, 1)]           bound 0.089  V(non-sweep, protocol) 0.067  V(frame W_t) 0.067 | source P(R>=4) 0.157 (theory 0.200); local P(C<=0) 0.420 (b_k 0.444)
+  eps=0.05 K= 4 n= 9 [(3, 1)]           bound 0.093  V(non-sweep, protocol) 0.069  V(frame W_t) 0.068 | source P(R>=3) 0.302 (theory 0.400); local P(C<=0) 0.202 (b_k 0.232)
+  eps=0.05 K= 4 n=19 [(1, 1), (3, 2)]   bound 0.098  V(non-sweep, protocol) 0.072  V(frame W_t) 0.072
+  eps=0.05 K= 4 distribution of R_t (theory uniform 0.200 each): 0.277 0.212 0.209 0.146 0.157
+  eps=0.05 K= 8 n= 5 [(7, 1)]           bound 0.099  V(non-sweep, protocol) 0.072  V(frame W_t) 0.071 | source P(R>=7) 0.176 (theory 0.222); local P(C<=0) 0.420 (b_k 0.444)
+  eps=0.05 K= 8 n= 9 [(6, 1)]           bound 0.077  V(non-sweep, protocol) 0.059  V(frame W_t) 0.059 | source P(R>=6) 0.258 (theory 0.333); local P(C<=0) 0.202 (b_k 0.232)
+  eps=0.05 K= 8 n=19 [(3, 1), (5, 2)]   bound 0.098  V(non-sweep, protocol) 0.072  V(frame W_t) 0.071
+  eps=0.05 K= 8 distribution of R_t (theory uniform 0.111 each): 0.189 0.138 0.118 0.107 0.102 0.088 0.082 0.079 0.097
+  eps=0.05 K=16 n= 0 [(16, None)]       bound 0.059  V(non-sweep, protocol) 0.050  V(frame W_t) 0.050 | source P(R>=16) 0.050 (theory 0.059); local P(C<=-) 1.000 (b_k 1.000)
+  eps=0.05 K=16 n= 5 [(14, 1)]          bound 0.078  V(non-sweep, protocol) 0.054  V(frame W_t) 0.053 | source P(R>=14) 0.134 (theory 0.176); local P(C<=0) 0.420 (b_k 0.444)
+  eps=0.05 K=16 n= 9 [(10, 1)]          bound 0.095  V(non-sweep, protocol) 0.067  V(frame W_t) 0.067 | source P(R>=10) 0.314 (theory 0.412); local P(C<=0) 0.202 (b_k 0.232)
+  eps=0.05 K=16 n=19 [(7, 1), (9, 2)]   bound 0.099  V(non-sweep, protocol) 0.078  V(frame W_t) 0.076
+  eps=0.05 K=16 distribution of R_t (theory uniform 0.059 each): 0.126 0.087 0.060 0.060 0.072 0.057 0.050 0.058 0.061 0.055 0.049 0.051 0.042 0.038 0.043 0.041 0.050
+  mean q_j (eps=0.1, frame area 80% quantile) by tower group: fresh27 25.1, g2a24 20.9
+
+DESCRIPTIVE ONLY (no pass/fail; SIMULATED)
+[24 G2-a towers (seen in G2-a), 64 beams, area metric, eps=0.1]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  M1   -1   9   0.092 (0.002)    0.120 (0.009)     -       35.1    0.02     1.23
+  M1   -1  19   0.093 (0.002)    0.076 (0.004)     -       33.1    0.00     1.12
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  M2   -1  19   0.093 (0.002)    0.076 (0.004)     -       33.1    0.00     1.12
+  M8   -1   0   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  M8   -1   5   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  M8   -1   9   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  M8   -1  19   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.91
+  PC    1   9   0.068 (0.006)    0.049 (0.012)   0.067     38.9    0.02     1.54
+  PC    1  19   0.093 (0.002)    0.076 (0.004)   0.083     33.1    0.00     1.12
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.91
+  PC    2   9   0.076 (0.006)    0.071 (0.012)   0.089     37.1    0.02     1.43
+  PC    2  19   0.093 (0.002)    0.076 (0.004)   0.083     33.1    0.00     1.12
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    4   5   0.066 (0.008)    0.048 (0.013)   0.066     40.4    0.01     1.76
+  PC    4   9   0.074 (0.006)    0.066 (0.015)   0.081     37.3    0.02     1.44
+  PC    4  19   0.093 (0.002)    0.076 (0.004)   0.083     33.1    0.00     1.12
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    8   5   0.071 (0.008)    0.051 (0.015)   0.073     38.5    0.01     1.65
+  PC    8   9   0.076 (0.006)    0.067 (0.016)   0.089     36.9    0.02     1.41
+  PC    8  19   0.106 (0.002)    0.086 (0.006)   0.100     30.9    0.00     1.06
+  PC   16   0   0.059 (0.009)    0.050 (0.015)   0.059     44.3    0.00     2.02
+  PC   16   5   0.082 (0.009)    0.064 (0.018)   0.096     36.1    0.01     1.52
+  PC   16   9   0.077 (0.006)    0.072 (0.013)   0.095     36.6    0.02     1.40
+  PC   16  19   0.102 (0.010)    0.069 (0.018)   0.099     31.3    0.00     1.26
+  M3    1   0   0.118 (0.017)    0.210 (0.044)     -       33.9    0.00     1.56
+  M3    1   5   0.118 (0.018)    0.209 (0.046)     -       33.9    0.00     1.56
+  M3    1   9   0.118 (0.017)    0.209 (0.044)     -       33.9    0.00     1.56
+  M3    1  19   0.118 (0.017)    0.209 (0.044)     -       33.9    0.00     1.56
+  M3    2   0   0.102 (0.015)    0.146 (0.039)     -       35.6    0.00     1.65
+  M3    2   5   0.102 (0.016)    0.146 (0.040)     -       35.6    0.00     1.64
+  M3    2   9   0.102 (0.016)    0.146 (0.040)     -       35.6    0.00     1.64
+  M3    2  19   0.102 (0.016)    0.145 (0.042)     -       35.6    0.00     1.65
+  M3    4   0   0.094 (0.014)    0.122 (0.036)     -       36.2    0.00     1.66
+  M3    4   5   0.094 (0.014)    0.122 (0.037)     -       36.2    0.00     1.66
+  M3    4   9   0.094 (0.014)    0.122 (0.036)     -       36.2    0.00     1.66
+  M3    4  19   0.094 (0.014)    0.122 (0.038)     -       36.2    0.00     1.66
+  M3    8   0   0.090 (0.014)    0.107 (0.034)     -       36.3    0.00     1.66
+  M3    8   5   0.090 (0.014)    0.107 (0.033)     -       36.3    0.00     1.66
+  M3    8   9   0.090 (0.014)    0.107 (0.034)     -       36.3    0.00     1.65
+  M3    8  19   0.090 (0.014)    0.107 (0.034)     -       36.3    0.00     1.66
+  M3   16   0   0.088 (0.013)    0.097 (0.031)     -       36.6    0.00     1.67
+  M3   16   5   0.088 (0.013)    0.097 (0.030)     -       36.6    0.00     1.67
+  M3   16   9   0.088 (0.013)    0.097 (0.030)     -       36.6    0.00     1.67
+  M3   16  19   0.088 (0.014)    0.097 (0.030)     -       36.6    0.00     1.67
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU   16   0   0.059 (0.009)    0.050 (0.015)     -       44.3    0.00     2.02
+  DU   16   5   0.059 (0.009)    0.050 (0.015)     -       44.3    0.00     2.02
+  DU   16   9   0.059 (0.009)    0.050 (0.016)     -       44.3    0.00     2.02
+  DU   16  19   0.059 (0.009)    0.051 (0.016)     -       44.3    0.00     2.02
+  M6   16   0   0.068 (0.010)    0.062 (0.019)     -       42.2    0.01     1.93
+  M6   16   5   0.075 (0.010)    0.059 (0.017)     -       38.8    0.00     1.71
+  M6   16   9   0.081 (0.010)    0.072 (0.021)     -       36.9    0.00     1.58
+  M6   16  19   0.092 (0.009)    0.072 (0.016)     -       33.6    0.00     1.36
+
+[24 G2-a towers (seen in G2-a), 64 beams, area metric, eps=0.05]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  M1   -1   9   0.092 (0.002)    0.203 (0.012)     -       35.1    0.02     1.23
+  M1   -1  19   0.093 (0.002)    0.177 (0.010)     -       33.1    0.00     1.12
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  M2   -1  19   0.046 (0.001)    0.033 (0.005)     -       42.4    0.03     1.56
+  M8   -1   0   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  M8   -1   5   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  M8   -1   9   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  M8   -1  19   0.092 (0.001)    0.000 (0.000)     -       30.9    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.91
+  PC    1   9   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.91
+  PC    1  19   0.066 (0.005)    0.077 (0.018)   0.099     38.8    0.00     1.59
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.91
+  PC    2   9   0.050 (0.005)    0.054 (0.016)   0.077     43.2    0.02     1.85
+  PC    2  19   0.070 (0.003)    0.076 (0.015)   0.097     36.9    0.00     1.36
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    4   5   0.053 (0.007)    0.067 (0.017)   0.089     44.0    0.01     1.95
+  PC    4   9   0.056 (0.006)    0.069 (0.018)   0.093     41.2    0.02     1.72
+  PC    4  19   0.069 (0.005)    0.072 (0.016)   0.098     36.9    0.00     1.43
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.92
+  PC    8   5   0.057 (0.008)    0.072 (0.020)   0.099     42.2    0.01     1.85
+  PC    8   9   0.053 (0.006)    0.059 (0.019)   0.077     41.8    0.02     1.76
+  PC    8  19   0.069 (0.006)    0.072 (0.017)   0.098     36.9    0.00     1.47
+  PC   16   0   0.040 (0.006)    0.050 (0.017)   0.059     49.8    0.01     2.28
+  PC   16   5   0.051 (0.006)    0.054 (0.015)   0.078     43.6    0.01     1.93
+  PC   16   9   0.059 (0.006)    0.067 (0.017)   0.095     40.3    0.02     1.67
+  PC   16  19   0.069 (0.006)    0.078 (0.017)   0.099     37.1    0.00     1.49
+  M3    1   0   0.118 (0.017)    0.296 (0.055)     -       33.9    0.00     1.56
+  M3    1   5   0.118 (0.017)    0.295 (0.054)     -       33.9    0.00     1.56
+  M3    1   9   0.118 (0.017)    0.293 (0.055)     -       33.9    0.00     1.56
+  M3    1  19   0.118 (0.017)    0.293 (0.055)     -       33.9    0.00     1.56
+  M3    2   0   0.102 (0.016)    0.230 (0.052)     -       35.6    0.00     1.65
+  M3    2   5   0.102 (0.016)    0.230 (0.052)     -       35.6    0.00     1.64
+  M3    2   9   0.102 (0.016)    0.230 (0.053)     -       35.6    0.00     1.64
+  M3    2  19   0.102 (0.016)    0.230 (0.052)     -       35.6    0.00     1.65
+  M3    4   0   0.094 (0.014)    0.187 (0.050)     -       36.2    0.00     1.66
+  M3    4   5   0.094 (0.014)    0.185 (0.050)     -       36.2    0.00     1.66
+  M3    4   9   0.094 (0.015)    0.185 (0.050)     -       36.2    0.00     1.66
+  M3    4  19   0.094 (0.014)    0.186 (0.049)     -       36.2    0.00     1.66
+  M3    8   0   0.090 (0.014)    0.177 (0.051)     -       36.3    0.00     1.66
+  M3    8   5   0.090 (0.014)    0.177 (0.051)     -       36.3    0.00     1.66
+  M3    8   9   0.090 (0.014)    0.177 (0.050)     -       36.3    0.00     1.65
+  M3    8  19   0.090 (0.014)    0.177 (0.050)     -       36.3    0.00     1.66
+  M3   16   0   0.088 (0.013)    0.164 (0.046)     -       36.6    0.00     1.67
+  M3   16   5   0.088 (0.013)    0.165 (0.047)     -       36.6    0.00     1.67
+  M3   16   9   0.088 (0.014)    0.165 (0.048)     -       36.6    0.00     1.67
+  M3   16  19   0.088 (0.014)    0.164 (0.046)     -       36.6    0.00     1.67
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.92
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.91
+  DU   16   0   0.040 (0.006)    0.050 (0.017)     -       49.8    0.01     2.28
+  DU   16   5   0.040 (0.006)    0.050 (0.017)     -       49.8    0.01     2.27
+  DU   16   9   0.040 (0.006)    0.050 (0.017)     -       49.8    0.01     2.27
+  DU   16  19   0.040 (0.006)    0.050 (0.017)     -       49.8    0.01     2.27
+  M6   16   0   0.047 (0.007)    0.068 (0.022)     -       48.0    0.02     2.20
+  M6   16   5   0.050 (0.007)    0.061 (0.017)     -       45.2    0.01     2.01
+  M6   16   9   0.053 (0.006)    0.060 (0.016)     -       43.2    0.00     1.90
+  M6   16  19   0.062 (0.006)    0.061 (0.014)     -       40.0    0.01     1.68
+
+[27 fresh towers, 256 beams, area metric, eps=0.1]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M1   -1   9   0.098 (0.002)    0.129 (0.005)     -      140.3    0.00     1.12
+  M1   -1  19   0.097 (0.002)    0.078 (0.008)     -      134.2    0.00     1.06
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M2   -1  19   0.097 (0.002)    0.078 (0.008)     -      134.2    0.00     1.06
+  M8   -1   0   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  M8   -1   5   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  M8   -1   9   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  M8   -1  19   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    1   9   0.081 (0.002)    0.070 (0.007)   0.067    147.5    0.00     1.20
+  PC    1  19   0.097 (0.002)    0.078 (0.008)   0.083    134.2    0.00     1.06
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    2   9   0.090 (0.002)    0.106 (0.005)   0.089    143.0    0.00     1.15
+  PC    2  19   0.097 (0.002)    0.078 (0.008)   0.083    134.2    0.00     1.06
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    4   5   0.082 (0.003)    0.071 (0.007)   0.066    145.9    0.00     1.22
+  PC    4   9   0.089 (0.002)    0.092 (0.008)   0.081    143.1    0.00     1.16
+  PC    4  19   0.097 (0.002)    0.078 (0.008)   0.083    134.2    0.00     1.06
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    8   5   0.091 (0.003)    0.091 (0.013)   0.073    139.9    0.00     1.16
+  PC    8   9   0.091 (0.002)    0.103 (0.005)   0.089    142.2    0.00     1.15
+  PC    8  19   0.114 (0.002)    0.088 (0.008)   0.100    124.3    0.00     0.99
+  PC   16   0   0.077 (0.006)    0.070 (0.011)   0.059    151.7    0.00     1.30
+  PC   16   5   0.102 (0.004)    0.120 (0.012)   0.096    132.9    0.00     1.09
+  PC   16   9   0.092 (0.002)    0.110 (0.006)   0.095    141.8    0.00     1.14
+  PC   16  19   0.122 (0.003)    0.096 (0.011)   0.099    119.4    0.00     0.96
+  M3    1   0   0.153 (0.008)    0.283 (0.019)     -      117.4    0.00     1.01
+  M3    1   5   0.153 (0.008)    0.283 (0.018)     -      117.4    0.00     1.01
+  M3    1   9   0.153 (0.008)    0.284 (0.019)     -      117.4    0.00     1.01
+  M3    1  19   0.153 (0.007)    0.284 (0.018)     -      117.4    0.00     1.01
+  M3    2   0   0.128 (0.008)    0.216 (0.026)     -      123.8    0.00     1.06
+  M3    2   5   0.128 (0.008)    0.215 (0.025)     -      123.8    0.00     1.06
+  M3    2   9   0.128 (0.008)    0.215 (0.025)     -      123.8    0.00     1.06
+  M3    2  19   0.128 (0.008)    0.215 (0.025)     -      123.8    0.00     1.06
+  M3    4   0   0.117 (0.008)    0.169 (0.027)     -      126.7    0.00     1.09
+  M3    4   5   0.117 (0.008)    0.169 (0.027)     -      126.7    0.00     1.09
+  M3    4   9   0.117 (0.008)    0.169 (0.027)     -      126.7    0.00     1.09
+  M3    4  19   0.117 (0.008)    0.169 (0.027)     -      126.7    0.00     1.09
+  M3    8   0   0.114 (0.007)    0.144 (0.025)     -      127.7    0.00     1.10
+  M3    8   5   0.114 (0.008)    0.144 (0.025)     -      127.7    0.00     1.10
+  M3    8   9   0.114 (0.007)    0.144 (0.024)     -      127.7    0.00     1.10
+  M3    8  19   0.114 (0.007)    0.145 (0.026)     -      127.7    0.00     1.10
+  M3   16   0   0.112 (0.008)    0.140 (0.023)     -      128.2    0.00     1.10
+  M3   16   5   0.112 (0.007)    0.140 (0.023)     -      128.2    0.00     1.10
+  M3   16   9   0.112 (0.008)    0.140 (0.024)     -      128.2    0.00     1.10
+  M3   16  19   0.112 (0.007)    0.140 (0.023)     -      128.2    0.00     1.10
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU   16   0   0.077 (0.006)    0.070 (0.011)     -      151.7    0.00     1.30
+  DU   16   5   0.077 (0.005)    0.069 (0.011)     -      151.7    0.00     1.30
+  DU   16   9   0.077 (0.005)    0.069 (0.011)     -      151.7    0.00     1.30
+  DU   16  19   0.077 (0.005)    0.070 (0.011)     -      151.7    0.00     1.30
+  M6   16   0   0.085 (0.006)    0.093 (0.012)     -      146.9    0.00     1.26
+  M6   16   5   0.093 (0.005)    0.084 (0.011)     -      139.3    0.00     1.18
+  M6   16   9   0.097 (0.005)    0.090 (0.014)     -      135.7    0.00     1.14
+  M6   16  19   0.109 (0.003)    0.092 (0.006)     -      127.7    0.00     1.05
+
+[27 fresh towers, 256 beams, area metric, eps=0.05]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M1   -1   9   0.098 (0.001)    0.224 (0.005)     -      140.3    0.00     1.12
+  M1   -1  19   0.097 (0.002)    0.181 (0.012)     -      134.2    0.00     1.06
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  M2   -1  19   0.049 (0.001)    0.045 (0.002)     -      166.8    0.00     1.35
+  M8   -1   0   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  M8   -1   5   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  M8   -1   9   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  M8   -1  19   0.098 (0.000)    0.000 (0.000)     -      128.5    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    1   9   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    1  19   0.077 (0.002)    0.099 (0.006)   0.099    145.4    0.00     1.18
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    2   9   0.064 (0.003)    0.090 (0.007)   0.077    157.5    0.00     1.30
+  PC    2  19   0.078 (0.002)    0.095 (0.006)   0.097    143.6    0.00     1.16
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    4   5   0.065 (0.003)    0.093 (0.012)   0.089    158.0    0.00     1.33
+  PC    4   9   0.071 (0.003)    0.118 (0.010)   0.093    152.3    0.00     1.25
+  PC    4  19   0.081 (0.002)    0.104 (0.005)   0.098    141.8    0.00     1.14
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.20
+  PC    8   5   0.073 (0.003)    0.110 (0.011)   0.099    151.3    0.00     1.27
+  PC    8   9   0.068 (0.003)    0.105 (0.010)   0.077    153.7    0.00     1.27
+  PC    8  19   0.082 (0.002)    0.109 (0.008)   0.098    140.5    0.00     1.13
+  PC   16   0   0.053 (0.004)    0.064 (0.012)   0.059    171.2    0.00     1.47
+  PC   16   5   0.067 (0.004)    0.090 (0.008)   0.078    154.6    0.00     1.30
+  PC   16   9   0.074 (0.003)    0.122 (0.011)   0.095    149.8    0.00     1.23
+  PC   16  19   0.083 (0.002)    0.106 (0.007)   0.099    140.2    0.00     1.13
+  M3    1   0   0.153 (0.007)    0.407 (0.026)     -      117.4    0.00     1.01
+  M3    1   5   0.153 (0.007)    0.408 (0.026)     -      117.4    0.00     1.01
+  M3    1   9   0.153 (0.007)    0.408 (0.026)     -      117.4    0.00     1.01
+  M3    1  19   0.153 (0.008)    0.409 (0.026)     -      117.4    0.00     1.01
+  M3    2   0   0.128 (0.008)    0.336 (0.029)     -      123.8    0.00     1.06
+  M3    2   5   0.128 (0.008)    0.339 (0.030)     -      123.8    0.00     1.06
+  M3    2   9   0.128 (0.008)    0.339 (0.030)     -      123.8    0.00     1.06
+  M3    2  19   0.128 (0.008)    0.339 (0.029)     -      123.8    0.00     1.06
+  M3    4   0   0.117 (0.008)    0.295 (0.039)     -      126.7    0.00     1.09
+  M3    4   5   0.117 (0.008)    0.295 (0.040)     -      126.7    0.00     1.09
+  M3    4   9   0.117 (0.008)    0.294 (0.039)     -      126.7    0.00     1.09
+  M3    4  19   0.117 (0.008)    0.293 (0.039)     -      126.7    0.00     1.09
+  M3    8   0   0.114 (0.007)    0.279 (0.031)     -      127.7    0.00     1.10
+  M3    8   5   0.114 (0.007)    0.281 (0.031)     -      127.7    0.00     1.10
+  M3    8   9   0.114 (0.007)    0.281 (0.030)     -      127.7    0.00     1.10
+  M3    8  19   0.114 (0.008)    0.281 (0.033)     -      127.7    0.00     1.10
+  M3   16   0   0.112 (0.007)    0.264 (0.032)     -      128.2    0.00     1.10
+  M3   16   5   0.112 (0.007)    0.264 (0.032)     -      128.2    0.00     1.10
+  M3   16   9   0.112 (0.007)    0.264 (0.032)     -      128.2    0.00     1.10
+  M3   16  19   0.112 (0.007)    0.264 (0.032)     -      128.2    0.00     1.10
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.20
+  DU   16   0   0.053 (0.004)    0.064 (0.013)     -      171.2    0.00     1.47
+  DU   16   5   0.053 (0.004)    0.064 (0.013)     -      171.2    0.00     1.47
+  DU   16   9   0.053 (0.004)    0.064 (0.013)     -      171.2    0.00     1.47
+  DU   16  19   0.053 (0.004)    0.064 (0.013)     -      171.2    0.00     1.47
+  M6   16   0   0.059 (0.004)    0.090 (0.014)     -      166.9    0.00     1.43
+  M6   16   5   0.064 (0.004)    0.091 (0.013)     -      160.3    0.00     1.36
+  M6   16   9   0.067 (0.004)    0.096 (0.010)     -      156.0    0.00     1.31
+  M6   16  19   0.075 (0.002)    0.104 (0.006)     -      148.6    0.00     1.23
+
+[27 fresh towers, 64 beams, user metric (user metric: SRSWOR-user calibration design, user-weighted q_j and miss), eps=0.1]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M1   -1   9   0.094 (0.002)    0.136 (0.008)     -       38.6    0.02     1.11
+  M1   -1  19   0.096 (0.002)    0.085 (0.007)     -       37.1    0.00     1.06
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M2   -1  19   0.096 (0.002)    0.085 (0.007)     -       37.1    0.00     1.06
+  M8   -1   0   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  M8   -1   5   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  M8   -1   9   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  M8   -1  19   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    1   9   0.075 (0.002)    0.070 (0.007)   0.067     41.1    0.02     1.21
+  PC    1  19   0.096 (0.002)    0.085 (0.007)   0.083     37.1    0.00     1.06
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    2   9   0.085 (0.002)    0.101 (0.010)   0.089     39.5    0.02     1.15
+  PC    2  19   0.096 (0.002)    0.085 (0.007)   0.083     37.1    0.00     1.06
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    4   5   0.074 (0.004)    0.066 (0.012)   0.066     41.9    0.01     1.27
+  PC    4   9   0.083 (0.002)    0.089 (0.009)   0.081     39.7    0.02     1.16
+  PC    4  19   0.096 (0.002)    0.085 (0.007)   0.083     37.1    0.00     1.06
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    8   5   0.082 (0.004)    0.079 (0.013)   0.073     40.1    0.01     1.21
+  PC    8   9   0.086 (0.002)    0.106 (0.009)   0.089     39.2    0.02     1.14
+  PC    8  19   0.111 (0.002)    0.099 (0.008)   0.100     34.8    0.00     1.00
+  PC   16   0   0.066 (0.005)    0.061 (0.008)   0.059     45.1    0.00     1.42
+  PC   16   5   0.094 (0.005)    0.096 (0.017)   0.096     37.8    0.01     1.13
+  PC   16   9   0.087 (0.002)    0.106 (0.009)   0.095     39.1    0.02     1.14
+  PC   16  19   0.117 (0.005)    0.107 (0.018)   0.099     33.5    0.00     0.98
+  M3    1   0   0.161 (0.009)    0.319 (0.024)     -       32.4    0.00     1.02
+  M3    1   5   0.161 (0.008)    0.319 (0.023)     -       32.4    0.00     1.02
+  M3    1   9   0.161 (0.009)    0.319 (0.024)     -       32.4    0.00     1.02
+  M3    1  19   0.161 (0.009)    0.318 (0.023)     -       32.4    0.00     1.02
+  M3    2   0   0.131 (0.009)    0.226 (0.027)     -       34.5    0.00     1.08
+  M3    2   5   0.131 (0.008)    0.226 (0.027)     -       34.5    0.00     1.08
+  M3    2   9   0.131 (0.008)    0.225 (0.027)     -       34.5    0.00     1.08
+  M3    2  19   0.131 (0.009)    0.225 (0.028)     -       34.5    0.00     1.08
+  M3    4   0   0.118 (0.009)    0.187 (0.031)     -       35.5    0.00     1.11
+  M3    4   5   0.118 (0.009)    0.187 (0.030)     -       35.5    0.00     1.11
+  M3    4   9   0.118 (0.008)    0.187 (0.029)     -       35.5    0.00     1.11
+  M3    4  19   0.118 (0.009)    0.187 (0.031)     -       35.5    0.00     1.11
+  M3    8   0   0.113 (0.007)    0.164 (0.020)     -       35.8    0.00     1.13
+  M3    8   5   0.113 (0.007)    0.164 (0.020)     -       35.8    0.00     1.13
+  M3    8   9   0.113 (0.008)    0.164 (0.020)     -       35.8    0.00     1.13
+  M3    8  19   0.113 (0.007)    0.163 (0.019)     -       35.8    0.00     1.13
+  M3   16   0   0.111 (0.008)    0.156 (0.018)     -       35.8    0.00     1.13
+  M3   16   5   0.111 (0.007)    0.156 (0.018)     -       35.8    0.00     1.13
+  M3   16   9   0.111 (0.007)    0.156 (0.018)     -       35.8    0.00     1.13
+  M3   16  19   0.111 (0.008)    0.156 (0.018)     -       35.8    0.00     1.13
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU   16   0   0.066 (0.005)    0.061 (0.009)     -       45.1    0.00     1.42
+  DU   16   5   0.066 (0.005)    0.061 (0.009)     -       45.1    0.00     1.42
+  DU   16   9   0.066 (0.005)    0.061 (0.009)     -       45.1    0.00     1.42
+  DU   16  19   0.066 (0.005)    0.061 (0.009)     -       45.1    0.00     1.42
+  M6   16   0   0.077 (0.006)    0.091 (0.012)     -       43.1    0.00     1.35
+  M6   16   5   0.085 (0.005)    0.092 (0.013)     -       40.7    0.01     1.25
+  M6   16   9   0.094 (0.004)    0.101 (0.014)     -       38.4    0.00     1.16
+  M6   16  19   0.105 (0.004)    0.092 (0.010)     -       35.8    0.00     1.06
+
+[27 fresh towers, 64 beams, user metric (user metric: SRSWOR-user calibration design, user-weighted q_j and miss), eps=0.05]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M1   -1   9   0.094 (0.002)    0.221 (0.010)     -       38.6    0.02     1.11
+  M1   -1  19   0.096 (0.002)    0.196 (0.010)     -       37.1    0.00     1.06
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  M2   -1  19   0.045 (0.001)    0.036 (0.004)     -       45.6    0.03     1.34
+  M8   -1   0   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  M8   -1   5   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  M8   -1   9   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  M8   -1  19   0.093 (0.000)    0.000 (0.000)     -       35.6    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    1   9   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    1  19   0.074 (0.002)    0.108 (0.012)   0.099     40.9    0.01     1.21
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    2   9   0.058 (0.002)    0.074 (0.008)   0.077     44.3    0.02     1.34
+  PC    2  19   0.074 (0.002)    0.092 (0.011)   0.097     40.0    0.00     1.17
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    4   5   0.059 (0.003)    0.084 (0.014)   0.089     45.0    0.01     1.38
+  PC    4   9   0.065 (0.002)    0.096 (0.010)   0.093     42.4    0.02     1.27
+  PC    4  19   0.077 (0.003)    0.096 (0.011)   0.098     39.3    0.00     1.15
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     2.01
+  PC    8   5   0.066 (0.004)    0.096 (0.014)   0.099     43.2    0.01     1.32
+  PC    8   9   0.062 (0.003)    0.081 (0.011)   0.077     42.8    0.02     1.29
+  PC    8  19   0.079 (0.003)    0.106 (0.016)   0.098     39.0    0.00     1.14
+  PC   16   0   0.045 (0.003)    0.061 (0.008)   0.059     50.2    0.00     1.58
+  PC   16   5   0.060 (0.004)    0.079 (0.012)   0.078     44.2    0.01     1.36
+  PC   16   9   0.068 (0.003)    0.097 (0.012)   0.095     41.7    0.02     1.24
+  PC   16  19   0.080 (0.003)    0.107 (0.014)   0.099     39.0    0.00     1.14
+  M3    1   0   0.161 (0.009)    0.427 (0.031)     -       32.4    0.00     1.02
+  M3    1   5   0.161 (0.009)    0.427 (0.030)     -       32.4    0.00     1.02
+  M3    1   9   0.161 (0.008)    0.428 (0.030)     -       32.4    0.00     1.02
+  M3    1  19   0.161 (0.009)    0.428 (0.031)     -       32.4    0.00     1.02
+  M3    2   0   0.131 (0.008)    0.339 (0.031)     -       34.5    0.00     1.08
+  M3    2   5   0.131 (0.008)    0.339 (0.031)     -       34.5    0.00     1.08
+  M3    2   9   0.131 (0.009)    0.339 (0.033)     -       34.5    0.00     1.08
+  M3    2  19   0.131 (0.009)    0.338 (0.033)     -       34.5    0.00     1.08
+  M3    4   0   0.118 (0.008)    0.309 (0.040)     -       35.5    0.00     1.11
+  M3    4   5   0.118 (0.008)    0.309 (0.040)     -       35.5    0.00     1.11
+  M3    4   9   0.118 (0.008)    0.310 (0.041)     -       35.5    0.00     1.11
+  M3    4  19   0.118 (0.008)    0.310 (0.041)     -       35.5    0.00     1.11
+  M3    8   0   0.113 (0.007)    0.274 (0.035)     -       35.8    0.00     1.13
+  M3    8   5   0.113 (0.007)    0.274 (0.035)     -       35.8    0.00     1.13
+  M3    8   9   0.113 (0.007)    0.274 (0.034)     -       35.8    0.00     1.13
+  M3    8  19   0.113 (0.007)    0.274 (0.034)     -       35.8    0.00     1.13
+  M3   16   0   0.111 (0.008)    0.267 (0.036)     -       35.8    0.00     1.13
+  M3   16   5   0.111 (0.008)    0.267 (0.037)     -       35.8    0.00     1.13
+  M3   16   9   0.111 (0.008)    0.267 (0.039)     -       35.8    0.00     1.13
+  M3   16  19   0.111 (0.008)    0.267 (0.038)     -       35.8    0.00     1.13
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     2.01
+  DU   16   0   0.045 (0.003)    0.061 (0.008)     -       50.2    0.00     1.58
+  DU   16   5   0.045 (0.003)    0.061 (0.009)     -       50.2    0.00     1.58
+  DU   16   9   0.045 (0.003)    0.061 (0.008)     -       50.2    0.00     1.58
+  DU   16  19   0.045 (0.003)    0.061 (0.008)     -       50.2    0.00     1.58
+  M6   16   0   0.053 (0.004)    0.083 (0.011)     -       48.4    0.02     1.52
+  M6   16   5   0.058 (0.004)    0.087 (0.012)     -       45.8    0.02     1.42
+  M6   16   9   0.062 (0.004)    0.083 (0.011)     -       44.0    0.01     1.35
+  M6   16  19   0.071 (0.003)    0.093 (0.010)     -       41.2    0.00     1.24
+
+[24 G2-a towers (seen in G2-a), 256 beams, area metric, eps=0.1]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M1   -1   9   0.098 (0.002)    0.124 (0.006)     -      125.0    0.00     1.25
+  M1   -1  19   0.097 (0.002)    0.074 (0.007)     -      117.5    0.00     1.13
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M2   -1  19   0.097 (0.002)    0.074 (0.007)     -      117.5    0.00     1.13
+  M8   -1   0   0.097 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  M8   -1   5   0.097 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  M8   -1   9   0.097 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  M8   -1  19   0.098 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    1   9   0.071 (0.006)    0.052 (0.010)   0.067    138.0    0.00     1.58
+  PC    1  19   0.097 (0.002)    0.074 (0.007)   0.083    117.5    0.00     1.13
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    2   9   0.080 (0.006)    0.072 (0.014)   0.089    131.9    0.00     1.46
+  PC    2  19   0.097 (0.002)    0.074 (0.007)   0.083    117.5    0.00     1.13
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    4   5   0.070 (0.008)    0.052 (0.012)   0.066    141.1    0.00     1.77
+  PC    4   9   0.078 (0.007)    0.067 (0.012)   0.081    132.6    0.00     1.48
+  PC    4  19   0.097 (0.002)    0.074 (0.007)   0.083    117.5    0.00     1.13
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    8   5   0.075 (0.009)    0.058 (0.016)   0.073    135.4    0.00     1.67
+  PC    8   9   0.080 (0.007)    0.070 (0.015)   0.089    131.1    0.00     1.44
+  PC    8  19   0.110 (0.002)    0.086 (0.009)   0.100    108.9    0.00     1.06
+  PC   16   0   0.063 (0.010)    0.047 (0.016)   0.059    152.3    0.00     2.01
+  PC   16   5   0.086 (0.009)    0.073 (0.019)   0.096    127.4    0.00     1.55
+  PC   16   9   0.082 (0.006)    0.081 (0.014)   0.095    130.2    0.00     1.43
+  PC   16  19   0.106 (0.010)    0.072 (0.017)   0.099    110.2    0.00     1.28
+  M3    1   0   0.119 (0.017)    0.202 (0.043)     -      119.7    0.00     1.59
+  M3    1   5   0.119 (0.017)    0.202 (0.041)     -      119.7    0.00     1.59
+  M3    1   9   0.119 (0.017)    0.202 (0.042)     -      119.7    0.00     1.59
+  M3    1  19   0.119 (0.017)    0.202 (0.042)     -      119.7    0.00     1.59
+  M3    2   0   0.104 (0.016)    0.150 (0.040)     -      124.7    0.00     1.68
+  M3    2   5   0.104 (0.016)    0.150 (0.040)     -      124.7    0.00     1.68
+  M3    2   9   0.104 (0.016)    0.150 (0.041)     -      124.7    0.00     1.67
+  M3    2  19   0.104 (0.016)    0.150 (0.042)     -      124.7    0.00     1.67
+  M3    4   0   0.095 (0.015)    0.113 (0.035)     -      127.2    0.00     1.69
+  M3    4   5   0.095 (0.015)    0.113 (0.034)     -      127.2    0.00     1.69
+  M3    4   9   0.095 (0.015)    0.112 (0.035)     -      127.2    0.00     1.69
+  M3    4  19   0.095 (0.015)    0.111 (0.034)     -      127.2    0.00     1.69
+  M3    8   0   0.092 (0.014)    0.101 (0.032)     -      127.8    0.00     1.69
+  M3    8   5   0.092 (0.014)    0.101 (0.032)     -      127.8    0.00     1.69
+  M3    8   9   0.092 (0.014)    0.101 (0.034)     -      127.8    0.00     1.69
+  M3    8  19   0.092 (0.014)    0.102 (0.032)     -      127.8    0.00     1.69
+  M3   16   0   0.089 (0.014)    0.092 (0.031)     -      128.8    0.00     1.71
+  M3   16   5   0.089 (0.014)    0.091 (0.033)     -      128.8    0.00     1.71
+  M3   16   9   0.089 (0.013)    0.091 (0.030)     -      128.8    0.00     1.71
+  M3   16  19   0.089 (0.013)    0.091 (0.030)     -      128.8    0.00     1.71
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU   16   0   0.063 (0.010)    0.047 (0.016)     -      152.3    0.00     2.01
+  DU   16   5   0.063 (0.010)    0.047 (0.015)     -      152.3    0.00     2.01
+  DU   16   9   0.063 (0.010)    0.047 (0.016)     -      152.3    0.00     2.01
+  DU   16  19   0.063 (0.010)    0.047 (0.016)     -      152.3    0.00     2.01
+  M6   16   0   0.071 (0.011)    0.068 (0.022)     -      146.5    0.00     1.93
+  M6   16   5   0.077 (0.010)    0.053 (0.015)     -      137.0    0.00     1.74
+  M6   16   9   0.084 (0.010)    0.065 (0.017)     -      129.9    0.00     1.62
+  M6   16  19   0.094 (0.009)    0.057 (0.016)     -      120.0    0.00     1.41
+
+[24 G2-a towers (seen in G2-a), 256 beams, area metric, eps=0.05]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M1   -1   9   0.098 (0.002)    0.224 (0.007)     -      125.0    0.00     1.25
+  M1   -1  19   0.097 (0.002)    0.181 (0.010)     -      117.5    0.00     1.13
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  M2   -1  19   0.049 (0.001)    0.042 (0.006)     -      152.2    0.00     1.60
+  M8   -1   0   0.097 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  M8   -1   5   0.097 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  M8   -1   9   0.097 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  M8   -1  19   0.098 (0.000)    0.000 (0.000)     -      108.5    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    1   9   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    1  19   0.069 (0.005)    0.082 (0.015)   0.099    137.2    0.00     1.61
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    2   9   0.055 (0.006)    0.067 (0.017)   0.077    152.5    0.00     1.88
+  PC    2  19   0.074 (0.003)    0.087 (0.012)   0.097    130.9    0.00     1.37
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    4   5   0.056 (0.007)    0.068 (0.016)   0.089    153.9    0.00     1.97
+  PC    4   9   0.060 (0.006)    0.072 (0.016)   0.093    146.2    0.00     1.76
+  PC    4  19   0.073 (0.005)    0.076 (0.012)   0.098    131.1    0.00     1.46
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     3.38
+  PC    8   5   0.060 (0.008)    0.073 (0.023)   0.099    148.0    0.00     1.88
+  PC    8   9   0.056 (0.006)    0.061 (0.017)   0.077    148.5    0.00     1.80
+  PC    8  19   0.072 (0.006)    0.072 (0.014)   0.098    131.1    0.00     1.50
+  PC   16   0   0.043 (0.008)    0.048 (0.019)   0.059    171.8    0.00     2.28
+  PC   16   5   0.054 (0.007)    0.052 (0.016)   0.078    152.8    0.00     1.96
+  PC   16   9   0.062 (0.006)    0.078 (0.019)   0.095    143.4    0.00     1.72
+  PC   16  19   0.073 (0.006)    0.076 (0.017)   0.099    131.6    0.00     1.53
+  M3    1   0   0.119 (0.017)    0.295 (0.054)     -      119.7    0.00     1.59
+  M3    1   5   0.119 (0.017)    0.295 (0.055)     -      119.7    0.00     1.59
+  M3    1   9   0.119 (0.017)    0.294 (0.056)     -      119.7    0.00     1.59
+  M3    1  19   0.119 (0.017)    0.293 (0.054)     -      119.7    0.00     1.59
+  M3    2   0   0.104 (0.016)    0.235 (0.053)     -      124.7    0.00     1.68
+  M3    2   5   0.104 (0.016)    0.236 (0.053)     -      124.7    0.00     1.68
+  M3    2   9   0.104 (0.016)    0.237 (0.052)     -      124.7    0.00     1.67
+  M3    2  19   0.104 (0.016)    0.236 (0.054)     -      124.7    0.00     1.67
+  M3    4   0   0.095 (0.015)    0.190 (0.052)     -      127.2    0.00     1.69
+  M3    4   5   0.095 (0.014)    0.189 (0.050)     -      127.2    0.00     1.69
+  M3    4   9   0.095 (0.015)    0.190 (0.053)     -      127.2    0.00     1.69
+  M3    4  19   0.095 (0.015)    0.188 (0.051)     -      127.2    0.00     1.69
+  M3    8   0   0.092 (0.014)    0.188 (0.052)     -      127.8    0.00     1.69
+  M3    8   5   0.092 (0.014)    0.189 (0.051)     -      127.8    0.00     1.69
+  M3    8   9   0.092 (0.014)    0.189 (0.051)     -      127.8    0.00     1.69
+  M3    8  19   0.092 (0.014)    0.190 (0.052)     -      127.8    0.00     1.69
+  M3   16   0   0.089 (0.014)    0.168 (0.048)     -      128.8    0.00     1.71
+  M3   16   5   0.089 (0.013)    0.167 (0.046)     -      128.8    0.00     1.71
+  M3   16   9   0.089 (0.013)    0.168 (0.046)     -      128.8    0.00     1.71
+  M3   16  19   0.089 (0.013)    0.167 (0.047)     -      128.8    0.00     1.71
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.38
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     3.37
+  DU   16   0   0.043 (0.007)    0.048 (0.019)     -      171.8    0.00     2.28
+  DU   16   5   0.043 (0.007)    0.048 (0.018)     -      171.8    0.00     2.28
+  DU   16   9   0.043 (0.007)    0.048 (0.018)     -      171.8    0.00     2.27
+  DU   16  19   0.043 (0.008)    0.049 (0.019)     -      171.8    0.00     2.27
+  M6   16   0   0.048 (0.008)    0.062 (0.021)     -      167.4    0.00     2.21
+  M6   16   5   0.052 (0.007)    0.062 (0.018)     -      158.6    0.00     2.05
+  M6   16   9   0.057 (0.007)    0.068 (0.018)     -      151.3    0.00     1.93
+  M6   16  19   0.062 (0.006)    0.048 (0.011)     -      143.3    0.00     1.75
+
+[24 G2-a towers (seen in G2-a), 64 beams, user metric (user metric: SRSWOR-user calibration design, user-weighted q_j and miss), eps=0.1]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M1   -1   9   0.088 (0.001)    0.105 (0.004)     -       34.4    0.02     1.29
+  M1   -1  19   0.091 (0.003)    0.068 (0.008)     -       32.0    0.00     1.12
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M2   -1  19   0.091 (0.003)    0.068 (0.008)     -       32.0    0.00     1.12
+  M8   -1   0   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  M8   -1   5   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  M8   -1   9   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  M8   -1  19   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    1   9   0.062 (0.005)    0.041 (0.007)   0.067     38.4    0.02     1.66
+  PC    1  19   0.091 (0.003)    0.068 (0.008)   0.083     32.0    0.00     1.12
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    2   9   0.072 (0.006)    0.058 (0.009)   0.089     36.4    0.02     1.51
+  PC    2  19   0.091 (0.003)    0.068 (0.008)   0.083     32.0    0.00     1.12
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    4   5   0.062 (0.009)    0.055 (0.016)   0.066     40.4    0.01     1.91
+  PC    4   9   0.068 (0.006)    0.042 (0.009)   0.081     36.7    0.02     1.54
+  PC    4  19   0.091 (0.003)    0.068 (0.008)   0.083     32.0    0.00     1.12
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    8   5   0.068 (0.010)    0.059 (0.019)   0.073     38.2    0.01     1.78
+  PC    8   9   0.071 (0.006)    0.053 (0.008)   0.089     36.1    0.02     1.49
+  PC    8  19   0.103 (0.003)    0.076 (0.010)   0.100     30.2    0.00     1.06
+  PC   16   0   0.052 (0.009)    0.049 (0.015)   0.059     45.4    0.01     2.25
+  PC   16   5   0.079 (0.011)    0.072 (0.019)   0.096     35.7    0.01     1.63
+  PC   16   9   0.072 (0.006)    0.059 (0.011)   0.095     35.9    0.02     1.47
+  PC   16  19   0.096 (0.010)    0.054 (0.015)   0.099     31.0    0.00     1.33
+  M3    1   0   0.122 (0.018)    0.219 (0.045)     -       33.0    0.00     1.65
+  M3    1   5   0.122 (0.018)    0.219 (0.044)     -       33.0    0.00     1.65
+  M3    1   9   0.122 (0.018)    0.219 (0.043)     -       33.0    0.00     1.65
+  M3    1  19   0.122 (0.018)    0.219 (0.044)     -       33.0    0.00     1.65
+  M3    2   0   0.104 (0.017)    0.163 (0.042)     -       34.8    0.00     1.76
+  M3    2   5   0.104 (0.016)    0.163 (0.041)     -       34.8    0.00     1.76
+  M3    2   9   0.104 (0.016)    0.163 (0.041)     -       34.8    0.00     1.76
+  M3    2  19   0.104 (0.017)    0.163 (0.042)     -       34.8    0.00     1.76
+  M3    4   0   0.093 (0.015)    0.128 (0.038)     -       35.7    0.00     1.79
+  M3    4   5   0.093 (0.015)    0.128 (0.037)     -       35.7    0.00     1.79
+  M3    4   9   0.093 (0.015)    0.128 (0.038)     -       35.7    0.00     1.79
+  M3    4  19   0.093 (0.015)    0.128 (0.037)     -       35.7    0.00     1.79
+  M3    8   0   0.088 (0.014)    0.110 (0.032)     -       35.8    0.00     1.78
+  M3    8   5   0.088 (0.014)    0.110 (0.032)     -       35.8    0.00     1.78
+  M3    8   9   0.088 (0.014)    0.110 (0.033)     -       35.8    0.00     1.78
+  M3    8  19   0.088 (0.014)    0.110 (0.033)     -       35.8    0.00     1.78
+  M3   16   0   0.086 (0.015)    0.101 (0.032)     -       36.1    0.00     1.80
+  M3   16   5   0.086 (0.014)    0.101 (0.030)     -       36.1    0.00     1.80
+  M3   16   9   0.086 (0.014)    0.101 (0.030)     -       36.1    0.00     1.80
+  M3   16  19   0.086 (0.013)    0.101 (0.030)     -       36.1    0.00     1.80
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU   16   0   0.052 (0.008)    0.049 (0.015)     -       45.4    0.01     2.25
+  DU   16   5   0.052 (0.009)    0.050 (0.015)     -       45.4    0.01     2.25
+  DU   16   9   0.052 (0.009)    0.049 (0.015)     -       45.4    0.01     2.25
+  DU   16  19   0.052 (0.009)    0.049 (0.015)     -       45.4    0.01     2.25
+  M6   16   0   0.060 (0.010)    0.064 (0.020)     -       43.3    0.01     2.15
+  M6   16   5   0.070 (0.010)    0.068 (0.016)     -       39.3    0.01     1.88
+  M6   16   9   0.073 (0.010)    0.065 (0.017)     -       37.7    0.00     1.78
+  M6   16  19   0.087 (0.009)    0.068 (0.014)     -       33.7    0.00     1.49
+
+[24 G2-a towers (seen in G2-a), 64 beams, user metric (user metric: SRSWOR-user calibration design, user-weighted q_j and miss), eps=0.05]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M1   -1   9   0.088 (0.001)    0.192 (0.008)     -       34.4    0.02     1.29
+  M1   -1  19   0.091 (0.002)    0.175 (0.012)     -       32.0    0.00     1.12
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  M2   -1  19   0.045 (0.001)    0.039 (0.005)     -       40.9    0.03     1.59
+  M8   -1   0   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  M8   -1   5   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  M8   -1   9   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  M8   -1  19   0.091 (0.001)    0.000 (0.000)     -       29.8    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    1   9   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    1  19   0.061 (0.005)    0.072 (0.011)   0.099     38.4    0.00     1.68
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    2   9   0.046 (0.005)    0.052 (0.013)   0.077     42.9    0.02     2.00
+  PC    2  19   0.068 (0.003)    0.078 (0.010)   0.097     35.5    0.00     1.37
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    4   5   0.050 (0.007)    0.071 (0.017)   0.089     43.9    0.01     2.12
+  PC    4   9   0.052 (0.006)    0.057 (0.011)   0.093     40.7    0.02     1.85
+  PC    4  19   0.066 (0.005)    0.072 (0.012)   0.098     35.9    0.00     1.48
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64      64.0    1.00     3.17
+  PC    8   5   0.054 (0.008)    0.068 (0.020)   0.099     41.7    0.01     1.99
+  PC    8   9   0.049 (0.006)    0.048 (0.010)   0.077     41.2    0.02     1.88
+  PC    8  19   0.065 (0.006)    0.063 (0.013)   0.098     36.1    0.00     1.53
+  PC   16   0   0.035 (0.006)    0.051 (0.015)   0.059     50.4    0.01     2.51
+  PC   16   5   0.049 (0.007)    0.062 (0.017)   0.078     43.2    0.01     2.08
+  PC   16   9   0.054 (0.006)    0.062 (0.013)   0.095     39.6    0.02     1.78
+  PC   16  19   0.065 (0.007)    0.066 (0.015)   0.099     36.2    0.00     1.56
+  M3    1   0   0.122 (0.018)    0.297 (0.054)     -       33.0    0.00     1.65
+  M3    1   5   0.122 (0.018)    0.297 (0.052)     -       33.0    0.00     1.65
+  M3    1   9   0.122 (0.018)    0.297 (0.055)     -       33.0    0.00     1.65
+  M3    1  19   0.122 (0.018)    0.297 (0.053)     -       33.0    0.00     1.65
+  M3    2   0   0.104 (0.016)    0.252 (0.054)     -       34.8    0.00     1.76
+  M3    2   5   0.104 (0.016)    0.252 (0.054)     -       34.8    0.00     1.76
+  M3    2   9   0.104 (0.017)    0.252 (0.055)     -       34.8    0.00     1.76
+  M3    2  19   0.104 (0.016)    0.252 (0.053)     -       34.8    0.00     1.76
+  M3    4   0   0.093 (0.015)    0.195 (0.047)     -       35.7    0.00     1.79
+  M3    4   5   0.093 (0.015)    0.195 (0.048)     -       35.7    0.00     1.79
+  M3    4   9   0.093 (0.014)    0.194 (0.044)     -       35.7    0.00     1.79
+  M3    4  19   0.093 (0.016)    0.194 (0.049)     -       35.7    0.00     1.79
+  M3    8   0   0.088 (0.014)    0.191 (0.048)     -       35.8    0.00     1.78
+  M3    8   5   0.088 (0.015)    0.191 (0.051)     -       35.8    0.00     1.78
+  M3    8   9   0.088 (0.015)    0.191 (0.050)     -       35.8    0.00     1.78
+  M3    8  19   0.088 (0.014)    0.191 (0.050)     -       35.8    0.00     1.78
+  M3   16   0   0.086 (0.014)    0.172 (0.046)     -       36.1    0.00     1.80
+  M3   16   5   0.086 (0.014)    0.172 (0.047)     -       36.1    0.00     1.80
+  M3   16   9   0.086 (0.014)    0.172 (0.048)     -       36.1    0.00     1.80
+  M3   16  19   0.086 (0.013)    0.172 (0.045)     -       36.1    0.00     1.80
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -       64.0    1.00     3.17
+  DU   16   0   0.035 (0.006)    0.051 (0.014)     -       50.4    0.01     2.51
+  DU   16   5   0.035 (0.006)    0.051 (0.015)     -       50.4    0.01     2.51
+  DU   16   9   0.035 (0.006)    0.051 (0.015)     -       50.4    0.01     2.51
+  DU   16  19   0.035 (0.006)    0.051 (0.015)     -       50.4    0.01     2.51
+  M6   16   0   0.041 (0.007)    0.062 (0.019)     -       48.8    0.02     2.42
+  M6   16   5   0.046 (0.007)    0.058 (0.017)     -       45.2    0.02     2.21
+  M6   16   9   0.048 (0.006)    0.057 (0.015)     -       43.3    0.01     2.06
+  M6   16  19   0.058 (0.006)    0.057 (0.014)     -       39.2    0.01     1.77
+
+[27 fresh towers, 256 beams, user metric (user metric: SRSWOR-user calibration design, user-weighted q_j and miss), eps=0.1]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M1   -1   9   0.101 (0.002)    0.147 (0.008)     -      137.5    0.00     1.12
+  M1   -1  19   0.099 (0.002)    0.089 (0.005)     -      131.9    0.00     1.07
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M2   -1  19   0.099 (0.002)    0.089 (0.005)     -      131.9    0.00     1.07
+  M8   -1   0   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  M8   -1   5   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  M8   -1   9   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  M8   -1  19   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    1   9   0.081 (0.002)    0.082 (0.008)   0.067    146.0    0.00     1.22
+  PC    1  19   0.099 (0.002)    0.089 (0.005)   0.083    131.9    0.00     1.07
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    2   9   0.091 (0.003)    0.107 (0.010)   0.089    140.8    0.00     1.16
+  PC    2  19   0.099 (0.002)    0.089 (0.005)   0.083    131.9    0.00     1.07
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    4   5   0.078 (0.004)    0.061 (0.012)   0.066    147.0    0.00     1.26
+  PC    4   9   0.087 (0.003)    0.096 (0.011)   0.081    141.5    0.00     1.17
+  PC    4  19   0.099 (0.002)    0.089 (0.005)   0.083    131.9    0.00     1.07
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    8   5   0.087 (0.005)    0.077 (0.013)   0.073    140.9    0.00     1.20
+  PC    8   9   0.091 (0.003)    0.110 (0.011)   0.089    140.1    0.00     1.15
+  PC    8  19   0.115 (0.002)    0.113 (0.007)   0.100    123.1    0.00     1.00
+  PC   16   0   0.073 (0.006)    0.069 (0.011)   0.059    154.7    0.00     1.37
+  PC   16   5   0.099 (0.005)    0.102 (0.018)   0.096    133.5    0.00     1.13
+  PC   16   9   0.093 (0.002)    0.115 (0.011)   0.095    139.5    0.00     1.15
+  PC   16  19   0.122 (0.004)    0.117 (0.016)   0.099    118.7    0.00     0.98
+  M3    1   0   0.163 (0.009)    0.314 (0.026)     -      114.1    0.00     1.01
+  M3    1   5   0.163 (0.010)    0.314 (0.027)     -      114.1    0.00     1.01
+  M3    1   9   0.163 (0.009)    0.314 (0.026)     -      114.1    0.00     1.01
+  M3    1  19   0.163 (0.009)    0.314 (0.025)     -      114.1    0.00     1.01
+  M3    2   0   0.134 (0.009)    0.236 (0.028)     -      121.7    0.00     1.08
+  M3    2   5   0.134 (0.009)    0.236 (0.028)     -      121.7    0.00     1.08
+  M3    2   9   0.134 (0.008)    0.236 (0.027)     -      121.7    0.00     1.08
+  M3    2  19   0.134 (0.009)    0.236 (0.029)     -      121.7    0.00     1.08
+  M3    4   0   0.121 (0.009)    0.185 (0.031)     -      125.1    0.00     1.11
+  M3    4   5   0.121 (0.009)    0.185 (0.031)     -      125.1    0.00     1.11
+  M3    4   9   0.121 (0.008)    0.185 (0.030)     -      125.1    0.00     1.11
+  M3    4  19   0.121 (0.009)    0.185 (0.030)     -      125.1    0.00     1.11
+  M3    8   0   0.117 (0.008)    0.167 (0.024)     -      126.1    0.00     1.12
+  M3    8   5   0.117 (0.008)    0.167 (0.025)     -      126.1    0.00     1.12
+  M3    8   9   0.117 (0.008)    0.167 (0.024)     -      126.1    0.00     1.12
+  M3    8  19   0.117 (0.008)    0.167 (0.024)     -      126.1    0.00     1.12
+  M3   16   0   0.114 (0.008)    0.157 (0.022)     -      126.7    0.00     1.13
+  M3   16   5   0.114 (0.008)    0.157 (0.022)     -      126.7    0.00     1.13
+  M3   16   9   0.114 (0.008)    0.157 (0.022)     -      126.7    0.00     1.13
+  M3   16  19   0.114 (0.008)    0.157 (0.022)     -      126.7    0.00     1.13
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU   16   0   0.073 (0.005)    0.069 (0.011)     -      154.7    0.00     1.37
+  DU   16   5   0.073 (0.006)    0.069 (0.011)     -      154.7    0.00     1.37
+  DU   16   9   0.073 (0.006)    0.069 (0.011)     -      154.7    0.00     1.37
+  DU   16  19   0.073 (0.006)    0.068 (0.011)     -      154.7    0.00     1.37
+  M6   16   0   0.084 (0.006)    0.101 (0.014)     -      148.5    0.00     1.32
+  M6   16   5   0.088 (0.005)    0.089 (0.015)     -      142.8    0.00     1.24
+  M6   16   9   0.096 (0.004)    0.099 (0.013)     -      136.7    0.00     1.17
+  M6   16  19   0.106 (0.004)    0.090 (0.013)     -      128.1    0.00     1.08
+
+[27 fresh towers, 256 beams, user metric (user metric: SRSWOR-user calibration design, user-weighted q_j and miss), eps=0.05]
+  method K   n   mean miss (SE)   V=P(m>b) (SE)  bound   mean list  trivial  list/oracle
+  M1   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M1   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M1   -1   9   0.101 (0.002)    0.236 (0.008)     -      137.5    0.00     1.12
+  M1   -1  19   0.099 (0.002)    0.195 (0.008)     -      131.9    0.00     1.07
+  M2   -1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M2   -1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M2   -1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  M2   -1  19   0.049 (0.001)    0.048 (0.006)     -      164.2    0.00     1.36
+  M8   -1   0   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  M8   -1   5   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  M8   -1   9   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  M8   -1  19   0.098 (0.000)    0.000 (0.000)     -      125.8    0.00     1.00
+  PC    1   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    1   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    1   9   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    1  19   0.077 (0.003)    0.103 (0.009)   0.099    144.3    0.00     1.21
+  PC    2   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    2   5   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    2   9   0.062 (0.003)    0.088 (0.011)   0.077    157.1    0.00     1.34
+  PC    2  19   0.078 (0.002)    0.098 (0.009)   0.097    141.9    0.00     1.17
+  PC    4   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    4   5   0.063 (0.004)    0.090 (0.016)   0.089    158.0    0.00     1.37
+  PC    4   9   0.069 (0.003)    0.116 (0.012)   0.093    150.8    0.00     1.27
+  PC    4  19   0.082 (0.003)    0.110 (0.011)   0.098    139.5    0.00     1.15
+  PC    8   0   0.000 (0.000)    0.000 (0.000)     64     256.0    1.00     2.27
+  PC    8   5   0.070 (0.004)    0.100 (0.013)   0.099    151.7    0.00     1.31
+  PC    8   9   0.066 (0.003)    0.092 (0.013)   0.077    152.6    0.00     1.30
+  PC    8  19   0.083 (0.003)    0.107 (0.012)   0.098    138.7    0.00     1.15
+  PC   16   0   0.050 (0.004)    0.064 (0.011)   0.059    173.4    0.00     1.54
+  PC   16   5   0.065 (0.004)    0.090 (0.013)   0.078    155.2    0.00     1.35
+  PC   16   9   0.073 (0.003)    0.115 (0.013)   0.095    148.3    0.00     1.25
+  PC   16  19   0.083 (0.003)    0.110 (0.014)   0.099    138.5    0.00     1.15
+  M3    1   0   0.163 (0.010)    0.420 (0.032)     -      114.1    0.00     1.01
+  M3    1   5   0.163 (0.010)    0.420 (0.033)     -      114.1    0.00     1.01
+  M3    1   9   0.163 (0.009)    0.420 (0.032)     -      114.1    0.00     1.01
+  M3    1  19   0.163 (0.009)    0.420 (0.032)     -      114.1    0.00     1.01
+  M3    2   0   0.134 (0.009)    0.350 (0.034)     -      121.7    0.00     1.08
+  M3    2   5   0.134 (0.008)    0.350 (0.032)     -      121.7    0.00     1.08
+  M3    2   9   0.134 (0.009)    0.350 (0.033)     -      121.7    0.00     1.08
+  M3    2  19   0.134 (0.009)    0.350 (0.034)     -      121.7    0.00     1.08
+  M3    4   0   0.121 (0.009)    0.310 (0.044)     -      125.1    0.00     1.11
+  M3    4   5   0.121 (0.009)    0.310 (0.046)     -      125.1    0.00     1.11
+  M3    4   9   0.121 (0.008)    0.310 (0.041)     -      125.1    0.00     1.11
+  M3    4  19   0.121 (0.009)    0.310 (0.043)     -      125.1    0.00     1.11
+  M3    8   0   0.117 (0.008)    0.295 (0.037)     -      126.1    0.00     1.12
+  M3    8   5   0.117 (0.008)    0.294 (0.039)     -      126.1    0.00     1.12
+  M3    8   9   0.117 (0.008)    0.294 (0.036)     -      126.1    0.00     1.12
+  M3    8  19   0.117 (0.008)    0.294 (0.037)     -      126.1    0.00     1.12
+  M3   16   0   0.114 (0.008)    0.282 (0.039)     -      126.7    0.00     1.13
+  M3   16   5   0.114 (0.008)    0.282 (0.039)     -      126.7    0.00     1.13
+  M3   16   9   0.114 (0.008)    0.282 (0.040)     -      126.7    0.00     1.13
+  M3   16  19   0.114 (0.008)    0.283 (0.040)     -      126.7    0.00     1.13
+  DU    1   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    1   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    1   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    1  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    2  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    4  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8   0   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8   5   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8   9   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU    8  19   0.000 (0.000)    0.000 (0.000)     -      256.0    1.00     2.27
+  DU   16   0   0.050 (0.004)    0.064 (0.011)     -      173.4    0.00     1.54
+  DU   16   5   0.050 (0.004)    0.064 (0.010)     -      173.4    0.00     1.54
+  DU   16   9   0.050 (0.004)    0.064 (0.011)     -      173.4    0.00     1.54
+  DU   16  19   0.050 (0.004)    0.064 (0.011)     -      173.4    0.00     1.54
+  M6   16   0   0.056 (0.004)    0.087 (0.013)     -      169.3    0.00     1.50
+  M6   16   5   0.061 (0.004)    0.093 (0.018)     -      162.5    0.00     1.43
+  M6   16   9   0.065 (0.004)    0.101 (0.018)     -      158.0    0.00     1.37
+  M6   16  19   0.072 (0.004)    0.097 (0.013)     -      148.2    0.00     1.26
+
+Self-check: M1 mean area miss (all 51 targets, 64 beams) at n=9/19 = 0.093 / 0.093 (marginal target 0.1; per-sweep exclusion makes it approx.)
+Runtime 88 s (Apple M1, system python3); peak RSS 0.70 GB
