@@ -4,6 +4,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-21 G2 scoping (4 parallel agents) and G2 protocol
+- Scoping notes in `Paper2/G2/scoping/` (literature, reviewer, data, method). All exploratory; data note used the 24 simulated dev towers (SIMULATED).
+- Key: Shafiei, Zhou, Zeng arXiv 2612.30613 (18 Dec 2026, verified) uses the same 1 dB rank score with a single-site PAC rule, simulated, one tower, no shift. Per-site guarantees across towers remain open.
+- Data: per-tower 90% score quantile varies 10-16x across 24 towers; pooled borrowing valid on average but 10-13 of 24 towers under-cover (worst 22-30%). Local n=9: miss > 0.15 in ~18% of draws.
+- Protocol `Paper2/G2/PROTOCOL.md` committed before code (D32).
+- College Ave zips (scenario32/33/34_new, user-downloaded) linked into `data/deepsense/` (no copy: disk 96% full). All three pass `unzip -t`; counts 3235/3981/4439 match pages. Contents not read.
+
 ### 2026-12-20 Collaborator onboarding: README, status report, GitHub
 - Rewrote `README.md` (status, project tree, experiment table, rules, setup, data sources).
 - Added `docs/STATUS_REPORT.md` and `docs/STATUS_REPORT.pdf` (plain-language: what was done, splits, hardware, honest assessment, next steps, how to collaborate); PDF built by `docs/build_status_pdf.py` (headless Chrome, no extra packages).
