@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E1 conformal BM-Case1 top-K (MEASURED dev) — BM/E1
+- B8 + NN (cross-tower pretrain, 6-sweep fine-tune) + conformal K (n=49, α=0.02): miss 0.9–2.2% at 14.7–15.7 readings (s1–s4), 2.0% at 21 readings (s7). C4: ~0% at 20; C8: 6–10% at 16. NN fixed top-8 at 16 readings: 0.3–1.4% (s1–s4).
+- H1/K1 PASS 4/5 (K1 not triggered) but margin = α: no "matched-KPI win" claim; honest trade = ~20–25% fewer readings for 1–2% misses. H2 PASS 5/5, H3 PASS 4/5, H4 PASS 5/5, H5 FAIL s1 (per-tower guarantee).
+- Independent check matched 600/600 numbers. Next: E2 censored calibration.
+
 ### 2026-12-22 E0 corrections re-analysis (MEASURED dev) — BM/E0
 - Fixes: cross-fit, floor rounding, 2000 splits, two-level CI; new seeds. 13.4 min. Independent check reproduced 30,000 values.
 - H1/K2 PASS: borrowed misses α both ways for both rankers (lookup B .137, E .048; transfer A .058, B .148). H2 PASS (sanity). H3 FAIL: order-forward tower B transfer .145. H4 PASS thin (E ≥6 dB .179, 3% of samples). H5 FAIL uninformative (mis-specified reference).

@@ -1,0 +1,101 @@
+[      1 s] self-checks passed (guard raises for 5,6,8,9,32-34; conformal K; Set-B score-zero logic and S>K <=> served<thr; GEO tie rule; coarse_served == Week12 coarse() and nominal readings 20/16/14; batched fine-tune == single; bootstrap toy)
+[      1 s] SMOKE=False; splits 1000; bootstrap 1000; pretrain 4000 steps lr 0.001 batch 256; fine-tune 600 steps lr 0.01 full batch
+   [tower A      0 s] loaded scenarios (1, 2): 5396 samples, 62 sequences, early half 32 sequences
+   [tower A      2 s] pretrained B8 MLP-B seed 0 on [3, 4, 7] (4210 samples): source top-1 0.624, target top-1 before fine-tune 0.542
+   [tower A      4 s] pretrained B8 MLP-B seed 1 on [3, 4, 7] (4210 samples): source top-1 0.618, target top-1 before fine-tune 0.560
+   [tower A      6 s] pretrained B8 MLP-B seed 2 on [3, 4, 7] (4210 samples): source top-1 0.620, target top-1 before fine-tune 0.547
+   [tower A      7 s] pretrained B8 MLP-BG seed 0 on [3, 4, 7] (4210 samples): source top-1 0.652, target top-1 before fine-tune 0.485
+   [tower A      9 s] pretrained B8 MLP-BG seed 1 on [3, 4, 7] (4210 samples): source top-1 0.644, target top-1 before fine-tune 0.472
+   [tower A     11 s] pretrained B8 MLP-BG seed 2 on [3, 4, 7] (4210 samples): source top-1 0.652, target top-1 before fine-tune 0.469
+   [tower A     13 s] pretrained B16 MLP-B seed 0 on [3, 4, 7] (4210 samples): source top-1 0.741, target top-1 before fine-tune 0.624
+   [tower A     14 s] pretrained B16 MLP-B seed 1 on [3, 4, 7] (4210 samples): source top-1 0.747, target top-1 before fine-tune 0.617
+   [tower A     16 s] pretrained B16 MLP-B seed 2 on [3, 4, 7] (4210 samples): source top-1 0.738, target top-1 before fine-tune 0.608
+   [tower A     18 s] pretrained B16 MLP-BG seed 0 on [3, 4, 7] (4210 samples): source top-1 0.755, target top-1 before fine-tune 0.543
+   [tower A     20 s] pretrained B16 MLP-BG seed 1 on [3, 4, 7] (4210 samples): source top-1 0.746, target top-1 before fine-tune 0.592
+   [tower A     22 s] pretrained B16 MLP-BG seed 2 on [3, 4, 7] (4210 samples): source top-1 0.747, target top-1 before fine-tune 0.535
+   [tower A     22 s] coarse C4: readings mean 20.00, mode 20 (nominal 20), share nominal 1.000, min 20
+   [tower A     22 s] coarse C8: readings mean 16.00, mode 16 (nominal 16), share nominal 1.000, min 16
+   [tower A     22 s] coarse C8-3: readings mean 14.00, mode 14 (nominal 14), share nominal 1.000, min 14
+   [tower A     23 s] designs ready; configs 348
+   [tower A     28 s] coarse baselines recorded
+   [tower A     44 s] arm R B8 GEO done (16 s)
+   [tower A     91 s] arm R B8 MLP-B done (46 s)
+   [tower A    140 s] arm R B8 MLP-BG done (49 s)
+   [tower A    151 s] arm R B16 GEO done (12 s)
+   [tower A    197 s] arm R B16 MLP-B done (46 s)
+   [tower A    251 s] arm R B16 MLP-BG done (54 s)
+   [tower A    258 s] arm T B8 GEO done (7 s)
+   [tower A    290 s] arm T B8 MLP-B done (32 s)
+   [tower A    327 s] arm T B8 MLP-BG done (37 s)
+   [tower A    333 s] arm T B16 GEO done (6 s)
+   [tower A    363 s] arm T B16 MLP-B done (30 s)
+   [tower A    388 s] arm T B16 MLP-BG done (25 s)
+   [tower A    389 s] bootstrap done; peak RSS 0.32 GB; sanity {'geo_S0_share': {('R', 'B8'): 0.46497405485544846, ('R', 'B16'): 0.8973313565604151, ('T', 'B8'): 0.46497405485544846, ('T', 'B16'): 0.8973313565604151}, 'conf_S_eq': 0}
+[    392 s] tower A done in 389 s, worker peak RSS 0.32 GB
+   [tower B      0 s] loaded scenarios (3, 4): 3354 samples, 124 sequences, early half 62 sequences
+   [tower B      2 s] pretrained B8 MLP-B seed 0 on [1, 2, 7] (6252 samples): source top-1 0.653, target top-1 before fine-tune 0.464
+   [tower B      4 s] pretrained B8 MLP-B seed 1 on [1, 2, 7] (6252 samples): source top-1 0.645, target top-1 before fine-tune 0.484
+   [tower B      6 s] pretrained B8 MLP-B seed 2 on [1, 2, 7] (6252 samples): source top-1 0.659, target top-1 before fine-tune 0.463
+   [tower B      7 s] pretrained B8 MLP-BG seed 0 on [1, 2, 7] (6252 samples): source top-1 0.679, target top-1 before fine-tune 0.198
+   [tower B      9 s] pretrained B8 MLP-BG seed 1 on [1, 2, 7] (6252 samples): source top-1 0.673, target top-1 before fine-tune 0.219
+   [tower B     11 s] pretrained B8 MLP-BG seed 2 on [1, 2, 7] (6252 samples): source top-1 0.677, target top-1 before fine-tune 0.232
+   [tower B     12 s] pretrained B16 MLP-B seed 0 on [1, 2, 7] (6252 samples): source top-1 0.738, target top-1 before fine-tune 0.624
+   [tower B     14 s] pretrained B16 MLP-B seed 1 on [1, 2, 7] (6252 samples): source top-1 0.739, target top-1 before fine-tune 0.629
+   [tower B     16 s] pretrained B16 MLP-B seed 2 on [1, 2, 7] (6252 samples): source top-1 0.736, target top-1 before fine-tune 0.625
+   [tower B     18 s] pretrained B16 MLP-BG seed 0 on [1, 2, 7] (6252 samples): source top-1 0.746, target top-1 before fine-tune 0.525
+   [tower B     20 s] pretrained B16 MLP-BG seed 1 on [1, 2, 7] (6252 samples): source top-1 0.736, target top-1 before fine-tune 0.544
+   [tower B     21 s] pretrained B16 MLP-BG seed 2 on [1, 2, 7] (6252 samples): source top-1 0.741, target top-1 before fine-tune 0.493
+   [tower B     22 s] coarse C4: readings mean 20.00, mode 20 (nominal 20), share nominal 1.000, min 20
+   [tower B     22 s] coarse C8: readings mean 16.00, mode 16 (nominal 16), share nominal 1.000, min 16
+   [tower B     22 s] coarse C8-3: readings mean 14.00, mode 14 (nominal 14), share nominal 1.000, min 14
+   [tower B     23 s] designs ready; configs 348
+   [tower B     26 s] coarse baselines recorded
+   [tower B     39 s] arm R B8 GEO done (13 s)
+   [tower B     77 s] arm R B8 MLP-B done (38 s)
+   [tower B    121 s] arm R B8 MLP-BG done (44 s)
+   [tower B    129 s] arm R B16 GEO done (7 s)
+   [tower B    165 s] arm R B16 MLP-B done (37 s)
+   [tower B    205 s] arm R B16 MLP-BG done (40 s)
+   [tower B    212 s] arm T B8 GEO done (7 s)
+   [tower B    255 s] arm T B8 MLP-B done (43 s)
+   [tower B    282 s] arm T B8 MLP-BG done (27 s)
+   [tower B    286 s] arm T B16 GEO done (3 s)
+   [tower B    314 s] arm T B16 MLP-B done (28 s)
+   [tower B    338 s] arm T B16 MLP-BG done (24 s)
+   [tower B    343 s] bootstrap done; peak RSS 0.32 GB; sanity {'geo_S0_share': {('R', 'B8'): 0.5870602265951104, ('R', 'B16'): 0.9448419797257006, ('T', 'B8'): 0.5870602265951104, ('T', 'B16'): 0.9448419797257006}, 'conf_S_eq': 0}
+[    392 s] tower B done in 343 s, worker peak RSS 0.32 GB
+   [tower E      0 s] loaded scenarios (7,): 856 samples, 62 sequences, early half 31 sequences
+   [tower E      2 s] pretrained B8 MLP-B seed 0 on [1, 2, 3, 4] (8750 samples): source top-1 0.664, target top-1 before fine-tune 0.144
+   [tower E      4 s] pretrained B8 MLP-B seed 1 on [1, 2, 3, 4] (8750 samples): source top-1 0.657, target top-1 before fine-tune 0.139
+   [tower E      6 s] pretrained B8 MLP-B seed 2 on [1, 2, 3, 4] (8750 samples): source top-1 0.660, target top-1 before fine-tune 0.141
+   [tower E      7 s] pretrained B8 MLP-BG seed 0 on [1, 2, 3, 4] (8750 samples): source top-1 0.677, target top-1 before fine-tune 0.137
+   [tower E      9 s] pretrained B8 MLP-BG seed 1 on [1, 2, 3, 4] (8750 samples): source top-1 0.678, target top-1 before fine-tune 0.133
+   [tower E     11 s] pretrained B8 MLP-BG seed 2 on [1, 2, 3, 4] (8750 samples): source top-1 0.675, target top-1 before fine-tune 0.110
+   [tower E     13 s] pretrained B16 MLP-B seed 0 on [1, 2, 3, 4] (8750 samples): source top-1 0.724, target top-1 before fine-tune 0.347
+   [tower E     14 s] pretrained B16 MLP-B seed 1 on [1, 2, 3, 4] (8750 samples): source top-1 0.719, target top-1 before fine-tune 0.373
+   [tower E     16 s] pretrained B16 MLP-B seed 2 on [1, 2, 3, 4] (8750 samples): source top-1 0.733, target top-1 before fine-tune 0.357
+   [tower E     18 s] pretrained B16 MLP-BG seed 0 on [1, 2, 3, 4] (8750 samples): source top-1 0.733, target top-1 before fine-tune 0.342
+   [tower E     20 s] pretrained B16 MLP-BG seed 1 on [1, 2, 3, 4] (8750 samples): source top-1 0.715, target top-1 before fine-tune 0.367
+   [tower E     22 s] pretrained B16 MLP-BG seed 2 on [1, 2, 3, 4] (8750 samples): source top-1 0.737, target top-1 before fine-tune 0.328
+   [tower E     22 s] coarse C4: readings mean 20.00, mode 20 (nominal 20), share nominal 1.000, min 20
+   [tower E     22 s] coarse C8: readings mean 16.00, mode 16 (nominal 16), share nominal 1.000, min 16
+   [tower E     22 s] coarse C8-3: readings mean 14.00, mode 14 (nominal 14), share nominal 1.000, min 14
+   [tower E     22 s] designs ready; configs 348
+   [tower E     23 s] coarse baselines recorded
+   [tower E     25 s] arm R B8 GEO done (2 s)
+   [tower E     51 s] arm R B8 MLP-B done (26 s)
+   [tower E     76 s] arm R B8 MLP-BG done (25 s)
+   [tower E     78 s] arm R B16 GEO done (2 s)
+   [tower E    110 s] arm R B16 MLP-B done (32 s)
+   [tower E    130 s] arm R B16 MLP-BG done (20 s)
+   [tower E    132 s] arm T B8 GEO done (2 s)
+   [tower E    158 s] arm T B8 MLP-B done (26 s)
+   [tower E    185 s] arm T B8 MLP-BG done (27 s)
+   [tower E    187 s] arm T B16 GEO done (2 s)
+   [tower E    212 s] arm T B16 MLP-B done (26 s)
+   [tower E    248 s] arm T B16 MLP-BG done (36 s)
+   [tower E    250 s] bootstrap done; peak RSS 0.32 GB; sanity {'geo_S0_share': {('R', 'B8'): 0.7464953271028038, ('R', 'B16'): 0.9754672897196262, ('T', 'B8'): 0.7464953271028038, ('T', 'B16'): 0.9754672897196262}, 'conf_S_eq': 0}
+[    392 s] tower E done in 250 s, worker peak RSS 0.32 GB
+[    395 s] per-split rows 1740000
+[    434 s] results.csv.gz 36.6 MB
+[    436 s] runtime 436 s; peak parent 0.88 GB; worker peaks sum 0.96 GB
