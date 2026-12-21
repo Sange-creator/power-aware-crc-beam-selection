@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E2 censored-report calibration (MEASURED dev) — BM/E2
+- Calibrate E1's K from top-N reports with q-dB differential RSRP; probes amortised over H requests. 1.8 min; independent check 8,400/8,400 rows.
+- H1 PASS (miss 0.05–0.15%), H2 FAIL 0/5 (+10.6–13.8 readings), H3 FAIL 0/5 (27–35 amortised vs C4 20), H4 PASS, H5 PASS (0 violations in 7.9M).
+- Protocol design error: primary q=2 dB > x=1 dB certifies only the best beam (= top-1). Exploratory: top-4 with ≤1 dB resolution → 16.3–16.8 readings, ~17.5–18 amortised at H=2000 (s1–s4); s7 loses. Pre-registered decision applies: efficiency claim limited to "given a calibrated cell".
+
 ### 2026-12-22 E1 conformal BM-Case1 top-K (MEASURED dev) — BM/E1
 - B8 + NN (cross-tower pretrain, 6-sweep fine-tune) + conformal K (n=49, α=0.02): miss 0.9–2.2% at 14.7–15.7 readings (s1–s4), 2.0% at 21 readings (s7). C4: ~0% at 20; C8: 6–10% at 16. NN fixed top-8 at 16 readings: 0.3–1.4% (s1–s4).
 - H1/K1 PASS 4/5 (K1 not triggered) but margin = α: no "matched-KPI win" claim; honest trade = ~20–25% fewer readings for 1–2% misses. H2 PASS 5/5, H3 PASS 4/5, H4 PASS 5/5, H5 FAIL s1 (per-tower guarantee).

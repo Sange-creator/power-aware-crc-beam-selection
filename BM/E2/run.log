@@ -1,0 +1,74 @@
+[      0 s] self-checks passed (E1 self-checks incl. guard raises for 5,6,8,9,32-34; certification/quantisation toy; S_c toy; S from served curve == S from rank positions; lemma S_c >= S and certified subset of good on 2000 random profiles x all configs; amortised formula)
+[      0 s] SMOKE=False; splits 1000; bootstrap 1000; pretrain 4000 steps lr 0.001 batch 256; fine-tune 600 steps lr 0.01 full batch; seed base 99000
+   [tower A      0 s] loaded scenarios (1, 2): 5396 samples, 62 sequences, early half 32 sequences
+   [tower A      0 s] x=1 dB: share of samples with best beam in Set-B 0.068; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 1.99, N2q1 1.99, N2q2 1.00, N4q0 3.66, N4q1 3.66, N4q2 1.00; mean true good beams 5.11
+   [tower A      0 s] x=2 dB: share of samples with best beam in Set-B 0.068; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 2.00, N4q0 3.98, N4q1 3.98, N4q2 3.98; mean true good beams 8.19
+   [tower A      0 s] x=3 dB: share of samples with best beam in Set-B 0.068; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 2.00, N4q0 4.00, N4q1 4.00, N4q2 3.98; mean true good beams 11.08
+   [tower A      2 s] pretrained B8 MLP-B seed 0 on [3, 4, 7] (4210 samples, 4000 steps): source top-1 0.624, target top-1 before fine-tune 0.542
+   [tower A      5 s] pretrained B8 MLP-B seed 1 on [3, 4, 7] (4210 samples, 4000 steps): source top-1 0.618, target top-1 before fine-tune 0.560
+   [tower A      8 s] pretrained B8 MLP-B seed 2 on [3, 4, 7] (4210 samples, 4000 steps): source top-1 0.620, target top-1 before fine-tune 0.547
+   [tower A      8 s] coarse C4: readings mean 20.00 (nominal 20)
+   [tower A      8 s] coarse C8: readings mean 16.00 (nominal 16)
+   [tower A      9 s] designs ready; configs 184
+   [tower A     10 s] coarse baselines recorded
+   [tower A     36 s] arm R fine-tune done (27 s)
+   [tower A     42 s] arm R: 250 splits (32 s)
+   [tower A     47 s] arm R: 500 splits (38 s)
+   [tower A     53 s] arm R: 750 splits (43 s)
+   [tower A     58 s] arm R: 1000 splits (49 s)
+   [tower A     74 s] arm T fine-tune done (16 s)
+   [tower A     78 s] arm T: 250 splits (19 s)
+   [tower A     82 s] arm T: 500 splits (23 s)
+   [tower A     85 s] arm T: 750 splits (27 s)
+   [tower A     89 s] arm T: 1000 splits (30 s)
+   [tower A     89 s] bootstrap done; peak RSS 0.33 GB; checks {'S_pos_mismatch': 0, 'conf_S_eq': 0}
+[     91 s] tower A done in 89 s, worker peak RSS 0.33 GB
+   [tower B      0 s] loaded scenarios (3, 4): 3354 samples, 124 sequences, early half 62 sequences
+   [tower B      0 s] x=1 dB: share of samples with best beam in Set-B 0.051; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 1.00, N4q0 3.84, N4q1 3.84, N4q2 1.00; mean true good beams 6.54
+   [tower B      0 s] x=2 dB: share of samples with best beam in Set-B 0.051; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 2.00, N4q0 3.99, N4q1 3.99, N4q2 3.99; mean true good beams 16.62
+   [tower B      0 s] x=3 dB: share of samples with best beam in Set-B 0.051; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 2.00, N4q0 4.00, N4q1 4.00, N4q2 3.99; mean true good beams 31.75
+   [tower B      2 s] pretrained B8 MLP-B seed 0 on [1, 2, 7] (6252 samples, 4000 steps): source top-1 0.653, target top-1 before fine-tune 0.464
+   [tower B      5 s] pretrained B8 MLP-B seed 1 on [1, 2, 7] (6252 samples, 4000 steps): source top-1 0.645, target top-1 before fine-tune 0.484
+   [tower B      8 s] pretrained B8 MLP-B seed 2 on [1, 2, 7] (6252 samples, 4000 steps): source top-1 0.659, target top-1 before fine-tune 0.463
+   [tower B      8 s] coarse C4: readings mean 20.00 (nominal 20)
+   [tower B      8 s] coarse C8: readings mean 16.00 (nominal 16)
+   [tower B      9 s] designs ready; configs 184
+   [tower B      9 s] coarse baselines recorded
+   [tower B     36 s] arm R fine-tune done (27 s)
+   [tower B     40 s] arm R: 250 splits (30 s)
+   [tower B     44 s] arm R: 500 splits (35 s)
+   [tower B     48 s] arm R: 750 splits (39 s)
+   [tower B     52 s] arm R: 1000 splits (43 s)
+   [tower B     69 s] arm T fine-tune done (17 s)
+   [tower B     72 s] arm T: 250 splits (20 s)
+   [tower B     75 s] arm T: 500 splits (23 s)
+   [tower B     77 s] arm T: 750 splits (25 s)
+   [tower B     80 s] arm T: 1000 splits (28 s)
+   [tower B     81 s] bootstrap done; peak RSS 0.33 GB; checks {'S_pos_mismatch': 0, 'conf_S_eq': 0}
+[     91 s] tower B done in 81 s, worker peak RSS 0.33 GB
+   [tower E      0 s] loaded scenarios (7,): 856 samples, 62 sequences, early half 31 sequences
+   [tower E      0 s] x=1 dB: share of samples with best beam in Set-B 0.090; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 1.00, N4q0 3.94, N4q1 3.94, N4q2 1.00; mean true good beams 17.77
+   [tower E      0 s] x=2 dB: share of samples with best beam in Set-B 0.090; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 2.00, N4q0 4.00, N4q1 4.00, N4q2 4.00; mean true good beams 34.80
+   [tower E      0 s] x=3 dB: share of samples with best beam in Set-B 0.090; mean certified beams (all samples) N1q0 1.00, N1q1 1.00, N1q2 1.00, N2q0 2.00, N2q1 2.00, N2q2 2.00, N4q0 4.00, N4q1 4.00, N4q2 4.00; mean true good beams 46.32
+   [tower E      2 s] pretrained B8 MLP-B seed 0 on [1, 2, 3, 4] (8750 samples, 4000 steps): source top-1 0.664, target top-1 before fine-tune 0.144
+   [tower E      5 s] pretrained B8 MLP-B seed 1 on [1, 2, 3, 4] (8750 samples, 4000 steps): source top-1 0.657, target top-1 before fine-tune 0.139
+   [tower E      8 s] pretrained B8 MLP-B seed 2 on [1, 2, 3, 4] (8750 samples, 4000 steps): source top-1 0.660, target top-1 before fine-tune 0.141
+   [tower E      8 s] coarse C4: readings mean 20.00 (nominal 20)
+   [tower E      8 s] coarse C8: readings mean 16.00 (nominal 16)
+   [tower E      8 s] designs ready; configs 184
+   [tower E      9 s] coarse baselines recorded
+   [tower E     35 s] arm R fine-tune done (27 s)
+   [tower E     37 s] arm R: 250 splits (28 s)
+   [tower E     38 s] arm R: 500 splits (29 s)
+   [tower E     38 s] arm R: 750 splits (30 s)
+   [tower E     39 s] arm R: 1000 splits (31 s)
+   [tower E     54 s] arm T fine-tune done (15 s)
+   [tower E     55 s] arm T: 250 splits (16 s)
+   [tower E     56 s] arm T: 500 splits (17 s)
+   [tower E     57 s] arm T: 750 splits (18 s)
+   [tower E     59 s] arm T: 1000 splits (19 s)
+   [tower E     60 s] bootstrap done; peak RSS 0.32 GB; checks {'S_pos_mismatch': 0, 'conf_S_eq': 0}
+[     91 s] tower E done in 60 s, worker peak RSS 0.32 GB
+[     92 s] per-split rows 920000
+[    107 s] results.csv.gz 12.8 MB
+[    107 s] runtime 107 s; peak parent 0.61 GB; worker peaks sum 0.98 GB; concurrent upper bound 1.59 GB
