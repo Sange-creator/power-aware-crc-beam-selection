@@ -86,7 +86,7 @@ Experiment folders, briefly:
 | `Week10–11` | Misses within request groups | Hard-request claim dropped; per-group calibration costs list length. |
 | `Week12–13` | Baselines and calibrated search | Model-free coarse search uses fewer readings than any list. |
 | `P0` | Audit before new theory | Claims robust; scenario 3 has ~6.5 m GPS lag. |
-| `Letter` | Six pre-registered letter claims | All six confirmed. |
+| `Letter` | Six pre-registered letter claims | Consolidation of earlier results, not independent confirmation (ERRATA E5). |
 | `Paper2/G0` | Is there room to improve at 128/256 beams? | Yes (PASS); theory bound valid but 3–8× loose. |
 | `Paper2/G1` | Can a city-map model aim well in an unseen city? | No (7–40° error vs 2–5° needed): NO-GO. |
 
