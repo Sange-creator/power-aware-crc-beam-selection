@@ -57,6 +57,7 @@ Every dataset used or planned. Large data stays outside git (`data/`, `Week1/dat
 | Location | `data/deepmimo/deepmimo_scenarios/<scenario>/` (gitignored); derived beams in `Sim/out/deepmimo/` |
 | Status | 2026-12-18: `city_0_newyork_28` downloaded (31.9 MB zip, 188 MB unpacked) and checked: phase, angles, delays and building meshes present |
 | Downloads | 2026-12-20: Chicago, Houston, Philadelphia, Santa Clara, San Francisco A (city_9), Columbus (≈192 MB zips; user approved) for G1-a. Test cities not downloaded |
+| Downloads (G2) | 2026-12-22 (user approved "Yes, download"): the 9 remaining registry *train* cities Los Angeles (city_1), Miami (6), San Diego (7), Dallas (8), Austin (10), Fort Worth (12), Charlotte (14), Indianapolis (15), Denver (18) via `dm.download`. Zips total 749 MB for all 17 cities; `data/deepmimo` 3.7 GB. Beams built with `Paper2/G1/build.py <cities>` (2 min 53 s): 51 towers in total. The 27 new towers have not been analysed (only shape/finite checks), so they are fresh for G2-c. Test cities (16, 17, 19, Boston) still not downloaded |
 | Downloads (earlier) | 2026-12-20: `city_4_phoenix_28` (36.6 MB zip, 208 MB unpacked; user approved) for G0-c |
 | Inventory 2026-12-20 | 26 outdoor mmWave scenarios, 20 US cities (all US). New York: 3 BS at 6 m, 31,719 users each; LoS 11–18%, NLoS 36–37%, no path 45–53%. OSM in Nepal: footprints good (Pokhara 22k, Kathmandu 26k buildings), heights ≤ 5% tagged |
 | To verify | Whether 28 GHz is close enough to DeepSense's 60 GHz; noise-floor matching; exact footprints (convex hull used now) |

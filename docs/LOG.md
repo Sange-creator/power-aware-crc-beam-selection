@@ -4,6 +4,9 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 DeepMIMO extension: 9 more train cities (SIMULATED)
+- User approved. Downloaded city_1, 6, 7, 8, 10, 12, 14, 15, 18 (28 GHz); built 256-beam files with `Paper2/G1/build.py` (now takes extra city names as arguments). 51 towers in 17 cities. New towers unanalysed (fresh for G2-c). Disk 17 GB free.
+
 ### 2026-12-22 G2-a run (SIMULATED, 24 towers, development) + theory + College Ave L3
 - `Paper2/G2/g2a.py`, 150 s. Primary (64 beams, lookup, ε=0.1, δ=0.1, K=21): SC-PAC per-site violation 0.058–0.068, lists 31–43; local conformal n=9: V 0.097, list 35.8; borrowed V 0.104; one-point-per-tower V 0.140; site-CRC V ≤ 0.013, lists 45–50.
 - Verdicts: H1 PASS (weak), H2 FAIL (borderline), H3 FAIL, H4 FAIL, H5 PASS (by construction), H6 PASS → valid, not efficient (D33).

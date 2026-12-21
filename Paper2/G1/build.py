@@ -2,7 +2,7 @@
 
 Everything is expressed in the ARRAY frame: x = boresight (array faces the centroid of served users), y = left.
 Run with the Sionna venv (needs deepmimo, shapely):
-  Sim/.venv/bin/python Paper2/G1/build.py
+  Sim/.venv/bin/python Paper2/G1/build.py [extra train city scenario names ...]
 Outputs (gitignored, regenerable): Sim/out/deepmimo/<city>/g1_bs<i>_beams.npz
 """
 import os
@@ -60,7 +60,8 @@ def map_patch(scene, tx_xy, yaw):
 def main():
     os.chdir(ROOT / "data/deepmimo")
     import deepmimo as dm
-    for split, cities in CITIES.items():
+    todo = {"train": sys.argv[1:]} if len(sys.argv) > 1 else CITIES  # extra train cities (G2 extension)
+    for split, cities in todo.items():
         for city in cities:
             (OUT / city).mkdir(parents=True, exist_ok=True)
             macro = dm.load(city)
