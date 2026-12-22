@@ -1,0 +1,5 @@
+E10 N0. MEASURED dev data. Upper estimate of reading noise (movement still included).
+A: 1073 of 5334 pairs, largest movement 0.20 m, 27599 beam differences; sigma0 0.176 dB (plain sd 0.339)
+B: 100 of 3230 pairs, largest movement 0.83 m, 3688 beam differences; sigma0 0.260 dB (plain sd 0.679)
+E: 100 of 794 pairs, largest movement 1.61 m, 6323 beam differences; sigma0 0.092 dB (plain sd 0.410)
+median 0.176 dB -> PRIMARY SIGMA 0.2 dB
