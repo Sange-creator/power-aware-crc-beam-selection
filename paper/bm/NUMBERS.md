@@ -285,3 +285,14 @@ No numbers. All results **[E4 pending owner approval]**. Design facts (CA1, CA2,
 | ≤ 2.5% | Effective-rate difference | `BM/E1/REPORT.md` L57 |
 | 22–26%; 1–2% | Conclusion (**derived**, see VI-D) | `BM/E1/summary.txt` L62, L73, L84, L95 |
 | 0.054 at 0.02; one draw in roughly ten | Conclusion | `BM/E6/summary.txt` L68, L92 |
+
+## E4 (added 2026-12-22)
+
+| Number | Meaning | Source |
+|---|---|---|
+| Table IX, all cells | Arm T miss, interval, readings | `BM/E4/summary.txt`, arm T block |
+| 0.0003 / 0.0006 / 0.0505 | Holm p for C-H1 / C-H2 / C-H3 | `BM/E4/summary.txt`, last block |
+| 26.06 / 22.90 | C-H4 amortised readings | `BM/E4/summary.txt`, hypotheses |
+| 0.0166 / 0.0160 | C-H5 miss, arm R | `BM/E4/summary.txt`, hypotheses |
+| 0.0693 / 0.0248 | Floor-subtracted miss of P | `BM/E4/summary.txt`, arm T block |
+| +0.0070, +0.0052; +0.017 dB | Paired P − F8 miss; F8 − C8 loss | `BM/E4/REPORT.md`, weakening section |

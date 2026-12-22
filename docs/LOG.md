@@ -4,6 +4,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E4 one-shot confirmation on College Ave (MEASURED, unseen; owner approved) — BM/E4
+- Order: final protocol 6b4bd6b → reviewed, frozen code fe1d728 → beam files extracted, data checks → one run → raw output committed 736a1aa → independent recompute (108,000/108,000 rows match).
+- C-H1 validity CONFIRMED: miss 0.0156 / 0.0074 (CA1 / CA2), target 0.02. C-H2 ranking beats coarse at 16 readings CONFIRMED: 0.0086 vs 0.0216, 0.0022 vs 0.0125. C-H3 trade-off passed (15.3 / 16.0 readings) but Holm p 0.0505, not statistically established. C-H4 phone reports FAIL (26.1 / 22.9 amortised), as expected. C-H5, C-H6 PASS.
+- Weakening results: borrowed K was valid here; fixed top-8 missed less than conformal K; coarse search is no worse in mean loss; arm T is within one session.
+- Draft changes before any beam data: missing-beam rule (documented NaNs would have aborted the draft), fit-sweep contradiction, SE and p-value definitions.
+- Correction: scenarios 32–34 have 11,655 samples, not 10,655 as in the 2026-12-19 entry below (adding error).
+
 ### 2026-12-22 E7 report noise, pooled baseline, overhead (MEASURED dev) — BM/E7
 - A-H1 PASS but via near-exhaustive lists: σ=2 dB report noise → 39.5/51.2/57.0 readings (A/B/E), miss ≈0; noisy reports mis-certify 43–59% of sweeps, lemma broken 6–8%. B-H1 PASS 2/3: POOL A/B over-read (~33–35), E under-covers 0.029. Overhead: LOCAL < C4 only s1–s4 with H ≥ 2000.
 - Ledger: noisy-report calibration safe but not cheap; pooling ≠ per-site control. E4 C-H4 expected to fail (stated before data).

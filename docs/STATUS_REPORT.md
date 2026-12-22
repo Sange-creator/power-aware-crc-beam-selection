@@ -39,7 +39,7 @@ average, without trusting the model to be right.
 | Data | What it is | Real or simulated | Used for |
 |---|---|---|---|
 | DeepSense 6G scenarios 1–9 | Real cars driving past real 60 GHz towers in Arizona, 64 beams, GPS | **Real** | All main results |
-| DeepSense 32–34 (College Ave, Tempe) | New real street, never used | **Real** | Next unseen test (not yet downloaded) |
+| DeepSense 32–34 (College Ave, Tempe) | New real street | **Real** | One-shot confirmation E4 (done 2026-12-22; no longer unseen) |
 | DeepMIMO v4 cities | Ray-traced 28 GHz towers in 8 US cities | **Simulated** | Breadth tests at 128/256 beams |
 | Sionna + OpenStreetMap | Our own ray tracing of real streets, including Kathmandu | **Simulated** | Realism checks (failed, see section 4) |
 
@@ -205,14 +205,19 @@ Each experiment had its rules committed before code. An independent agent then r
   - It does not beat the 20-reading coarse search on misses.
 - **E2, calibration from phone reports (top-N beams):** stays safe. The pre-registered setting was too coarse (our design error) and failed the cost tests. So the saving holds **once a cell is calibrated**.
 - **E3, rebuilt simulation, 51 towers:** confirms E1, with model ranking beating coarse search at 50/51 towers. But the towers no longer differ much, so the simulated "sites differ" claim is dropped (kill rule K5). The simulation is still too clean.
-- **E4, one-shot College Ave confirmation:** protocol drafted, **waiting for owner approval**.
+- **E4, one-shot College Ave confirmation (done, unseen real site):**
+  - The 2% miss target held: 1.6% and 0.7% at the two towers. **Confirmed.**
+  - At 16 readings our ranking missed 0.9% and 0.2%, against 2.2% and 1.3% for coarse search. **Confirmed.**
+  - It used 15–16 readings instead of 20, with slightly more misses. The rule passed, but the statistics fall just short (p = 0.0505).
+  - Calibrating from phone reports cost too much. **Failed**, as we predicted.
+  - Two results narrow our claims: borrowed calibration worked at this site, and a fixed list of 8 did better than our calibrated list.
 - **E5, calibration per signal-strength bin:** keeps each bin within the target, but costs 9–19 extra readings with 19 sweeps. It does not fix tower E's near-floor misses.
 
 - **E6–E7 (questions from mock reviewers):**
   - Borrowed or pooled calibration under-protects tower E (5.4% and 2.9% misses vs the 2% target).
   - The guarantee holds on average over calibration draws, not on every draw: 5–12% of draws exceed 4% misses.
   - The readings saving needs an oversampled codebook and full-sweep calibration. With realistic report noise, lists grow to 40–57 beams.
-- **Paper draft:** [paper/bm/DRAFT.md](../paper/bm/DRAFT.md), with two mock reviews (4/10, then 5/10, both major revision). The biggest remaining ask is running E4.
+- **Paper draft:** [paper/bm/DRAFT.md](../paper/bm/DRAFT.md), with two mock reviews (4/10, then 5/10, both major revision). Their biggest ask, running E4, is now done.
 
 What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 
@@ -221,14 +226,14 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 | Aspect | Good enough? | Comment |
 |---|---|---|
 | Real-data finding (local calibration safe, borrowing unsafe) | **Yes** | Confirmed on dev towers and one locked site, many baselines |
-| Number of independent real test sites | **Not yet** | Only {8,9}; College Ave would make two |
+| Number of independent real test sites | **Not yet** | Two: {8,9} (older method) and College Ave (current method). Both are DeepSense |
 | Method novelty | **Medium** | Conformal lists are known; the new parts are the shift study, budget split and baselines |
 | Theory | **Supporting only** | Valid bound but loose; not a headline |
 | Big map model | **No** | Failed its gate |
 | Simulation realism | **Not claimed** | Gates 0 and 0b failed; simulation is labelled breadth only |
 | Per-site method (G2-a) | **Valid, not more efficient** | Theory (product frontier) is the stronger part |
-| BM-Case1 method (E1–E5) | **Promising** | Beats coarse search at equal readings; not at 20 readings; needs E4 |
-| Paper text | **Not written** | An older draft exists in `paper/`; it needs rewriting |
+| BM-Case1 method (E1–E5) | **Promising** | Confirmed on College Ave at equal readings; does not beat the 20-reading search on reliability |
+| Paper text | **Draft** | `paper/bm/DRAFT.md`; figures, citations and LaTeX still to do |
 
 ## 6. Hardware and run time
 
@@ -240,10 +245,8 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 
 ## 7. What to do next
 
-1. **Owner decisions:**
-   - approve the E4 College Ave one-shot ([BM/E4/PROTOCOL_DRAFT.md](../BM/E4/PROTOCOL_DRAFT.md));
-   - decide the status of scenario 6.
-2. **Run E4 once** with frozen code and report it whatever the result.
+1. **Owner decision:** the status of scenario 6.
+2. **Figures, system-parameter table and citations** for the paper.
 3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository

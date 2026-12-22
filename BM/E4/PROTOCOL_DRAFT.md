@@ -1,5 +1,7 @@
 # E4 protocol (DRAFT): one-shot confirmation on College Ave (MEASURED, DeepSense 32–34)
 
+> **Superseded by [PROTOCOL.md](PROTOCOL.md) (final, approved 2026-12-22). Kept for the record.**
+
 **Status: DRAFT, written 2026-12-22. Not approved. Do not run.** Running it needs:
 - the owner's explicit approval;
 - a final version committed with any E5-dependent hypotheses filled in;

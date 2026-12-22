@@ -1,12 +1,12 @@
-# Conformal Top-K Beam Prediction from Eight Measured Beams under Site Shift: A Measured Evaluation of Marginal Miss Control at Development mmWave Towers
+# Conformal Top-K Beam Prediction from Eight Measured Beams under Site Shift: A Measured Evaluation of Marginal Miss Control at mmWave Towers
 
-**Draft v1, 2026-12-22.** Built only from `BM/CLAIMS.md` ("May claim" rows, updated after E6) and the committed `BM/E0`–`BM/E6` REPORT/summary/REVIEW files. Every number carries a trailing source bracket; [NUMBERS.md](NUMBERS.md) maps each to a file and line. **MEASURED** = DeepSense development scenarios 1, 2, 3, 4, 7 (development evidence, already seen by the audit). **SIMULATED** = E3 only, never pooled. E4 (College Ave) results are placeholders: **[E4 pending owner approval]**. Changes from v0 are listed in the CHANGES section at the end.
+**Draft v1, 2026-12-22.** Built only from `BM/CLAIMS.md` ("May claim" rows, updated after E6) and the committed `BM/E0`–`BM/E6` REPORT/summary/REVIEW files. Every number carries a trailing source bracket; [NUMBERS.md](NUMBERS.md) maps each to a file and line. **MEASURED** = DeepSense development scenarios 1, 2, 3, 4, 7 (development evidence, already seen by the audit). **SIMULATED** = E3 only, never pooled. **CONFIRMATORY** = E4, the one-shot run on College Ave (2026-12-22). Changes from v0 are listed in the CHANGES section at the end.
 
 ---
 
 ## Abstract
 
-A mmWave cell must find a good beam among 64 with few measurements. We evaluate, on measured data, a 3GPP BM-Case1-style scheme: the cell reads every 8th beam, a small network ranks the remaining 56, and the cell reads the top K, with K set by split conformal calibration at the tower so that the rate of missing every beam within 1 dB of the best stays below a target. The method is textbook split conformal; the contribution is an evaluation of it under site shift with honest baselines. On three DeepSense **development** towers (data already examined during development; no unseen-site confirmation yet), K borrowed from the other towers under-protects one tower (miss 0.054 at target 0.02) [E6 summary], while local K holds the target at tower level (0.0147, 0.0137, 0.0196) [E1 summary]. The guarantee is **marginal**, an average over calibration draws: a single draw of 49 sweeps exceeds twice the target in 5–12% of draws [E6 summary], and a distribution-free per-draw (PAC) rule needs at least 57 sweeps [E6 review]. At scenario level the target was narrowly exceeded in one of five scenarios (0.0220 vs bound 0.0214) [E1 summary]. At 16 readings the model's ordering misses 0.3–1.4% against 6.1–9.5% for coarse refinement in four of five scenarios, but not at a low-SNR tower [E1 summary]. Any readings saving holds **only for the 4×-oversampled codebook and given a calibrated cell**: about 15 readings at 0.9–2.2% miss versus 20 at ≤ 0.3% for coarse search [E1 summary]; on a 16-beam codebook the method is more reliable but uses more readings than coarse search [E6 summary], and counting calibration probes the pre-registered censored variant needs more readings than coarse search [E2 summary].
+A mmWave cell must find a good beam among 64 with few measurements. We evaluate, on measured data, a 3GPP BM-Case1-style scheme: the cell reads every 8th beam, a small network ranks the remaining 56, and the cell reads the top K, with K set by split conformal calibration at the tower so that the rate of missing every beam within 1 dB of the best stays below a target. The method is textbook split conformal; the contribution is an evaluation of it under site shift with honest baselines. On three DeepSense **development** towers (data already examined during development), K borrowed from the other towers under-protects one tower (miss 0.054 at target 0.02) [E6 summary], while local K holds the target at tower level (0.0147, 0.0137, 0.0196) [E1 summary]. The guarantee is **marginal**, an average over calibration draws: a single draw of 49 sweeps exceeds twice the target in 5–12% of draws [E6 summary], and a distribution-free per-draw (PAC) rule needs at least 57 sweeps [E6 review]. At scenario level the target was narrowly exceeded in one of five scenarios (0.0220 vs bound 0.0214) [E1 summary]. At 16 readings the model's ordering misses 0.3–1.4% against 6.1–9.5% for coarse refinement in four of five scenarios, but not at a low-SNR tower [E1 summary]. Any readings saving holds **only for the 4×-oversampled codebook and given a calibrated cell**: about 15 readings at 0.9–2.2% miss versus 20 at ≤ 0.3% for coarse search [E1 summary]; on a 16-beam codebook the method is more reliable but uses more readings than coarse search [E6 summary], and counting calibration probes the pre-registered censored variant needs more readings than coarse search [E2 summary]. In a pre-registered one-shot test on an **unseen** site with two towers, local K held the target (0.0156 and 0.0074) and the ordering beat coarse refinement at 16 readings (0.0086 vs 0.0216; 0.0022 vs 0.0125); the readings trade-off met its rule but not statistical significance (Holm p = 0.0505) [E4 summary]. Borrowed K was also valid there, and a fixed top-8 missed less than conformal K, so calibration is insurance against hard sites rather than a general gain [E4 summary].
 
 ---
 
@@ -21,15 +21,15 @@ Millimetre-wave base stations steer narrow beams, and a cell does not know which
 3. How many beam readings does it cost compared with plain coarse-to-fine search, and how does that depend on the codebook?
 4. Does the control survive calibration from the user's compressed beam reports, a change in drive order, and requests near the noise floor?
 
-We answer with split conformal calibration [CITE: lei2018; gentle] of a top-K list on top of a small ranker, tested on measured 60 GHz DeepSense data [docs/DATA.md] at three development towers, and on 51 simulated towers as labelled breadth. All measured towers are development data; the one-shot test on an unseen campaign is **[E4 pending owner approval]**.
+We answer with split conformal calibration [CITE: lei2018; gentle] of a top-K list on top of a small ranker, tested on measured 60 GHz DeepSense data [docs/DATA.md] at three development towers, and on 51 simulated towers as labelled breadth. The three towers are development data. The frozen methods were then run once on an unseen campaign, College Ave (Sec. VI-K).
 
 **Findings.** Each item maps to a row of the claims ledger (`BM/CLAIMS.md`).
 
-1. **Borrowed calibration gives no per-site control (measured, development).** In the BM-Case1 setting, K borrowed from the other two towers misses 0.054 at tower E for a 0.02 target, 2.7× the target, and costs about 26–28 extra readings at towers A and B [E6 summary]. The same two-sided failure appeared in an earlier position-based formulation for two rankers (0.137 / 0.048 and 0.148 / 0.058 at target 0.10) [E0 summary] (Claim 1, Sec. VI-A).
-2. **Local conformal K keeps the target at tower level, on average over calibration draws** (Claims 2 and 10, Sec. VI-B). Tower-level miss 0.0147, 0.0137 and 0.0196 at α = 0.02 [E1 summary]; at scenario level the pre-registered check failed narrowly at s1 [E1 summary]. Per draw, P(miss > 2α) is 5–12% by tower [E6 summary]. One calibration sample per drive is equally valid at no extra cost in random splits [E6 summary]. Local K held at all 51 simulated towers [E3 summary].
-3. **Model ordering beats coarse refinement at equal readings** in four of five scenarios: 0.3–1.4% vs 6.1–9.5% miss at 16 readings; it fails at a low-SNR tower [E1 summary] (Claim 3, Sec. VI-C).
+1. **Borrowed calibration gives no per-site control (measured, development).** In the BM-Case1 setting, K borrowed from the other two towers misses 0.054 at tower E for a 0.02 target, 2.7× the target, and costs about 26–28 extra readings at towers A and B [E6 summary]. The same two-sided failure appeared in an earlier position-based formulation for two rankers (0.137 / 0.048 and 0.148 / 0.058 at target 0.10) [E0 summary] (Claim 1, Sec. VI-A). On the unseen site borrowed K was valid (0.0051 and 0.0013) [E4 summary], so borrowing gives no assurance but does not always fail.
+2. **Local conformal K keeps the target at tower level, on average over calibration draws** (Claims 2 and 10, Sec. VI-B). Tower-level miss 0.0147, 0.0137 and 0.0196 at α = 0.02 [E1 summary]; at scenario level the pre-registered check failed narrowly at s1 [E1 summary]. Per draw, P(miss > 2α) is 5–12% by tower [E6 summary]. One calibration sample per drive is equally valid at no extra cost in random splits [E6 summary]. Local K held at all 51 simulated towers [E3 summary] and at both towers of the unseen site (confirmed, Sec. VI-K) [E4 summary].
+3. **Model ordering beats coarse refinement at equal readings** in four of five scenarios: 0.3–1.4% vs 6.1–9.5% miss at 16 readings; it fails at a low-SNR tower [E1 summary] (Claim 3, Sec. VI-C). Confirmed on the unseen site for the 1 dB miss, but not for mean power loss [E4 summary].
 4. **A readings–reliability trade-off that depends on the codebook.** On the 4×-oversampled 64-beam codebook: about 15 readings at 0.9–2.2% miss versus 20 readings at ≤ 0.3% for coarse search [E1 summary]. On a 16-beam codebook: no readings gain (11.1–14.5 vs 10 readings), only a reliability gain in four of five scenarios [E6 summary] (Claim 4, Secs. VI-D, VI-E).
-5. **Calibration adapts K per site where a fixed K fails** at the low-SNR tower (fixed top-8 5.3% vs conformal 2.0%) [E1 summary] (Claim 5, Sec. VI-F).
+5. **Calibration adapts K per site where a fixed K fails** at the low-SNR tower (fixed top-8 5.3% vs conformal 2.0%) [E1 summary] (Claim 5, Sec. VI-F). On the unseen site the fixed top-8 was sufficient and missed less than conformal K [E4 summary].
 6. **The control survives drive-order shift** for this method (Claim 6, Sec. VI-G).
 7. **Calibration from censored top-N reports stays valid**, because the censored score can only be larger (Remark 1) (Claim 7, Secs. IV-D, VI-H).
 8. **Marginal coverage hides SNR-dependent misses** (Claim 8, Sec. VI-I).
@@ -123,7 +123,7 @@ The share of samples within 3 dB of the floor differs strongly by scenario: 3.7%
 | E3 | Simulated breadth (SIMULATED) | E1 frozen | 17 cities × 3 towers, α = 0.02, n = 49, 200 splits per tower [E3 summary] |
 | E5 | Observable-bin Mondrian K | E1 frozen | primary α = 0.10, n = 19; descriptive α = 0.10 / 0.05 at n = 49; 1000 splits [E5 summary] |
 | E6 | Borrowed K in BM-Case1; per-draw risk, ONE and PAC; 16-beam codebook | E1 frozen | α = 0.02, n = 49 (98 pooled source scores for borrowed K), 1000 splits per tower and arm [E6 summary] |
-| E4 | One-shot confirmation on College Ave | Frozen E1/E2/E5 | **[E4 pending owner approval]** |
+| E4 | One-shot confirmation on College Ave | Frozen E1/E2/E5 | α = 0.02, n = 49; arm T 200 draws (primary), arm R 1000; run once [E4 protocol] |
 
 Each protocol was committed before its code; verdicts below use the pre-registered pass rules [E0–E6 reports]. Each run was checked by an independent reimplementation (E0: 30,000 per-split values matched; E1: 600 of 600; E2: 8,400 of 8,400 rows; E5: every count and K across 108 split-settings; E6: every K exactly and every per-split miss within 5e-7) [E0, E1, E2, E5, E6 reports].
 
@@ -288,7 +288,7 @@ For the BM-Case1 primary, arm T misses are 0.0253, 0.0088, 0.0110, 0.0111 and 0.
 
 **Cost (pre-registered failures).** Censoring with 2 dB steps costs +10.55 to +13.75 readings over full sweeps (E2-H2 FAIL 0/5) [E2 summary]. Counting the 49 probes at H = 2000, the primary needs 27.09–35.44 amortised readings, above C4's 20 (E2-H3 FAIL 0/5) [E2 summary]. By the pre-registered decision, every efficiency statement in this paper is limited to **"given a calibrated cell"** [E2 report].
 
-**Exploratory, not a claim.** With top-4 reports at 1 dB steps, the list is only about 1–2 readings longer than with full sweeps [E2 report], and the amortised readings at H = 2000 are 17.90, 17.93, 17.47 and 17.47 in s1–s4 against 20 for C4, but 23.51 at s7 [E2 summary]. This configuration was chosen after seeing the data. It is pre-registered as hypothesis C-H4 for the confirmation run and is **[E4 pending owner approval]**.
+**Exploratory, not a claim.** With top-4 reports at 1 dB steps, the list is only about 1–2 readings longer than with full sweeps [E2 report], and the amortised readings at H = 2000 are 17.90, 17.93, 17.47 and 17.47 in s1–s4 against 20 for C4, but 23.51 at s7 [E2 summary]. This configuration was chosen after seeing the data. It is pre-registered as hypothesis C-H4 for the confirmation run, where it **failed**: 26.06 and 22.90 amortised readings against the limit of 20 (Sec. VI-K) [E4 summary].
 
 *Caveats.* Reports are assumed error-free. The amortised cost uses a formula, not a simulation [E2 report].
 
@@ -316,9 +316,24 @@ The worst true-SNR bin improves at all three towers (E5-H2 PASS 3/3) [E5 summary
 
 ### K. One-shot confirmation at an unseen campaign (E4)
 
-**[E4 pending owner approval].** The draft protocol (`BM/E4/PROTOCOL_DRAFT.md`) freezes the primary method, FIXK-8, C4/C8, the censored top-4 / 1 dB variant and the Mondrian variant, and tests them once on College Ave (towers CA1 and CA2, counted as one independent site), with time-ordered arm T as primary. Hypotheses C-H1 (validity), C-H2 (ordering vs C8), C-H3 (trade-off vs C4), C-H4 (cheap censored calibration), C-H5 (validity, arm R) and C-H6 (observable-bin control) will be reported pass or fail, whatever the result.
+*CONFIRMATORY, MEASURED.* The methods, splits and pass rules were frozen and committed before any beam value of College Ave (DeepSense 32–34; towers CA1 and CA2, one independent site) was read, and the code ran once [E4 protocol]. The ranker was pretrained on all development towers. In the primary arm, fit and calibration sweeps come from the first 23 drives by time, and the test set is every later drive (10 at CA1, 8 at CA2).
 
-**Table IX (placeholder).** College Ave results per tower: miss / readings for P, F8, C4, C8, CR, M. **[E4 pending owner approval]**
+**Table IX.** College Ave, arm T. Miss [two-level 95% CI] / mean readings. Source: [E4 summary].
+
+| Method | CA1 | CA2 |
+|---|---|---|
+| P, conformal K | 0.0156 [0.0108, 0.0210] / 15.27 | 0.0074 [0.0041, 0.0113] / 15.95 |
+| Fixed top-8 | 0.0086 [0.0060, 0.0116] / 16.00 | 0.0022 [0.0010, 0.0037] / 16.00 |
+| C8 | 0.0216 [0.0152, 0.0287] / 15.99 | 0.0125 [0.0051, 0.0231] / 15.96 |
+| C4 | 0.0000 / 20.00 | 0.0000 / 19.99 |
+| Borrowed K (descriptive) | 0.0051 [0.0033, 0.0074] / 18.57 | 0.0013 [0.0005, 0.0024] / 18.57 |
+| Censored top-4, 1 dB | 0.0024 [0.0013, 0.0038] / 25.11 | 0.0008 [0.0004, 0.0015] / 21.87 |
+
+**Confirmatory family.** Validity (C-H1) and the ordering advantage over C8 (C-H2) are confirmed, with Holm-adjusted p = 0.0003 and 0.0006. The trade-off against C4 (C-H3) meets its pass rule at both towers, but its p-value is 0.0505, so it is not statistically established [E4 summary]. The C-H1 test rejects a miss of 0.04 or more; it does not prove a miss below 0.02 [E4 protocol].
+
+**Secondary.** Calibration from censored reports fails on cost (C-H4: 26.06 and 22.90 amortised readings against 20). Validity in random splits (C-H5: 0.0166 and 0.0160) and observable-bin control (C-H6) pass [E4 summary].
+
+**Descriptive.** Three results narrow the development findings. Borrowed K was valid. The fixed top-8 missed less than conformal K, by 0.0070 [0.0038, 0.0110] and 0.0052 [0.0027, 0.0083], at nearly equal readings [E4 report]. The ordering advantage is specific to the 1 dB miss: mean loss was 0.017 dB [0.003, 0.032] higher than C8 at CA1 and indistinguishable at CA2 [E4 report].
 
 ---
 
@@ -348,13 +363,13 @@ C8's mean of 15.8 readings is below the nominal 16 [E3 summary]; the E3 report l
 
 ## VIII. Limitations
 
-1. **Development data only.** All measured results come from scenarios 1, 2, 3, 4 and 7, which audit agents had already examined [E0 report]. "New tower" means held out from pretraining, not unseen. The confirmation on unseen data is **[E4 pending owner approval]**, and the status of scenario 6 (second confirmation site or retired) is undecided [CLAIMS].
-2. **Three measured towers, one campaign family.** All measured towers are from DeepSense. A journal-level claim needs E4 to pass and ideally a second independent measured site [CLAIMS].
+1. **Mostly development data.** Except for E4, all measured results come from scenarios 1, 2, 3, 4 and 7, which audit agents had already examined [E0 report]. "New tower" means held out from pretraining, not unseen. The exception is E4, which tests one unseen site once; its two towers are 66–68 m apart and count as one [E4 protocol]. Its time-ordered arm has 10 and 8 test drives, all within one recording session. Scenario 6 remains unused and its status is undecided [CLAIMS].
+2. **Three measured towers, one campaign family.** All measured towers are from DeepSense. The unseen site (E4) is also from DeepSense, with different hardware. A second dataset is still missing [CLAIMS].
 3. **Marginal guarantee only.** The guarantee averages over calibration draws; for one draw P(miss > 2α) is 5–12% by tower [E6 summary], and a PAC rule needs at least 57 sweeps [E6 review]. At scenario level s1 narrowly exceeded the pre-registered bound [E1 summary]. Calibration is block-exchangeable; one sample per drive gave the same validity in arm R but is infeasible in arm T at two towers [E6 summary]. Sequence IDs are grouping labels in the release, not verified unique drives [docs/DATA.md].
 4. **No timestamps.** Arm T is drive order by `seq_index`, not time [E0 summary].
-5. **Efficiency is conditional.** No matched-KPI win over C4 [E1 report]; the readings saving disappears on a 16-beam codebook [E6 summary]; with probes counted the pre-registered censored variant loses to C4 [E2 summary]. The cheap fine-report variant is exploratory. No operational argument for 1–2% miss at ~15 readings over ~0% at 20 is given.
-6. **Raw-power KPI.** The 1 dB miss on raw powers is lenient near the floor; the floor-subtracted miss is above α at every tower [E6 summary].
-7. **Error-free reports.** Remark 1 assumes correct reports; real L1-RSRP reports carry measurement error, and no error-sensitivity study was run.
+5. **Efficiency is conditional.** No matched-KPI win over C4 [E1 report]; the readings saving disappears on a 16-beam codebook [E6 summary]; with probes counted the pre-registered censored variant loses to C4 [E2 summary]. The fine-report variant failed its confirmatory test [E4 summary]. The trade-off against C4 was not statistically established on the unseen site (Holm p = 0.0505) [E4 summary]. No operational argument for 1–2% miss at ~15 readings over ~0% at 20 is given.
+6. **Raw-power KPI.** The 1 dB miss on raw powers is lenient near the floor; the floor-subtracted miss is above α at every tower, including the unseen site (0.0693 and 0.0248) [E6 summary; E4 summary].
+7. **Error-free reports.** Remark 1 assumes correct reports; real L1-RSRP reports carry measurement error, and it can break under such error. In a development study with 2 dB Gaussian report error, calibration stayed below the target only because lists grew to 39.5–57.0 readings [E7 report].
 8. **Near-floor failure at tower E.** Neither marginal nor observable-bin Mondrian calibration controls tower E's 3–6 dB bin (0.1454 under Mondrian) [E5 summary].
 9. **Missing baselines.** No shift-aware conformal method (weighted, hierarchical, online), no NR P1/P2/P3 wide-beam search (no wide-beam measurements), no stronger ranker, and no fair (aligned) GPS ablation (Sec. II).
 10. **Pre-registration errors.** The E2 primary (q = 2 dB > x = 1 dB) was degenerate [E2 report]; the E0-H5 pass rule was mis-specified [E0 report]; the E6 PAC test (B-H2) could pass only vacuously [E6 report]. Training hyperparameters of the MLP were set by the implementer and not fixed in the protocol [E1 report]. The GPS ablation used an unaligned position frame [E1 report].
@@ -365,7 +380,7 @@ C8's mean of 15.8 readings is below the nominal 16 [E3 summary]; the E3 report l
 
 ## IX. Conclusion
 
-We evaluated a conformal BM-Case1 top-K list (8 of 64 beams read, a small cross-tower-pretrained network orders the rest) on three measured development towers. Borrowing K from other towers under-protects the low-SNR tower (0.054 at target 0.02) [E6 summary], while local calibration keeps the 1 dB raw-power miss target at tower level, under drive-order shift and with censored reports, but only on average over calibration draws: one draw in roughly ten exceeds twice the target, and per-draw control needs more sweeps than budgeted [E6 summary; E6 review]. At equal readings the model's ordering finds a good beam far more often than coarse refinement, except at the low-SNR tower. Its readings saving of 22–26% at a 1–2% miss rate holds only on the 4×-oversampled codebook and given a calibrated cell; on a 16-beam codebook it buys reliability, not readings [E1 summary; E6 summary]. Marginal coverage hides SNR-dependent misses that observable-bin Mondrian calibration only partly and expensively addresses. The one-shot test on an unseen campaign is **[E4 pending owner approval]**.
+We evaluated a conformal BM-Case1 top-K list (8 of 64 beams read, a small cross-tower-pretrained network orders the rest) on three measured development towers. Borrowing K from other towers under-protects the low-SNR tower (0.054 at target 0.02) [E6 summary], while local calibration keeps the 1 dB raw-power miss target at tower level, under drive-order shift and with censored reports, but only on average over calibration draws: one draw in roughly ten exceeds twice the target, and per-draw control needs more sweeps than budgeted [E6 summary; E6 review]. At equal readings the model's ordering finds a good beam far more often than coarse refinement, except at the low-SNR tower. Its readings saving of 22–26% at a 1–2% miss rate holds only on the 4×-oversampled codebook and given a calibrated cell; on a 16-beam codebook it buys reliability, not readings [E1 summary; E6 summary]. Marginal coverage hides SNR-dependent misses that observable-bin Mondrian calibration only partly and expensively addresses. In a one-shot test on an unseen site, the target held and the ordering advantage was confirmed, but the readings trade-off was not statistically established, borrowed K was also valid, and a fixed top-8 did better than conformal K [E4 summary]. Local calibration is best read as insurance: it is not needed at every site, and we have no way to tell in advance where it is.
 
 ---
 
@@ -382,7 +397,7 @@ We evaluated a conformal BM-Case1 top-K list (8 of 64 beams read, a small cross-
 | VII | Censored calibration miss / readings per scenario | VI-H | `BM/E2/summary.txt` lines 258–271 |
 | VII-b (optional) | Amortised readings vs H | VI-H | `BM/E2/summary.txt` lines 273–330 |
 | VIII | Mondrian vs marginal, tower level, worst true-SNR bin, fallback | VI-J | `BM/E5/summary.txt` lines 26–60 and 411–445 |
-| IX | E4 College Ave (placeholder) | VI-K | **[E4 pending owner approval]** (`BM/E4/` not yet run) |
+| IX | E4 College Ave | VI-K | `BM/E4/summary.txt`, arm T block |
 | X | SIMULATED 51-tower overview | VII | `BM/E3/summary.txt` lines 53–69 |
 
 ## Figure plan
@@ -398,7 +413,7 @@ We evaluated a conformal BM-Case1 top-K list (8 of 64 beams read, a small cross-
 | 7 | Miss by true-SNR bin, marginal vs Mondrian, three towers | VI-I, VI-J | `BM/E5/results.csv.gz` (`alpha == 0.1`, `n_cal == 19`, `arm == "R"`; `miss_T0..T2`, `n_T0..T2`); E0 panel from `BM/E0/summary.txt` lines 121–123 | Annotate bin shares |
 | 8 | Mondrian per-observable-bin miss and fallback frequency | VI-J | `BM/E5/results.csv.gz` (`miss_O1..O3`, `fallback_O1..O3`) | |
 | 9 | SIMULATED: per-tower miss of local vs borrowed K (sorted strip plot), C4/C8 reference | VII | `BM/E3/results.csv.gz` (`setting == "primary"`, `method` CONF/BORROW/FIXK/C4/C8); `BM/E3/towers.csv` | Title must say SIMULATED |
-| 10 | E4 College Ave results | VI-K | **[E4 pending owner approval]** | |
+| 10 | E4 College Ave: miss vs readings, both towers, with intervals | VI-K | `BM/E4/results.csv.gz` (`arm == "T"`); intervals from `BM/E4/summary.txt` | CONFIRMATORY |
 
 Existing `paper/figs/*.pdf` and `paper/figures.py` belong to the earlier paper version and are not used by this draft. Column names for E6 figures must be checked against `BM/E6/results.csv.gz` before plotting.
 
@@ -427,3 +442,4 @@ Sources: `BM/CLAIMS.md` (after E6), `BM/E6/REPORT.md`, `BM/E6/summary.txt`, `BM/
 17. **Limitations** expanded (raw-power KPI, PAC, ONE, C16, missing baselines, E6 protocol error). Tables and figures renumbered; E6 figure rows added.
 18. **Not done (need new experiments or owner approval):** E4 run (placeholders kept), NR P1/P2/P3 and shift-aware baselines, report-error sensitivity, stronger ranker / aligned GPS ablation, leave-one-scenario-out heterogeneity analysis, ledger edits.
 19. **Mock review 2 fix (2026-12-22):** Sec. VI-B arm-T ONE sentence said towers A and E "have only 26 and 25 early drives"; 26 and 25 are the early drives left for calibration after the 6 fit drives (early halves are 32 and 31: `BM/E6/summary.txt` L117, L125; `BM/E5/summary.txt` L11, L21; `BM/E0/summary.txt` L114–115, L118). Wording corrected; no number changed. See `paper/bm/MOCK_REVIEW_2.md`.
+20. **E4 added (2026-12-22):** abstract, findings 1–3 and 5, Table IX and Sec. VI-K, limitations 1, 2, 5 and 6, and the conclusion. E7 is used only in limitation 7 so far.

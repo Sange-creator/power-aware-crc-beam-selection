@@ -23,15 +23,15 @@ base-station site when only a few full beam sweeps are allowed**.
 
 > **2026-12-22 audit:** several earlier claims are corrected or withdrawn; read [docs/ERRATA.md](docs/ERRATA.md) first.
 
-## Status (2026-12-20)
+## Status (2026-12-22)
 
 | Part | State |
 |---|---|
 | Real-data method and results (Weeks 1–13, P0, Letter L1–L2) | Done. Main finding: calibrating at the new site keeps the 10% guarantee; borrowing calibration from other sites is unsafe (up to 24% misses) or wasteful. |
 | One-shot confirmation on locked real site 8/9 (Week 8) | Done: 8.8% misses, lists 26 vs 35 beams. |
 | Big simulated multi-city plan (Paper 2: G0, G1) | G0 passed; **G1 map-model check failed (NO-GO)**; scaling stopped. |
-| Second unseen real site (College Ave, DeepSense 32–34) | **Waiting for download** (needs sign-in on deepsense6g.net). |
-| Paper direction | **Open decision**: short letter now, or a site-calibration journal paper (TCCN). |
+| Second unseen real site (College Ave, DeepSense 32–34) | **Done (E4, 2026-12-22):** the 2% miss target held (1.6% / 0.7%) and the ranking beat coarse search at equal readings. See `BM/E4/REPORT.md`. |
+| Paper direction | Measured evaluation of conformal beam prediction (3GPP BM-Case1), aimed at IEEE TMLCN. Draft in `paper/bm/`. |
 
 Details and the plan: [docs/STATUS_REPORT.md](docs/STATUS_REPORT.md).
 
@@ -89,7 +89,7 @@ Experiment folders, briefly:
 | `Letter` | Six pre-registered letter claims | Consolidation of earlier results, not independent confirmation (ERRATA E5). |
 | `Paper2/G0` | Is there room to improve at 128/256 beams? | Yes (PASS); theory bound valid but 3–8× loose. |
 | `Paper2/G1` | Can a city-map model aim well in an unseen city? | No (7–40° error vs 2–5° needed): NO-GO. |
-| `BM/E0–E5` | New formulation (3GPP BM-Case1): read 8 beams, network ranks rest, conformal K | ~15 readings at 1–2% misses; beats coarse search at equal readings, not 20-reading search; see `BM/CLAIMS.md`. |
+| `BM/E0–E7` | New formulation (3GPP BM-Case1): read 8 beams, network ranks rest, conformal K | ~15 readings at 1–2% misses; beats coarse search at equal readings, not 20-reading search; see `BM/CLAIMS.md`. |
 
 ## Rules everyone follows
 
