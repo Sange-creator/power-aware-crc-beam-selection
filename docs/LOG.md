@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 Paper draft (BM-Case1) and mock review 1 — paper/bm/
+- DRAFT.md written from BM/CLAIMS.md; every number traced in NUMBERS.md; E4 placeholders. Mock review (TMLCN Reviewer 2): 4/10, major revision; 26 numbers checked, 1 mismatch fixed (E2-H2 range +10.55).
+- Top asks: run E4; borrowed-K failure in the BM-Case1 setting on measured data; non-oversampled codebook baseline; per-draw risk / one-sample-per-drive calibration; novelty positioning. Next: E6 protocol for the measured-data asks.
+
 ### 2026-12-22 E5 SNR-Mondrian BM-Case1 (MEASURED dev) — BM/E5
 - Per-observable-bin K (Set-B spread <6/6–12/≥12 dB), α .10, n 19. 83 s; checker matched 108 split-settings exactly.
 - H1/K3 PASS (bins ≤ α+0.03) but via conservative max-score/fallback rule (fallback 60% A-O1, 96% B-O2). H2 PASS 3/3 but confounded by 2–2.5× readings; tower E 3–6 dB true bin still .145. H3 FAIL 1/5 (+9–19 readings s1–s4). H4 PASS.
