@@ -1,0 +1,36 @@
+E11 stage 1c. EXPLORATORY, MEASURED dev data. Judged on the second half of every drive with >= 8 samples.
+scenario 1: 29 drives; directions (array([-1.,  1.]), array([14, 15])); residual sd 2.33 beams, share between drives (ICC) 0.03
+   position only                        top-1 0.474  within 2 beams 0.938  within 1 dB 0.948  within 3 dB 0.993  (n 1217)
+   position, same direction only        top-1 0.474  within 2 beams 0.938  within 1 dB 0.948  within 3 dB 0.993  (n 1217)
+   + beam offset, first half            top-1 0.472  within 2 beams 0.940  within 1 dB 0.951  within 3 dB 0.993  (n 1217)
+   + beam offset, 1 sweep mid-drive     top-1 0.288  within 2 beams 0.930  within 1 dB 0.869  within 3 dB 0.990  (n 1217)
+   last known beam held                 top-1 0.044  within 2 beams 0.118  within 1 dB 0.111  within 3 dB 0.224  (n 1217)
+   + shift along the road, first half   top-1 0.460  within 2 beams 0.929  within 1 dB 0.938  within 3 dB 0.994  (n 1217)
+scenario 2: 33 drives; directions (array([-1.,  1.]), array([16, 17])); residual sd 1.85 beams, share between drives (ICC) 0.36
+   position only                        top-1 0.398  within 2 beams 0.840  within 1 dB 0.894  within 3 dB 0.974  (n 1495)
+   position, same direction only        top-1 0.389  within 2 beams 0.827  within 1 dB 0.872  within 3 dB 0.959  (n 1495)
+   + beam offset, first half            top-1 0.350  within 2 beams 0.876  within 1 dB 0.886  within 3 dB 0.964  (n 1495)
+   + beam offset, 1 sweep mid-drive     top-1 0.311  within 2 beams 0.812  within 1 dB 0.824  within 3 dB 0.934  (n 1495)
+   last known beam held                 top-1 0.090  within 2 beams 0.151  within 1 dB 0.175  within 3 dB 0.280  (n 1495)
+   + shift along the road, first half   top-1 0.432  within 2 beams 0.858  within 1 dB 0.900  within 3 dB 0.969  (n 1495)
+scenario 3: 52 drives; directions (array([-1.,  1.]), array([24, 28])); residual sd 5.21 beams, share between drives (ICC) 0.71
+   position only                        top-1 0.281  within 2 beams 0.644  within 1 dB 0.693  within 3 dB 0.861  (n 755)
+   position, same direction only        top-1 0.281  within 2 beams 0.644  within 1 dB 0.693  within 3 dB 0.861  (n 755)
+   + beam offset, first half            top-1 0.197  within 2 beams 0.694  within 1 dB 0.701  within 3 dB 0.909  (n 755)
+   + beam offset, 1 sweep mid-drive     top-1 0.154  within 2 beams 0.626  within 1 dB 0.624  within 3 dB 0.881  (n 755)
+   last known beam held                 top-1 0.009  within 2 beams 0.021  within 1 dB 0.050  within 3 dB 0.465  (n 755)
+   + shift along the road, first half   top-1 0.348  within 2 beams 0.732  within 1 dB 0.801  within 3 dB 0.943  (n 755)
+scenario 4: 72 drives; directions (array([-1.,  1.]), array([37, 35])); residual sd 6.55 beams, share between drives (ICC) 0.63
+   position only                        top-1 0.199  within 2 beams 0.531  within 1 dB 0.599  within 3 dB 0.814  (n 951)
+   position, same direction only        top-1 0.199  within 2 beams 0.531  within 1 dB 0.599  within 3 dB 0.814  (n 951)
+   + beam offset, first half            top-1 0.124  within 2 beams 0.545  within 1 dB 0.579  within 3 dB 0.808  (n 951)
+   + beam offset, 1 sweep mid-drive     top-1 0.125  within 2 beams 0.543  within 1 dB 0.566  within 3 dB 0.821  (n 951)
+   last known beam held                 top-1 0.001  within 2 beams 0.034  within 1 dB 0.069  within 3 dB 0.535  (n 951)
+   + shift along the road, first half   top-1 0.226  within 2 beams 0.571  within 1 dB 0.653  within 3 dB 0.882  (n 951)
+scenario 7: 56 drives; directions (array([-1.,  1.]), array([28, 34])); residual sd 3.05 beams, share between drives (ICC) 0.25
+   position only                        top-1 0.294  within 2 beams 0.752  within 1 dB 0.820  within 3 dB 0.939  (n 428)
+   position, same direction only        top-1 0.294  within 2 beams 0.752  within 1 dB 0.820  within 3 dB 0.939  (n 428)
+   + beam offset, first half            top-1 0.178  within 2 beams 0.671  within 1 dB 0.783  within 3 dB 0.951  (n 428)
+   + beam offset, 1 sweep mid-drive     top-1 0.194  within 2 beams 0.621  within 1 dB 0.762  within 3 dB 0.925  (n 428)
+   last known beam held                 top-1 0.005  within 2 beams 0.042  within 1 dB 0.386  within 3 dB 0.780  (n 428)
+   + shift along the road, first half   top-1 0.290  within 2 beams 0.741  within 1 dB 0.806  within 3 dB 0.911  (n 428)

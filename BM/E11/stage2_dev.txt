@@ -1,0 +1,31 @@
+E11 stage 2 code, dev scenarios. MEASURED.
+scenario 1: 2422 samples, 29 drives
+  r=0.1: anchors 0.46; R2 0.397 [0.344,0.452]; top-1 limit 0.630 [0.587,0.673]; 90% named-beam set floor 2.04 [1.79,2.35]; R3 0.222 (limit 0.606, 373 anchors); least one-beam miss 1 dB 0.007 [0.001,0.015], 3 dB 0.001
+  r=0.25 PRIMARY: anchors 0.93; R2 0.408 [0.370,0.445]; top-1 limit 0.639 [0.608,0.667]; 90% named-beam set floor 1.98 [1.82,2.19]; R3 0.209 (limit 0.594, 1917 anchors); least one-beam miss 1 dB 0.008 [0.004,0.013], 3 dB 0.001
+      position model (best of 4, whole drives held out): top-1 0.510, within 1 dB 0.947, gap 0.436; 90% list: named beam K 4.1 (coverage 0.934), within 1 dB K 1.0 (coverage 0.941), ratio 4.08
+  r=0.5: anchors 0.98; R2 0.387 [0.357,0.412]; top-1 limit 0.622 [0.598,0.642]; 90% named-beam set floor 2.09 [1.97,2.27]; R3 0.184 (limit 0.569, 2351 anchors); least one-beam miss 1 dB 0.011 [0.006,0.016], 3 dB 0.000
+  stopped (<= 0.05 m per step): 43 pairs, 3 episodes; same beam 0.767 [0.625,0.875], per episode 0.773; limit for any sensor 0.876 [0.791,0.935]; named beam within 1 dB on the next sweep 1.000
+scenario 2: 2974 samples, 33 drives
+  r=0.1: anchors 0.57; R2 0.375 [0.291,0.484]; top-1 limit 0.612 [0.540,0.696]; 90% named-beam set floor 2.16 [1.67,2.78]; R3 0.221 (limit 0.605, 926 anchors); least one-beam miss 1 dB 0.008 [0.000,0.019], 3 dB 0.000
+  r=0.25 PRIMARY: anchors 0.85; R2 0.355 [0.302,0.424]; top-1 limit 0.596 [0.549,0.651]; 90% named-beam set floor 2.28 [1.91,2.68]; R3 0.182 (limit 0.566, 2185 anchors); least one-beam miss 1 dB 0.012 [0.002,0.026], 3 dB 0.000
+      position model (best of 4, whole drives held out): top-1 0.474, within 1 dB 0.913, gap 0.439; 90% list: named beam K 6.7 (coverage 0.966), within 1 dB K 3.1 (coverage 0.966), ratio 2.13
+  r=0.5: anchors 0.90; R2 0.339 [0.286,0.396]; top-1 limit 0.583 [0.535,0.629]; 90% named-beam set floor 2.39 [2.05,2.83]; R3 0.168 (limit 0.552, 2534 anchors); least one-beam miss 1 dB 0.019 [0.005,0.034], 3 dB 0.000
+  stopped (<= 0.05 m per step): 219 pairs, 12 episodes; same beam 0.877 [0.774,0.926], per episode 0.875; limit for any sensor 0.936 [0.880,0.962]; named beam within 1 dB on the next sweep 1.000
+scenario 3: 1487 samples, 52 drives
+  r=0.1: anchors 0.23; R2 0.277 [0.161,0.376]; top-1 limit 0.526 [0.402,0.613]; 90% named-beam set floor 2.92 [2.15,5.02]; R3 0.109 (limit 0.478, 55 anchors); least one-beam miss 1 dB 0.071 [0.021,0.152], 3 dB 0.027
+  r=0.25 PRIMARY: anchors 0.71; R2 0.215 [0.159,0.263]; top-1 limit 0.464 [0.399,0.513]; 90% named-beam set floor 3.77 [3.08,5.09]; R3 0.083 (limit 0.437, 719 anchors); least one-beam miss 1 dB 0.111 [0.063,0.166], 3 dB 0.026
+      position model (best of 4, whole drives held out): top-1 0.299, within 1 dB 0.689, gap 0.390; 90% list: named beam K 15.6 (coverage 0.934), within 1 dB K 9.7 (coverage 0.930), ratio 1.61
+  r=0.5: anchors 0.90; R2 0.212 [0.170,0.255]; top-1 limit 0.460 [0.413,0.505]; 90% named-beam set floor 3.83 [3.17,4.76]; R3 0.082 (limit 0.434, 1231 anchors); least one-beam miss 1 dB 0.124 [0.075,0.168], 3 dB 0.031
+  stopped: 0 pairs, not used
+scenario 4: 1867 samples, 72 drives
+  r=0.1: anchors 0.13; R2 0.173 [0.093,0.268]; top-1 limit 0.417 [0.305,0.518]; 90% named-beam set floor 4.67 [3.02,8.71]; R3 0.136 (limit 0.515, 22 anchors); least one-beam miss 1 dB 0.124 [0.063,0.201], 3 dB 0.039
+  r=0.25 PRIMARY: anchors 0.58; R2 0.177 [0.131,0.219]; top-1 limit 0.420 [0.362,0.468]; 90% named-beam set floor 4.58 [3.70,6.18]; R3 0.045 (limit 0.356, 535 anchors); least one-beam miss 1 dB 0.129 [0.093,0.177], 3 dB 0.032
+      position model (best of 4, whole drives held out): top-1 0.225, within 1 dB 0.585, gap 0.361; 90% list: named beam K 13.3 (coverage 0.884), within 1 dB K 7.5 (coverage 0.883), ratio 1.78
+  r=0.5: anchors 0.88; R2 0.178 [0.143,0.208]; top-1 limit 0.422 [0.378,0.457]; 90% named-beam set floor 4.54 [3.89,5.66]; R3 0.056 (limit 0.382, 1407 anchors); least one-beam miss 1 dB 0.134 [0.103,0.173], 3 dB 0.037
+  stopped: 0 pairs, not used
+scenario 7: 856 samples, 62 drives
+  r=0.1: anchors 0.22; R2 0.168 [0.069,0.275]; top-1 limit 0.409 [0.262,0.524]; 90% named-beam set floor 4.83 [2.95,11.77]; R3 0.020 (limit 0.272, 33 anchors); least one-beam miss 1 dB 0.084 [0.037,0.137], 3 dB 0.008
+  r=0.25 PRIMARY: anchors 0.75; R2 0.200 [0.144,0.255]; top-1 limit 0.447 [0.379,0.505]; 90% named-beam set floor 4.06 [3.18,5.64]; R3 0.060 (limit 0.391, 404 anchors); least one-beam miss 1 dB 0.092 [0.065,0.122], 3 dB 0.013
+      position model (best of 4, whole drives held out): top-1 0.237, within 1 dB 0.738, gap 0.501; 90% list: named beam K 11.3 (coverage 0.903), within 1 dB K 5.2 (coverage 0.906), ratio 2.18
+  r=0.5: anchors 0.95; R2 0.186 [0.153,0.225]; top-1 limit 0.432 [0.391,0.475]; 90% named-beam set floor 4.35 [3.59,5.30]; R3 0.051 (limit 0.371, 776 anchors); least one-beam miss 1 dB 0.085 [0.064,0.107], 3 dB 0.012
+  stopped: 0 pairs, not used

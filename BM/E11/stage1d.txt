@@ -1,0 +1,56 @@
+E11 stage 1d. EXPLORATORY, MEASURED dev data.
+scenario 1: 2422 samples, 29 drives
+  r=0.1 m: anchors 0.46; R2 0.397 [0.372,0.425] R3 0.222 R4 0.087 | top-1 limit 0.544 (from R2 0.630 [0.610,0.652]) | 90% set floor 2.04 (from R2 2.04)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0071, k=2 0.0000, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0009, k=2 0.0000, k=3 0.0000
+  r=0.25 m: anchors 0.93; R2 0.408 [0.387,0.430] R3 0.209 R4 0.114 | top-1 limit 0.581 (from R2 0.639 [0.622,0.655]) | 90% set floor 1.98 (from R2 1.98)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0077, k=2 0.0000, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0005, k=2 0.0000, k=3 0.0000
+      best kNN on the same anchors: top-1 0.510, 1 dB miss 0.054, 3 dB miss 0.007; conformal 90% set size 3.42 (coverage 0.903)
+  r=0.5 m: anchors 0.98; R2 0.387 [0.373,0.400] R3 0.184 R4 0.096 | top-1 limit 0.557 (from R2 0.622 [0.611,0.632]) | 90% set floor 2.09 (from R2 2.09)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0106, k=2 0.0000, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0003, k=2 0.0000, k=3 0.0000
+scenario 2: 2974 samples, 33 drives
+  r=0.1 m: anchors 0.57; R2 0.375 [0.319,0.424] R3 0.221 R4 0.177 | top-1 limit 0.605 (from R2 0.612 [0.565,0.651]) | 90% set floor 2.16 (from R2 2.16)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0078, k=2 0.0000, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0000, k=2 0.0000, k=3 0.0000
+  r=0.25 m: anchors 0.85; R2 0.355 [0.312,0.391] R3 0.182 R4 0.117 | top-1 limit 0.566 (from R2 0.596 [0.559,0.625]) | 90% set floor 2.28 (from R2 2.28)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0122, k=2 0.0000, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0001, k=2 0.0000, k=3 0.0000
+      best kNN on the same anchors: top-1 0.480, 1 dB miss 0.085, 3 dB miss 0.012; conformal 90% set size 5.75 (coverage 0.952)
+  r=0.5 m: anchors 0.90; R2 0.339 [0.298,0.376] R3 0.168 R4 0.095 | top-1 limit 0.552 (from R2 0.583 [0.546,0.613]) | 90% set floor 2.39 (from R2 2.39)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0191, k=2 0.0000, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0001, k=2 0.0000, k=3 0.0000
+scenario 3: 1487 samples, 52 drives
+  r=0.1 m: anchors 0.23; R2 0.277 [0.220,0.327] R3 0.109 R4 0.000 | top-1 limit 0.000 (from R2 0.526 [0.469,0.572]) | 90% set floor inf (from R2 2.92)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0712, k=2 0.0303, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0269, k=2 0.0000, k=3 0.0000
+  r=0.25 m: anchors 0.71; R2 0.215 [0.186,0.243] R3 0.083 R4 0.036 | top-1 limit 0.437 (from R2 0.464 [0.431,0.493]) | 90% set floor 3.77 (from R2 3.77)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.1119, k=2 0.0135, k=3 0.0007
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0257, k=2 0.0012, k=3 0.0000
+      best kNN on the same anchors: top-1 0.300, 1 dB miss 0.308, 3 dB miss 0.147; conformal 90% set size 13.31 (coverage 0.932)
+  r=0.5 m: anchors 0.90; R2 0.212 [0.188,0.234] R3 0.082 R4 0.041 | top-1 limit 0.434 (from R2 0.460 [0.434,0.484]) | 90% set floor 3.83 (from R2 3.83)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.1249, k=2 0.0144, k=3 0.0013
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0294, k=2 0.0011, k=3 0.0000
+scenario 4: 1867 samples, 72 drives
+  r=0.1 m: anchors 0.13; R2 0.173 [0.133,0.219] R3 0.136 R4 0.000 | top-1 limit 0.000 (from R2 0.417 [0.364,0.468]) | 90% set floor inf (from R2 4.67)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.1250, k=2 0.0152, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0397, k=2 0.0000, k=3 0.0000
+  r=0.25 m: anchors 0.58; R2 0.177 [0.154,0.199] R3 0.045 R4 0.002 | top-1 limit 0.197 (from R2 0.420 [0.392,0.446]) | 90% set floor 7.58 (from R2 4.58)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.1295, k=2 0.0136, k=3 0.0020
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0318, k=2 0.0027, k=3 0.0000
+      best kNN on the same anchors: top-1 0.226, 1 dB miss 0.410, 3 dB miss 0.204; conformal 90% set size 12.80 (coverage 0.893)
+  r=0.5 m: anchors 0.88; R2 0.178 [0.159,0.196] R3 0.056 R4 0.019 | top-1 limit 0.371 (from R2 0.422 [0.399,0.443]) | 90% set floor 4.54 (from R2 4.54)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.1334, k=2 0.0196, k=3 0.0021
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0376, k=2 0.0024, k=3 0.0000
+scenario 7: 856 samples, 62 drives
+  r=0.1 m: anchors 0.22; R2 0.168 [0.119,0.224] R3 0.020 R4 0.000 | top-1 limit 0.000 (from R2 0.409 [0.346,0.473]) | 90% set floor inf (from R2 4.83)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0829, k=2 0.0000, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0074, k=2 0.0000, k=3 0.0000
+  r=0.25 m: anchors 0.75; R2 0.200 [0.165,0.230] R3 0.060 R4 0.006 | top-1 limit 0.280 (from R2 0.447 [0.407,0.479]) | 90% set floor 4.74 (from R2 4.06)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0947, k=2 0.0102, k=3 0.0000
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0132, k=2 0.0000, k=3 0.0000
+      best kNN on the same anchors: top-1 0.239, 1 dB miss 0.259, 3 dB miss 0.072; conformal 90% set size 9.78 (coverage 0.898)
+  r=0.5 m: anchors 0.95; R2 0.186 [0.168,0.203] R3 0.051 R4 0.018 | top-1 limit 0.366 (from R2 0.432 [0.410,0.450]) | 90% set floor 4.35 (from R2 4.35)
+      within 1 dB, least miss of any position-only list of k beams: k=1 0.0838, k=2 0.0105, k=3 0.0008
+      within 3 dB, least miss of any position-only list of k beams: k=1 0.0122, k=2 0.0008, k=3 0.0000

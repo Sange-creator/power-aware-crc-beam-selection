@@ -1,0 +1,18 @@
+E11 stage 1. EXPLORATORY, MEASURED dev data.
+scenario 1: 2422 samples, 43 pairs in 3 episodes; R2 0.767 [0.625,0.875], per episode 0.773; limit <= sqrt(R2) 0.876
+   m=3: 40 runs, all agree 0.600, limit <= 0.843
+   m=5: 34 runs, all agree 0.382, limit <= 0.825
+   lag: 1: 0.767 (n 43), 2: 0.700 (n 40), 3: 0.649 (n 37), 5: 0.677 (n 31)
+   best beam of one sweep within x dB in the next: 0.5 dB 1.000, 1 dB 1.000, 2 dB 1.000, 3 dB 1.000; index change when different: median 1, within 2: 1.00
+   by peak/floor: >=6 0.767 (n 43)
+   agreement by movement: -0.05 m 0.833 (n 24), -0.2 m 0.590 (n 410), -0.5 m 0.473 (n 1009), -1 m 0.326 (n 859), -2 m 0.320 (n 50), >2 m 0.136 (n 22)
+scenario 2: 2974 samples, 219 pairs in 12 episodes; R2 0.877 [0.774,0.926], per episode 0.875; limit <= sqrt(R2) 0.936
+   m=3: 207 runs, all agree 0.816, limit <= 0.935
+   m=5: 188 runs, all agree 0.766, limit <= 0.948
+   lag: 1: 0.877 (n 219), 2: 0.865 (n 207), 3: 0.858 (n 197), 5: 0.860 (n 179), 10: 0.808 (n 146)
+   best beam of one sweep within x dB in the next: 0.5 dB 1.000, 1 dB 1.000, 2 dB 1.000, 3 dB 1.000; index change when different: median 1, within 2: 0.89
+   by peak/floor: >=6 0.881 (n 201)
+   agreement by movement: <0.01 m 0.884 (n 95), -0.05 m 0.871 (n 124), -0.2 m 0.693 (n 401), -0.5 m 0.481 (n 1181), -1 m 0.368 (n 1071), -2 m 0.173 (n 52)
+scenario 3: only 0 same-place pairs
+scenario 4: only 0 same-place pairs
+scenario 7: only 0 same-place pairs

@@ -1,0 +1,46 @@
+E11 stage 1b. EXPLORATORY, MEASURED dev data. Pairs of samples by distance in metres.
+scenario 1: 2422 samples, 29 drives, median range 21 m
+   other drive: 0-0.05: 0.461, <=2 beams 0.95, 1 dB 0.926, 3 dB 0.988 (n 217) | 0.05-0.1: 0.375, <=2 beams 0.91, 1 dB 0.888, 3 dB 0.983 (n 686) | 0.1-0.2: 0.420, <=2 beams 0.91, 1 dB 0.894, 3 dB 0.983 (n 3350) | 0.2-0.3: 0.424, <=2 beams 0.92, 1 dB 0.894, 3 dB 0.983 (n 5510) | 0.3-0.5: 0.399, <=2 beams 0.90, 1 dB 0.873, 3 dB 0.981 (n 16003) | 0.5-0.75: 0.322, <=2 beams 0.85, 1 dB 0.805, 3 dB 0.966 (n 24741) | 0.75-1: 0.242, <=2 beams 0.78, 1 dB 0.691, 3 dB 0.929 (n 24751)
+   same drive: 0-0.05: 0.711, <=2 beams 1.00, 1 dB 1.000, 3 dB 1.000 (n 149) | 0.05-0.1: 0.703, <=2 beams 0.99, 1 dB 0.997, 3 dB 1.000 (n 185) | 0.1-0.2: 0.595, <=2 beams 0.97, 1 dB 0.979, 3 dB 0.995 (n 548) | 0.2-0.3: 0.537, <=2 beams 0.97, 1 dB 0.970, 3 dB 0.996 (n 652) | 0.3-0.5: 0.415, <=2 beams 0.93, 1 dB 0.925, 3 dB 0.994 (n 1650) | 0.5-0.75: 0.278, <=2 beams 0.86, 1 dB 0.839, 3 dB 0.989 (n 2047) | 0.75-1: 0.174, <=2 beams 0.77, 1 dB 0.662, 3 dB 0.956 (n 1823)
+   kNN position, random split, k=1: top-1 0.444, within 1 dB 0.906
+   kNN position, random split, k=5: top-1 0.519, within 1 dB 0.952
+   kNN position, random split, k=15: top-1 0.533, within 1 dB 0.955
+   kNN position, drives split, k=1: top-1 0.428, within 1 dB 0.901
+   kNN position, drives split, k=5: top-1 0.492, within 1 dB 0.936
+   kNN position, drives split, k=15: top-1 0.508, within 1 dB 0.948
+scenario 2: 2974 samples, 33 drives, median range 19 m
+   other drive: 0-0.05: 0.597, <=2 beams 0.84, 1 dB 0.888, 3 dB 0.969 (n 799) | 0.05-0.1: 0.526, <=2 beams 0.87, 1 dB 0.885, 3 dB 0.980 (n 2144) | 0.1-0.2: 0.469, <=2 beams 0.83, 1 dB 0.877, 3 dB 0.972 (n 6698) | 0.2-0.3: 0.472, <=2 beams 0.85, 1 dB 0.878, 3 dB 0.977 (n 8467) | 0.3-0.5: 0.412, <=2 beams 0.82, 1 dB 0.853, 3 dB 0.968 (n 21824) | 0.5-0.75: 0.365, <=2 beams 0.78, 1 dB 0.817, 3 dB 0.957 (n 31862) | 0.75-1: 0.288, <=2 beams 0.68, 1 dB 0.721, 3 dB 0.913 (n 32792)
+   same drive: 0-0.05: 0.950, <=2 beams 0.99, 1 dB 1.000, 3 dB 1.000 (n 2254) | 0.05-0.1: 0.940, <=2 beams 0.99, 1 dB 1.000, 3 dB 1.000 (n 1764) | 0.1-0.2: 0.834, <=2 beams 0.98, 1 dB 0.999, 3 dB 1.000 (n 1760) | 0.2-0.3: 0.715, <=2 beams 0.96, 1 dB 0.996, 3 dB 1.000 (n 1413) | 0.3-0.5: 0.582, <=2 beams 0.94, 1 dB 0.980, 3 dB 0.999 (n 3132) | 0.5-0.75: 0.384, <=2 beams 0.86, 1 dB 0.927, 3 dB 0.998 (n 4896) | 0.75-1: 0.205, <=2 beams 0.74, 1 dB 0.809, 3 dB 0.993 (n 3447)
+   kNN position, random split, k=1: top-1 0.405, within 1 dB 0.851
+   kNN position, random split, k=5: top-1 0.458, within 1 dB 0.889
+   kNN position, random split, k=15: top-1 0.463, within 1 dB 0.872
+   kNN position, drives split, k=1: top-1 0.340, within 1 dB 0.798
+   kNN position, drives split, k=5: top-1 0.401, within 1 dB 0.830
+   kNN position, drives split, k=15: top-1 0.416, within 1 dB 0.846
+scenario 3: 1487 samples, 52 drives, median range 22 m
+   other drive: 0-0.05: 0.351, <=2 beams 0.63, 1 dB 0.640, 3 dB 0.842 (n 57) | 0.05-0.1: 0.233, <=2 beams 0.57, 1 dB 0.637, 3 dB 0.840 (n 150) | 0.1-0.2: 0.220, <=2 beams 0.54, 1 dB 0.592, 3 dB 0.807 (n 614) | 0.2-0.3: 0.213, <=2 beams 0.54, 1 dB 0.603, 3 dB 0.816 (n 906) | 0.3-0.5: 0.214, <=2 beams 0.56, 1 dB 0.612, 3 dB 0.839 (n 2809) | 0.5-0.75: 0.209, <=2 beams 0.53, 1 dB 0.587, 3 dB 0.823 (n 4664) | 0.75-1: 0.214, <=2 beams 0.52, 1 dB 0.581, 3 dB 0.820 (n 5717)
+   same drive: 0.75-1: 0.218, <=2 beams 0.63, 1 dB 0.712, 3 dB 0.939 (n 427)
+   kNN position, random split, k=1: top-1 0.223, within 1 dB 0.579
+   kNN position, random split, k=5: top-1 0.292, within 1 dB 0.654
+   kNN position, random split, k=15: top-1 0.294, within 1 dB 0.640
+   kNN position, drives split, k=1: top-1 0.219, within 1 dB 0.579
+   kNN position, drives split, k=5: top-1 0.289, within 1 dB 0.639
+   kNN position, drives split, k=15: top-1 0.296, within 1 dB 0.653
+scenario 4: 1867 samples, 72 drives, median range 23 m
+   other drive: 0-0.05: 0.250, <=2 beams 0.47, 1 dB 0.639, 3 dB 0.792 (n 36) | 0.05-0.1: 0.153, <=2 beams 0.50, 1 dB 0.546, 3 dB 0.796 (n 98) | 0.1-0.2: 0.164, <=2 beams 0.43, 1 dB 0.502, 3 dB 0.741 (n 483) | 0.2-0.3: 0.182, <=2 beams 0.47, 1 dB 0.545, 3 dB 0.791 (n 791) | 0.3-0.5: 0.169, <=2 beams 0.44, 1 dB 0.504, 3 dB 0.759 (n 2244) | 0.5-0.75: 0.162, <=2 beams 0.43, 1 dB 0.499, 3 dB 0.759 (n 4204) | 0.75-1: 0.160, <=2 beams 0.42, 1 dB 0.500, 3 dB 0.769 (n 5507)
+   same drive: 0.75-1: 0.149, <=2 beams 0.59, 1 dB 0.691, 3 dB 0.930 (n 194)
+   kNN position, random split, k=1: top-1 0.193, within 1 dB 0.574
+   kNN position, random split, k=5: top-1 0.221, within 1 dB 0.599
+   kNN position, random split, k=15: top-1 0.245, within 1 dB 0.616
+   kNN position, drives split, k=1: top-1 0.189, within 1 dB 0.565
+   kNN position, drives split, k=5: top-1 0.234, within 1 dB 0.606
+   kNN position, drives split, k=15: top-1 0.258, within 1 dB 0.628
+scenario 7: 856 samples, 62 drives, median range 18 m
+   other drive: 0-0.05: 0.150, <=2 beams 0.60, 1 dB 0.762, 3 dB 0.900 (n 40) | 0.05-0.1: 0.182, <=2 beams 0.52, 1 dB 0.682, 3 dB 0.942 (n 77) | 0.1-0.2: 0.199, <=2 beams 0.56, 1 dB 0.677, 3 dB 0.882 (n 381) | 0.2-0.3: 0.198, <=2 beams 0.60, 1 dB 0.690, 3 dB 0.882 (n 485) | 0.3-0.5: 0.174, <=2 beams 0.58, 1 dB 0.680, 3 dB 0.894 (n 1483) | 0.5-0.75: 0.175, <=2 beams 0.56, 1 dB 0.674, 3 dB 0.896 (n 2386) | 0.75-1: 0.190, <=2 beams 0.54, 1 dB 0.652, 3 dB 0.878 (n 2543)
+   same drive: 0.5-0.75: 0.267, <=2 beams 0.97, 1 dB 0.967, 3 dB 1.000 (n 30)
+   kNN position, random split, k=1: top-1 0.201, within 1 dB 0.690
+   kNN position, random split, k=5: top-1 0.237, within 1 dB 0.768
+   kNN position, random split, k=15: top-1 0.275, within 1 dB 0.765
+   kNN position, drives split, k=1: top-1 0.208, within 1 dB 0.690
+   kNN position, drives split, k=5: top-1 0.258, within 1 dB 0.771
+   kNN position, drives split, k=15: top-1 0.270, within 1 dB 0.754
