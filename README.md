@@ -89,6 +89,7 @@ Experiment folders, briefly:
 | `Letter` | Six pre-registered letter claims | Consolidation of earlier results, not independent confirmation (ERRATA E5). |
 | `Paper2/G0` | Is there room to improve at 128/256 beams? | Yes (PASS); theory bound valid but 3–8× loose. |
 | `Paper2/G1` | Can a city-map model aim well in an unseen city? | No (7–40° error vs 2–5° needed): NO-GO. |
+| `BM/E0–E5` | New formulation (3GPP BM-Case1): read 8 beams, network ranks rest, conformal K | ~15 readings at 1–2% misses; beats coarse search at equal readings, not 20-reading search; see `BM/CLAIMS.md`. |
 
 ## Rules everyone follows
 

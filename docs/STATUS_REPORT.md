@@ -188,6 +188,28 @@ The user chose the strongest-paper path (decision D32). Four scoping agents chec
 
 Details: [Paper2/G2/REPORT.md](../Paper2/G2/REPORT.md).
 
+### 4.9 Audit and the new formulation, experiments E0–E5 (2026-12-22)
+
+A 17-agent audit found that **coarse search (every 4th beam, then neighbours: 20 readings, about 0% misses) beats every beam list we had**. It also corrected several numbers ([ERRATA.md](ERRATA.md)). We adopted a new formulation that matches 3GPP's beam-prediction study (BM-Case1):
+
+1. Read a fixed subset of beams (every 8th).
+2. A small network ranks the rest.
+3. Read the top K, with K set by conformal calibration.
+
+Each experiment had its rules committed before code. An independent agent then reproduced the numbers.
+
+- **E0, corrected re-analysis:** borrowing calibration from other towers still gives no per-site control (13.7–14.8% misses at one tower, 4.8–5.8% at others). Local calibration hides higher misses on clear-signal samples.
+- **E1, the new method:**
+  - About 15 readings at 1–2% misses.
+  - At the same 16 readings it finds a good beam 98–99% of the time, against 90–94% for coarse search.
+  - It does not beat the 20-reading coarse search on misses.
+- **E2, calibration from phone reports (top-N beams):** stays safe. The pre-registered setting was too coarse (our design error) and failed the cost tests. So the saving holds **once a cell is calibrated**.
+- **E3, rebuilt simulation, 51 towers:** confirms E1, with model ranking beating coarse search at 50/51 towers. But the towers no longer differ much, so the simulated "sites differ" claim is dropped (kill rule K5). The simulation is still too clean.
+- **E4, one-shot College Ave confirmation:** protocol drafted, **waiting for owner approval**.
+- **E5, calibration per signal-strength bin:** keeps each bin within the target, but costs 9–19 extra readings with 19 sweeps. It does not fix tower E's near-floor misses.
+
+What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
+
 ## 5. Is it good enough? Honest assessment
 
 | Aspect | Good enough? | Comment |
@@ -199,6 +221,7 @@ Details: [Paper2/G2/REPORT.md](../Paper2/G2/REPORT.md).
 | Big map model | **No** | Failed its gate |
 | Simulation realism | **Not claimed** | Gates 0 and 0b failed; simulation is labelled breadth only |
 | Per-site method (G2-a) | **Valid, not more efficient** | Theory (product frontier) is the stronger part |
+| BM-Case1 method (E1–E5) | **Promising** | Beats coarse search at equal readings; not at 20 readings; needs E4 |
 | Paper text | **Not written** | An older draft exists in `paper/`; it needs rewriting |
 
 ## 6. Hardware and run time
@@ -211,18 +234,11 @@ Details: [Paper2/G2/REPORT.md](../Paper2/G2/REPORT.md).
 
 ## 7. What to do next
 
-College Ave is downloaded (2026-12-20) and audited blind (L3). Direction: site-calibration paper (D32).
-
-1. **Literature check of the product frontier (T3).**
-   - Compare with Duchi et al. 2024, Bian & Barber 2023, Lee–Barber–Willett and Park et al.
-   - If it is new, it is the paper's theory contribution.
-2. **G2-c protocol, then run: the product-certificate method.**
-   - It works with 1–3 source towers, so it can also run on the real development towers.
-3. **More simulated towers.** Download the 9 remaining DeepMIMO train cities (about 51 towers in total). This **needs user approval**.
-4. **One-shot confirmation with frozen code (needs user approval):**
-   - the 4 locked DeepMIMO test cities;
-   - **College Ave L4** (spends the last unseen real site).
-5. **Write the paper**, run three mock reviews, and check that every number traces to a committed report.
+1. **Owner decisions:**
+   - approve the E4 College Ave one-shot ([BM/E4/PROTOCOL_DRAFT.md](../BM/E4/PROTOCOL_DRAFT.md));
+   - decide the status of scenario 6.
+2. **Run E4 once** with frozen code and report it whatever the result.
+3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository
 
