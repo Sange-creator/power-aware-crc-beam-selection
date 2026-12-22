@@ -15,7 +15,7 @@ P = {g: np.concatenate([np.load(glob.glob(f"{HERE.parents[1]}/Week1/data/Gathere
      for g, s in SC.items()}
 done = set()
 for g, block in re.findall(r"^([ABE]): check.*?\n(.*?)(?=^[ABE]: check|^Deployable)", arm_r, re.S | re.M):
-    for name, k, miss in re.findall(r"(?:LEARNER|learner) ([^,|]+), K=(\d+):? miss ([\d.]+)", block):
+    for name, k, miss in re.findall(r"(?:LEARNER|learner) ([^,|\n]+), K=(\d+):? miss ([\d.]+)", block):
         if name.startswith("LOCAL") or (g, name, k) in done:
             continue
         done.add((g, name, k))

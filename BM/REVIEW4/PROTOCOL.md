@@ -13,3 +13,12 @@
 | S5 | A non-learned method that uses the same local sweeps was never tried | Choose 13 fixed beams greedily from 49 local sweeps to cover as many as possible within 1 dB; read once, no second round. 200 E8 splits | It misses no more than the 13-reading search at any tower |
 
 S4's timing uses standard 5G numerology (one 120 kHz symbol, about 8.9 µs) and ignores beam switching and reporting time.
+
+## Added after reading the E9 result, before running
+
+| ID | Objection | Test | Objection holds if |
+|---|---|---|---|
+| S6 | E9 gave the searches only 2 grid starts, and S1 shows that starts matter | Same search family with **all** starts for every stride. Fewest readings at miss ≤ 0.02 and ≤ 0.01, E8 splits, arm R | The best search at the 0.02 target comes within 1 reading of E9's best learner at A or B |
+| S7 | The best all-round learner (SEQ 8/3 aug, 3 extra readings, 11 in total) was judged on noise-free replays | S2's noise test for it, against the interpolation search from start 1 with 2 extra readings (13) | At 0.3 dB its miss is above 0.02 at any tower where the search stays at or below 0.02 |
+
+The learners also had only a few read patterns, so S6 favours the searches. It is a limit on E9, not a new gate.

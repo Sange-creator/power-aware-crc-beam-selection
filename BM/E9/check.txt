@@ -1,0 +1,8 @@
+A SEQ 6/1 K=6: miss 0.0000 (summary 0.0000), readings 17, 0 of 5396 samples
+A 8/3 2x128 best K=2: miss 0.0122 (summary 0.0123), readings 10, 66 of 5396 samples
+A 8/3 2x128 best K=3: miss 0.0050 (summary 0.0050), readings 11, 27 of 5396 samples
+B SEQ 6/1 K=1: miss 0.0003 (summary 0.0003), readings 12, 1 of 3354 samples
+B 8/0 2x128 best K=2: miss 0.0140 (summary 0.0140), readings 10, 47 of 3354 samples
+B 10/1 2x128 best K=4: miss 0.0051 (summary 0.0051), readings 11, 17 of 3354 samples
+E 6/1 2x128 best aug K=1: miss 0.0012 (summary 0.0011), readings 12, 1 of 856 samples
+E SEQ 8/3 aug K=3: miss 0.0082 (summary 0.0082), readings 11, 7 of 856 samples
