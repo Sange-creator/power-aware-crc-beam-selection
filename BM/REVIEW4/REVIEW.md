@@ -96,7 +96,7 @@ You test hard and report honestly. But you let each reviewer objection choose th
 
 **Do, in this order:**
 1. **Return to the original question.** *How far off is a list length borrowed from other sites, across many models, and what does local calibration cost?* Methods become the test bed, not the claim. The simple search stays in as an honest reference.
-2. **Fix the replay problem.** Estimate reading noise from the data, add it to readings and to calibration, and check whether the guarantee still holds. If calibration uses equally noisy readings, theory says it should. Show it.
+2. **Fix the replay problem.** Estimate reading noise from the data, add it to readings and to calibration, and check whether the guarantee still holds. ~~If calibration uses equally noisy readings, theory says it should. Show it.~~ *Corrected 2026-12-23: theory covers only the miss rate as measured in calibration. A noisy sweep used as its own answer hides its errors, so the true miss rate can be higher. Rules for the test: [E10](../E10/PROTOCOL.md).*
 3. **Read the prior work** in full before writing: the TR clause, SCAN-BEST, Shafiei et al. and Deng et al.
 4. **Get new sites.** Three towers cannot support a claim about sites. This limit decides the venue, not the writing.
 5. **Ask a human expert** to read the one-page version first.

@@ -256,7 +256,7 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 ## 7. What to do next
 
 1. **Owner decision:** the status of scenario 6.
-2. **Owner decision (newest):** Review 4 advises stopping the evaluation paper and returning to the original question: is a list length borrowed from other sites safe? See [BM/REVIEW4/REVIEW.md](../BM/REVIEW4/REVIEW.md). E9 has been run: networks save 3 / 2 / 0 readings at A / B / E. The next lines describe the stopped plan.
+2. **Owner decision (newest):** Review 4 advises stopping the evaluation paper and returning to the original question: is a list length borrowed from other sites safe? See [BM/REVIEW4/REVIEW.md](../BM/REVIEW4/REVIEW.md). E9 has been run: networks save 3 / 2 / 0 readings at A / B / E. The user chose to return to the original question; the rules for the noise test are in [BM/E10/PROTOCOL.md](../BM/E10/PROTOCOL.md), not run yet. The next lines describe the stopped plan.
    Evaluation paper: outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper. That test is E9 ([report](../BM/E9/REPORT.md)), and it did stop the paper.
 3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 

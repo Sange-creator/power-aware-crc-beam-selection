@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 E10 protocol written, not run — BM/E10/PROTOCOL.md
+- Borrowed against local list length with noisy readings: three practical calibration rules (one sweep, two sweeps, added noise), 24 networks, noise size estimated from the data first, four outcomes fixed.
+- Corrects Review 4: equally noisy calibration does not by itself guarantee the true miss rate.
+
 ### 2026-12-23 Review 4 (EXPLORATORY) — BM/REVIEW4
 - Verdict: reject, stop the evaluation paper. Reading noise of 0.3 dB pushes the best all-round network over 2% at all towers; 3 readings are 0.13% of airtime; the grid start matters; the claim changed three times on the same towers.
 - S8, the original question: borrowed list length over target for 35 of 57 learners at E, 16 of 45 at A, 1 of 43 at B; calibrated worst miss 0.023.
