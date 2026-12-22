@@ -27,6 +27,16 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 | E14 (m16) | "Scenario 6 unread" | Week 1 loops loaded shape and metadata for scenarios 5, 6, 8 and 9 (no beam analysis). The statement is literally false; disclosed here. |
 | E15 (m18, m19) | README pre-registration wording; ranges "13–17%" and "up to 24%" | Weeks 1–4 and 9 were not pre-registered in the strict sense. The ranges should read 11.2–15.2% and 26.9%. |
 
+## Review 3 (2026-12-22, exploratory evidence, [BM/REVIEW3/REVIEW.md](../BM/REVIEW3/REVIEW.md))
+
+| ID | Claim (where) | Correction |
+|---|---|---|
+| E16 | "About 15 readings against 20" (E1, E3, E4, CLAIMS 4, draft) | C4 is not the best simple search. C5 and C6 need 17 readings at 0.1–0.7% misses at every measured tower. The claimed saving mostly disappears. **Suspended.** |
+| E17 | "The ranking beats coarse search at equal readings" (E1-H3, E4 C-H2, CLAIMS 3, draft) | True against C8 as pre-registered. Reading every 4th beam (also 16 readings) ties it at College Ave (0.0079 / 0.0023 against 0.0086 / 0.0022) and beats it at tower E. It holds at dev towers A and B only. **Suspended as a general claim.** |
+| E18 | The frozen method's 6-sweep fine-tuning (E1–E7) | It raises the top-8 miss at all three dev towers (0.0099 / 0.0040 / 0.0533 with, 0.0017 / 0.0006 / 0.0284 without). No ablation was run before. |
+| E19 | Amortised readings and break-even (E2, E4, E7) | They count 49 calibration sweeps and leave out the 6 fit sweeps. Break-even with all 55 is about 560–650 requests against C4 and 1,500–2,500 against C5. |
+| E20 | C-H1 and C-H3 as separate confirmations (E4) | The miss part of C-H3 follows from a miss of at most 0.02, because C4's miss cannot be negative. |
+
 ## What still stands
 
 - Borrowed calibration has **no per-site control**. On development towers it was unsafe for lookup B and transfer B; on the held-out site it was valid. Its direction is not predictable.

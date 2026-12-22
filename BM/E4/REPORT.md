@@ -5,6 +5,8 @@
 **Data:** MEASURED DeepSense 32, 33 and 34: 11,655 samples, 64 drives. **Unseen until this run. Run once.**
 **Files:** [summary.txt](summary.txt), [results.csv.gz](results.csv.gz), [run.log](run.log), [REVIEW.md](REVIEW.md). Runtime 168 s.
 
+> **Correction note, 2026-12-22 (Review 3, ERRATA E16–E20):** the results below are unchanged, but the baselines were weak. A plain grid at 16 readings ties F8 here (0.0079 / 0.0023), and a 17-reading search misses 0.0018 / 0.0000. C-H2 and C-H3 should not be used as evidence of a practical gain.
+
 ## Result in short
 
 All three confirmatory pass rules hold at both towers. Two are statistically confirmed; the third is just short of it.

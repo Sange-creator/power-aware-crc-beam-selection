@@ -219,6 +219,12 @@ Each experiment had its rules committed before code. An independent agent then r
   - The readings saving needs an oversampled codebook and full-sweep calibration. With realistic report noise, lists grow to 40–57 beams.
 - **Paper draft:** [paper/bm/DRAFT.md](../paper/bm/DRAFT.md), with two mock reviews (4/10, then 5/10, both major revision). Their biggest ask, running E4, is now done.
 
+- **Review 3 (strict review with new tests): the draft is not ready to submit.**
+  - Simple searches we had never tried need 17 readings with almost no misses, so most of our saving disappears.
+  - At College Ave, reading every 4th beam does as well as our network at 16 readings.
+  - Tuning the network on 6 local sweeps makes it worse. Without tuning it needs only 11–12 readings at towers A and B: our best lead, not yet confirmed.
+  - Full review: [BM/REVIEW3/REVIEW.md](../BM/REVIEW3/REVIEW.md).
+
 What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 
 ## 5. Is it good enough? Honest assessment
@@ -232,7 +238,7 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 | Big map model | **No** | Failed its gate |
 | Simulation realism | **Not claimed** | Gates 0 and 0b failed; simulation is labelled breadth only |
 | Per-site method (G2-a) | **Valid, not more efficient** | Theory (product frontier) is the stronger part |
-| BM-Case1 method (E1–E5) | **Promising** | Confirmed on College Ave at equal readings; does not beat the 20-reading search on reliability |
+| BM-Case1 method (E1–E5) | **Promising** | **In doubt after Review 3.** Stronger simple searches remove most of the gain |
 | Paper text | **Draft** | `paper/bm/DRAFT.md`; figures, citations and LaTeX still to do |
 
 ## 6. Hardware and run time
@@ -246,7 +252,7 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 ## 7. What to do next
 
 1. **Owner decision:** the status of scenario 6.
-2. **Figures, system-parameter table and citations** for the paper.
+2. **Owner decision:** test the untuned network against the best simple searches (Review 3, supervisor step 2). Figures and paper writing wait for this.
 3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository

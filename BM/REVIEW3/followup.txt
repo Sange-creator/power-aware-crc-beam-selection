@@ -1,0 +1,41 @@
+EXPLORATORY follow-up, Review 3 part E. CA1, CA2 = College Ave, post hoc descriptive.
+E1 A   FT    fixed-K miss at readings 8: 0.5361, 9: 0.2630, 10: 0.1593, 12: 0.0648, 14: 0.0247, 16: 0.0099, 17: 0.0064
+E1 A   NO-FT fixed-K miss at readings 8: 0.5361, 9: 0.0372, 10: 0.0175, 12: 0.0076, 14: 0.0029, 16: 0.0017, 17: 0.0014
+E1 B   FT    fixed-K miss at readings 8: 0.4129, 9: 0.2563, 10: 0.1817, 12: 0.0515, 14: 0.0120, 16: 0.0040, 17: 0.0027
+E1 B   NO-FT fixed-K miss at readings 8: 0.4129, 9: 0.0415, 10: 0.0169, 12: 0.0032, 14: 0.0015, 16: 0.0006, 17: 0.0005
+E1 CA1 FT    fixed-K miss at readings 8: 0.1756, 9: 0.0998, 10: 0.0726, 12: 0.0320, 14: 0.0135, 16: 0.0065, 17: 0.0046
+E1 CA1 NO-FT fixed-K miss at readings 8: 0.1756, 9: 0.0881, 10: 0.0603, 12: 0.0234, 14: 0.0106, 16: 0.0053, 17: 0.0040
+E1 CA2 FT    fixed-K miss at readings 8: 0.1401, 9: 0.0700, 10: 0.0472, 12: 0.0217, 14: 0.0103, 16: 0.0055, 17: 0.0043
+E1 CA2 NO-FT fixed-K miss at readings 8: 0.1401, 9: 0.0391, 10: 0.0258, 12: 0.0104, 14: 0.0058, 16: 0.0034, 17: 0.0024
+E1 E   FT    fixed-K miss at readings 8: 0.2534, 9: 0.1921, 10: 0.1674, 12: 0.1296, 14: 0.0909, 16: 0.0533, 17: 0.0400
+E1 E   NO-FT fixed-K miss at readings 8: 0.2534, 9: 0.1975, 10: 0.1783, 12: 0.1075, 14: 0.0537, 16: 0.0284, 17: 0.0203
+E2 A   FT    conformal K: miss 0.0155, readings 16.11, P(draw > .04) 0.085
+E2 A   NO-FT conformal K: miss 0.0128, readings 12.21, P(draw > .04) 0.030
+E2 B   FT    conformal K: miss 0.0150, readings 14.42, P(draw > .04) 0.065
+E2 B   NO-FT conformal K: miss 0.0146, readings 10.90, P(draw > .04) 0.115
+E2 CA1 FT    conformal K: miss 0.0147, readings 15.61, P(draw > .04) 0.070
+E2 CA1 NO-FT conformal K: miss 0.0153, readings 14.96, P(draw > .04) 0.075
+E2 CA2 FT    conformal K: miss 0.0158, readings 14.57, P(draw > .04) 0.070
+E2 CA2 NO-FT conformal K: miss 0.0159, readings 13.21, P(draw > .04) 0.085
+E2 E   FT    conformal K: miss 0.0197, readings 20.59, P(draw > .04) 0.130
+E2 E   NO-FT conformal K: miss 0.0198, readings 18.39, P(draw > .04) 0.140
+E3 A   EVEN16 miss 0.1027; RAND8 miss 0.2923
+E3 B   EVEN16 miss 0.0552; RAND8 miss 0.2036
+E3 CA1 EVEN16 miss 0.0042; RAND8 miss 0.0766
+E3 CA2 EVEN16 miss 0.0081; RAND8 miss 0.0587
+E3 E   EVEN16 miss 0.0245; RAND8 miss 0.1238
+E4 CA1 BIN     miss 0.0203 reads 14.00; P minus BIN miss -0.0047 [-0.0124,+0.0016] (drives only)
+E4 CA1 C5      miss 0.0018 reads 17.00; P minus C5 miss +0.0138 [+0.0090,+0.0187] (drives only)
+E4 CA1 C6      miss 0.0035 reads 17.00; P minus C6 miss +0.0120 [+0.0071,+0.0171] (drives only)
+E4 CA1 EVEN16  miss 0.0079 reads 16.00; P minus EVEN16 miss +0.0076 [+0.0023,+0.0135] (drives only)
+E4 CA1 P       miss 0.0156 reads 15.26
+E4 CA2 BIN     miss 0.0125 reads 13.99; P minus BIN miss -0.0051 [-0.0142,+0.0026] (drives only)
+E4 CA2 C5      miss 0.0000 reads 16.99; P minus C5 miss +0.0074 [+0.0042,+0.0109] (drives only)
+E4 CA2 C6      miss 0.0000 reads 16.99; P minus C6 miss +0.0074 [+0.0042,+0.0109] (drives only)
+E4 CA2 EVEN16  miss 0.0023 reads 16.00; P minus EVEN16 miss +0.0051 [-0.0005,+0.0099] (drives only)
+E4 CA2 P       miss 0.0074 reads 15.95
+E5 A   by peak-power quartile: median peak 0.080, 0.179, 0.327, 0.531; median weakest beam 0.017, 0.018, 0.057, 0.061; median beam 32+ away from peak 0.020, 0.024, 0.075, 0.086
+E5 B   by peak-power quartile: median peak 0.121, 0.159, 0.210, 0.457; median weakest beam 0.063, 0.064, 0.066, 0.069; median beam 32+ away from peak 0.078, 0.080, 0.083, 0.094
+E5 CA1 by peak-power quartile: median peak 0.174, 0.280, 0.529, 0.696; median weakest beam 0.123, 0.127, 0.143, 0.166; median beam 32+ away from peak 0.138, 0.144, 0.173, 0.264
+E5 CA2 by peak-power quartile: median peak 0.404, 0.618, 0.703, 0.753; median weakest beam 0.139, 0.151, 0.167, 0.190; median beam 32+ away from peak 0.162, 0.205, 0.272, 0.370
+E5 E   by peak-power quartile: median peak 0.092, 0.115, 0.154, 0.197; median weakest beam 0.068, 0.068, 0.068, 0.069; median beam 32+ away from peak 0.079, 0.080, 0.081, 0.081

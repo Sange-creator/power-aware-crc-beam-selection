@@ -6,6 +6,8 @@ Every claim the paper may make, with its evidence and its limits. Anything not l
 - **CONFIRMATORY** = E4, the one-shot run on College Ave (DeepSense 32–34), one unseen measured site.
 - **SIMULATED** = E3, labelled, never pooled with measured data.
 
+> **2026-12-22, Review 3 ([REVIEW3/REVIEW.md](REVIEW3/REVIEW.md)): claims 3 and 4 are SUSPENDED and the draft must not be submitted.** Simple searches never tested before (every 5th beam ± 2) miss 0.1–0.7% at 17 readings at every tower. A plain grid of every 4th beam ties our ranking at 16 readings at College Ave. The 6-sweep fine-tuning in the frozen method raises misses at all dev towers. The evidence is exploratory, but it is enough to stop making these claims.
+
 ## The paper in one sentence
 
 At a new mmWave cell, a small model that reads 8 of 64 beams, with a conformally calibrated top-K, keeps a per-tower miss guarantee under realistic feedback and drive-order shift. It finds a beam within 1 dB far more often than coarse search at equal readings. It does not beat a 20-reading coarse search on reliability, and its saving holds **given a calibrated cell**.

@@ -2,6 +2,8 @@
 
 **Draft v1, 2026-12-22.** Built only from `BM/CLAIMS.md` ("May claim" rows, updated after E6) and the committed `BM/E0`–`BM/E6` REPORT/summary/REVIEW files. Every number carries a trailing source bracket; [NUMBERS.md](NUMBERS.md) maps each to a file and line. **MEASURED** = DeepSense development scenarios 1, 2, 3, 4, 7 (development evidence, already seen by the audit). **SIMULATED** = E3 only, never pooled. **CONFIRMATORY** = E4, the one-shot run on College Ave (2026-12-22). Changes from v0 are listed in the CHANGES section at the end.
 
+> **DO NOT SUBMIT (2026-12-22).** [Review 3](../../BM/REVIEW3/REVIEW.md) suspended claims 3 and 4: stronger simple baselines remove most of the stated gain. The text below has not been rewritten yet.
+
 ---
 
 ## Abstract

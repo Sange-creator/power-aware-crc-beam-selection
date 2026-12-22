@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 Review 3: five strict reviewers + supervisor, with stress tests (EXPLORATORY) — BM/REVIEW3
+- Verdict: do not submit (3–4/10). New model-free baselines: C5/C6 (17 readings) miss 0.1–0.7% at all five towers; 14-reading binary search beats P at tower E and is level with it at College Ave; every-4th-beam grid ties F8 at College Ave.
+- The 6-sweep fine-tuning hurts at all dev towers. Without it, conformal K needs 12.2 / 10.9 / 18.4 readings (A / B / E) instead of 16.1 / 14.4 / 20.6: best current lead, needs its own protocol and new data.
+- College Ave power looks compressed (12–13 beams within 1 dB for the strongest signals). Naive beam trackers did not work well.
+- Claims 3 and 4 suspended; ERRATA E16–E20. College Ave use here was post hoc and descriptive.
+
 ### 2026-12-22 E4 one-shot confirmation on College Ave (MEASURED, unseen; owner approved) — BM/E4
 - Order: final protocol 6b4bd6b → reviewed, frozen code fe1d728 → beam files extracted, data checks → one run → raw output committed 736a1aa → independent recompute (108,000/108,000 rows match).
 - C-H1 validity CONFIRMED: miss 0.0156 / 0.0074 (CA1 / CA2), target 0.02. C-H2 ranking beats coarse at 16 readings CONFIRMED: 0.0086 vs 0.0216, 0.0022 vs 0.0125. C-H3 trade-off passed (15.3 / 16.0 readings) but Holm p 0.0505, not statistically established. C-H4 phone reports FAIL (26.1 / 22.9 amortised), as expected. C-H5, C-H6 PASS.
