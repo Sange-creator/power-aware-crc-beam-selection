@@ -1,0 +1,137 @@
+EXPLORATORY stress tests, Review 3. A, B, E = dev; CA1, CA2 = College Ave, post hoc descriptive.
+B A top-8 miss (16 readings): BASE 0.0088, NO-FT 0.0017, FT55 0.0062, LOCAL55 0.0335, KNN55 0.1021
+B B top-8 miss (16 readings): BASE 0.0035, NO-FT 0.0006, FT55 0.0065, LOCAL55 0.0220, KNN55 0.1059
+B E top-8 miss (16 readings): BASE 0.0550, NO-FT 0.0285, FT55 0.0165, LOCAL55 0.0277, KNN55 0.0656
+A A     BIN       miss 0.0638 [0.0566,0.0709] reads 14.00 (max 14) loss 0.186 dB floor-sub 0.0704
+A A     BIN-CLIMB miss 0.0638 [0.0566,0.0709] reads 14.00 (max 14) loss 0.186 dB floor-sub 0.0704
+A A     C5        miss 0.0033 [0.0011,0.0063] reads 17.00 (max 17) loss 0.026 dB floor-sub 0.0059
+A A     C6        miss 0.0035 [0.0013,0.0066] reads 17.00 (max 17) loss 0.015 dB floor-sub 0.0050
+A A     C4        miss 0.0011 [0.0003,0.0022] reads 20.00 (max 20) loss 0.010 dB floor-sub 0.0020
+A A     C8        miss 0.0652 [0.0578,0.0728] reads 16.00 (max 16) loss 0.196 dB floor-sub 0.0725
+A A     TRACK1    miss 0.1990 [0.1491,0.2546] reads  3.82 (max 23) loss 0.809 dB floor-sub 0.2287
+A A     TRACK2    miss 0.0747 [0.0310,0.1238] reads  5.70 (max 24) loss 0.353 dB floor-sub 0.0851
+A   s1  BIN       miss 0.0574 [0.0474,0.0675] reads 14.00 (max 14) loss 0.179 dB floor-sub 0.0681
+A   s1  BIN-CLIMB miss 0.0574 [0.0474,0.0675] reads 14.00 (max 14) loss 0.179 dB floor-sub 0.0681
+A   s1  C5        miss 0.0058 [0.0014,0.0120] reads 17.00 (max 17) loss 0.034 dB floor-sub 0.0095
+A   s1  C6        miss 0.0062 [0.0016,0.0128] reads 17.00 (max 17) loss 0.025 dB floor-sub 0.0078
+A   s1  C4        miss 0.0025 [0.0005,0.0048] reads 20.00 (max 20) loss 0.012 dB floor-sub 0.0037
+A   s1  C8        miss 0.0607 [0.0498,0.0716] reads 16.00 (max 16) loss 0.197 dB floor-sub 0.0727
+A   s1  TRACK1    miss 0.1908 [0.1272,0.2724] reads  4.02 (max 23) loss 0.847 dB floor-sub 0.2188
+A   s1  TRACK2    miss 0.0851 [0.0192,0.1682] reads  5.86 (max 24) loss 0.494 dB floor-sub 0.0908
+A   s2  BIN       miss 0.0689 [0.0593,0.0791] reads 14.00 (max 14) loss 0.192 dB floor-sub 0.0723
+A   s2  BIN-CLIMB miss 0.0689 [0.0593,0.0791] reads 14.00 (max 14) loss 0.192 dB floor-sub 0.0723
+A   s2  C5        miss 0.0013 [0.0000,0.0031] reads 17.00 (max 17) loss 0.019 dB floor-sub 0.0030
+A   s2  C6        miss 0.0013 [0.0003,0.0027] reads 17.00 (max 17) loss 0.007 dB floor-sub 0.0027
+A   s2  C4        miss 0.0000 [0.0000,0.0000] reads 20.00 (max 20) loss 0.008 dB floor-sub 0.0007
+A   s2  C8        miss 0.0689 [0.0593,0.0792] reads 16.00 (max 16) loss 0.195 dB floor-sub 0.0723
+A   s2  TRACK1    miss 0.2058 [0.1408,0.2874] reads  3.66 (max 23) loss 0.779 dB floor-sub 0.2367
+A   s2  TRACK2    miss 0.0662 [0.0149,0.1289] reads  5.56 (max 24) loss 0.239 dB floor-sub 0.0804
+C A: peak power max 0.768, share of peaks within 2% of it 0.0002
+C A peak/floor 0-3 dB: share 0.039, beams within 1 dB median 14, within 3 dB median 64
+C A peak/floor 3-6 dB: share 0.121, beams within 1 dB median 5, within 3 dB median 12
+C A peak/floor 6-9 dB: share 0.436, beams within 1 dB median 4, within 3 dB median 7
+C A peak/floor 9-30 dB: share 0.404, beams within 1 dB median 4, within 3 dB median 7
+C A peak power low half, peak/floor >= 6 dB: n 1831, mean beams within 1 dB 3.75, 3 dB 7.01
+C A peak power 50-75%, peak/floor >= 6 dB: n 1349, mean beams within 1 dB 4.00, 3 dB 7.26
+C A peak power 75-90%, peak/floor >= 6 dB: n 809, mean beams within 1 dB 4.48, 3 dB 7.43
+C A peak power top 10%, peak/floor >= 6 dB: n 540, mean beams within 1 dB 4.51, 3 dB 7.56
+C A consecutive samples: far-beam change sd 0.541 dB (single reading ~0.383); previous best still within 1 dB 0.9374; best index moves > 2 in 0.0847
+A B     BIN       miss 0.0775 [0.0662,0.0898] reads 14.00 (max 14) loss 0.198 dB floor-sub 0.0990
+A B     BIN-CLIMB miss 0.0775 [0.0662,0.0898] reads 14.00 (max 14) loss 0.198 dB floor-sub 0.0990
+A B     C5        miss 0.0069 [0.0035,0.0107] reads 17.00 (max 17) loss 0.042 dB floor-sub 0.0146
+A B     C6        miss 0.0063 [0.0033,0.0099] reads 17.00 (max 17) loss 0.025 dB floor-sub 0.0101
+A B     C4        miss 0.0015 [0.0003,0.0033] reads 20.00 (max 20) loss 0.015 dB floor-sub 0.0039
+A B     C8        miss 0.0781 [0.0665,0.0906] reads 16.00 (max 16) loss 0.206 dB floor-sub 0.1020
+A B     TRACK1    miss 0.7510 [0.7320,0.7686] reads  4.08 (max 23) loss 2.651 dB floor-sub 0.8083
+A B     TRACK2    miss 0.4571 [0.4019,0.5167] reads  5.68 (max 24) loss 1.777 dB floor-sub 0.5310
+A   s3  BIN       miss 0.0941 [0.0758,0.1155] reads 14.00 (max 14) loss 0.244 dB floor-sub 0.1137
+A   s3  BIN-CLIMB miss 0.0941 [0.0758,0.1155] reads 14.00 (max 14) loss 0.244 dB floor-sub 0.1137
+A   s3  C5        miss 0.0094 [0.0038,0.0173] reads 17.00 (max 17) loss 0.054 dB floor-sub 0.0182
+A   s3  C6        miss 0.0101 [0.0044,0.0175] reads 17.00 (max 17) loss 0.035 dB floor-sub 0.0141
+A   s3  C4        miss 0.0034 [0.0006,0.0072] reads 20.00 (max 20) loss 0.020 dB floor-sub 0.0047
+A   s3  C8        miss 0.0955 [0.0765,0.1172] reads 16.00 (max 16) loss 0.253 dB floor-sub 0.1184
+A   s3  TRACK1    miss 0.7599 [0.7331,0.7871] reads  4.12 (max 23) loss 2.730 dB floor-sub 0.8036
+A   s3  TRACK2    miss 0.3941 [0.3064,0.4972] reads  5.60 (max 24) loss 1.683 dB floor-sub 0.4741
+A   s4  BIN       miss 0.0643 [0.0512,0.0780] reads 14.00 (max 14) loss 0.162 dB floor-sub 0.0873
+A   s4  BIN-CLIMB miss 0.0643 [0.0512,0.0780] reads 14.00 (max 14) loss 0.162 dB floor-sub 0.0873
+A   s4  C5        miss 0.0048 [0.0016,0.0091] reads 17.00 (max 17) loss 0.033 dB floor-sub 0.0118
+A   s4  C6        miss 0.0032 [0.0010,0.0059] reads 17.00 (max 17) loss 0.017 dB floor-sub 0.0070
+A   s4  C4        miss 0.0000 [0.0000,0.0000] reads 20.00 (max 20) loss 0.012 dB floor-sub 0.0032
+A   s4  C8        miss 0.0643 [0.0512,0.0780] reads 16.00 (max 16) loss 0.169 dB floor-sub 0.0889
+A   s4  TRACK1    miss 0.7440 [0.7192,0.7686] reads  4.05 (max 23) loss 2.589 dB floor-sub 0.8120
+A   s4  TRACK2    miss 0.5072 [0.4406,0.5763] reads  5.75 (max 24) loss 1.852 dB floor-sub 0.5763
+C B: peak power max 0.816, share of peaks within 2% of it 0.0003
+C B peak/floor 0-3 dB: share 0.165, beams within 1 dB median 8, within 3 dB median 64
+C B peak/floor 3-6 dB: share 0.538, beams within 1 dB median 5, within 3 dB median 28
+C B peak/floor 6-9 dB: share 0.254, beams within 1 dB median 4, within 3 dB median 8
+C B peak/floor 9-30 dB: share 0.043, beams within 1 dB median 5, within 3 dB median 8
+C B peak power 50-75%, peak/floor >= 6 dB: n 157, mean beams within 1 dB 4.11, 3 dB 8.03
+C B peak power 75-90%, peak/floor >= 6 dB: n 503, mean beams within 1 dB 4.29, 3 dB 7.47
+C B peak power top 10%, peak/floor >= 6 dB: n 336, mean beams within 1 dB 4.76, 3 dB 8.36
+C B consecutive samples: far-beam change sd 0.510 dB (single reading ~0.361); previous best still within 1 dB 0.6471; best index moves > 2 in 0.4362
+A E     BIN       miss 0.0070 [0.0024,0.0126] reads 14.00 (max 14) loss 0.026 dB floor-sub 0.0175
+A E     BIN-CLIMB miss 0.0070 [0.0024,0.0126] reads 14.00 (max 14) loss 0.026 dB floor-sub 0.0175
+A E     C5        miss 0.0012 [0.0000,0.0039] reads 17.00 (max 17) loss 0.029 dB floor-sub 0.0082
+A E     C6        miss 0.0047 [0.0011,0.0098] reads 17.00 (max 17) loss 0.027 dB floor-sub 0.0105
+A E     C4        miss 0.0000 [0.0000,0.0000] reads 20.00 (max 20) loss 0.003 dB floor-sub 0.0012
+A E     C8        miss 0.0152 [0.0082,0.0232] reads 16.00 (max 16) loss 0.051 dB floor-sub 0.0374
+A E     TRACK1    miss 0.6262 [0.5880,0.6600] reads  4.55 (max 23) loss 1.765 dB floor-sub 0.8143
+A E     TRACK2    miss 0.5689 [0.5011,0.6223] reads  6.18 (max 24) loss 1.602 dB floor-sub 0.7453
+C E: peak power max 0.368, share of peaks within 2% of it 0.0012
+C E peak/floor 0-3 dB: share 0.534, beams within 1 dB median 9, within 3 dB median 64
+C E peak/floor 3-6 dB: share 0.446, beams within 1 dB median 5, within 3 dB median 12
+C E consecutive samples: far-beam change sd 0.237 dB (single reading ~0.168); previous best still within 1 dB 0.5139; best index moves > 2 in 0.6222
+A CA1   BIN       miss 0.0201 [0.0154,0.0252] reads 13.99 (max 14) loss 0.057 dB floor-sub 0.0557
+A CA1   BIN-CLIMB miss 0.0201 [0.0154,0.0252] reads 13.99 (max 14) loss 0.057 dB floor-sub 0.0557
+A CA1   C5        miss 0.0007 [0.0001,0.0014] reads 17.00 (max 17) loss 0.018 dB floor-sub 0.0112
+A CA1   C6        miss 0.0015 [0.0005,0.0030] reads 16.99 (max 17) loss 0.017 dB floor-sub 0.0191
+A CA1   C4        miss 0.0000 [0.0000,0.0000] reads 20.00 (max 20) loss 0.009 dB floor-sub 0.0060
+A CA1   C8        miss 0.0206 [0.0158,0.0261] reads 15.96 (max 16) loss 0.058 dB floor-sub 0.0567
+A CA1   TRACK1    miss 0.0816 [0.0459,0.1282] reads  3.21 (max 23) loss 0.246 dB floor-sub 0.1613
+A CA1   TRACK2    miss 0.0522 [0.0240,0.0894] reads  5.19 (max 24) loss 0.156 dB floor-sub 0.0963
+A   s32 BIN       miss 0.0167 [0.0093,0.0257] reads 13.99 (max 14) loss 0.058 dB floor-sub 0.0705
+A   s32 BIN-CLIMB miss 0.0167 [0.0093,0.0257] reads 13.99 (max 14) loss 0.058 dB floor-sub 0.0705
+A   s32 C5        miss 0.0000 [0.0000,0.0000] reads 17.00 (max 17) loss 0.018 dB floor-sub 0.0127
+A   s32 C6        miss 0.0003 [0.0000,0.0010] reads 16.99 (max 17) loss 0.016 dB floor-sub 0.0247
+A   s32 C4        miss 0.0000 [0.0000,0.0000] reads 20.00 (max 20) loss 0.007 dB floor-sub 0.0062
+A   s32 C8        miss 0.0167 [0.0091,0.0261] reads 15.95 (max 16) loss 0.059 dB floor-sub 0.0702
+A   s32 TRACK1    miss 0.1054 [0.0478,0.1937] reads  3.18 (max 22) loss 0.285 dB floor-sub 0.2121
+A   s32 TRACK2    miss 0.0566 [0.0117,0.1312] reads  5.14 (max 24) loss 0.150 dB floor-sub 0.1094
+A   s33 BIN       miss 0.0229 [0.0174,0.0294] reads 13.99 (max 14) loss 0.056 dB floor-sub 0.0437
+A   s33 BIN-CLIMB miss 0.0229 [0.0174,0.0294] reads 13.99 (max 14) loss 0.056 dB floor-sub 0.0437
+A   s33 C5        miss 0.0013 [0.0003,0.0024] reads 17.00 (max 17) loss 0.019 dB floor-sub 0.0100
+A   s33 C6        miss 0.0025 [0.0008,0.0050] reads 17.00 (max 17) loss 0.017 dB floor-sub 0.0146
+A   s33 C4        miss 0.0000 [0.0000,0.0000] reads 20.00 (max 20) loss 0.010 dB floor-sub 0.0058
+A   s33 C8        miss 0.0239 [0.0182,0.0306] reads 15.97 (max 16) loss 0.058 dB floor-sub 0.0457
+A   s33 TRACK1    miss 0.0623 [0.0196,0.1173] reads  3.24 (max 23) loss 0.215 dB floor-sub 0.1201
+A   s33 TRACK2    miss 0.0487 [0.0164,0.0925] reads  5.22 (max 24) loss 0.161 dB floor-sub 0.0857
+C CA1: peak power max 0.794, share of peaks within 2% of it 0.0069
+C CA1 peak/floor 0-3 dB: share 0.332, beams within 1 dB median 17, within 3 dB median 64
+C CA1 peak/floor 3-6 dB: share 0.470, beams within 1 dB median 6, within 3 dB median 20
+C CA1 peak/floor 6-9 dB: share 0.198, beams within 1 dB median 8, within 3 dB median 23
+C CA1 peak power 50-75%, peak/floor >= 6 dB: n 322, mean beams within 1 dB 6.53, 3 dB 17.48
+C CA1 peak power 75-90%, peak/floor >= 6 dB: n 738, mean beams within 1 dB 7.94, 3 dB 24.15
+C CA1 peak power top 10%, peak/floor >= 6 dB: n 368, mean beams within 1 dB 11.67, 3 dB 37.25
+C CA1 consecutive samples: far-beam change sd 0.560 dB (single reading ~0.396); previous best still within 1 dB 0.9770; best index moves > 2 in 0.1271
+A CA2   BIN       miss 0.0171 [0.0128,0.0217] reads 13.99 (max 14) loss 0.044 dB floor-sub 0.0358
+A CA2   BIN-CLIMB miss 0.0171 [0.0128,0.0217] reads 13.99 (max 14) loss 0.044 dB floor-sub 0.0358
+A CA2   C5        miss 0.0009 [0.0002,0.0018] reads 16.99 (max 17) loss 0.018 dB floor-sub 0.0097
+A CA2   C6        miss 0.0025 [0.0012,0.0040] reads 16.99 (max 17) loss 0.015 dB floor-sub 0.0081
+A CA2   C4        miss 0.0009 [0.0000,0.0022] reads 20.00 (max 20) loss 0.008 dB floor-sub 0.0029
+A CA2   C8        miss 0.0171 [0.0128,0.0217] reads 15.97 (max 16) loss 0.045 dB floor-sub 0.0369
+A CA2   TRACK1    miss 0.1322 [0.0444,0.2398] reads  3.25 (max 23) loss 0.403 dB floor-sub 0.1595
+A CA2   TRACK2    miss 0.1223 [0.0346,0.2291] reads  5.20 (max 24) loss 0.349 dB floor-sub 0.1426
+C CA2: peak power max 0.801, share of peaks within 2% of it 0.0104
+C CA2 peak/floor 0-3 dB: share 0.060, beams within 1 dB median 14, within 3 dB median 64
+C CA2 peak/floor 3-6 dB: share 0.515, beams within 1 dB median 7, within 3 dB median 26
+C CA2 peak/floor 6-9 dB: share 0.424, beams within 1 dB median 8, within 3 dB median 26
+C CA2 peak power low half, peak/floor >= 6 dB: n 613, mean beams within 1 dB 6.76, 3 dB 20.24
+C CA2 peak power 50-75%, peak/floor >= 6 dB: n 722, mean beams within 1 dB 8.69, 3 dB 27.70
+C CA2 peak power 75-90%, peak/floor >= 6 dB: n 356, mean beams within 1 dB 11.03, 3 dB 35.45
+C CA2 peak power top 10%, peak/floor >= 6 dB: n 192, mean beams within 1 dB 12.67, 3 dB 40.07
+C CA2 consecutive samples: far-beam change sd 0.789 dB (single reading ~0.558); previous best still within 1 dB 0.9773; best index moves > 2 in 0.0828
+
+D break-even requests vs C4 (20 readings): H* = n(64-R)/(20-R), n = 49 (as reported) / 55 (all local sweeps) / 6 (F8, R=16)
+D dev s1-s4 typical R 15.2: 498 / 559 / 72
+D CA1 R 15.27: 505 / 567 / 72
+D CA2 R 15.95: 581 / 653 / 72

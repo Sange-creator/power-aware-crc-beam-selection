@@ -37,3 +37,15 @@ Miss = served beam more than 1 dB below the best of 64, raw power, as in E1. Eve
 
 - Break-even number of requests against C4 when **all 55** local sweeps are counted. E2 and E4 counted only the 49 calibration sweeps.
 - Which confirmatory hypotheses imply each other.
+
+## E. Follow-up (added after seeing A–D, before running E)
+
+Seen so far: C5 and C6 miss 0.1–0.7% at 17 readings everywhere, and the 6-sweep fine-tuning raises the top-8 miss at all three dev towers. Follow-up, all reported:
+
+- **E1. No-fine-tuning curve.** Miss of the pretrained-only ranker at fixed K = 0, 1, 2, 4, 6, 8, 9, next to the fine-tuned ranker (200 arm R splits, same test sets). Towers A, B, E, CA1, CA2.
+- **E2. Conformal K without fine-tuning.** Same 49 sweeps, α = 0.02. Miss and readings, next to P on the same splits.
+- **E3. How easy is the task?** EVEN16 = read every 4th beam only (16 readings, no refinement). RAND8 = Set-B plus 8 random beams.
+- **E4. Same test drives as E4 arm T** at College Ave: BIN, C5, C6 and EVEN16 against P, with a paired bootstrap over drives.
+- **E5. Compression check.** Median weakest-beam power by peak-power quartile at each tower.
+
+College Ave numbers stay post hoc and descriptive. If the no-fine-tuning ranker looks better there, that is a **hypothesis for new data**, not a result.
