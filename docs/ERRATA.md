@@ -39,6 +39,7 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 | E21 | "The network costs 7.5 more readings at tower E" (E8, outline) | True only for E8's network. With weak-signal training data, networks match the search there (E9: 12 readings, miss 0.0011). |
 | E22 | "A 13-reading search works at every tower" (E8) | Depends on the grid start: four of six starts miss 2–5% at A and B (Review 4, S1). Three other 13-reading searches also work, with hindsight. |
 | E23 | All replayed miss rates (every experiment) | Reading and truth come from the same recording. With 0.3–0.5 dB of independent reading noise, misses rise several-fold (Review 4, S2 and S7). |
+| E24 | "Borrowed K is unsafe" as a general statement (Claim 1, Review 4 S8) | With 0.2 dB reading noise it fails the pre-set rule: unsafe at tower E only (E10). Say "failed at one of three towers". |
 
 ## What still stands
 

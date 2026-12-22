@@ -1,0 +1,7 @@
+8/3 2x128 best, tower E, arm R
+sigma 0.2 C0: loop miss 0.01729, e10 0.01729; K equal in 500 of 500 splits; share with score above K (what theory bounds by 0.02) 0.0174, full sweep misses 0.0000
+sigma 0.2 C1: loop miss 0.01619, e10 0.01619; K equal in 500 of 500 splits
+sigma 0.2 C2: loop miss 0.01172, e10 0.01172; K equal in 500 of 500 splits
+sigma 0.5 C0: loop miss 0.02163, e10 0.02163; K equal in 500 of 500 splits; share with score above K (what theory bounds by 0.02) 0.0136, full sweep misses 0.0199
+sigma 0.5 C1: loop miss 0.03291, e10 0.03291; K equal in 500 of 500 splits
+sigma 0.5 C2: loop miss 0.01813, e10 0.01813; K equal in 500 of 500 splits

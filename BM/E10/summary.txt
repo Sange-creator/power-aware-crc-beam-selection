@@ -1,0 +1,405 @@
+E10. MEASURED DEVELOPMENT DATA with computer-added reading noise. 24 networks, 500 splits. Primary sigma 0.2 dB.
+
+=== arm R, sigma 0.0, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0137 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 5%, mean loss 0.060 dB
+C0        B: mean miss 0.0117 (se 0.0002), worst network 0.0180, over target 0/24, median readings 13.5, reads everything 0%, runs above 0.04 4%, mean loss 0.066 dB
+C0        E: mean miss 0.0154 (se 0.0003), worst network 0.0218, over target 0/24, median readings 18.5, reads everything 0%, runs above 0.04 10%, mean loss 0.070 dB
+C1        A: mean miss 0.0137 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 5%, mean loss 0.060 dB
+C1        B: mean miss 0.0117 (se 0.0002), worst network 0.0180, over target 0/24, median readings 13.5, reads everything 0%, runs above 0.04 4%, mean loss 0.066 dB
+C1        E: mean miss 0.0154 (se 0.0003), worst network 0.0218, over target 0/24, median readings 18.5, reads everything 0%, runs above 0.04 10%, mean loss 0.070 dB
+C2        A: mean miss 0.0137 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 5%, mean loss 0.060 dB
+C2        B: mean miss 0.0117 (se 0.0002), worst network 0.0180, over target 0/24, median readings 13.5, reads everything 0%, runs above 0.04 4%, mean loss 0.066 dB
+C2        E: mean miss 0.0154 (se 0.0003), worst network 0.0218, over target 0/24, median readings 18.5, reads everything 0%, runs above 0.04 10%, mean loss 0.070 dB
+C3        A: mean miss 0.0137 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 5%, mean loss 0.060 dB
+C3        B: mean miss 0.0117 (se 0.0002), worst network 0.0180, over target 0/24, median readings 13.5, reads everything 0%, runs above 0.04 4%, mean loss 0.066 dB
+C3        E: mean miss 0.0154 (se 0.0003), worst network 0.0218, over target 0/24, median readings 18.5, reads everything 0%, runs above 0.04 10%, mean loss 0.070 dB
+C3 half   A: mean miss 0.0137 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 5%, mean loss 0.060 dB
+C3 half   B: mean miss 0.0117 (se 0.0002), worst network 0.0180, over target 0/24, median readings 13.5, reads everything 0%, runs above 0.04 4%, mean loss 0.066 dB
+C3 half   E: mean miss 0.0154 (se 0.0003), worst network 0.0218, over target 0/24, median readings 18.5, reads everything 0%, runs above 0.04 10%, mean loss 0.070 dB
+C3 double A: mean miss 0.0137 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 5%, mean loss 0.060 dB
+C3 double B: mean miss 0.0117 (se 0.0002), worst network 0.0180, over target 0/24, median readings 13.5, reads everything 0%, runs above 0.04 4%, mean loss 0.066 dB
+C3 double E: mean miss 0.0154 (se 0.0003), worst network 0.0218, over target 0/24, median readings 18.5, reads everything 0%, runs above 0.04 10%, mean loss 0.070 dB
+BOR       A: mean miss 0.0107 (se 0.0000), worst network 0.0450, over target 6/24, median readings 15.0, reads everything 0%, runs above 0.04 5%, mean loss 0.056 dB
+BOR       B: mean miss 0.0041 (se 0.0000), worst network 0.0150, over target 0/24, median readings 16.5, reads everything 0%, runs above 0.04 0%, mean loss 0.029 dB
+BOR       E: mean miss 0.0482 (se 0.0001), worst network 0.1794, over target 15/24, median readings 13.0, reads everything 0%, runs above 0.04 46%, mean loss 0.159 dB
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR yes | towers where borrowing is unsafe: A, E
+
+=== arm R, sigma 0.1, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0137 (se 0.0002), worst network 0.0188, over target 0/24, median readings 14.8, reads everything 0%, runs above 0.04 5%, mean loss 0.072 dB
+C0        B: mean miss 0.0123 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.8, reads everything 0%, runs above 0.04 6%, mean loss 0.081 dB
+C0        E: mean miss 0.0157 (se 0.0003), worst network 0.0216, over target 0/24, median readings 19.0, reads everything 0%, runs above 0.04 10%, mean loss 0.093 dB
+C1        A: mean miss 0.0135 (se 0.0002), worst network 0.0189, over target 0/24, median readings 14.8, reads everything 0%, runs above 0.04 5%, mean loss 0.071 dB
+C1        B: mean miss 0.0122 (se 0.0002), worst network 0.0182, over target 0/24, median readings 14.7, reads everything 0%, runs above 0.04 6%, mean loss 0.079 dB
+C1        E: mean miss 0.0154 (se 0.0003), worst network 0.0209, over target 0/24, median readings 19.0, reads everything 0%, runs above 0.04 9%, mean loss 0.091 dB
+C2        A: mean miss 0.0133 (se 0.0002), worst network 0.0185, over target 0/24, median readings 14.9, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C2        B: mean miss 0.0117 (se 0.0002), worst network 0.0179, over target 0/24, median readings 15.1, reads everything 0%, runs above 0.04 5%, mean loss 0.077 dB
+C2        E: mean miss 0.0146 (se 0.0003), worst network 0.0204, over target 0/24, median readings 19.0, reads everything 0%, runs above 0.04 8%, mean loss 0.089 dB
+C3        A: mean miss 0.0129 (se 0.0002), worst network 0.0182, over target 0/24, median readings 14.9, reads everything 0%, runs above 0.04 5%, mean loss 0.068 dB
+C3        B: mean miss 0.0103 (se 0.0002), worst network 0.0151, over target 0/24, median readings 15.7, reads everything 0%, runs above 0.04 4%, mean loss 0.072 dB
+C3        E: mean miss 0.0129 (se 0.0003), worst network 0.0194, over target 0/24, median readings 20.2, reads everything 0%, runs above 0.04 6%, mean loss 0.083 dB
+C3 half   A: mean miss 0.0134 (se 0.0002), worst network 0.0187, over target 0/24, median readings 14.8, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C3 half   B: mean miss 0.0117 (se 0.0002), worst network 0.0178, over target 0/24, median readings 14.9, reads everything 0%, runs above 0.04 5%, mean loss 0.077 dB
+C3 half   E: mean miss 0.0147 (se 0.0003), worst network 0.0201, over target 0/24, median readings 19.3, reads everything 0%, runs above 0.04 8%, mean loss 0.089 dB
+C3 double A: mean miss 0.0110 (se 0.0002), worst network 0.0166, over target 0/24, median readings 15.6, reads everything 0%, runs above 0.04 3%, mean loss 0.060 dB
+C3 double B: mean miss 0.0070 (se 0.0002), worst network 0.0124, over target 0/24, median readings 18.4, reads everything 0%, runs above 0.04 1%, mean loss 0.057 dB
+C3 double E: mean miss 0.0091 (se 0.0002), worst network 0.0181, over target 0/24, median readings 25.3, reads everything 0%, runs above 0.04 3%, mean loss 0.069 dB
+BOR       A: mean miss 0.0104 (se 0.0000), worst network 0.0463, over target 7/24, median readings 15.5, reads everything 0%, runs above 0.04 4%, mean loss 0.067 dB
+BOR       B: mean miss 0.0039 (se 0.0000), worst network 0.0148, over target 0/24, median readings 17.0, reads everything 0%, runs above 0.04 0%, mean loss 0.043 dB
+BOR       E: mean miss 0.0450 (se 0.0001), worst network 0.1408, over target 15/24, median readings 13.0, reads everything 0%, runs above 0.04 46%, mean loss 0.170 dB
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 yes, C1 yes, C2 yes, C3 no, C3 half yes, C3 double no, BOR yes | towers where borrowing is unsafe: A, E
+
+=== arm R, sigma 0.2 (PRIMARY), 1 dB, target 0.02 ===
+C0        A: mean miss 0.0142 (se 0.0002), worst network 0.0192, over target 0/24, median readings 15.2, reads everything 0%, runs above 0.04 6%, mean loss 0.099 dB CI [0.0120,0.0163]
+C0        B: mean miss 0.0137 (se 0.0002), worst network 0.0196, over target 0/24, median readings 17.6, reads everything 0%, runs above 0.04 7%, mean loss 0.107 dB CI [0.0126,0.0148]
+C0        E: mean miss 0.0161 (se 0.0003), worst network 0.0217, over target 0/24, median readings 23.5, reads everything 0%, runs above 0.04 10%, mean loss 0.127 dB CI [0.0140,0.0187]
+C1        A: mean miss 0.0137 (se 0.0002), worst network 0.0190, over target 0/24, median readings 15.2, reads everything 0%, runs above 0.04 5%, mean loss 0.097 dB CI [0.0116,0.0158]
+C1        B: mean miss 0.0135 (se 0.0002), worst network 0.0195, over target 0/24, median readings 17.3, reads everything 0%, runs above 0.04 6%, mean loss 0.104 dB CI [0.0124,0.0145]
+C1        E: mean miss 0.0158 (se 0.0003), worst network 0.0216, over target 0/24, median readings 22.4, reads everything 0%, runs above 0.04 9%, mean loss 0.124 dB CI [0.0136,0.0183]
+C2        A: mean miss 0.0116 (se 0.0002), worst network 0.0163, over target 0/24, median readings 18.8, reads everything 6%, runs above 0.04 4%, mean loss 0.089 dB CI [0.0097,0.0134]
+C2        B: mean miss 0.0102 (se 0.0002), worst network 0.0148, over target 0/24, median readings 23.3, reads everything 10%, runs above 0.04 4%, mean loss 0.091 dB CI [0.0093,0.0112]
+C2        E: mean miss 0.0104 (se 0.0003), worst network 0.0173, over target 0/24, median readings 30.9, reads everything 11%, runs above 0.04 5%, mean loss 0.105 dB CI [0.0089,0.0123]
+C3        A: mean miss 0.0114 (se 0.0002), worst network 0.0165, over target 0/24, median readings 16.2, reads everything 0%, runs above 0.04 4%, mean loss 0.088 dB CI [0.0096,0.0132]
+C3        B: mean miss 0.0089 (se 0.0002), worst network 0.0137, over target 0/24, median readings 20.3, reads everything 0%, runs above 0.04 2%, mean loss 0.089 dB CI [0.0081,0.0098]
+C3        E: mean miss 0.0104 (se 0.0002), worst network 0.0175, over target 0/24, median readings 28.5, reads everything 0%, runs above 0.04 4%, mean loss 0.106 dB CI [0.0087,0.0123]
+C3 half   A: mean miss 0.0130 (se 0.0002), worst network 0.0177, over target 0/24, median readings 15.3, reads everything 0%, runs above 0.04 5%, mean loss 0.094 dB CI [0.0111,0.0150]
+C3 half   B: mean miss 0.0122 (se 0.0002), worst network 0.0183, over target 0/24, median readings 18.0, reads everything 0%, runs above 0.04 5%, mean loss 0.100 dB CI [0.0111,0.0132]
+C3 half   E: mean miss 0.0143 (se 0.0003), worst network 0.0203, over target 0/24, median readings 24.6, reads everything 0%, runs above 0.04 8%, mean loss 0.120 dB CI [0.0123,0.0166]
+C3 double A: mean miss 0.0052 (se 0.0002), worst network 0.0090, over target 0/24, median readings 31.8, reads everything 26%, runs above 0.04 1%, mean loss 0.067 dB CI [0.0043,0.0062]
+C3 double B: mean miss 0.0025 (se 0.0001), worst network 0.0061, over target 0/24, median readings 37.6, reads everything 25%, runs above 0.04 0%, mean loss 0.064 dB CI [0.0021,0.0028]
+C3 double E: mean miss 0.0024 (se 0.0001), worst network 0.0078, over target 0/24, median readings 49.2, reads everything 37%, runs above 0.04 0%, mean loss 0.075 dB CI [0.0019,0.0031]
+BOR       A: mean miss 0.0090 (se 0.0000), worst network 0.0292, over target 4/24, median readings 19.0, reads everything 0%, runs above 0.04 0%, mean loss 0.090 dB CI [0.0076,0.0106]
+BOR       B: mean miss 0.0062 (se 0.0000), worst network 0.0230, over target 1/24, median readings 19.0, reads everything 0%, runs above 0.04 0%, mean loss 0.081 dB CI [0.0055,0.0069]
+BOR       E: mean miss 0.0368 (se 0.0001), worst network 0.0894, over target 15/24, median readings 15.0, reads everything 0%, runs above 0.04 41%, mean loss 0.182 dB CI [0.0330,0.0406]
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 no, C1 no, C2 no, C3 no, C3 half no, C3 double no, BOR yes | towers where borrowing is unsafe: E
+
+=== arm R, sigma 0.3, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0148 (se 0.0003), worst network 0.0188, over target 0/24, median readings 17.7, reads everything 2%, runs above 0.04 7%, mean loss 0.129 dB
+C0        B: mean miss 0.0167 (se 0.0003), worst network 0.0213, over target 0/24, median readings 22.0, reads everything 2%, runs above 0.04 8%, mean loss 0.139 dB
+C0        E: mean miss 0.0171 (se 0.0003), worst network 0.0211, over target 0/24, median readings 30.5, reads everything 1%, runs above 0.04 10%, mean loss 0.161 dB
+C1        A: mean miss 0.0142 (se 0.0002), worst network 0.0193, over target 0/24, median readings 16.4, reads everything 0%, runs above 0.04 6%, mean loss 0.126 dB
+C1        B: mean miss 0.0177 (se 0.0003), worst network 0.0236, over target 6/24, median readings 19.9, reads everything 0%, runs above 0.04 9%, mean loss 0.140 dB
+C1        E: mean miss 0.0187 (se 0.0003), worst network 0.0253, over target 11/24, median readings 28.3, reads everything 0%, runs above 0.04 12%, mean loss 0.163 dB
+C2        A: mean miss 0.0032 (se 0.0002), worst network 0.0048, over target 0/24, median readings 52.0, reads everything 73%, runs above 0.04 1%, mean loss 0.096 dB
+C2        B: mean miss 0.0031 (se 0.0003), worst network 0.0042, over target 0/24, median readings 55.1, reads everything 77%, runs above 0.04 1%, mean loss 0.103 dB
+C2        E: mean miss 0.0012 (se 0.0001), worst network 0.0018, over target 0/24, median readings 61.6, reads everything 91%, runs above 0.04 0%, mean loss 0.115 dB
+C3        A: mean miss 0.0096 (se 0.0002), worst network 0.0139, over target 0/24, median readings 21.7, reads everything 5%, runs above 0.04 2%, mean loss 0.113 dB
+C3        B: mean miss 0.0089 (se 0.0002), worst network 0.0128, over target 0/24, median readings 28.4, reads everything 6%, runs above 0.04 2%, mean loss 0.117 dB
+C3        E: mean miss 0.0087 (se 0.0002), worst network 0.0156, over target 0/24, median readings 38.5, reads everything 7%, runs above 0.04 2%, mean loss 0.135 dB
+C3 half   A: mean miss 0.0130 (se 0.0002), worst network 0.0180, over target 0/24, median readings 17.0, reads everything 0%, runs above 0.04 5%, mean loss 0.123 dB
+C3 half   B: mean miss 0.0148 (se 0.0003), worst network 0.0190, over target 0/24, median readings 21.9, reads everything 0%, runs above 0.04 6%, mean loss 0.132 dB
+C3 half   E: mean miss 0.0156 (se 0.0003), worst network 0.0215, over target 0/24, median readings 30.7, reads everything 0%, runs above 0.04 9%, mean loss 0.155 dB
+C3 double A: mean miss 0.0010 (se 0.0001), worst network 0.0016, over target 0/24, median readings 58.6, reads everything 85%, runs above 0.04 0%, mean loss 0.090 dB
+C3 double B: mean miss 0.0008 (se 0.0000), worst network 0.0014, over target 0/24, median readings 61.5, reads everything 90%, runs above 0.04 0%, mean loss 0.097 dB
+C3 double E: mean miss 0.0006 (se 0.0000), worst network 0.0010, over target 0/24, median readings 63.2, reads everything 95%, runs above 0.04 0%, mean loss 0.113 dB
+BOR       A: mean miss 0.0049 (se 0.0000), worst network 0.0168, over target 0/24, median readings 25.5, reads everything 0%, runs above 0.04 0%, mean loss 0.101 dB
+BOR       B: mean miss 0.0076 (se 0.0000), worst network 0.0139, over target 0/24, median readings 25.5, reads everything 0%, runs above 0.04 0%, mean loss 0.116 dB
+BOR       E: mean miss 0.0390 (se 0.0001), worst network 0.0809, over target 20/24, median readings 17.0, reads everything 0%, runs above 0.04 42%, mean loss 0.216 dB
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 no, C1 no, C2 no, C3 no, C3 half no, C3 double no, BOR no | towers where borrowing is unsafe: E
+
+=== arm R, sigma 0.5, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0184 (se 0.0004), worst network 0.0209, over target 0/24, median readings 40.8, reads everything 45%, runs above 0.04 7%, mean loss 0.179 dB
+C0        B: mean miss 0.0242 (se 0.0005), worst network 0.0268, over target 24/24, median readings 49.4, reads everything 55%, runs above 0.04 12%, mean loss 0.194 dB
+C0        E: mean miss 0.0232 (se 0.0004), worst network 0.0255, over target 24/24, median readings 55.1, reads everything 60%, runs above 0.04 9%, mean loss 0.216 dB
+C1        A: mean miss 0.0238 (se 0.0002), worst network 0.0303, over target 17/24, median readings 20.7, reads everything 0%, runs above 0.04 11%, mean loss 0.191 dB
+C1        B: mean miss 0.0370 (se 0.0004), worst network 0.0435, over target 24/24, median readings 27.8, reads everything 0%, runs above 0.04 34%, mean loss 0.219 dB
+C1        E: mean miss 0.0364 (se 0.0005), worst network 0.0418, over target 24/24, median readings 38.7, reads everything 0%, runs above 0.04 34%, mean loss 0.243 dB
+C2        A: mean miss 0.0110 (se 0.0001), worst network 0.0110, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.162 dB
+C2        B: mean miss 0.0167 (se 0.0001), worst network 0.0167, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.180 dB
+C2        E: mean miss 0.0181 (se 0.0003), worst network 0.0181, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.205 dB
+C3        A: mean miss 0.0130 (se 0.0002), worst network 0.0144, over target 0/24, median readings 53.3, reads everything 71%, runs above 0.04 1%, mean loss 0.167 dB
+C3        B: mean miss 0.0183 (se 0.0002), worst network 0.0197, over target 0/24, median readings 58.2, reads everything 76%, runs above 0.04 2%, mean loss 0.183 dB
+C3        E: mean miss 0.0185 (se 0.0003), worst network 0.0194, over target 0/24, median readings 62.3, reads everything 88%, runs above 0.04 1%, mean loss 0.206 dB
+C3 half   A: mean miss 0.0214 (se 0.0002), worst network 0.0270, over target 15/24, median readings 23.3, reads everything 1%, runs above 0.04 7%, mean loss 0.185 dB
+C3 half   B: mean miss 0.0313 (se 0.0003), worst network 0.0365, over target 24/24, median readings 32.2, reads everything 1%, runs above 0.04 22%, mean loss 0.208 dB
+C3 half   E: mean miss 0.0298 (se 0.0004), worst network 0.0354, over target 24/24, median readings 41.8, reads everything 2%, runs above 0.04 20%, mean loss 0.230 dB
+C3 double A: mean miss 0.0110 (se 0.0001), worst network 0.0110, over target 0/24, median readings 63.9, reads everything 100%, runs above 0.04 0%, mean loss 0.162 dB
+C3 double B: mean miss 0.0167 (se 0.0001), worst network 0.0167, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.180 dB
+C3 double E: mean miss 0.0181 (se 0.0003), worst network 0.0181, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.205 dB
+BOR       A: mean miss 0.0111 (se 0.0001), worst network 0.0117, over target 0/24, median readings 50.5, reads everything 0%, runs above 0.04 0%, mean loss 0.162 dB
+BOR       B: mean miss 0.0176 (se 0.0001), worst network 0.0201, over target 0/24, median readings 50.5, reads everything 0%, runs above 0.04 0%, mean loss 0.182 dB
+BOR       E: mean miss 0.0255 (se 0.0002), worst network 0.0337, over target 20/24, median readings 41.0, reads everything 0%, runs above 0.04 5%, mean loss 0.222 dB
+   safe (H1 rule): C0 no, C1 no, C2 yes, C3 yes, C3 half no, C3 double yes, BOR no | median readings <= 20 everywhere: C0 no, C1 no, C2 no, C3 no, C3 half no, C3 double no, BOR no | towers where borrowing is unsafe: E
+
+=== arm T, sigma 0.0, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0147 (se 0.0003), worst network 0.0210, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 6%, mean loss 0.061 dB
+C0        B: mean miss 0.0122 (se 0.0002), worst network 0.0213, over target 0/24, median readings 13.0, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C0        E: mean miss 0.0115 (se 0.0002), worst network 0.0217, over target 1/24, median readings 19.8, reads everything 0%, runs above 0.04 5%, mean loss 0.063 dB
+C1        A: mean miss 0.0147 (se 0.0003), worst network 0.0210, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 6%, mean loss 0.061 dB
+C1        B: mean miss 0.0122 (se 0.0002), worst network 0.0213, over target 0/24, median readings 13.0, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C1        E: mean miss 0.0115 (se 0.0002), worst network 0.0217, over target 1/24, median readings 19.8, reads everything 0%, runs above 0.04 5%, mean loss 0.063 dB
+C2        A: mean miss 0.0147 (se 0.0003), worst network 0.0210, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 6%, mean loss 0.061 dB
+C2        B: mean miss 0.0122 (se 0.0002), worst network 0.0213, over target 0/24, median readings 13.0, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C2        E: mean miss 0.0115 (se 0.0002), worst network 0.0217, over target 1/24, median readings 19.8, reads everything 0%, runs above 0.04 5%, mean loss 0.063 dB
+C3        A: mean miss 0.0147 (se 0.0003), worst network 0.0210, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 6%, mean loss 0.061 dB
+C3        B: mean miss 0.0122 (se 0.0002), worst network 0.0213, over target 0/24, median readings 13.0, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C3        E: mean miss 0.0115 (se 0.0002), worst network 0.0217, over target 1/24, median readings 19.8, reads everything 0%, runs above 0.04 5%, mean loss 0.063 dB
+C3 half   A: mean miss 0.0147 (se 0.0003), worst network 0.0210, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 6%, mean loss 0.061 dB
+C3 half   B: mean miss 0.0122 (se 0.0002), worst network 0.0213, over target 0/24, median readings 13.0, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C3 half   E: mean miss 0.0115 (se 0.0002), worst network 0.0217, over target 1/24, median readings 19.8, reads everything 0%, runs above 0.04 5%, mean loss 0.063 dB
+C3 double A: mean miss 0.0147 (se 0.0003), worst network 0.0210, over target 0/24, median readings 14.6, reads everything 0%, runs above 0.04 6%, mean loss 0.061 dB
+C3 double B: mean miss 0.0122 (se 0.0002), worst network 0.0213, over target 0/24, median readings 13.0, reads everything 0%, runs above 0.04 5%, mean loss 0.070 dB
+C3 double E: mean miss 0.0115 (se 0.0002), worst network 0.0217, over target 1/24, median readings 19.8, reads everything 0%, runs above 0.04 5%, mean loss 0.063 dB
+BOR       A: mean miss 0.0118 (se 0.0000), worst network 0.0471, over target 7/24, median readings 15.0, reads everything 0%, runs above 0.04 8%, mean loss 0.056 dB
+BOR       B: mean miss 0.0040 (se 0.0000), worst network 0.0146, over target 0/24, median readings 16.5, reads everything 0%, runs above 0.04 0%, mean loss 0.029 dB
+BOR       E: mean miss 0.0424 (se 0.0000), worst network 0.1848, over target 12/24, median readings 13.0, reads everything 0%, runs above 0.04 42%, mean loss 0.159 dB
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR yes | towers where borrowing is unsafe: A, E
+
+=== arm T, sigma 0.1, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0149 (se 0.0003), worst network 0.0208, over target 0/24, median readings 14.9, reads everything 0%, runs above 0.04 7%, mean loss 0.074 dB
+C0        B: mean miss 0.0122 (se 0.0002), worst network 0.0217, over target 0/24, median readings 14.4, reads everything 0%, runs above 0.04 6%, mean loss 0.082 dB
+C0        E: mean miss 0.0120 (se 0.0002), worst network 0.0213, over target 0/24, median readings 20.5, reads everything 0%, runs above 0.04 6%, mean loss 0.086 dB
+C1        A: mean miss 0.0147 (se 0.0003), worst network 0.0208, over target 0/24, median readings 15.0, reads everything 0%, runs above 0.04 6%, mean loss 0.073 dB
+C1        B: mean miss 0.0121 (se 0.0002), worst network 0.0214, over target 0/24, median readings 14.5, reads everything 0%, runs above 0.04 6%, mean loss 0.081 dB
+C1        E: mean miss 0.0120 (se 0.0002), worst network 0.0213, over target 0/24, median readings 20.1, reads everything 0%, runs above 0.04 5%, mean loss 0.086 dB
+C2        A: mean miss 0.0145 (se 0.0002), worst network 0.0208, over target 0/24, median readings 15.0, reads everything 0%, runs above 0.04 6%, mean loss 0.072 dB
+C2        B: mean miss 0.0115 (se 0.0002), worst network 0.0204, over target 0/24, median readings 14.7, reads everything 0%, runs above 0.04 5%, mean loss 0.078 dB
+C2        E: mean miss 0.0115 (se 0.0002), worst network 0.0204, over target 0/24, median readings 20.4, reads everything 0%, runs above 0.04 5%, mean loss 0.085 dB
+C3        A: mean miss 0.0141 (se 0.0002), worst network 0.0191, over target 0/24, median readings 15.0, reads everything 0%, runs above 0.04 6%, mean loss 0.070 dB
+C3        B: mean miss 0.0102 (se 0.0002), worst network 0.0191, over target 0/24, median readings 15.6, reads everything 0%, runs above 0.04 4%, mean loss 0.074 dB
+C3        E: mean miss 0.0097 (se 0.0002), worst network 0.0167, over target 0/24, median readings 22.5, reads everything 0%, runs above 0.04 3%, mean loss 0.078 dB
+C3 half   A: mean miss 0.0145 (se 0.0003), worst network 0.0202, over target 0/24, median readings 14.9, reads everything 0%, runs above 0.04 6%, mean loss 0.072 dB
+C3 half   B: mean miss 0.0116 (se 0.0002), worst network 0.0216, over target 0/24, median readings 14.9, reads everything 0%, runs above 0.04 5%, mean loss 0.079 dB
+C3 half   E: mean miss 0.0115 (se 0.0002), worst network 0.0191, over target 0/24, median readings 20.6, reads everything 0%, runs above 0.04 5%, mean loss 0.084 dB
+C3 double A: mean miss 0.0119 (se 0.0002), worst network 0.0170, over target 0/24, median readings 15.4, reads everything 0%, runs above 0.04 4%, mean loss 0.062 dB
+C3 double B: mean miss 0.0066 (se 0.0002), worst network 0.0139, over target 0/24, median readings 18.4, reads everything 0%, runs above 0.04 1%, mean loss 0.057 dB
+C3 double E: mean miss 0.0060 (se 0.0002), worst network 0.0121, over target 0/24, median readings 26.6, reads everything 0%, runs above 0.04 1%, mean loss 0.063 dB
+BOR       A: mean miss 0.0114 (se 0.0000), worst network 0.0486, over target 7/24, median readings 15.5, reads everything 0%, runs above 0.04 4%, mean loss 0.067 dB
+BOR       B: mean miss 0.0039 (se 0.0000), worst network 0.0163, over target 0/24, median readings 17.0, reads everything 0%, runs above 0.04 0%, mean loss 0.043 dB
+BOR       E: mean miss 0.0397 (se 0.0000), worst network 0.1397, over target 12/24, median readings 13.0, reads everything 0%, runs above 0.04 43%, mean loss 0.170 dB
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 no, C1 no, C2 no, C3 no, C3 half no, C3 double no, BOR yes | towers where borrowing is unsafe: A, E
+
+=== arm T, sigma 0.2, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0154 (se 0.0003), worst network 0.0203, over target 0/24, median readings 15.6, reads everything 0%, runs above 0.04 7%, mean loss 0.100 dB CI [0.0125,0.0186]
+C0        B: mean miss 0.0136 (se 0.0003), worst network 0.0231, over target 1/24, median readings 17.3, reads everything 0%, runs above 0.04 7%, mean loss 0.110 dB CI [0.0124,0.0152]
+C0        E: mean miss 0.0116 (se 0.0002), worst network 0.0195, over target 0/24, median readings 24.6, reads everything 0%, runs above 0.04 5%, mean loss 0.119 dB CI [0.0092,0.0144]
+C1        A: mean miss 0.0145 (se 0.0002), worst network 0.0202, over target 0/24, median readings 15.6, reads everything 0%, runs above 0.04 6%, mean loss 0.097 dB CI [0.0118,0.0175]
+C1        B: mean miss 0.0136 (se 0.0003), worst network 0.0246, over target 2/24, median readings 16.7, reads everything 0%, runs above 0.04 7%, mean loss 0.107 dB CI [0.0124,0.0152]
+C1        E: mean miss 0.0123 (se 0.0002), worst network 0.0241, over target 5/24, median readings 24.1, reads everything 0%, runs above 0.04 6%, mean loss 0.120 dB CI [0.0097,0.0153]
+C2        A: mean miss 0.0125 (se 0.0003), worst network 0.0178, over target 0/24, median readings 20.2, reads everything 9%, runs above 0.04 5%, mean loss 0.090 dB CI [0.0101,0.0152]
+C2        B: mean miss 0.0095 (se 0.0003), worst network 0.0167, over target 0/24, median readings 24.3, reads everything 13%, runs above 0.04 4%, mean loss 0.091 dB CI [0.0085,0.0107]
+C2        E: mean miss 0.0076 (se 0.0002), worst network 0.0137, over target 0/24, median readings 32.4, reads everything 13%, runs above 0.04 2%, mean loss 0.101 dB CI [0.0061,0.0096]
+C3        A: mean miss 0.0119 (se 0.0002), worst network 0.0174, over target 0/24, median readings 16.5, reads everything 0%, runs above 0.04 4%, mean loss 0.088 dB CI [0.0096,0.0146]
+C3        B: mean miss 0.0083 (se 0.0002), worst network 0.0149, over target 0/24, median readings 20.3, reads everything 0%, runs above 0.04 2%, mean loss 0.089 dB CI [0.0074,0.0094]
+C3        E: mean miss 0.0073 (se 0.0002), worst network 0.0140, over target 0/24, median readings 29.4, reads everything 0%, runs above 0.04 2%, mean loss 0.101 dB CI [0.0058,0.0092]
+C3 half   A: mean miss 0.0140 (se 0.0002), worst network 0.0199, over target 0/24, median readings 15.6, reads everything 0%, runs above 0.04 6%, mean loss 0.095 dB CI [0.0114,0.0170]
+C3 half   B: mean miss 0.0120 (se 0.0002), worst network 0.0221, over target 1/24, median readings 17.6, reads everything 0%, runs above 0.04 5%, mean loss 0.102 dB CI [0.0109,0.0134]
+C3 half   E: mean miss 0.0107 (se 0.0002), worst network 0.0191, over target 0/24, median readings 24.9, reads everything 0%, runs above 0.04 4%, mean loss 0.114 dB CI [0.0085,0.0135]
+C3 double A: mean miss 0.0059 (se 0.0002), worst network 0.0101, over target 0/24, median readings 29.9, reads everything 22%, runs above 0.04 1%, mean loss 0.068 dB CI [0.0046,0.0075]
+C3 double B: mean miss 0.0018 (se 0.0001), worst network 0.0049, over target 0/24, median readings 40.1, reads everything 30%, runs above 0.04 0%, mean loss 0.063 dB CI [0.0015,0.0022]
+C3 double E: mean miss 0.0017 (se 0.0001), worst network 0.0046, over target 0/24, median readings 49.1, reads everything 35%, runs above 0.04 0%, mean loss 0.075 dB CI [0.0012,0.0024]
+BOR       A: mean miss 0.0099 (se 0.0000), worst network 0.0318, over target 5/24, median readings 19.0, reads everything 0%, runs above 0.04 0%, mean loss 0.090 dB CI [0.0077,0.0125]
+BOR       B: mean miss 0.0058 (se 0.0000), worst network 0.0256, over target 1/24, median readings 19.0, reads everything 0%, runs above 0.04 0%, mean loss 0.081 dB CI [0.0050,0.0066]
+BOR       E: mean miss 0.0323 (se 0.0001), worst network 0.0800, over target 14/24, median readings 15.0, reads everything 0%, runs above 0.04 35%, mean loss 0.182 dB CI [0.0268,0.0383]
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 no, C1 no, C2 no, C3 no, C3 half no, C3 double no, BOR yes | towers where borrowing is unsafe: E
+
+=== arm T, sigma 0.3, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0169 (se 0.0003), worst network 0.0223, over target 1/24, median readings 17.8, reads everything 2%, runs above 0.04 9%, mean loss 0.132 dB
+C0        B: mean miss 0.0136 (se 0.0003), worst network 0.0200, over target 0/24, median readings 23.1, reads everything 2%, runs above 0.04 6%, mean loss 0.136 dB
+C0        E: mean miss 0.0126 (se 0.0003), worst network 0.0204, over target 0/24, median readings 33.5, reads everything 3%, runs above 0.04 6%, mean loss 0.154 dB
+C1        A: mean miss 0.0160 (se 0.0002), worst network 0.0220, over target 1/24, median readings 16.8, reads everything 0%, runs above 0.04 7%, mean loss 0.128 dB
+C1        B: mean miss 0.0152 (se 0.0003), worst network 0.0245, over target 2/24, median readings 20.3, reads everything 0%, runs above 0.04 8%, mean loss 0.138 dB
+C1        E: mean miss 0.0149 (se 0.0003), worst network 0.0262, over target 5/24, median readings 28.7, reads everything 0%, runs above 0.04 9%, mean loss 0.159 dB
+C2        A: mean miss 0.0044 (se 0.0003), worst network 0.0063, over target 0/24, median readings 50.1, reads everything 69%, runs above 0.04 2%, mean loss 0.098 dB
+C2        B: mean miss 0.0024 (se 0.0002), worst network 0.0039, over target 0/24, median readings 56.2, reads everything 79%, runs above 0.04 1%, mean loss 0.102 dB
+C2        E: mean miss 0.0009 (se 0.0001), worst network 0.0013, over target 0/24, median readings 61.7, reads everything 90%, runs above 0.04 0%, mean loss 0.114 dB
+C3        A: mean miss 0.0108 (se 0.0002), worst network 0.0156, over target 0/24, median readings 21.9, reads everything 5%, runs above 0.04 3%, mean loss 0.114 dB
+C3        B: mean miss 0.0064 (se 0.0002), worst network 0.0104, over target 0/24, median readings 30.4, reads everything 6%, runs above 0.04 1%, mean loss 0.114 dB
+C3        E: mean miss 0.0063 (se 0.0002), worst network 0.0121, over target 0/24, median readings 40.0, reads everything 5%, runs above 0.04 1%, mean loss 0.133 dB
+C3 half   A: mean miss 0.0148 (se 0.0002), worst network 0.0208, over target 0/24, median readings 17.3, reads everything 0%, runs above 0.04 6%, mean loss 0.125 dB
+C3 half   B: mean miss 0.0125 (se 0.0002), worst network 0.0185, over target 0/24, median readings 22.4, reads everything 0%, runs above 0.04 5%, mean loss 0.131 dB
+C3 half   E: mean miss 0.0122 (se 0.0002), worst network 0.0220, over target 1/24, median readings 31.8, reads everything 0%, runs above 0.04 5%, mean loss 0.151 dB
+C3 double A: mean miss 0.0015 (se 0.0001), worst network 0.0024, over target 0/24, median readings 56.7, reads everything 81%, runs above 0.04 0%, mean loss 0.091 dB
+C3 double B: mean miss 0.0007 (se 0.0000), worst network 0.0009, over target 0/24, median readings 62.2, reads everything 92%, runs above 0.04 0%, mean loss 0.097 dB
+C3 double E: mean miss 0.0004 (se 0.0000), worst network 0.0006, over target 0/24, median readings 63.3, reads everything 95%, runs above 0.04 0%, mean loss 0.113 dB
+BOR       A: mean miss 0.0056 (se 0.0000), worst network 0.0181, over target 0/24, median readings 25.5, reads everything 0%, runs above 0.04 0%, mean loss 0.101 dB
+BOR       B: mean miss 0.0063 (se 0.0000), worst network 0.0128, over target 0/24, median readings 25.5, reads everything 0%, runs above 0.04 0%, mean loss 0.116 dB
+BOR       E: mean miss 0.0350 (se 0.0001), worst network 0.0718, over target 20/24, median readings 17.0, reads everything 0%, runs above 0.04 35%, mean loss 0.216 dB
+   safe (H1 rule): C0 yes, C1 yes, C2 yes, C3 yes, C3 half yes, C3 double yes, BOR no | median readings <= 20 everywhere: C0 no, C1 no, C2 no, C3 no, C3 half no, C3 double no, BOR no | towers where borrowing is unsafe: E
+
+=== arm T, sigma 0.5, 1 dB, target 0.02 ===
+C0        A: mean miss 0.0222 (se 0.0004), worst network 0.0250, over target 18/24, median readings 37.1, reads everything 37%, runs above 0.04 11%, mean loss 0.182 dB
+C0        B: mean miss 0.0200 (se 0.0004), worst network 0.0218, over target 4/24, median readings 50.7, reads everything 57%, runs above 0.04 6%, mean loss 0.192 dB
+C0        E: mean miss 0.0211 (se 0.0004), worst network 0.0239, over target 11/24, median readings 56.3, reads everything 62%, runs above 0.04 5%, mean loss 0.214 dB
+C1        A: mean miss 0.0266 (se 0.0003), worst network 0.0332, over target 20/24, median readings 20.7, reads everything 0%, runs above 0.04 13%, mean loss 0.191 dB
+C1        B: mean miss 0.0313 (se 0.0003), worst network 0.0411, over target 24/24, median readings 28.7, reads everything 0%, runs above 0.04 23%, mean loss 0.218 dB
+C1        E: mean miss 0.0307 (se 0.0004), worst network 0.0368, over target 24/24, median readings 39.8, reads everything 0%, runs above 0.04 22%, mean loss 0.239 dB
+C2        A: mean miss 0.0125 (se 0.0002), worst network 0.0125, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.162 dB
+C2        B: mean miss 0.0149 (se 0.0001), worst network 0.0149, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.180 dB
+C2        E: mean miss 0.0179 (se 0.0003), worst network 0.0179, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.205 dB
+C3        A: mean miss 0.0156 (se 0.0003), worst network 0.0177, over target 0/24, median readings 49.9, reads everything 63%, runs above 0.04 2%, mean loss 0.168 dB
+C3        B: mean miss 0.0159 (se 0.0002), worst network 0.0170, over target 0/24, median readings 59.3, reads everything 80%, runs above 0.04 1%, mean loss 0.182 dB
+C3        E: mean miss 0.0182 (se 0.0003), worst network 0.0188, over target 0/24, median readings 62.3, reads everything 85%, runs above 0.04 0%, mean loss 0.206 dB
+C3 half   A: mean miss 0.0242 (se 0.0002), worst network 0.0305, over target 19/24, median readings 23.2, reads everything 1%, runs above 0.04 10%, mean loss 0.186 dB
+C3 half   B: mean miss 0.0260 (se 0.0003), worst network 0.0324, over target 23/24, median readings 32.9, reads everything 2%, runs above 0.04 12%, mean loss 0.206 dB
+C3 half   E: mean miss 0.0265 (se 0.0003), worst network 0.0343, over target 23/24, median readings 43.5, reads everything 1%, runs above 0.04 15%, mean loss 0.229 dB
+C3 double A: mean miss 0.0125 (se 0.0002), worst network 0.0125, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.162 dB
+C3 double B: mean miss 0.0149 (se 0.0001), worst network 0.0149, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.180 dB
+C3 double E: mean miss 0.0179 (se 0.0003), worst network 0.0179, over target 0/24, median readings 64.0, reads everything 100%, runs above 0.04 0%, mean loss 0.205 dB
+BOR       A: mean miss 0.0127 (se 0.0001), worst network 0.0135, over target 0/24, median readings 50.5, reads everything 0%, runs above 0.04 0%, mean loss 0.162 dB
+BOR       B: mean miss 0.0155 (se 0.0001), worst network 0.0178, over target 0/24, median readings 50.5, reads everything 0%, runs above 0.04 0%, mean loss 0.182 dB
+BOR       E: mean miss 0.0227 (se 0.0002), worst network 0.0312, over target 17/24, median readings 41.0, reads everything 0%, runs above 0.04 3%, mean loss 0.222 dB
+   safe (H1 rule): C0 no, C1 no, C2 yes, C3 yes, C3 half no, C3 double yes, BOR no | median readings <= 20 everywhere: C0 no, C1 no, C2 no, C3 no, C3 half no, C3 double no, BOR no | towers where borrowing is unsafe: E
+
+=== Other tolerances and targets, arm R ===
+sigma 0.0 tol 1 dB target 0.05 C1 : A mean 0.0251 worst 0.0358 over 0 readings 12.2 | B mean 0.0222 worst 0.0343 over 0 readings 12.0 | E mean 0.0312 worst 0.0438 over 0 readings 13.8
+sigma 0.0 tol 1 dB target 0.05 C2 : A mean 0.0251 worst 0.0358 over 0 readings 12.2 | B mean 0.0222 worst 0.0343 over 0 readings 12.0 | E mean 0.0312 worst 0.0438 over 0 readings 13.8
+sigma 0.0 tol 1 dB target 0.05 C3 : A mean 0.0251 worst 0.0358 over 0 readings 12.2 | B mean 0.0222 worst 0.0343 over 0 readings 12.0 | E mean 0.0312 worst 0.0438 over 0 readings 13.8
+sigma 0.0 tol 1 dB target 0.05 BOR: A mean 0.0207 worst 0.0807 over 3 readings 13.0 | B mean 0.0114 worst 0.0431 over 0 readings 13.5 | E mean 0.0859 worst 0.1968 over 14 readings 11.5
+sigma 0.0 tol 1 dB target 0.1 C1 : A mean 0.0508 worst 0.0822 over 0 readings 10.0 | B mean 0.0473 worst 0.0826 over 0 readings 9.6 | E mean 0.0802 worst 0.0993 over 0 readings 11.3
+sigma 0.0 tol 1 dB target 0.1 C2 : A mean 0.0508 worst 0.0822 over 0 readings 10.0 | B mean 0.0473 worst 0.0826 over 0 readings 9.6 | E mean 0.0802 worst 0.0993 over 0 readings 11.3
+sigma 0.0 tol 1 dB target 0.1 C3 : A mean 0.0508 worst 0.0822 over 0 readings 10.0 | B mean 0.0473 worst 0.0826 over 0 readings 9.6 | E mean 0.0802 worst 0.0993 over 0 readings 11.3
+sigma 0.0 tol 1 dB target 0.1 BOR: A mean 0.0322 worst 0.1362 over 3 readings 12.0 | B mean 0.0202 worst 0.0532 over 0 readings 12.0 | E mean 0.1120 worst 0.2111 over 15 readings 10.0
+sigma 0.0 tol 2 dB target 0.02 C1 : A mean 0.0115 worst 0.0182 over 0 readings 12.2 | B mean 0.0094 worst 0.0171 over 0 readings 11.6 | E mean 0.0140 worst 0.0199 over 0 readings 13.9
+sigma 0.0 tol 2 dB target 0.02 C2 : A mean 0.0115 worst 0.0182 over 0 readings 12.2 | B mean 0.0094 worst 0.0171 over 0 readings 11.6 | E mean 0.0140 worst 0.0199 over 0 readings 13.9
+sigma 0.0 tol 2 dB target 0.02 C3 : A mean 0.0115 worst 0.0182 over 0 readings 12.2 | B mean 0.0094 worst 0.0171 over 0 readings 11.6 | E mean 0.0140 worst 0.0199 over 0 readings 13.9
+sigma 0.0 tol 2 dB target 0.02 BOR: A mean 0.0209 worst 0.0525 over 9 readings 12.5 | B mean 0.0052 worst 0.0174 over 0 readings 13.0 | E mean 0.0275 worst 0.0815 over 14 readings 12.0
+sigma 0.0 tol 2 dB target 0.05 C1 : A mean 0.0210 worst 0.0350 over 0 readings 11.3 | B mean 0.0160 worst 0.0321 over 0 readings 10.6 | E mean 0.0263 worst 0.0384 over 0 readings 11.0
+sigma 0.0 tol 2 dB target 0.05 C2 : A mean 0.0210 worst 0.0350 over 0 readings 11.3 | B mean 0.0160 worst 0.0321 over 0 readings 10.6 | E mean 0.0263 worst 0.0384 over 0 readings 11.0
+sigma 0.0 tol 2 dB target 0.05 C3 : A mean 0.0210 worst 0.0350 over 0 readings 11.3 | B mean 0.0160 worst 0.0321 over 0 readings 10.6 | E mean 0.0263 worst 0.0384 over 0 readings 11.0
+sigma 0.0 tol 2 dB target 0.05 BOR: A mean 0.0358 worst 0.1061 over 9 readings 11.0 | B mean 0.0113 worst 0.0333 over 0 readings 12.0 | E mean 0.0397 worst 0.0885 over 9 readings 9.5
+sigma 0.0 tol 2 dB target 0.1 C1 : A mean 0.0409 worst 0.0824 over 0 readings 9.1 | B mean 0.0318 worst 0.0672 over 0 readings 8.8 | E mean 0.0512 worst 0.0808 over 0 readings 8.9
+sigma 0.0 tol 2 dB target 0.1 C2 : A mean 0.0409 worst 0.0824 over 0 readings 9.1 | B mean 0.0318 worst 0.0672 over 0 readings 8.8 | E mean 0.0512 worst 0.0808 over 0 readings 8.9
+sigma 0.0 tol 2 dB target 0.1 C3 : A mean 0.0409 worst 0.0824 over 0 readings 9.1 | B mean 0.0318 worst 0.0672 over 0 readings 8.8 | E mean 0.0512 worst 0.0808 over 0 readings 8.9
+sigma 0.0 tol 2 dB target 0.1 BOR: A mean 0.0514 worst 0.1578 over 3 readings 9.0 | B mean 0.0219 worst 0.0607 over 0 readings 9.0 | E mean 0.0447 worst 0.0885 over 0 readings 9.0
+sigma 0.0 tol 3 dB target 0.02 C1 : A mean 0.0090 worst 0.0176 over 0 readings 11.1 | B mean 0.0065 worst 0.0133 over 0 readings 10.9 | E mean 0.0083 worst 0.0161 over 0 readings 11.1
+sigma 0.0 tol 3 dB target 0.02 C2 : A mean 0.0090 worst 0.0176 over 0 readings 11.1 | B mean 0.0065 worst 0.0133 over 0 readings 10.9 | E mean 0.0083 worst 0.0161 over 0 readings 11.1
+sigma 0.0 tol 3 dB target 0.02 C3 : A mean 0.0090 worst 0.0176 over 0 readings 11.1 | B mean 0.0065 worst 0.0133 over 0 readings 10.9 | E mean 0.0083 worst 0.0161 over 0 readings 11.1
+sigma 0.0 tol 3 dB target 0.02 BOR: A mean 0.0168 worst 0.0651 over 7 readings 9.0 | B mean 0.0045 worst 0.0159 over 0 readings 11.0 | E mean 0.0078 worst 0.0210 over 1 readings 11.0
+sigma 0.0 tol 3 dB target 0.05 C1 : A mean 0.0153 worst 0.0345 over 0 readings 10.1 | B mean 0.0122 worst 0.0232 over 0 readings 9.0 | E mean 0.0125 worst 0.0267 over 0 readings 9.4
+sigma 0.0 tol 3 dB target 0.05 C2 : A mean 0.0153 worst 0.0345 over 0 readings 10.1 | B mean 0.0122 worst 0.0232 over 0 readings 9.0 | E mean 0.0125 worst 0.0267 over 0 readings 9.4
+sigma 0.0 tol 3 dB target 0.05 C3 : A mean 0.0153 worst 0.0345 over 0 readings 10.1 | B mean 0.0122 worst 0.0232 over 0 readings 9.0 | E mean 0.0125 worst 0.0267 over 0 readings 9.4
+sigma 0.0 tol 3 dB target 0.05 BOR: A mean 0.0750 worst 0.1411 over 15 readings 8.0 | B mean 0.0067 worst 0.0233 over 0 readings 9.0 | E mean 0.0106 worst 0.0281 over 0 readings 9.0
+sigma 0.0 tol 3 dB target 0.1 C1 : A mean 0.0383 worst 0.0743 over 0 readings 8.9 | B mean 0.0278 worst 0.0540 over 0 readings 8.1 | E mean 0.0163 worst 0.0372 over 0 readings 8.0
+sigma 0.0 tol 3 dB target 0.1 C2 : A mean 0.0383 worst 0.0743 over 0 readings 8.9 | B mean 0.0278 worst 0.0540 over 0 readings 8.1 | E mean 0.0163 worst 0.0372 over 0 readings 8.0
+sigma 0.0 tol 3 dB target 0.1 C3 : A mean 0.0383 worst 0.0743 over 0 readings 8.9 | B mean 0.0278 worst 0.0540 over 0 readings 8.1 | E mean 0.0163 worst 0.0372 over 0 readings 8.0
+sigma 0.0 tol 3 dB target 0.1 BOR: A mean 0.1232 worst 0.2582 over 12 readings 8.0 | B mean 0.0128 worst 0.0263 over 0 readings 9.0 | E mean 0.0117 worst 0.0281 over 0 readings 9.0
+sigma 0.2 tol 1 dB target 0.05 C1 : A mean 0.0253 worst 0.0352 over 0 readings 12.8 | B mean 0.0261 worst 0.0394 over 0 readings 13.4 | E mean 0.0300 worst 0.0415 over 0 readings 16.5
+sigma 0.2 tol 1 dB target 0.05 C2 : A mean 0.0225 worst 0.0322 over 0 readings 13.4 | B mean 0.0214 worst 0.0318 over 0 readings 14.7 | E mean 0.0221 worst 0.0325 over 0 readings 20.2
+sigma 0.2 tol 1 dB target 0.05 C3 : A mean 0.0219 worst 0.0327 over 0 readings 13.1 | B mean 0.0186 worst 0.0275 over 0 readings 15.1 | E mean 0.0211 worst 0.0329 over 0 readings 20.7
+sigma 0.2 tol 1 dB target 0.05 BOR: A mean 0.0184 worst 0.0510 over 1 readings 14.0 | B mean 0.0177 worst 0.0442 over 0 readings 14.0 | E mean 0.0744 worst 0.1469 over 14 readings 12.0
+sigma 0.2 tol 1 dB target 0.1 C1 : A mean 0.0522 worst 0.0793 over 0 readings 10.3 | B mean 0.0575 worst 0.0859 over 0 readings 10.4 | E mean 0.0738 worst 0.0936 over 0 readings 11.9
+sigma 0.2 tol 1 dB target 0.1 C2 : A mean 0.0490 worst 0.0753 over 0 readings 10.5 | B mean 0.0516 worst 0.0776 over 0 readings 11.0 | E mean 0.0588 worst 0.0774 over 0 readings 12.8
+sigma 0.2 tol 1 dB target 0.1 C3 : A mean 0.0481 worst 0.0751 over 0 readings 10.6 | B mean 0.0477 worst 0.0710 over 0 readings 11.7 | E mean 0.0605 worst 0.0778 over 0 readings 13.2
+sigma 0.2 tol 1 dB target 0.1 BOR: A mean 0.0295 worst 0.0849 over 0 readings 12.0 | B mean 0.0330 worst 0.0749 over 0 readings 12.0 | E mean 0.1124 worst 0.1971 over 15 readings 10.5
+sigma 0.2 tol 2 dB target 0.02 C1 : A mean 0.0117 worst 0.0179 over 0 readings 12.5 | B mean 0.0108 worst 0.0180 over 0 readings 12.5 | E mean 0.0144 worst 0.0204 over 0 readings 16.4
+sigma 0.2 tol 2 dB target 0.02 C2 : A mean 0.0113 worst 0.0180 over 0 readings 12.8 | B mean 0.0100 worst 0.0162 over 0 readings 12.7 | E mean 0.0128 worst 0.0185 over 0 readings 17.6
+sigma 0.2 tol 2 dB target 0.02 C3 : A mean 0.0103 worst 0.0166 over 0 readings 13.0 | B mean 0.0088 worst 0.0138 over 0 readings 14.0 | E mean 0.0123 worst 0.0199 over 0 readings 18.4
+sigma 0.2 tol 2 dB target 0.02 BOR: A mean 0.0198 worst 0.0549 over 9 readings 13.0 | B mean 0.0064 worst 0.0156 over 0 readings 13.5 | E mean 0.0266 worst 0.0658 over 15 readings 12.0
+sigma 0.2 tol 2 dB target 0.05 C1 : A mean 0.0212 worst 0.0338 over 0 readings 11.7 | B mean 0.0190 worst 0.0337 over 0 readings 10.9 | E mean 0.0262 worst 0.0382 over 0 readings 12.0
+sigma 0.2 tol 2 dB target 0.05 C2 : A mean 0.0204 worst 0.0329 over 0 readings 11.8 | B mean 0.0180 worst 0.0312 over 0 readings 11.2 | E mean 0.0242 worst 0.0351 over 0 readings 12.4
+sigma 0.2 tol 2 dB target 0.05 C3 : A mean 0.0195 worst 0.0320 over 0 readings 11.9 | B mean 0.0169 worst 0.0285 over 0 readings 11.2 | E mean 0.0240 worst 0.0358 over 0 readings 12.7
+sigma 0.2 tol 2 dB target 0.05 BOR: A mean 0.0354 worst 0.0807 over 9 readings 11.0 | B mean 0.0159 worst 0.0369 over 0 readings 12.0 | E mean 0.0388 worst 0.0777 over 9 readings 10.0
+sigma 0.2 tol 2 dB target 0.1 C1 : A mean 0.0425 worst 0.0792 over 0 readings 9.2 | B mean 0.0360 worst 0.0708 over 0 readings 8.9 | E mean 0.0513 worst 0.0786 over 0 readings 9.2
+sigma 0.2 tol 2 dB target 0.1 C2 : A mean 0.0419 worst 0.0780 over 0 readings 9.2 | B mean 0.0345 worst 0.0686 over 0 readings 8.9 | E mean 0.0492 worst 0.0746 over 0 readings 9.4
+sigma 0.2 tol 2 dB target 0.1 C3 : A mean 0.0415 worst 0.0773 over 0 readings 9.3 | B mean 0.0347 worst 0.0675 over 0 readings 9.0 | E mean 0.0501 worst 0.0769 over 0 readings 9.4
+sigma 0.2 tol 2 dB target 0.1 BOR: A mean 0.0564 worst 0.1632 over 3 readings 9.0 | B mean 0.0288 worst 0.0665 over 0 readings 9.0 | E mean 0.0450 worst 0.0817 over 0 readings 9.0
+sigma 0.2 tol 3 dB target 0.02 C1 : A mean 0.0094 worst 0.0175 over 0 readings 11.3 | B mean 0.0070 worst 0.0135 over 0 readings 11.0 | E mean 0.0092 worst 0.0176 over 0 readings 12.4
+sigma 0.2 tol 3 dB target 0.02 C2 : A mean 0.0091 worst 0.0175 over 0 readings 11.4 | B mean 0.0065 worst 0.0128 over 0 readings 11.0 | E mean 0.0084 worst 0.0156 over 0 readings 12.9
+sigma 0.2 tol 3 dB target 0.02 C3 : A mean 0.0087 worst 0.0167 over 0 readings 11.4 | B mean 0.0065 worst 0.0125 over 0 readings 11.0 | E mean 0.0083 worst 0.0151 over 0 readings 13.6
+sigma 0.2 tol 3 dB target 0.02 BOR: A mean 0.0151 worst 0.0531 over 6 readings 10.0 | B mean 0.0052 worst 0.0168 over 0 readings 11.0 | E mean 0.0091 worst 0.0210 over 1 readings 11.0
+sigma 0.2 tol 3 dB target 0.05 C1 : A mean 0.0159 worst 0.0341 over 0 readings 10.4 | B mean 0.0128 worst 0.0253 over 0 readings 9.2 | E mean 0.0139 worst 0.0283 over 0 readings 10.0
+sigma 0.2 tol 3 dB target 0.05 C2 : A mean 0.0158 worst 0.0336 over 0 readings 10.5 | B mean 0.0122 worst 0.0235 over 0 readings 9.4 | E mean 0.0132 worst 0.0271 over 0 readings 10.7
+sigma 0.2 tol 3 dB target 0.05 C3 : A mean 0.0152 worst 0.0324 over 0 readings 10.9 | B mean 0.0123 worst 0.0230 over 0 readings 9.4 | E mean 0.0134 worst 0.0268 over 0 readings 10.4
+sigma 0.2 tol 3 dB target 0.05 BOR: A mean 0.0765 worst 0.1421 over 15 readings 8.0 | B mean 0.0081 worst 0.0235 over 0 readings 9.0 | E mean 0.0115 worst 0.0271 over 0 readings 9.0
+sigma 0.2 tol 3 dB target 0.1 C1 : A mean 0.0372 worst 0.0748 over 0 readings 8.9 | B mean 0.0274 worst 0.0539 over 0 readings 8.1 | E mean 0.0177 worst 0.0394 over 0 readings 8.0
+sigma 0.2 tol 3 dB target 0.1 C2 : A mean 0.0365 worst 0.0739 over 0 readings 8.9 | B mean 0.0265 worst 0.0511 over 0 readings 8.1 | E mean 0.0175 worst 0.0389 over 0 readings 8.0
+sigma 0.2 tol 3 dB target 0.1 C3 : A mean 0.0368 worst 0.0737 over 0 readings 8.9 | B mean 0.0268 worst 0.0521 over 0 readings 8.1 | E mean 0.0176 worst 0.0392 over 0 readings 8.0
+sigma 0.2 tol 3 dB target 0.1 BOR: A mean 0.1239 worst 0.2585 over 12 readings 8.0 | B mean 0.0143 worst 0.0283 over 0 readings 9.0 | E mean 0.0129 worst 0.0271 over 0 readings 9.0
+sigma 0.3 tol 1 dB target 0.05 C1 : A mean 0.0259 worst 0.0364 over 0 readings 13.3 | B mean 0.0317 worst 0.0461 over 0 readings 15.1 | E mean 0.0344 worst 0.0467 over 0 readings 20.5
+sigma 0.3 tol 1 dB target 0.05 C2 : A mean 0.0100 worst 0.0144 over 0 readings 34.3 | B mean 0.0095 worst 0.0142 over 0 readings 40.2 | E mean 0.0038 worst 0.0060 over 0 readings 54.9
+sigma 0.3 tol 1 dB target 0.05 C3 : A mean 0.0192 worst 0.0286 over 0 readings 14.4 | B mean 0.0180 worst 0.0255 over 0 readings 19.3 | E mean 0.0180 worst 0.0285 over 0 readings 27.8
+sigma 0.3 tol 1 dB target 0.05 BOR: A mean 0.0150 worst 0.0356 over 0 readings 17.0 | B mean 0.0219 worst 0.0396 over 0 readings 17.0 | E mean 0.0719 worst 0.1353 over 18 readings 13.0
+sigma 0.3 tol 1 dB target 0.1 C1 : A mean 0.0542 worst 0.0803 over 0 readings 10.9 | B mean 0.0659 worst 0.0971 over 0 readings 12.0 | E mean 0.0756 worst 0.1016 over 0 readings 13.4
+sigma 0.3 tol 1 dB target 0.1 C2 : A mean 0.0372 worst 0.0558 over 0 readings 13.3 | B mean 0.0392 worst 0.0583 over 0 readings 15.1 | E mean 0.0241 worst 0.0359 over 0 readings 28.3
+sigma 0.3 tol 1 dB target 0.1 C3 : A mean 0.0453 worst 0.0696 over 0 readings 11.8 | B mean 0.0464 worst 0.0680 over 0 readings 12.6 | E mean 0.0481 worst 0.0665 over 0 readings 17.3
+sigma 0.3 tol 1 dB target 0.1 BOR: A mean 0.0278 worst 0.0710 over 0 readings 13.0 | B mean 0.0408 worst 0.0788 over 0 readings 13.0 | E mean 0.1165 worst 0.1883 over 18 readings 12.0
+sigma 0.3 tol 2 dB target 0.02 C1 : A mean 0.0119 worst 0.0188 over 0 readings 13.2 | B mean 0.0124 worst 0.0206 over 0 readings 13.7 | E mean 0.0154 worst 0.0220 over 1 readings 18.2
+sigma 0.3 tol 2 dB target 0.02 C2 : A mean 0.0106 worst 0.0165 over 0 readings 14.2 | B mean 0.0097 worst 0.0156 over 0 readings 15.3 | E mean 0.0115 worst 0.0171 over 0 readings 21.8
+sigma 0.3 tol 2 dB target 0.02 C3 : A mean 0.0096 worst 0.0153 over 0 readings 14.3 | B mean 0.0083 worst 0.0134 over 0 readings 17.0 | E mean 0.0112 worst 0.0184 over 0 readings 22.1
+sigma 0.3 tol 2 dB target 0.02 BOR: A mean 0.0188 worst 0.0571 over 6 readings 15.0 | B mean 0.0068 worst 0.0200 over 0 readings 15.0 | E mean 0.0268 worst 0.0646 over 15 readings 12.0
+sigma 0.3 tol 2 dB target 0.05 C1 : A mean 0.0220 worst 0.0346 over 0 readings 11.9 | B mean 0.0221 worst 0.0385 over 0 readings 11.3 | E mean 0.0278 worst 0.0388 over 0 readings 12.7
+sigma 0.3 tol 2 dB target 0.05 C2 : A mean 0.0200 worst 0.0332 over 0 readings 12.0 | B mean 0.0185 worst 0.0306 over 0 readings 11.5 | E mean 0.0217 worst 0.0308 over 0 readings 15.0
+sigma 0.3 tol 2 dB target 0.05 C3 : A mean 0.0187 worst 0.0296 over 0 readings 12.0 | B mean 0.0166 worst 0.0272 over 0 readings 12.3 | E mean 0.0220 worst 0.0331 over 0 readings 15.2
+sigma 0.3 tol 2 dB target 0.05 BOR: A mean 0.0341 worst 0.0571 over 9 readings 11.0 | B mean 0.0194 worst 0.0422 over 0 readings 12.0 | E mean 0.0415 worst 0.0828 over 9 readings 10.5
+sigma 0.3 tol 2 dB target 0.1 C1 : A mean 0.0449 worst 0.0793 over 0 readings 9.4 | B mean 0.0397 worst 0.0765 over 0 readings 9.1 | E mean 0.0538 worst 0.0805 over 0 readings 9.5
+sigma 0.3 tol 2 dB target 0.1 C2 : A mean 0.0433 worst 0.0767 over 0 readings 9.5 | B mean 0.0362 worst 0.0685 over 0 readings 9.3 | E mean 0.0471 worst 0.0704 over 0 readings 10.9
+sigma 0.3 tol 2 dB target 0.1 C3 : A mean 0.0422 worst 0.0744 over 0 readings 9.7 | B mean 0.0353 worst 0.0653 over 0 readings 9.6 | E mean 0.0489 worst 0.0749 over 0 readings 10.6
+sigma 0.3 tol 2 dB target 0.1 BOR: A mean 0.0622 worst 0.1700 over 3 readings 9.0 | B mean 0.0363 worst 0.0735 over 0 readings 9.0 | E mean 0.0495 worst 0.0849 over 0 readings 9.0
+sigma 0.3 tol 3 dB target 0.02 C1 : A mean 0.0099 worst 0.0174 over 0 readings 11.4 | B mean 0.0079 worst 0.0155 over 0 readings 11.0 | E mean 0.0105 worst 0.0212 over 0 readings 12.6
+sigma 0.3 tol 3 dB target 0.02 C2 : A mean 0.0093 worst 0.0169 over 0 readings 11.6 | B mean 0.0065 worst 0.0122 over 0 readings 11.4 | E mean 0.0082 worst 0.0149 over 0 readings 14.4
+sigma 0.3 tol 3 dB target 0.02 C3 : A mean 0.0083 worst 0.0150 over 0 readings 12.1 | B mean 0.0067 worst 0.0126 over 0 readings 11.6 | E mean 0.0081 worst 0.0139 over 0 readings 15.2
+sigma 0.3 tol 3 dB target 0.02 BOR: A mean 0.0138 worst 0.0387 over 6 readings 11.0 | B mean 0.0061 worst 0.0181 over 0 readings 11.0 | E mean 0.0106 worst 0.0241 over 3 readings 11.0
+sigma 0.3 tol 3 dB target 0.05 C1 : A mean 0.0167 worst 0.0343 over 0 readings 11.0 | B mean 0.0137 worst 0.0270 over 0 readings 9.6 | E mean 0.0153 worst 0.0322 over 0 readings 10.2
+sigma 0.3 tol 3 dB target 0.05 C2 : A mean 0.0162 worst 0.0333 over 0 readings 11.1 | B mean 0.0117 worst 0.0226 over 0 readings 10.2 | E mean 0.0133 worst 0.0266 over 0 readings 11.0
+sigma 0.3 tol 3 dB target 0.05 C3 : A mean 0.0152 worst 0.0309 over 0 readings 11.1 | B mean 0.0123 worst 0.0233 over 0 readings 10.2 | E mean 0.0135 worst 0.0269 over 0 readings 11.0
+sigma 0.3 tol 3 dB target 0.05 BOR: A mean 0.0786 worst 0.1437 over 15 readings 8.0 | B mean 0.0098 worst 0.0258 over 0 readings 9.0 | E mean 0.0135 worst 0.0313 over 0 readings 9.0
+sigma 0.3 tol 3 dB target 0.1 C1 : A mean 0.0368 worst 0.0753 over 0 readings 9.0 | B mean 0.0284 worst 0.0569 over 0 readings 8.2 | E mean 0.0192 worst 0.0426 over 0 readings 8.0
+sigma 0.3 tol 3 dB target 0.1 C2 : A mean 0.0360 worst 0.0751 over 0 readings 9.0 | B mean 0.0258 worst 0.0494 over 0 readings 8.2 | E mean 0.0189 worst 0.0417 over 0 readings 8.1
+sigma 0.3 tol 3 dB target 0.1 C3 : A mean 0.0354 worst 0.0717 over 0 readings 9.0 | B mean 0.0269 worst 0.0530 over 0 readings 8.2 | E mean 0.0190 worst 0.0421 over 0 readings 8.0
+sigma 0.3 tol 3 dB target 0.1 BOR: A mean 0.1248 worst 0.2592 over 12 readings 8.0 | B mean 0.0159 worst 0.0273 over 0 readings 9.0 | E mean 0.0145 worst 0.0313 over 0 readings 9.0
+
+=== What C1 thinks against the truth (mean over 24 networks, arm R) ===
+sigma 0.0: A measured 0.0137 true 0.0137 | B measured 0.0117 true 0.0117 | E measured 0.0154 true 0.0154
+sigma 0.1: A measured 0.0137 true 0.0135 | B measured 0.0127 true 0.0122 | E measured 0.0158 true 0.0154
+sigma 0.2: A measured 0.0145 true 0.0137 | B measured 0.0142 true 0.0135 | E measured 0.0165 true 0.0158
+sigma 0.3: A measured 0.0151 true 0.0142 | B measured 0.0172 true 0.0177 | E measured 0.0179 true 0.0187
+sigma 0.5: A measured 0.0163 true 0.0238 | B measured 0.0201 true 0.0370 | E measured 0.0188 true 0.0364
+
+=== No training (all samples; calibrated: arm R) ===
+sigma 0.0: A every 4th +-2 (20 readings) 0.0011, 13-reading search 0.0096, full sweep 0.0000 | B every 4th +-2 (20 readings) 0.0015, 13-reading search 0.0018, full sweep 0.0000 | E every 4th +-2 (20 readings) 0.0000, 13-reading search 0.0012, full sweep 0.0000
+   interp 6/1 C1: A miss 0.0111 readings 14.7 | B miss 0.0067 readings 13.9 | E miss 0.0065 readings 13.4
+   interp 6/1 C2: A miss 0.0111 readings 14.7 | B miss 0.0067 readings 13.9 | E miss 0.0065 readings 13.4
+   interp 6/1 C3: A miss 0.0111 readings 14.7 | B miss 0.0067 readings 13.9 | E miss 0.0065 readings 13.4
+   interp 6/1 BOR: A miss 0.0359 readings 12.0 | B miss 0.0018 readings 13.0 | E miss 0.0012 readings 13.0
+   interp 8/3 C1: A miss 0.0177 readings 24.1 | B miss 0.0145 readings 21.0 | E miss 0.0099 readings 12.3
+   interp 8/3 C2: A miss 0.0177 readings 24.1 | B miss 0.0145 readings 21.0 | E miss 0.0099 readings 12.3
+   interp 8/3 C3: A miss 0.0177 readings 24.1 | B miss 0.0145 readings 21.0 | E miss 0.0099 readings 12.3
+   interp 8/3 BOR: A miss 0.0263 readings 16.0 | B miss 0.0110 readings 20.0 | E miss 0.0013 readings 20.0
+sigma 0.1: A every 4th +-2 (20 readings) 0.0012, 13-reading search 0.0103, full sweep 0.0000 | B every 4th +-2 (20 readings) 0.0015, 13-reading search 0.0020, full sweep 0.0000 | E every 4th +-2 (20 readings) 0.0000, 13-reading search 0.0012, full sweep 0.0000
+   interp 6/1 C1: A miss 0.0106 readings 14.8 | B miss 0.0058 readings 14.2 | E miss 0.0056 readings 13.4
+   interp 6/1 C2: A miss 0.0101 readings 14.9 | B miss 0.0052 readings 14.7 | E miss 0.0047 readings 13.5
+   interp 6/1 C3: A miss 0.0105 readings 14.9 | B miss 0.0058 readings 14.1 | E miss 0.0055 readings 13.5
+   interp 6/1 BOR: A miss 0.0104 readings 13.0 | B miss 0.0019 readings 13.0 | E miss 0.0012 readings 13.0
+   interp 8/3 C1: A miss 0.0171 readings 24.4 | B miss 0.0155 readings 20.6 | E miss 0.0114 readings 13.5
+   interp 8/3 C2: A miss 0.0174 readings 24.5 | B miss 0.0146 readings 21.0 | E miss 0.0113 readings 13.6
+   interp 8/3 C3: A miss 0.0165 readings 24.4 | B miss 0.0140 readings 21.5 | E miss 0.0106 readings 15.3
+   interp 8/3 BOR: A miss 0.0262 readings 16.0 | B miss 0.0117 readings 20.0 | E miss 0.0022 readings 20.0
+sigma 0.2: A every 4th +-2 (20 readings) 0.0013, 13-reading search 0.0117, full sweep 0.0000 | B every 4th +-2 (20 readings) 0.0026, 13-reading search 0.0057, full sweep 0.0000 | E every 4th +-2 (20 readings) 0.0007, 13-reading search 0.0029, full sweep 0.0000
+   interp 6/1 C1: A miss 0.0097 readings 15.3 | B miss 0.0073 readings 15.1 | E miss 0.0059 readings 14.0
+   interp 6/1 C2: A miss 0.0070 readings 20.2 | B miss 0.0046 readings 22.4 | E miss 0.0039 readings 26.2
+   interp 6/1 C3: A miss 0.0083 readings 16.0 | B miss 0.0055 readings 18.5 | E miss 0.0044 readings 19.9
+   interp 6/1 BOR: A miss 0.0118 readings 13.0 | B miss 0.0057 readings 13.0 | E miss 0.0030 readings 13.0
+   interp 8/3 C1: A miss 0.0176 readings 24.4 | B miss 0.0172 readings 22.5 | E miss 0.0141 readings 17.8
+   interp 8/3 C2: A miss 0.0146 readings 28.4 | B miss 0.0129 readings 29.2 | E miss 0.0081 readings 31.5
+   interp 8/3 C3: A miss 0.0161 readings 25.3 | B miss 0.0128 readings 27.2 | E miss 0.0073 readings 30.8
+   interp 8/3 BOR: A miss 0.0203 readings 20.0 | B miss 0.0160 readings 21.0 | E miss 0.0063 readings 21.0
+sigma 0.3: A every 4th +-2 (20 readings) 0.0032, 13-reading search 0.0168, full sweep 0.0004 | B every 4th +-2 (20 readings) 0.0073, 13-reading search 0.0169, full sweep 0.0005 | E every 4th +-2 (20 readings) 0.0061, 13-reading search 0.0123, full sweep 0.0005
+   interp 6/1 C1: A miss 0.0093 readings 16.2 | B miss 0.0129 readings 17.1 | E miss 0.0128 readings 15.4
+   interp 6/1 C2: A miss 0.0019 readings 52.5 | B miss 0.0022 readings 55.0 | E miss 0.0008 readings 62.5
+   interp 6/1 C3: A miss 0.0063 readings 21.6 | B miss 0.0067 readings 30.0 | E miss 0.0059 readings 40.8
+   interp 6/1 BOR: A miss 0.0169 readings 13.0 | B miss 0.0168 readings 13.0 | E miss 0.0122 readings 13.0
+   interp 8/3 C1: A miss 0.0181 readings 25.3 | B miss 0.0223 readings 25.9 | E miss 0.0225 readings 27.1
+   interp 8/3 C2: A miss 0.0039 readings 54.7 | B miss 0.0039 readings 56.8 | E miss 0.0012 readings 62.6
+   interp 8/3 C3: A miss 0.0129 readings 31.0 | B miss 0.0111 readings 38.7 | E miss 0.0086 readings 47.8
+   interp 8/3 BOR: A miss 0.0154 readings 24.0 | B miss 0.0193 readings 24.0 | E miss 0.0201 readings 24.0
+sigma 0.5: A every 4th +-2 (20 readings) 0.0184, 13-reading search 0.0397, full sweep 0.0110 | B every 4th +-2 (20 readings) 0.0434, 13-reading search 0.0698, full sweep 0.0167 | E every 4th +-2 (20 readings) 0.0481, 13-reading search 0.0694, full sweep 0.0183
+   interp 6/1 C1: A miss 0.0203 readings 18.6 | B miss 0.0415 readings 27.8 | E miss 0.0472 readings 34.1
+   interp 6/1 C2: A miss 0.0110 readings 64.0 | B miss 0.0167 readings 64.0 | E miss 0.0181 readings 64.0
+   interp 6/1 C3: A miss 0.0127 readings 53.0 | B miss 0.0191 readings 59.8 | E miss 0.0190 readings 63.1
+   interp 6/1 BOR: A miss 0.0111 readings 60.0 | B miss 0.0183 readings 60.0 | E miss 0.0210 readings 59.0
+   interp 8/3 C1: A miss 0.0284 readings 29.1 | B miss 0.0453 readings 37.0 | E miss 0.0533 readings 41.5
+   interp 8/3 C2: A miss 0.0110 readings 64.0 | B miss 0.0167 readings 64.0 | E miss 0.0181 readings 64.0
+   interp 8/3 C3: A miss 0.0144 readings 55.6 | B miss 0.0193 readings 61.0 | E miss 0.0191 readings 63.1
+   interp 8/3 BOR: A miss 0.0114 readings 61.0 | B miss 0.0207 readings 60.0 | E miss 0.0187 readings 61.0
+
+=== Checks ===
+1a. sigma 0: C0, C1, C2, C3 give the same K: True
+1b. sigma 0 against E9 calibrated miss: 71 of 72 within 2 SE, largest 2.45 SE
+2. C0 is safe at sigma: 0.0 yes, 0.1 yes, 0.2 yes, 0.3 yes, 0.5 NO
+3. full sweep at 0.5 dB: A 0.0110, B 0.0167, E 0.0183 (Review 4: 0.0114, 0.0157, 0.0166)
+
+H1 safe practical rules: ['C1', 'C2', 'C3']
+H2 borrowing unsafe at: ['E'] (needs two)
+H3 worth the cost: none
+OUTCOME: 4 BORROWING IS FINE
+At the next sigma 0.3: safe rules ['C1', 'C2', 'C3']

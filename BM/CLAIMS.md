@@ -12,6 +12,8 @@ Every claim the paper may make, with its evidence and its limits. Anything not l
 
 > **2026-12-23, E9 and Review 4 ([REVIEW4/REVIEW.md](REVIEW4/REVIEW.md)):** no claim about which method reads fewer beams may be made in general. Networks save 2–3 readings at A and B and none at E, in noise-free replay only. **Best-supported claim now, exploratory:** a list length borrowed from other towers misses the 2% target for 35 of 57 learners at E and 16 of 45 at A (worst 17.9%), while local calibration never missed by more than 2.3%. Three towers, related learners. All miss rates are noise-free replays (ERRATA E23).
 
+> **2026-12-23, E10 ([E10/REPORT.md](E10/REPORT.md)), with 0.2 dB reading noise:** "borrowing is unsafe" is **withdrawn as a general claim**. It fails clearly at one tower only (E: 15 of 24 networks, worst 8.9%). Local calibration stays safe, but at every tower a 13-reading search without training misses less and reads less. **No main claim is left that this data supports.**
+
 ## The paper in one sentence
 
 At a new mmWave cell, a small model that reads 8 of 64 beams, with a conformally calibrated top-K, keeps a per-tower miss guarantee under realistic feedback and drive-order shift. It finds a beam within 1 dB far more often than coarse search at equal readings. It does not beat a 20-reading coarse search on reliability, and its saving holds **given a calibrated cell**.

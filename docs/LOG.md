@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 E10 borrowed against local calibration with reading noise (MEASURED dev + added noise) — BM/E10
+- N0: noise estimate 0.18 / 0.26 / 0.09 dB → primary 0.2 dB.
+- Outcome 4: H1 holds (local calibration safe), H2 fails (borrowing unsafe at E only), H3 fails (22.4 readings at E). Our prediction that one-sweep calibration breaks was wrong at 0.2 dB, right at 0.5 dB.
+- A 13-reading untrained search misses less with fewer readings at all three towers.
+- Check 2 failed at 0.5 dB because of the read-everything fallback; explained and reported as a departure from the protocol.
+
 ### 2026-12-23 E10 protocol written, not run — BM/E10/PROTOCOL.md
 - Borrowed against local list length with noisy readings: three practical calibration rules (one sweep, two sweeps, added noise), 24 networks, noise size estimated from the data first, four outcomes fixed.
 - Corrects Review 4: equally noisy calibration does not by itself guarantee the true miss rate.
