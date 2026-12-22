@@ -53,6 +53,11 @@ At a new mmWave cell, a small model that reads 8 of 64 beams, with a conformally
 - That the data-rate gain is significant (≤ 2.5%, depends on the SNR definition).
 - Anything from G2 or the PC theory as a headline. G2 numbers are provisional (ERRATA E9), and the product frontier is supporting theory only.
 
+## New lead (E11, 2026-12-23)
+
+- **Label ceiling:** no position-only model can exceed 0.42–0.64 top-1 on DeepSense, and any 90% set for the named beam needs 2.0–4.6 beams on average. Frozen repeat held in 6 of 6 scenarios ([E11/REPORT.md](E11/REPORT.md)). Limits: one dataset, oversampled codebook, GPS error included, sites used before for other questions.
+- **Not claimed:** that models are at the ceiling; a sensor-independent ceiling for driving cars; that nobody has reported this (quick search only).
+
 ## Still needed for a journal paper
 
 1. ~~E4: one-shot College Ave confirmation~~ **Done** ([E4/REPORT.md](E4/REPORT.md)). College Ave is no longer unseen.

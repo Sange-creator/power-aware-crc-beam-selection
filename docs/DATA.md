@@ -87,3 +87,7 @@ Checked 2026-12-19 on deepsense6g.net scenario pages (site renders with JavaScri
 ## Data-quality note: GPS–beam alignment (P0, 2026-12-19)
 
 Scenario 3 (calibrated GPS) is misaligned with its beam data by about 6 samples (≈ 6.5 m): Spearman between bearing and best beam rises from 0.80 to 0.96 when positions are shifted by −6 rows within sequences. Scenarios 1, 2, 4, 7: lags ≤ 2 m. Not corrected in Weeks 1–13 results; P0 shows the borrowed-cutoff finding survives correction. See `P0/REPORT.md`.
+
+## Data-quality note: best-beam label (E11, 2026-12-23)
+
+The recorded best beam is not repeatable: 18–41% agreement between drives within 0.25 m, 40–63% between sweeps 0.1 s apart for stopped cars at College Ave. Scenarios 5, 8, 9, 32, 33, 34 were read again for this measurement (frozen code, nothing tuned). Scenario 6 not read.

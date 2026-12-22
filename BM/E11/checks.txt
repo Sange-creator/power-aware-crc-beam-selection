@@ -1,0 +1,53 @@
+E11 attacks. A2 labels are SIMULATED.
+scenario 1
+  A1 R2 0.408359, brute force 0.408359, match
+  A2 simulated labels: best possible top-1 0.367, computed limit 0.511 (min 0.500), ok
+  A4 runner-up gap: median 0.20 dB; below 0.25 dB 0.59, below 0.5 dB 0.89
+scenario 2
+  A1 R2 0.355288, brute force 0.355288, match
+  A2 simulated labels: best possible top-1 0.347, computed limit 0.489 (min 0.473), ok
+  A4 runner-up gap: median 0.15 dB; below 0.25 dB 0.71, below 0.5 dB 0.94
+  A3 step <= 0.05 m, agreement by lag 1: 0.877 (n 219), 2: 0.865 (n 207), 3: 0.858 (n 197), 5: 0.860 (n 179), 10: 0.808 (n 146); top-two gap changes between sweeps by 0.13 dB sd, median abs 0.08
+  A3 step <= 0.01 m, agreement by lag 1: 0.884 (n 95), 2: 0.897 (n 87), 3: 0.861 (n 79), 5: 0.891 (n 64); top-two gap changes between sweeps by 0.13 dB sd, median abs 0.09
+scenario 3
+  A1 R2 0.214874, brute force 0.214874, match
+  A2 simulated labels: best possible top-1 0.260, computed limit 0.409 (min 0.369), ok
+  A4 runner-up gap: median 0.15 dB; below 0.25 dB 0.72, below 0.5 dB 0.94
+scenario 4
+  A1 R2 0.176754, brute force 0.176754, match
+  A2 simulated labels: best possible top-1 0.237, computed limit 0.386 (min 0.356), ok
+  A4 runner-up gap: median 0.13 dB; below 0.25 dB 0.76, below 0.5 dB 0.95
+scenario 7
+  A1 R2 0.199597, brute force 0.199597, match
+  A2 simulated labels: best possible top-1 0.251, computed limit 0.396 (min 0.323), ok
+  A4 runner-up gap: median 0.08 dB; below 0.25 dB 0.91, below 0.5 dB 0.99
+scenario 5
+  A1 R2 0.361645, brute force 0.361645, match
+  A2 simulated labels: best possible top-1 0.337, computed limit 0.483 (min 0.474), ok
+  A4 runner-up gap: median 0.17 dB; below 0.25 dB 0.66, below 0.5 dB 0.91
+scenario 8
+  A1 R2 0.311575, brute force 0.311575, match
+  A2 simulated labels: best possible top-1 0.320, computed limit 0.457 (min 0.451), ok
+  A4 runner-up gap: median 0.17 dB; below 0.25 dB 0.64, below 0.5 dB 0.89
+scenario 9
+  A1 R2 0.258536, brute force 0.258536, match
+  A2 simulated labels: best possible top-1 0.292, computed limit 0.430 (min 0.422), ok
+  A4 runner-up gap: median 0.21 dB; below 0.25 dB 0.56, below 0.5 dB 0.81
+scenario 32
+  A1 R2 0.366160, brute force 0.366160, match
+  A2 simulated labels: best possible top-1 0.367, computed limit 0.507 (min 0.496), ok
+  A4 runner-up gap: median 0.07 dB; below 0.25 dB 0.94, below 0.5 dB 1.00
+  A3 step <= 0.05 m, agreement by lag 1: 0.565 (n 635), 2: 0.544 (n 609), 3: 0.574 (n 598), 5: 0.585 (n 578), 10: 0.562 (n 528); top-two gap changes between sweeps by 0.19 dB sd, median abs 0.10
+  A3 step <= 0.01 m, agreement by lag 1: 0.610 (n 387), 2: 0.576 (n 361), 3: 0.583 (n 350), 5: 0.625 (n 328), 10: 0.590 (n 273); top-two gap changes between sweeps by 0.17 dB sd, median abs 0.10
+scenario 33
+  A1 R2 0.362195, brute force 0.362195, match
+  A2 simulated labels: best possible top-1 0.361, computed limit 0.505 (min 0.496), ok
+  A4 runner-up gap: median 0.06 dB; below 0.25 dB 0.93, below 0.5 dB 0.99
+  A3 step <= 0.05 m, agreement by lag 1: 0.634 (n 598), 2: 0.647 (n 573), 3: 0.632 (n 562), 5: 0.631 (n 540), 10: 0.633 (n 485); top-two gap changes between sweeps by 0.22 dB sd, median abs 0.08
+  A3 step <= 0.01 m, agreement by lag 1: 0.673 (n 425), 2: 0.698 (n 404), 3: 0.677 (n 399), 5: 0.658 (n 389), 10: 0.657 (n 364); top-two gap changes between sweeps by 0.20 dB sd, median abs 0.07
+scenario 34
+  A1 R2 0.346043, brute force 0.346043, match
+  A2 simulated labels: best possible top-1 0.355, computed limit 0.504 (min 0.493), ok
+  A4 runner-up gap: median 0.05 dB; below 0.25 dB 0.95, below 0.5 dB 1.00
+  A3 step <= 0.05 m, agreement by lag 1: 0.396 (n 222), 2: 0.458 (n 203), 3: 0.402 (n 199), 5: 0.414 (n 191), 10: 0.380 (n 171); top-two gap changes between sweeps by 0.19 dB sd, median abs 0.05
+  A3 step <= 0.01 m, agreement by lag 1: 0.352 (n 125), 2: 0.452 (n 104), 3: 0.370 (n 100), 5: 0.413 (n 92), 10: 0.405 (n 74); top-two gap changes between sweeps by 0.13 dB sd, median abs 0.05

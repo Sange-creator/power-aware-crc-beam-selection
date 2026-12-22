@@ -8,6 +8,8 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Audit 2026-12-22:** a whole-project audit corrected several claims below (efficiency vs full sweep, "borrowed unsafe" on the held-out site, D4 bound, L2 "confirmed", G2 numbers provisional). See [ERRATA.md](ERRATA.md) and [Paper2/AUDIT/SYNTHESIS.md](../Paper2/AUDIT/SYNTHESIS.md).
 
+> **Update 2026-12-23 (E11, newest lead):** the "best beam" label is itself unreliable. Two cars at the same spot get the same best beam only 18–41% of the time, so no position-only model can name it more than 42–64% of the time. The power is far more stable. This held in a frozen repeat on six more scenarios. Earlier method claims were withdrawn after E8–E10. See [E11](../BM/E11/REPORT.md).
+
 ## 1. The problem in plain words
 
 A 5G/6G millimetre-wave (mmWave) base station sends its signal as a narrow beam. Our real

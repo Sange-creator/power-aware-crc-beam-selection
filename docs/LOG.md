@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 E11 how reliable is the best-beam label? (MEASURED; dev exploratory, then frozen repeat) — BM/E11
+- Two drives at the same spot name the same best beam in only 18–41% of cases. No position-only model can exceed 42–64% top-1 (11 scenarios); published networks are all below this.
+- Frozen predictions on 5, 8, 9, 32–34: P1–P4 hold in 6 of 6; P5 in 2 of 3 (scenario 33: 98.8%, needed 99%).
+- Stopped cars at College Ave: sweeps 0.1 s apart agree in 40–63%, so even camera, lidar or radar is capped at 63–80% there. The named beam is still within 1 dB 98.8–99.5% of the time.
+- Any 90% set for the named beam needs at least 2.0–4.6 beams on average, whatever the model. Four attacks passed.
+
 ### 2026-12-23 E10 borrowed against local calibration with reading noise (MEASURED dev + added noise) — BM/E10
 - N0: noise estimate 0.18 / 0.26 / 0.09 dB → primary 0.2 dB.
 - Outcome 4: H1 holds (local calibration safe), H2 fails (borrowing unsafe at E only), H3 fails (22.4 readings at E). Our prediction that one-sweep calibration breaks was wrong at 0.2 dB, right at 0.5 dB.

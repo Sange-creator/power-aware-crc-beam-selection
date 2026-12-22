@@ -73,3 +73,10 @@ Working notes for the related-work section. "Read" says how deeply each item was
 - arXiv 2404.15326, 2310.19323: 3GPP-style learned spatial beam prediction; non-learned baselines still to be checked.
 - arXiv 2209.08198: learned probing beams, large reported gains over codebook search.
 - To read: 3GPP TR 38.843 non-AI baselines for BM-Case1. Search was quick and does not establish novelty (paper/eval/OUTLINE.md, section 5).
+
+## Label reliability and limits (E11, 2026-12-23; quick search, not a full review)
+- Morais et al., arXiv 2205.09054 (read as HTML): per-scenario top-1 27.8–55.6%; names label noise and near-equal beams as causes, leaves analysis to later work, gives no ceiling.
+- arXiv 2202.00395 (ICLR 2023), 2505.20761: Bayes error from soft or repeated labels. The method family we use.
+- arXiv 2405.02140 (NeurIPS 2024), 2610.08785: entropy lower bounds on conformal set size. Ours uses pair agreement instead, which repeated sweeps estimate directly.
+- arXiv 2308.06868: wrong top-1 guesses usually land on neighbouring beams.
+- To read in full: "Revisiting Performance Metrics for Multimodal mmWave Beam Prediction" (MILCOM 2024), closest by title; arXiv 2601.01033 (scenario 33).
