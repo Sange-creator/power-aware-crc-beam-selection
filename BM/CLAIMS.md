@@ -13,17 +13,21 @@ At a new mmWave cell, a small model that reads 8 of 64 beams, with a conformally
 
 | # | Claim | Evidence | Caveat |
 |---|---|---|---|
-| 1 | Borrowing calibration from other towers gives no per-site control: too loose at one tower, too tight at another, for both rankers | E0-H1: lookup B 0.137 / E 0.048; transfer A 0.058 / B 0.148 | MEASURED dev, 3 towers; E3 could not support it in simulation (K5) |
+| 1 | Borrowing calibration from other towers gives no per-site control: too loose at one tower, too tight at another — for GPS lists (both rankers) and for BM-Case1 top-K | E0-H1: lookup B 0.137 / E 0.048; transfer A 0.058 / B 0.148. E6-A: BM-Case1 tower E 0.054 (2.7× α), A/B ~42 vs ~15 readings | MEASURED dev, 3 towers; A/B direction partly mechanical at α=0.02 (E6 M2); not supported in simulation (K5) |
 | 2 | Local conformal K keeps the miss target per tower | E0-H2, E1-H5 (tower level), E3-H3 (51 simulated towers) | Marginal over calibration draws; block-exchangeable calibration |
 | 3 | At equal readings, model ordering after 8 measured beams beats coarse refinement | E1-H3: 0.3–1.4% vs 6–10% at 16 readings (s1–s4); E3-H5: 50/51 simulated towers | Fails at the low-SNR tower (s7) |
-| 4 | Trade-off vs coarse4: about 15 readings at 1–2% miss vs 20 readings at about 0% | E1-H1 (4/5), E3-H4 (78% of towers) | **Not** a matched-KPI win; coarse4 is very strong on an oversampled codebook |
+| 4 | Trade-off vs coarse4: about 15 readings at 1–2% miss vs 20 readings at about 0% | E1-H1 (4/5), E3-H4 (78% of towers) | **Not** a matched-KPI win; holds only for the 4×-oversampled codebook — on a 16-beam codebook no readings gain (E6-C FAIL), only reliability gain |
 | 5 | Calibration adapts K per site where a fixed K fails | E1: s7 fixed top-8 misses 5.3%, conformal holds 2.0% | One tower |
 | 6 | The guarantee survives drive-order shift for the E1 method | E1-H4, E2-H4, E5-H4 | No timestamps on dev data (seq_index order) |
 | 7 | Calibration from censored top-N reports stays valid (conservative by construction) | E2-H1, E2-H5 (lemma, 0 violations in 7.9M) | Assumes error-free reports |
 | 8 | Marginal coverage hides SNR-dependent misses | E0-H4 (E ≥ 6 dB 0.179, E 3–6 dB 0.152, B ≥ 6 dB 0.123) | Thin bins |
+| 10 | The 2% target holds on average over calibration draws; one sample per drive is equally valid at no extra cost | E6-B1, B-H1 | Per-draw P(miss>4%) 5–12%; floor-subtracted miss above α |
 | 9 | Per-observable-bin (Mondrian) K keeps per-bin miss ≤ α + 0.03 with 19 sweeps | E5-H1 | Only via a conservative rule; costs +9–19 readings (E5-H3 FAIL) |
 
 ## May NOT claim
+
+- A readings saving on a non-oversampled codebook (E6-C: 11–14.5 vs 10 readings).
+- Per-draw (PAC) control at the 49-sweep budget (E6-B: P(miss > 2α) is 5–12% per draw; PAC needs ≥ 57 sweeps).
 
 - That the method is more efficient than coarse search at matched reliability (E1 M1; ERRATA E1).
 - That it is cheaper once calibration probes are counted (E2-H3 FAIL; pre-registered: "given a calibrated cell").

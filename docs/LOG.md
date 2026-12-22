@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E6 reviewer asks (MEASURED dev) — BM/E6
+- A-H1 PASS: BM-Case1 borrowed K under-covers tower E (0.054, 2.7× α), over-reads A/B (~42 vs ~15). B-H1 PASS: one sample per drive valid, no extra cost (arm R). B-H2 vacuous (our error: PAC needs n≥57). Per-draw P(miss>0.04) 5–12%. C-H1 FAIL 0/5: on 16-beam codebook network needs 11–14.5 vs coarse 10 readings (but 1.2–1.6% vs 4.8–7.6% miss s1–s4).
+- Claims ledger updated: efficiency only for oversampled codebook; average-not-per-draw guarantee.
+
 ### 2026-12-22 Paper draft (BM-Case1) and mock review 1 — paper/bm/
 - DRAFT.md written from BM/CLAIMS.md; every number traced in NUMBERS.md; E4 placeholders. Mock review (TMLCN Reviewer 2): 4/10, major revision; 26 numbers checked, 1 mismatch fixed (E2-H2 range +10.55).
 - Top asks: run E4; borrowed-K failure in the BM-Case1 setting on measured data; non-oversampled codebook baseline; per-draw risk / one-sample-per-drive calibration; novelty positioning. Next: E6 protocol for the measured-data asks.

@@ -1,0 +1,217 @@
+E6 reviewer asks (borrowed K in BM-Case1; per-draw risk and ONE/PAC; C16 codebook). MEASURED development
+data (scenarios 1,2,3,4,7; towers A={1,2}, B={3,4}, E={7}). DEVELOPMENT EVIDENCE ONLY. Locked 5,6,8,9 and
+College Ave not loaded (E1 guard).
+Method: E1 primary frozen (B8, MLP-B, alpha 0.02, x 1 dB, n 49, fit 6). Splits 1000 per (tower, arm); bootstrap 1000 draws (two-level, E1/E0); seed base 144000. Calibration at tower level.
+Miss = served beam more than 1 dB below the best of 64 (raw power) unless stated; Part C own miss = vs best of the 16 C16 beams.
+
+Data / sanity notes:
+  tower A: 5396 samples, 62 sequences; ONE n per arm {'R': [49], 'T': [26]}; sanity {'ex16_m16': 0, 'one_small_n_not_all': 0, 'conf_eq': 0}
+    source B (scored by model pretrained on E): score mean 3.14, P(S=0) 0.571, per-split conformal K (n=49 alone) mean 33.23
+    source E (scored by model pretrained on B): score mean 1.22, P(S=0) 0.749, per-split conformal K (n=49 alone) mean 12.77
+    pretrained B8 MLP-B on towers ['B', 'E'] seed 0 (4210 samples): source top-1 0.624
+    pretrained B8 MLP-B on towers ['B', 'E'] seed 1 (4210 samples): source top-1 0.618
+    pretrained B8 MLP-B on towers ['B', 'E'] seed 2 (4210 samples): source top-1 0.620
+    pretrained C16 MLP-B on towers ['B', 'E'] seed 0 (4210 samples): source top-1 0.561
+    pretrained C16 MLP-B on towers ['B', 'E'] seed 1 (4210 samples): source top-1 0.572
+    pretrained C16 MLP-B on towers ['B', 'E'] seed 2 (4210 samples): source top-1 0.577
+    pretrained source-scoring B8 MLP-B on tower E (for source B) seed 0 (856 samples): source top-1 0.674
+    pretrained source-scoring B8 MLP-B on tower E (for source B) seed 1 (856 samples): source top-1 0.661
+    pretrained source-scoring B8 MLP-B on tower E (for source B) seed 2 (856 samples): source top-1 0.666
+    pretrained source-scoring B8 MLP-B on tower B (for source E) seed 0 (3354 samples): source top-1 0.676
+    pretrained source-scoring B8 MLP-B on tower B (for source E) seed 1 (3354 samples): source top-1 0.667
+    pretrained source-scoring B8 MLP-B on tower B (for source E) seed 2 (3354 samples): source top-1 0.670
+    borrowed K (n = 98 pooled): mean 33.80, min 8, max 55
+    H-C16 readings mean 10.000, share 10 1.000, min 10
+    mean K / mean n_cal arm R: STD 7.70/49.0; PAC-STD 56.00/49.0; ONE 7.76/49.0; PAC-ONE 56.00/49.0; BOR 33.80/98.0; P-C16 7.11/49.0
+  tower B: 3354 samples, 124 sequences; ONE n per arm {'R': [49], 'T': [49]}; sanity {'ex16_m16': 0, 'one_small_n_not_all': 0, 'conf_eq': 0}
+    source A (scored by model pretrained on E): score mean 3.64, P(S=0) 0.455, per-split conformal K (n=49 alone) mean 32.38
+    source E (scored by model pretrained on A): score mean 1.57, P(S=0) 0.745, per-split conformal K (n=49 alone) mean 20.34
+    pretrained B8 MLP-B on towers ['A', 'E'] seed 0 (6252 samples): source top-1 0.653
+    pretrained B8 MLP-B on towers ['A', 'E'] seed 1 (6252 samples): source top-1 0.645
+    pretrained B8 MLP-B on towers ['A', 'E'] seed 2 (6252 samples): source top-1 0.659
+    pretrained C16 MLP-B on towers ['A', 'E'] seed 0 (6252 samples): source top-1 0.597
+    pretrained C16 MLP-B on towers ['A', 'E'] seed 1 (6252 samples): source top-1 0.604
+    pretrained C16 MLP-B on towers ['A', 'E'] seed 2 (6252 samples): source top-1 0.604
+    pretrained source-scoring B8 MLP-B on tower E (for source A) seed 0 (856 samples): source top-1 0.674
+    pretrained source-scoring B8 MLP-B on tower E (for source A) seed 1 (856 samples): source top-1 0.661
+    pretrained source-scoring B8 MLP-B on tower E (for source A) seed 2 (856 samples): source top-1 0.666
+    pretrained source-scoring B8 MLP-B on tower A (for source E) seed 0 (5396 samples): source top-1 0.698
+    pretrained source-scoring B8 MLP-B on tower A (for source E) seed 1 (5396 samples): source top-1 0.687
+    pretrained source-scoring B8 MLP-B on tower A (for source E) seed 2 (5396 samples): source top-1 0.693
+    borrowed K (n = 98 pooled): mean 34.58, min 9, max 56
+    H-C16 readings mean 10.000, share 10 1.000, min 10
+    mean K / mean n_cal arm R: STD 6.65/49.0; PAC-STD 56.00/49.0; ONE 6.61/49.0; PAC-ONE 56.00/49.0; BOR 34.58/98.0; P-C16 7.60/49.0
+  tower E: 856 samples, 62 sequences; ONE n per arm {'R': [49], 'T': [25]}; sanity {'ex16_m16': 0, 'one_small_n_not_all': 0, 'conf_eq': 0}
+    source A (scored by model pretrained on B): score mean 1.20, P(S=0) 0.452, per-split conformal K (n=49 alone) mean 7.44
+    source B (scored by model pretrained on A): score mean 1.11, P(S=0) 0.569, per-split conformal K (n=49 alone) mean 7.76
+    pretrained B8 MLP-B on towers ['A', 'B'] seed 0 (8750 samples): source top-1 0.664
+    pretrained B8 MLP-B on towers ['A', 'B'] seed 1 (8750 samples): source top-1 0.657
+    pretrained B8 MLP-B on towers ['A', 'B'] seed 2 (8750 samples): source top-1 0.660
+    pretrained C16 MLP-B on towers ['A', 'B'] seed 0 (8750 samples): source top-1 0.589
+    pretrained C16 MLP-B on towers ['A', 'B'] seed 1 (8750 samples): source top-1 0.586
+    pretrained C16 MLP-B on towers ['A', 'B'] seed 2 (8750 samples): source top-1 0.583
+    pretrained source-scoring B8 MLP-B on tower B (for source A) seed 0 (3354 samples): source top-1 0.676
+    pretrained source-scoring B8 MLP-B on tower B (for source A) seed 1 (3354 samples): source top-1 0.667
+    pretrained source-scoring B8 MLP-B on tower B (for source A) seed 2 (3354 samples): source top-1 0.670
+    pretrained source-scoring B8 MLP-B on tower A (for source B) seed 0 (5396 samples): source top-1 0.698
+    pretrained source-scoring B8 MLP-B on tower A (for source B) seed 1 (5396 samples): source top-1 0.687
+    pretrained source-scoring B8 MLP-B on tower A (for source B) seed 2 (5396 samples): source top-1 0.693
+    borrowed K (n = 98 pooled): mean 9.53, min 4, max 45
+    H-C16 readings mean 10.000, share 10 1.000, min 10
+    mean K / mean n_cal arm R: STD 12.87/49.0; PAC-STD 56.00/49.0; ONE 13.03/49.0; PAC-ONE 56.00/49.0; BOR 9.53/98.0; P-C16 10.46/49.0
+
+=== Part A: borrowed K (98 pooled source scores, leakage-free source scoring) vs local E1 primary ===
+  BOR     R tower:A : miss 0.0002 [0.0001,0.0005] se0.0000 | reads 41.80 | m1(64) 0.0002 | floor-sub 0.0006 | mean K 33.80
+  STD     R tower:A : miss 0.0147 [0.0120,0.0179] se0.0005 | reads 15.71 | m1(64) 0.0147 | floor-sub 0.0235 | mean K 7.70
+  BOR     R tower:B : miss 0.0001 [0.0000,0.0001] se0.0000 | reads 42.58 | m1(64) 0.0001 | floor-sub 0.0003 | mean K 34.58
+  STD     R tower:B : miss 0.0134 [0.0115,0.0154] se0.0004 | reads 14.65 | m1(64) 0.0134 | floor-sub 0.0368 | mean K 6.65
+  BOR     R tower:E : miss 0.0537 [0.0459,0.0618] se0.0012 | reads 17.51 | m1(64) 0.0537 | floor-sub 0.0976 | mean K 9.53
+  STD     R tower:E : miss 0.0189 [0.0150,0.0226] se0.0006 | reads 20.86 | m1(64) 0.0189 | floor-sub 0.0336 | mean K 12.87
+  BOR     T tower:A : miss 0.0004 [0.0001,0.0010] se0.0000 | reads 41.80 | m1(64) 0.0004 | floor-sub 0.0011 | mean K 33.80
+  STD     T tower:A : miss 0.0164 [0.0114,0.0225] se0.0005 | reads 15.29 | m1(64) 0.0164 | floor-sub 0.0275 | mean K 7.29
+  BOR     T tower:B : miss 0.0001 [0.0000,0.0002] se0.0000 | reads 42.58 | m1(64) 0.0001 | floor-sub 0.0002 | mean K 34.58
+  STD     T tower:B : miss 0.0108 [0.0086,0.0131] se0.0003 | reads 14.65 | m1(64) 0.0108 | floor-sub 0.0293 | mean K 6.65
+  BOR     T tower:E : miss 0.0514 [0.0390,0.0656] se0.0012 | reads 17.53 | m1(64) 0.0514 | floor-sub 0.0957 | mean K 9.53
+  STD     T tower:E : miss 0.0156 [0.0117,0.0201] se0.0006 | reads 21.69 | m1(64) 0.0156 | floor-sub 0.0300 | mean K 13.69
+  BOR     R s1      : miss 0.0004 [0.0001,0.0011] se0.0000 | reads 41.87 | m1(64) 0.0004 | floor-sub 0.0009
+  BOR     R s2      : miss 0.0001 [0.0000,0.0001] se0.0000 | reads 41.74 | m1(64) 0.0001 | floor-sub 0.0004
+  BOR     R s3      : miss 0.0001 [0.0000,0.0002] se0.0000 | reads 42.59 | m1(64) 0.0001 | floor-sub 0.0003
+  BOR     R s4      : miss 0.0000 [0.0000,0.0001] se0.0000 | reads 42.57 | m1(64) 0.0000 | floor-sub 0.0002
+  BOR     R s7      : miss 0.0537 [0.0456,0.0618] se0.0012 | reads 17.51 | m1(64) 0.0537 | floor-sub 0.0976
+  BOR     T s1      : miss 0.0008 [0.0001,0.0019] se0.0001 | reads 41.80 | m1(64) 0.0008 | floor-sub 0.0016
+  BOR     T s2      : miss 0.0001 [0.0000,0.0001] se0.0000 | reads 41.80 | m1(64) 0.0001 | floor-sub 0.0007
+  BOR     T s3      : miss 0.0000 [0.0000,0.0001] se0.0000 | reads 42.58 | m1(64) 0.0000 | floor-sub 0.0003
+  BOR     T s4      : miss 0.0001 [0.0000,0.0003] se0.0000 | reads 42.58 | m1(64) 0.0001 | floor-sub 0.0002
+  BOR     T s7      : miss 0.0514 [0.0393,0.0651] se0.0012 | reads 17.53 | m1(64) 0.0514 | floor-sub 0.0957
+A-H1 (K2 analogue, arm R): PASS (3/3 towers) -> 'borrowed K fails' supported for BM-Case1 too
+    tower A: borrowed miss 0.0002 [0.0001,0.0005] outside [0.01,0.03]: True; CI excludes 0.02: True -> borrowed fails here
+    tower B: borrowed miss 0.0001 [0.0000,0.0001] outside [0.01,0.03]: True; CI excludes 0.02: True -> borrowed fails here
+    tower E: borrowed miss 0.0537 [0.0459,0.0618] outside [0.01,0.03]: True; CI excludes 0.02: True -> borrowed fails here
+
+=== Part B1: per-draw violation, tower level (P over splits of per-split tower miss) ===
+  STD     R: A: miss 0.0147, P(>2a=.04) 0.080, P(>a+.01=.03) 0.147, q90 0.0368 | B: miss 0.0134, P(>2a=.04) 0.046, P(>a+.01=.03) 0.114, q90 0.0315 | E: miss 0.0189, P(>2a=.04) 0.116, P(>a+.01=.03) 0.191, q90 0.0435
+  ONE     R: A: miss 0.0141, P(>2a=.04) 0.075, P(>a+.01=.03) 0.129, q90 0.0357 | B: miss 0.0143, P(>2a=.04) 0.061, P(>a+.01=.03) 0.126, q90 0.0336 | E: miss 0.0189, P(>2a=.04) 0.133, P(>a+.01=.03) 0.219, q90 0.0465
+  PAC-STD R: A: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | B: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | E: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000
+  PAC-ONE R: A: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | B: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | E: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000
+  BOR     R: A: miss 0.0002, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0009 | B: miss 0.0001, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | E: miss 0.0537, P(>2a=.04) 0.589, P(>a+.01=.03) 0.685, q90 0.1054
+  STD     T: A: miss 0.0164, P(>2a=.04) 0.088, P(>a+.01=.03) 0.148, q90 0.0378 | B: miss 0.0108, P(>2a=.04) 0.026, P(>a+.01=.03) 0.057, q90 0.0242 | E: miss 0.0156, P(>2a=.04) 0.098, P(>a+.01=.03) 0.186, q90 0.0394
+  ONE     T: A: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | B: miss 0.0114, P(>2a=.04) 0.033, P(>a+.01=.03) 0.068, q90 0.0261 | E: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000
+  PAC-STD T: A: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | B: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | E: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000
+  PAC-ONE T: A: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | B: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | E: miss 0.0000, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000
+  BOR     T: A: miss 0.0004, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0013 | B: miss 0.0001, P(>2a=.04) 0.000, P(>a+.01=.03) 0.000, q90 0.0000 | E: miss 0.0514, P(>2a=.04) 0.561, P(>a+.01=.03) 0.666, q90 0.1030
+
+=== Part B: ONE and PAC variants, tower level and per scenario (readings cost, floor-subtracted miss) ===
+  STD     R tower:A : miss 0.0147 [0.0120,0.0179] se0.0005 | reads 15.71 | m1(64) 0.0147 | floor-sub 0.0235 | mean K 7.70 | mean n_cal 49.0
+  ONE     R tower:A : miss 0.0141 [0.0113,0.0176] se0.0005 | reads 15.76 | m1(64) 0.0141 | floor-sub 0.0225 | mean K 7.76 | mean n_cal 49.0
+  PAC-STD R tower:A : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  PAC-ONE R tower:A : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  STD     R tower:B : miss 0.0134 [0.0115,0.0154] se0.0004 | reads 14.65 | m1(64) 0.0134 | floor-sub 0.0368 | mean K 6.65 | mean n_cal 49.0
+  ONE     R tower:B : miss 0.0143 [0.0125,0.0164] se0.0005 | reads 14.61 | m1(64) 0.0143 | floor-sub 0.0386 | mean K 6.61 | mean n_cal 49.0
+  PAC-STD R tower:B : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  PAC-ONE R tower:B : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  STD     R tower:E : miss 0.0189 [0.0150,0.0226] se0.0006 | reads 20.86 | m1(64) 0.0189 | floor-sub 0.0336 | mean K 12.87 | mean n_cal 49.0
+  ONE     R tower:E : miss 0.0189 [0.0148,0.0231] se0.0007 | reads 21.00 | m1(64) 0.0189 | floor-sub 0.0326 | mean K 13.03 | mean n_cal 49.0
+  PAC-STD R tower:E : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  PAC-ONE R tower:E : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  STD     T tower:A : miss 0.0164 [0.0114,0.0225] se0.0005 | reads 15.29 | m1(64) 0.0164 | floor-sub 0.0275 | mean K 7.29 | mean n_cal 49.0
+  ONE     T tower:A : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 26.0
+  PAC-STD T tower:A : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  PAC-ONE T tower:A : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 26.0
+  STD     T tower:B : miss 0.0108 [0.0086,0.0131] se0.0003 | reads 14.65 | m1(64) 0.0108 | floor-sub 0.0293 | mean K 6.65 | mean n_cal 49.0
+  ONE     T tower:B : miss 0.0114 [0.0092,0.0138] se0.0004 | reads 14.69 | m1(64) 0.0114 | floor-sub 0.0305 | mean K 6.69 | mean n_cal 49.0
+  PAC-STD T tower:B : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  PAC-ONE T tower:B : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  STD     T tower:E : miss 0.0156 [0.0117,0.0201] se0.0006 | reads 21.69 | m1(64) 0.0156 | floor-sub 0.0300 | mean K 13.69 | mean n_cal 49.0
+  ONE     T tower:E : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 25.0
+  PAC-STD T tower:E : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 49.0
+  PAC-ONE T tower:E : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000 | mean K 56.00 | mean n_cal 25.0
+  STD     R s1      : miss 0.0221 [0.0173,0.0272] se0.0007 | reads 15.68 | m1(64) 0.0221 | floor-sub 0.0326
+  ONE     R s1      : miss 0.0212 [0.0162,0.0267] se0.0008 | reads 15.67 | m1(64) 0.0212 | floor-sub 0.0314
+  PAC-STD R s1      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE R s1      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     R s2      : miss 0.0086 [0.0073,0.0101] se0.0003 | reads 15.73 | m1(64) 0.0086 | floor-sub 0.0160
+  ONE     R s2      : miss 0.0085 [0.0071,0.0102] se0.0004 | reads 15.84 | m1(64) 0.0085 | floor-sub 0.0153
+  PAC-STD R s2      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE R s2      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     R s3      : miss 0.0142 [0.0114,0.0176] se0.0004 | reads 14.65 | m1(64) 0.0142 | floor-sub 0.0334
+  ONE     R s3      : miss 0.0153 [0.0125,0.0189] se0.0005 | reads 14.61 | m1(64) 0.0153 | floor-sub 0.0349
+  PAC-STD R s3      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE R s3      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     R s4      : miss 0.0128 [0.0109,0.0151] se0.0004 | reads 14.65 | m1(64) 0.0128 | floor-sub 0.0396
+  ONE     R s4      : miss 0.0135 [0.0113,0.0159] se0.0005 | reads 14.62 | m1(64) 0.0135 | floor-sub 0.0415
+  PAC-STD R s4      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE R s4      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     R s7      : miss 0.0189 [0.0149,0.0229] se0.0006 | reads 20.86 | m1(64) 0.0189 | floor-sub 0.0336
+  ONE     R s7      : miss 0.0189 [0.0146,0.0232] se0.0007 | reads 21.00 | m1(64) 0.0189 | floor-sub 0.0326
+  PAC-STD R s7      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE R s7      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     T s1      : miss 0.0259 [0.0185,0.0338] se0.0007 | reads 15.29 | m1(64) 0.0259 | floor-sub 0.0383
+  ONE     T s1      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-STD T s1      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE T s1      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     T s2      : miss 0.0085 [0.0068,0.0103] se0.0003 | reads 15.29 | m1(64) 0.0085 | floor-sub 0.0185
+  ONE     T s2      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-STD T s2      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE T s2      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     T s3      : miss 0.0108 [0.0078,0.0143] se0.0004 | reads 14.65 | m1(64) 0.0108 | floor-sub 0.0315
+  ONE     T s3      : miss 0.0113 [0.0084,0.0149] se0.0004 | reads 14.69 | m1(64) 0.0113 | floor-sub 0.0326
+  PAC-STD T s3      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE T s3      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     T s4      : miss 0.0108 [0.0079,0.0144] se0.0003 | reads 14.65 | m1(64) 0.0108 | floor-sub 0.0275
+  ONE     T s4      : miss 0.0114 [0.0086,0.0146] se0.0004 | reads 14.69 | m1(64) 0.0114 | floor-sub 0.0288
+  PAC-STD T s4      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE T s4      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  STD     T s7      : miss 0.0156 [0.0115,0.0203] se0.0006 | reads 21.69 | m1(64) 0.0156 | floor-sub 0.0300
+  ONE     T s7      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-STD T s7      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+  PAC-ONE T s7      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 64.00 | m1(64) 0.0000 | floor-sub 0.0000
+B-H1 ONE tower miss <= 0.02 + 2 SE at every tower (arm R): PASS
+    tower A: ONE miss 0.0141 vs bound 0.0210 (reads 15.76)
+    tower B: ONE miss 0.0143 vs bound 0.0209 (reads 14.61)
+    tower E: ONE miss 0.0189 vs bound 0.0214 (reads 21.00)
+B-H2 PAC on standard design P_split(miss > 0.04) <= 0.10 at every tower (arm R): PASS
+    tower A: PAC-STD P_split(miss > 0.04) 0.000 (miss 0.0000, reads 64.00, mean K 56.00)
+    tower B: PAC-STD P_split(miss > 0.04) 0.000 (miss 0.0000, reads 64.00, mean K 56.00)
+    tower E: PAC-STD P_split(miss > 0.04) 0.000 (miss 0.0000, reads 64.00, mean K 56.00)
+  (arm T, descriptive) PAC-STD P_split(miss > 0.04): A 0.000; B 0.000; E 0.000
+
+=== Part C: C16 codebook (own miss vs best of C16; m1(64) = vs best of all 64, descriptive) ===
+  EX16    R s1      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.1620 | floor-sub 0.2410 | m16 0.0000
+  H-C16   R s1      : miss 0.0483 [0.0381,0.0585] se0.0001 | reads 10.00 | m1(64) 0.2009 | floor-sub 0.2753 | m16 0.0483
+  P-C16   R s1      : miss 0.0116 [0.0084,0.0159] se0.0004 | reads 11.11 | m1(64) 0.1723 | floor-sub 0.2506 | m16 0.0116
+  EX16    R s2      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0541 | floor-sub 0.1172 | m16 0.0000
+  H-C16   R s2      : miss 0.0659 [0.0561,0.0758] se0.0001 | reads 10.00 | m1(64) 0.1109 | floor-sub 0.1704 | m16 0.0659
+  P-C16   R s2      : miss 0.0115 [0.0090,0.0139] se0.0004 | reads 11.10 | m1(64) 0.0692 | floor-sub 0.1343 | m16 0.0115
+  EX16    R s3      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0637 | floor-sub 0.1857 | m16 0.0000
+  H-C16   R s3      : miss 0.0756 [0.0609,0.0931] se0.0001 | reads 10.00 | m1(64) 0.1260 | floor-sub 0.2501 | m16 0.0756
+  P-C16   R s3      : miss 0.0129 [0.0099,0.0160] se0.0005 | reads 11.59 | m1(64) 0.0814 | floor-sub 0.2076 | m16 0.0129
+  EX16    R s4      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0482 | floor-sub 0.1768 | m16 0.0000
+  H-C16   R s4      : miss 0.0537 [0.0426,0.0651] se0.0001 | reads 10.00 | m1(64) 0.1008 | floor-sub 0.2299 | m16 0.0537
+  P-C16   R s4      : miss 0.0161 [0.0136,0.0186] se0.0006 | reads 11.60 | m1(64) 0.0705 | floor-sub 0.2052 | m16 0.0161
+  EX16    R s7      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0246 | floor-sub 0.1015 | m16 0.0000
+  H-C16   R s7      : miss 0.0046 [0.0011,0.0091] se0.0001 | reads 10.00 | m1(64) 0.0257 | floor-sub 0.1108 | m16 0.0046
+  P-C16   R s7      : miss 0.0163 [0.0124,0.0198] se0.0006 | reads 14.45 | m1(64) 0.0437 | floor-sub 0.1228 | m16 0.0163
+  EX16    T s1      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.1709 | floor-sub 0.2353 | m16 0.0000
+  H-C16   T s1      : miss 0.0504 [0.0360,0.0653] se0.0000 | reads 10.00 | m1(64) 0.2101 | floor-sub 0.2745 | m16 0.0504
+  P-C16   T s1      : miss 0.0175 [0.0110,0.0255] se0.0005 | reads 10.90 | m1(64) 0.1860 | floor-sub 0.2503 | m16 0.0175
+  EX16    T s2      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0553 | floor-sub 0.1121 | m16 0.0000
+  H-C16   T s2      : miss 0.0678 [0.0536,0.0792] se0.0000 | reads 10.00 | m1(64) 0.1153 | floor-sub 0.1667 | m16 0.0678
+  P-C16   T s2      : miss 0.0150 [0.0117,0.0182] se0.0005 | reads 10.90 | m1(64) 0.0747 | floor-sub 0.1357 | m16 0.0150
+  EX16    T s3      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0473 | floor-sub 0.1691 | m16 0.0000
+  H-C16   T s3      : miss 0.0602 [0.0400,0.0850] se0.0000 | reads 10.00 | m1(64) 0.1032 | floor-sub 0.2321 | m16 0.0602
+  P-C16   T s3      : miss 0.0121 [0.0085,0.0155] se0.0005 | reads 11.60 | m1(64) 0.0654 | floor-sub 0.1926 | m16 0.0121
+  EX16    T s4      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0514 | floor-sub 0.1680 | m16 0.0000
+  H-C16   T s4      : miss 0.0583 [0.0443,0.0764] se0.0000 | reads 10.00 | m1(64) 0.1006 | floor-sub 0.2171 | m16 0.0583
+  P-C16   T s4      : miss 0.0141 [0.0108,0.0178] se0.0005 | reads 11.60 | m1(64) 0.0693 | floor-sub 0.1901 | m16 0.0141
+  EX16    T s7      : miss 0.0000 [0.0000,0.0000] se0.0000 | reads 16.00 | m1(64) 0.0182 | floor-sub 0.1000 | m16 0.0000
+  H-C16   T s7      : miss 0.0061 [0.0000,0.0157] se0.0000 | reads 10.00 | m1(64) 0.0182 | floor-sub 0.1091 | m16 0.0061
+  P-C16   T s7      : miss 0.0161 [0.0101,0.0232] se0.0006 | reads 14.39 | m1(64) 0.0362 | floor-sub 0.1177 | m16 0.0161
+C-H1 P-C16 reads < 10 and miss <= miss(H-C16) + 0.02 in >= 3 of 5 scenarios (arm R): FAIL (0/5)
+    s1: P-C16 reads 11.11, miss16 0.0116 vs H-C16 0.0483+0.02 (H-C16 reads 10.00) -> no
+    s2: P-C16 reads 11.10, miss16 0.0115 vs H-C16 0.0659+0.02 (H-C16 reads 10.00) -> no
+    s3: P-C16 reads 11.59, miss16 0.0129 vs H-C16 0.0756+0.02 (H-C16 reads 10.00) -> no
+    s4: P-C16 reads 11.60, miss16 0.0161 vs H-C16 0.0537+0.02 (H-C16 reads 10.00) -> no
+    s7: P-C16 reads 14.45, miss16 0.0163 vs H-C16 0.0046+0.02 (H-C16 reads 10.00) -> no
+  Descriptive C16 miss vs best of 64 (arm R): s1 EX16 0.1620 H-C16 0.2009 P-C16 0.1723 | s2 EX16 0.0541 H-C16 0.1109 P-C16 0.0692 | s3 EX16 0.0637 H-C16 0.1260 P-C16 0.0814 | s4 EX16 0.0482 H-C16 0.1008 P-C16 0.0705 | s7 EX16 0.0246 H-C16 0.0257 P-C16 0.0437
+
+Runtime 276 s (4.6 min). Peak RSS parent 0.28 GB; worker peaks A 0.28, B 0.28, E 0.28 GB (concurrent upper bound 1.13 GB).

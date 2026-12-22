@@ -1,0 +1,71 @@
+[      2 s] self-checks passed (E1 checks incl. guard raises for 5,6,8,9,32-34; PAC brute force == E0 closed form and K = all at n = 49; coarse_L == e1.coarse_served; H-C16 readings 10/9; C16 indices; 16-head batched fine-tune == single; floor-subtracted miss)
+[      2 s] SMOKE=False; splits 1000; bootstrap 1000; pretrain 4000 steps lr 0.001 batch 256; fine-tune 600 steps lr 0.01; seed base 144000
+   [tower A      0 s] loaded target (1, 2): 5396 samples, 62 sequences, early half 32
+   [tower A      5 s] pretrained B8 MLP-B on towers ['B', 'E'] seed 0 (4210 samples): source top-1 0.624
+   [tower A     10 s] pretrained B8 MLP-B on towers ['B', 'E'] seed 1 (4210 samples): source top-1 0.618
+   [tower A     14 s] pretrained B8 MLP-B on towers ['B', 'E'] seed 2 (4210 samples): source top-1 0.620
+   [tower A     18 s] pretrained C16 MLP-B on towers ['B', 'E'] seed 0 (4210 samples): source top-1 0.561
+   [tower A     21 s] pretrained C16 MLP-B on towers ['B', 'E'] seed 1 (4210 samples): source top-1 0.572
+   [tower A     25 s] pretrained C16 MLP-B on towers ['B', 'E'] seed 2 (4210 samples): source top-1 0.577
+   [tower A     28 s] designs ready; ONE calibration n per arm {'R': [49], 'T': [26]}
+   [tower A     32 s] pretrained source-scoring B8 MLP-B on tower E (for source B) seed 0 (856 samples): source top-1 0.674
+   [tower A     36 s] pretrained source-scoring B8 MLP-B on tower E (for source B) seed 1 (856 samples): source top-1 0.661
+   [tower A     39 s] pretrained source-scoring B8 MLP-B on tower E (for source B) seed 2 (856 samples): source top-1 0.666
+   [tower A     90 s] source B (scored by model pretrained on E): score mean 3.14, P(S=0) 0.571, per-split conformal K (n=49 alone) mean 33.23
+   [tower A     92 s] pretrained source-scoring B8 MLP-B on tower B (for source E) seed 0 (3354 samples): source top-1 0.676
+   [tower A     95 s] pretrained source-scoring B8 MLP-B on tower B (for source E) seed 1 (3354 samples): source top-1 0.667
+   [tower A     98 s] pretrained source-scoring B8 MLP-B on tower B (for source E) seed 2 (3354 samples): source top-1 0.670
+   [tower A    154 s] source E (scored by model pretrained on B): score mean 1.22, P(S=0) 0.749, per-split conformal K (n=49 alone) mean 12.77
+   [tower A    154 s] borrowed K (n = 98 pooled): mean 33.80, min 8, max 55
+   [tower A    154 s] H-C16 readings mean 10.000, share 10 1.000, min 10
+   [tower A    218 s] arm R done (65 s)
+   [tower A    270 s] arm T done (51 s)
+   [tower A    270 s] bootstrap done; peak RSS 0.28 GB; sanity {'ex16_m16': 0, 'one_small_n_not_all': 0, 'conf_eq': 0}
+[    274 s] tower A done in 270 s, worker peak RSS 0.28 GB
+   [tower B      0 s] loaded target (3, 4): 3354 samples, 124 sequences, early half 62
+   [tower B      5 s] pretrained B8 MLP-B on towers ['A', 'E'] seed 0 (6252 samples): source top-1 0.653
+   [tower B     10 s] pretrained B8 MLP-B on towers ['A', 'E'] seed 1 (6252 samples): source top-1 0.645
+   [tower B     14 s] pretrained B8 MLP-B on towers ['A', 'E'] seed 2 (6252 samples): source top-1 0.659
+   [tower B     18 s] pretrained C16 MLP-B on towers ['A', 'E'] seed 0 (6252 samples): source top-1 0.597
+   [tower B     22 s] pretrained C16 MLP-B on towers ['A', 'E'] seed 1 (6252 samples): source top-1 0.604
+   [tower B     25 s] pretrained C16 MLP-B on towers ['A', 'E'] seed 2 (6252 samples): source top-1 0.604
+   [tower B     28 s] designs ready; ONE calibration n per arm {'R': [49], 'T': [49]}
+   [tower B     32 s] pretrained source-scoring B8 MLP-B on tower E (for source A) seed 0 (856 samples): source top-1 0.674
+   [tower B     36 s] pretrained source-scoring B8 MLP-B on tower E (for source A) seed 1 (856 samples): source top-1 0.661
+   [tower B     39 s] pretrained source-scoring B8 MLP-B on tower E (for source A) seed 2 (856 samples): source top-1 0.666
+   [tower B     90 s] source A (scored by model pretrained on E): score mean 3.64, P(S=0) 0.455, per-split conformal K (n=49 alone) mean 32.38
+   [tower B     92 s] pretrained source-scoring B8 MLP-B on tower A (for source E) seed 0 (5396 samples): source top-1 0.698
+   [tower B     95 s] pretrained source-scoring B8 MLP-B on tower A (for source E) seed 1 (5396 samples): source top-1 0.687
+   [tower B     98 s] pretrained source-scoring B8 MLP-B on tower A (for source E) seed 2 (5396 samples): source top-1 0.693
+   [tower B    154 s] source E (scored by model pretrained on A): score mean 1.57, P(S=0) 0.745, per-split conformal K (n=49 alone) mean 20.34
+   [tower B    154 s] borrowed K (n = 98 pooled): mean 34.58, min 9, max 56
+   [tower B    154 s] H-C16 readings mean 10.000, share 10 1.000, min 10
+   [tower B    213 s] arm R done (59 s)
+   [tower B    264 s] arm T done (51 s)
+   [tower B    264 s] bootstrap done; peak RSS 0.28 GB; sanity {'ex16_m16': 0, 'one_small_n_not_all': 0, 'conf_eq': 0}
+[    274 s] tower B done in 264 s, worker peak RSS 0.28 GB
+   [tower E      0 s] loaded target (7,): 856 samples, 62 sequences, early half 31
+   [tower E      5 s] pretrained B8 MLP-B on towers ['A', 'B'] seed 0 (8750 samples): source top-1 0.664
+   [tower E     10 s] pretrained B8 MLP-B on towers ['A', 'B'] seed 1 (8750 samples): source top-1 0.657
+   [tower E     14 s] pretrained B8 MLP-B on towers ['A', 'B'] seed 2 (8750 samples): source top-1 0.660
+   [tower E     18 s] pretrained C16 MLP-B on towers ['A', 'B'] seed 0 (8750 samples): source top-1 0.589
+   [tower E     21 s] pretrained C16 MLP-B on towers ['A', 'B'] seed 1 (8750 samples): source top-1 0.586
+   [tower E     25 s] pretrained C16 MLP-B on towers ['A', 'B'] seed 2 (8750 samples): source top-1 0.583
+   [tower E     27 s] designs ready; ONE calibration n per arm {'R': [49], 'T': [25]}
+   [tower E     31 s] pretrained source-scoring B8 MLP-B on tower B (for source A) seed 0 (3354 samples): source top-1 0.676
+   [tower E     35 s] pretrained source-scoring B8 MLP-B on tower B (for source A) seed 1 (3354 samples): source top-1 0.667
+   [tower E     38 s] pretrained source-scoring B8 MLP-B on tower B (for source A) seed 2 (3354 samples): source top-1 0.670
+   [tower E     88 s] source A (scored by model pretrained on B): score mean 1.20, P(S=0) 0.452, per-split conformal K (n=49 alone) mean 7.44
+   [tower E     92 s] pretrained source-scoring B8 MLP-B on tower A (for source B) seed 0 (5396 samples): source top-1 0.698
+   [tower E     94 s] pretrained source-scoring B8 MLP-B on tower A (for source B) seed 1 (5396 samples): source top-1 0.687
+   [tower E     97 s] pretrained source-scoring B8 MLP-B on tower A (for source B) seed 2 (5396 samples): source top-1 0.693
+   [tower E    151 s] source B (scored by model pretrained on A): score mean 1.11, P(S=0) 0.569, per-split conformal K (n=49 alone) mean 7.76
+   [tower E    151 s] borrowed K (n = 98 pooled): mean 9.53, min 4, max 45
+   [tower E    151 s] H-C16 readings mean 10.000, share 10 1.000, min 10
+   [tower E    205 s] arm R done (53 s)
+   [tower E    244 s] arm T done (39 s)
+   [tower E    245 s] bootstrap done; peak RSS 0.28 GB; sanity {'ex16_m16': 0, 'one_small_n_not_all': 0, 'conf_eq': 0}
+[    274 s] tower E done in 245 s, worker peak RSS 0.28 GB
+[    276 s] per-split rows 80000
+[    276 s] results.csv.gz 0.60 MB
+[    276 s] runtime 276 s; peak parent 0.28 GB; worker peaks sum 0.85 GB; concurrent upper bound 1.13 GB
