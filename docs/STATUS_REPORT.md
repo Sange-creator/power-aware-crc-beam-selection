@@ -208,6 +208,12 @@ Each experiment had its rules committed before code. An independent agent then r
 - **E4, one-shot College Ave confirmation:** protocol drafted, **waiting for owner approval**.
 - **E5, calibration per signal-strength bin:** keeps each bin within the target, but costs 9–19 extra readings with 19 sweeps. It does not fix tower E's near-floor misses.
 
+- **E6–E7 (questions from mock reviewers):**
+  - Borrowed or pooled calibration under-protects tower E (5.4% and 2.9% misses vs the 2% target).
+  - The guarantee holds on average over calibration draws, not on every draw: 5–12% of draws exceed 4% misses.
+  - The readings saving needs an oversampled codebook and full-sweep calibration. With realistic report noise, lists grow to 40–57 beams.
+- **Paper draft:** [paper/bm/DRAFT.md](../paper/bm/DRAFT.md), with two mock reviews (4/10, then 5/10, both major revision). The biggest remaining ask is running E4.
+
 What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 
 ## 5. Is it good enough? Honest assessment
