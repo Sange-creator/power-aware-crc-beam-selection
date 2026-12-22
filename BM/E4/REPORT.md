@@ -37,7 +37,7 @@ Arm R gives the same picture (`summary.txt`).
 ## What this means
 
 1. **The method carries over to a new street and new hardware.** The model never saw this site. With 6 + 49 local sweeps it kept the target.
-2. **The ranking advantage is real but smaller than on dev.** It misses 2.5 and 5.6 times less often than coarse search, against roughly 6–20 times on dev scenarios 1–4.
+2. **The ranking advantage is real but smaller than on dev.** It misses 2.5 and 5.6 times less often than coarse search, against about 4–22 times on dev scenarios 1–4 (E1).
 
 ## What this weakens (descriptive, not pre-registered tests)
 
