@@ -19,3 +19,6 @@ BM/E4/dry/results.csv.gz
 
 # E9 reading orders (regenerable with BM/E9/learners.py, about 55 min)
 BM/E9/scores/
+
+# E10 per-job scores (regenerable with BM/E10/e10.py)
+BM/E10/scores/

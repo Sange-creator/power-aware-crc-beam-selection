@@ -97,3 +97,8 @@ One job per tower and read pattern, at most 4 at once, each saving its scores. O
 - P is itself a noisy recording. Its best beam is partly lucky, so true miss rates cannot be known exactly here.
 - Independent noise with one σ is a simplification. Weak beams are probably noisier.
 - Three towers, all used many times. **This test can rule the claim out. It cannot confirm it; that needs new sites.**
+
+## 11. Amendment (2026-12-23, before the real run; only shuffled-power results had been seen)
+
+- Step N0 gave a **primary σ of 0.2 dB** (`n0.txt`), committed before this code.
+- **Check 2 is corrected.** C0 can meet the target only where reading all 64 beams misses less than α. With shuffled powers at 0.5 dB, a full sweep misses 0.021, so C0 must fail there. The check now applies wherever the full sweep misses ≤ 0.02. Tests and decisions are unchanged.
