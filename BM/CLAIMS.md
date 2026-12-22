@@ -7,6 +7,8 @@ Every claim the paper may make, with its evidence and its limits. Anything not l
 - **SIMULATED** = E3, labelled, never pooled with measured data.
 
 > **2026-12-22, Review 3 ([REVIEW3/REVIEW.md](REVIEW3/REVIEW.md)): claims 3 and 4 are SUSPENDED and the draft must not be submitted.** Simple searches never tested before (every 5th beam ± 2) miss 0.1–0.7% at 17 readings at every tower. A plain grid of every 4th beam ties our ranking at 16 readings at College Ave. The 6-sweep fine-tuning in the frozen method raises misses at all dev towers. The evidence is exploratory, but it is enough to stop making these claims.
+>
+> **2026-12-23, E8 ([E8/REPORT.md](E8/REPORT.md)): the untuned network also failed its gate** at all three dev towers against the best simple search (saving +1.0 / +1.8 / −7.5 readings; 2 needed). Claims 3 and 4 are **withdrawn as general claims**. What remains, on dev only: at 9–12 readings the network is far better at towers A and B, and far worse at E.
 
 ## The paper in one sentence
 

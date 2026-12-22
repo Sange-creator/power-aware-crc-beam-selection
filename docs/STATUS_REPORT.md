@@ -224,6 +224,10 @@ Each experiment had its rules committed before code. An independent agent then r
   - At College Ave, reading every 4th beam does as well as our network at 16 readings.
   - Tuning the network on 6 local sweeps makes it worse. Without tuning it needs only 11–12 readings at towers A and B: our best lead, not yet confirmed.
   - Full review: [BM/REVIEW3/REVIEW.md](../BM/REVIEW3/REVIEW.md).
+- **E8 (2026-12-23), untuned network against the best of 925 simple searches: failed at all three towers.**
+  - It saved 1.0 and 1.8 beam readings at towers A and B (2 were needed) and used 7.5 more at tower E.
+  - A 13-reading search with a classical curve-fitting trick misses 1.0%, 0.2% and 0.1%, with no training or calibration.
+  - By the rule set in advance, the next step is an honest paper on this negative result.
 
 What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 
@@ -252,7 +256,7 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 ## 7. What to do next
 
 1. **Owner decision:** the status of scenario 6.
-2. **Owner decision:** test the untuned network against the best simple searches (Review 3, supervisor step 2). Figures and paper writing wait for this.
+2. **Owner decision:** go ahead with the negative evaluation paper (E8 outcome).
 3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository
