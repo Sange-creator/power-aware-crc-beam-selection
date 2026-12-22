@@ -1,0 +1,462 @@
+E5 SNR-Mondrian calibration of BM-Case1 top-K (kill rule K3). MEASURED development data (scenarios
+1,2,3,4,7; towers A={1,2}, B={3,4}, E={7}). DEVELOPMENT EVIDENCE ONLY. Locked 5,6,8,9 and College Ave
+not loaded (guard raises). Base: frozen E1 pipeline (B8, MLP-B, 6 fit sweeps, conformal K, x = 1 dB).
+Splits 1000 per (tower, arm); seed base 122000; two-level bootstrap 1000 draws.
+Settings (alpha, n): ((0.1, 19), (0.1, 49), (0.05, 49)); primary (0.1, 19). Observable bins on o = max/min of the 8 Set-B powers: ('O1<6', 'O2 6-12', 'O3>=12'). Mondrian fallback: K_b = 56 (all remaining) if bin has < ceil(1/alpha)-1 cal sweeps.
+True-SNR bins (E0 definition, evaluation only): ('<3dB', '3-6dB', '>=6dB'). MOND = Mondrian, MARG = marginal (E1) K.
+Miss = served beam more than 1 dB below best of 64 (raw power). Readings = 8 + K (K of the request's bin for MOND).
+
+Data / checks:
+  tower A: 5396 samples, 62 sequences; checks {'S_gt_K_eq_served_below_thr_mismatch': 0, 'checked': 108554}
+    loaded scenarios (1, 2): 5396 samples, 62 sequences, early half 32; observable-bin share (all samples) [0.40011119 0.59840623 0.00148258]; true-bin share [0.03928836 0.12138621 0.83932543]
+    pretrained B8 MLP-B seed 0 on [3, 4, 7] (4210 samples); target top-1 before fine-tune 0.542
+    pretrained B8 MLP-B seed 1 on [3, 4, 7] (4210 samples); target top-1 before fine-tune 0.560
+    pretrained B8 MLP-B seed 2 on [3, 4, 7] (4210 samples); target top-1 before fine-tune 0.547
+  tower B: 3354 samples, 124 sequences; checks {'S_gt_K_eq_served_below_thr_mismatch': 0, 'checked': 79234}
+    loaded scenarios (3, 4): 3354 samples, 124 sequences, early half 62; observable-bin share (all samples) [0.82826476 0.17173524 0.        ]; true-bin share [0.16487776 0.53816339 0.29695886]
+    pretrained B8 MLP-B seed 0 on [1, 2, 7] (6252 samples); target top-1 before fine-tune 0.464
+    pretrained B8 MLP-B seed 1 on [1, 2, 7] (6252 samples); target top-1 before fine-tune 0.484
+    pretrained B8 MLP-B seed 2 on [1, 2, 7] (6252 samples); target top-1 before fine-tune 0.463
+  tower E: 856 samples, 62 sequences; checks {'S_gt_K_eq_served_below_thr_mismatch': 0, 'checked': 16742}
+    loaded scenarios (7,): 856 samples, 62 sequences, early half 31; observable-bin share (all samples) [0.99649533 0.00350467 0.        ]; true-bin share [0.5338785  0.44626168 0.01985981]
+    pretrained B8 MLP-B seed 0 on [1, 2, 3, 4] (8750 samples); target top-1 before fine-tune 0.144
+    pretrained B8 MLP-B seed 1 on [1, 2, 3, 4] (8750 samples); target top-1 before fine-tune 0.139
+    pretrained B8 MLP-B seed 2 on [1, 2, 3, 4] (8750 samples); target top-1 before fine-tune 0.141
+
+=== PRIMARY: alpha 0.1, n 19, arm R ===
+  TOWER A
+    MOND: miss 0.0407 [0.0354,0.0465] se 0.0013 | reads 29.69
+      obs bins: O1<6: miss 0.0263 [0.0216,0.0317] share 0.400 reads 44.0 | O2 6-12: miss 0.0504 [0.0423,0.0585] share 0.598 reads 20.1 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.001 reads 64.0
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 35.8 / 5.1 / 0.602 / 7.9 | O2 6-12: 11.9 / 4.3 / 0.147 / 11.1 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0050 [0.0027,0.0109] share 0.039 | 3-6dB: miss 0.0199 [0.0163,0.0239] share 0.121 | >=6dB: miss 0.0453 [0.0390,0.0514] share 0.839
+    MARG: miss 0.0707 [0.0628,0.0782] se 0.0015 | reads 11.97
+      obs bins: O1<6: miss 0.0940 [0.0820,0.1073] share 0.400 reads 12.0 | O2 6-12: miss 0.0552 [0.0466,0.0636] share 0.598 reads 12.0 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.001 reads 11.9
+      marginal K mean 3.96
+      true bins: <3dB: miss 0.0178 [0.0104,0.0388] share 0.039 | 3-6dB: miss 0.0713 [0.0620,0.0821] share 0.121 | >=6dB: miss 0.0730 [0.0641,0.0818] share 0.839
+  TOWER B
+    MOND: miss 0.0381 [0.0347,0.0417] se 0.0013 | reads 21.90
+      obs bins: O1<6: miss 0.0453 [0.0412,0.0503] share 0.828 reads 13.6 | O2 6-12: miss 0.0035 [0.0021,0.0050] share 0.172 reads 61.8 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 5.6 / 5.2 / 0.007 / 14.9 | O2 6-12: 53.7 / 2.4 / 0.957 / 4.1 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0224 [0.0166,0.0292] share 0.165 | 3-6dB: miss 0.0491 [0.0440,0.0550] share 0.538 | >=6dB: miss 0.0270 [0.0230,0.0317] share 0.297
+    MARG: miss 0.0742 [0.0692,0.0793] se 0.0018 | reads 11.80
+      obs bins: O1<6: miss 0.0845 [0.0780,0.0917] share 0.828 reads 11.8 | O2 6-12: miss 0.0245 [0.0205,0.0284] share 0.172 reads 11.8 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 3.80
+      true bins: <3dB: miss 0.0375 [0.0279,0.0482] share 0.165 | 3-6dB: miss 0.0907 [0.0838,0.0988] share 0.538 | >=6dB: miss 0.0648 [0.0589,0.0719] share 0.297
+  TOWER E
+    MOND: miss 0.0819 [0.0702,0.0929] se 0.0017 | reads 15.10
+      obs bins: O1<6: miss 0.0822 [0.0703,0.0932] share 0.996 reads 14.9 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 6.9 / 6.9 / 0.000 / 18.9 | O2 6-12: 56.0 / nan / 1.000 / 0.1 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0226 [0.0148,0.0319] share 0.534 | 3-6dB: miss 0.1454 [0.1286,0.1603] share 0.446 | >=6dB: miss 0.2477 [0.1204,0.3489] share 0.020
+    MARG: miss 0.0885 [0.0760,0.1007] se 0.0018 | reads 14.45
+      obs bins: O1<6: miss 0.0888 [0.0763,0.1009] share 0.996 reads 14.5 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 14.5 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 6.45
+      true bins: <3dB: miss 0.0240 [0.0160,0.0336] share 0.534 | 3-6dB: miss 0.1575 [0.1397,0.1737] share 0.446 | >=6dB: miss 0.2699 [0.1343,0.3788] share 0.020
+  scenario 1 (tower A)
+    MOND: miss 0.0545 [0.0462,0.0634] se 0.0017 | reads 30.58
+      obs bins: O1<6: miss 0.0304 [0.0242,0.0377] share 0.433 reads 44.1 | O2 6-12: miss 0.0734 [0.0640,0.0822] share 0.564 reads 20.0 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 64.0
+      true bins: <3dB: miss 0.0048 [0.0012,0.0114] share 0.037 | 3-6dB: miss 0.0193 [0.0149,0.0236] share 0.157 | >=6dB: miss 0.0636 [0.0554,0.0721] share 0.806
+    MARG: miss 0.0927 [0.0830,0.1017] se 0.0019 | reads 11.95
+      obs bins: O1<6: miss 0.1070 [0.0908,0.1244] share 0.433 reads 11.9 | O2 6-12: miss 0.0823 [0.0724,0.0915] share 0.564 reads 11.9 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 11.9
+      true bins: <3dB: miss 0.0187 [0.0061,0.0419] share 0.037 | 3-6dB: miss 0.0695 [0.0565,0.0811] share 0.157 | >=6dB: miss 0.1007 [0.0909,0.1107] share 0.806
+  scenario 2 (tower A)
+    MOND: miss 0.0293 [0.0256,0.0334] se 0.0011 | reads 28.97
+      obs bins: O1<6: miss 0.0224 [0.0175,0.0272] share 0.374 reads 43.8 | O2 6-12: miss 0.0335 [0.0289,0.0385] share 0.626 reads 20.1 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0051 [0.0026,0.0194] share 0.042 | 3-6dB: miss 0.0207 [0.0156,0.0268] share 0.092 | >=6dB: miss 0.0314 [0.0283,0.0349] share 0.866
+    MARG: miss 0.0526 [0.0470,0.0581] se 0.0013 | reads 11.98
+      obs bins: O1<6: miss 0.0817 [0.0656,0.0953] share 0.374 reads 12.0 | O2 6-12: miss 0.0352 [0.0310,0.0395] share 0.626 reads 12.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0171 [0.0088,0.0649] share 0.042 | 3-6dB: miss 0.0737 [0.0588,0.0907] share 0.092 | >=6dB: miss 0.0520 [0.0475,0.0572] share 0.866
+  scenario 3 (tower B)
+    MOND: miss 0.0392 [0.0348,0.0440] se 0.0013 | reads 23.17
+      obs bins: O1<6: miss 0.0480 [0.0413,0.0561] share 0.802 reads 13.6 | O2 6-12: miss 0.0038 [0.0022,0.0056] share 0.198 reads 61.8 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0188 [0.0105,0.0324] share 0.097 | 3-6dB: miss 0.0497 [0.0422,0.0591] share 0.572 | >=6dB: miss 0.0271 [0.0212,0.0337] share 0.331
+    MARG: miss 0.0767 [0.0701,0.0844] se 0.0019 | reads 11.80
+      obs bins: O1<6: miss 0.0892 [0.0794,0.1017] share 0.802 reads 11.8 | O2 6-12: miss 0.0262 [0.0211,0.0315] share 0.198 reads 11.8 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0322 [0.0189,0.0540] share 0.097 | 3-6dB: miss 0.0913 [0.0810,0.1043] share 0.572 | >=6dB: miss 0.0647 [0.0565,0.0735] share 0.331
+  scenario 4 (tower B)
+    MOND: miss 0.0373 [0.0333,0.0415] se 0.0013 | reads 20.89
+      obs bins: O1<6: miss 0.0433 [0.0386,0.0485] share 0.849 reads 13.6 | O2 6-12: miss 0.0032 [0.0019,0.0048] share 0.151 reads 61.8 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0236 [0.0163,0.0319] share 0.218 | 3-6dB: miss 0.0486 [0.0427,0.0546] share 0.511 | >=6dB: miss 0.0270 [0.0219,0.0326] share 0.271
+    MARG: miss 0.0722 [0.0662,0.0785] se 0.0017 | reads 11.80
+      obs bins: O1<6: miss 0.0810 [0.0733,0.0889] share 0.849 reads 11.8 | O2 6-12: miss 0.0227 [0.0173,0.0284] share 0.151 reads 11.8 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0394 [0.0278,0.0522] share 0.218 | 3-6dB: miss 0.0901 [0.0821,0.0987] share 0.511 | >=6dB: miss 0.0648 [0.0569,0.0731] share 0.271
+  scenario 7 (tower E)
+    MOND: miss 0.0819 [0.0709,0.0920] se 0.0017 | reads 15.10
+      obs bins: O1<6: miss 0.0822 [0.0712,0.0923] share 0.996 reads 14.9 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0226 [0.0143,0.0306] share 0.534 | 3-6dB: miss 0.1454 [0.1282,0.1616] share 0.446 | >=6dB: miss 0.2477 [0.1029,0.3471] share 0.020
+    MARG: miss 0.0885 [0.0766,0.0994] se 0.0018 | reads 14.45
+      obs bins: O1<6: miss 0.0888 [0.0768,0.0997] share 0.996 reads 14.5 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 14.5 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0240 [0.0152,0.0324] share 0.534 | 3-6dB: miss 0.1575 [0.1392,0.1752] share 0.446 | >=6dB: miss 0.2699 [0.1150,0.3763] share 0.020
+
+=== PRIMARY: alpha 0.1, n 19, arm T ===
+  TOWER A
+    MOND: miss 0.0445 [0.0349,0.0545] se 0.0013 | reads 28.81
+      obs bins: O1<6: miss 0.0281 [0.0209,0.0372] share 0.382 reads 39.8 | O2 6-12: miss 0.0548 [0.0433,0.0664] share 0.615 reads 21.8 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 64.0
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 31.8 / 5.5 / 0.520 / 8.3 | O2 6-12: 13.8 / 4.2 / 0.186 / 10.7 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0058 [0.0026,0.0182] share 0.059 | 3-6dB: miss 0.0208 [0.0149,0.0260] share 0.111 | >=6dB: miss 0.0503 [0.0400,0.0602] share 0.831
+    MARG: miss 0.0728 [0.0601,0.0848] se 0.0016 | reads 11.97
+      obs bins: O1<6: miss 0.0908 [0.0701,0.1123] share 0.382 reads 12.0 | O2 6-12: miss 0.0619 [0.0485,0.0752] share 0.615 reads 12.0 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 12.0
+      marginal K mean 3.97
+      true bins: <3dB: miss 0.0180 [0.0094,0.0572] share 0.059 | 3-6dB: miss 0.0648 [0.0491,0.0786] share 0.111 | >=6dB: miss 0.0777 [0.0655,0.0905] share 0.831
+  TOWER B
+    MOND: miss 0.0324 [0.0286,0.0363] se 0.0012 | reads 21.93
+      obs bins: O1<6: miss 0.0388 [0.0339,0.0441] share 0.827 reads 13.5 | O2 6-12: miss 0.0021 [0.0011,0.0035] share 0.173 reads 62.3 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 5.5 / 5.1 / 0.007 / 15.1 | O2 6-12: 54.3 / 2.6 / 0.969 / 3.9 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0150 [0.0071,0.0252] share 0.127 | 3-6dB: miss 0.0404 [0.0352,0.0462] share 0.572 | >=6dB: miss 0.0246 [0.0189,0.0315] share 0.301
+    MARG: miss 0.0653 [0.0599,0.0708] se 0.0017 | reads 11.83
+      obs bins: O1<6: miss 0.0747 [0.0675,0.0831] share 0.827 reads 11.8 | O2 6-12: miss 0.0201 [0.0149,0.0254] share 0.173 reads 11.8 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 3.83
+      true bins: <3dB: miss 0.0258 [0.0135,0.0411] share 0.127 | 3-6dB: miss 0.0774 [0.0700,0.0855] share 0.572 | >=6dB: miss 0.0589 [0.0503,0.0683] share 0.301
+  TOWER E
+    MOND: miss 0.0895 [0.0689,0.1124] se 0.0017 | reads 14.76
+      obs bins: O1<6: miss 0.0903 [0.0694,0.1140] share 0.991 reads 14.3 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 6.3 / 6.3 / 0.000 / 19.0 | O2 6-12: 56.0 / nan / 1.000 / 0.0 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0207 [0.0089,0.0340] share 0.552 | 3-6dB: miss 0.1673 [0.1359,0.1988] share 0.412 | >=6dB: miss 0.2510 [0.0548,0.3897] share 0.036
+    MARG: miss 0.0895 [0.0689,0.1124] se 0.0017 | reads 14.30
+      obs bins: O1<6: miss 0.0903 [0.0694,0.1140] share 0.991 reads 14.3 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 14.3 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 6.30
+      true bins: <3dB: miss 0.0207 [0.0089,0.0340] share 0.552 | 3-6dB: miss 0.1673 [0.1359,0.1988] share 0.412 | >=6dB: miss 0.2510 [0.0548,0.3897] share 0.036
+  scenario 1 (tower A)
+    MOND: miss 0.0626 [0.0492,0.0751] se 0.0018 | reads 28.62
+      obs bins: O1<6: miss 0.0363 [0.0279,0.0499] share 0.363 reads 39.8 | O2 6-12: miss 0.0785 [0.0653,0.0900] share 0.630 reads 21.8 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.007 reads 64.0
+      true bins: <3dB: miss 0.0076 [0.0007,0.0191] share 0.030 | 3-6dB: miss 0.0215 [0.0116,0.0296] share 0.133 | >=6dB: miss 0.0711 [0.0583,0.0832] share 0.838
+    MARG: miss 0.0977 [0.0844,0.1115] se 0.0019 | reads 11.97
+      obs bins: O1<6: miss 0.1122 [0.0927,0.1408] share 0.363 reads 12.0 | O2 6-12: miss 0.0904 [0.0752,0.1032] share 0.630 reads 12.0 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.007 reads 12.0
+      true bins: <3dB: miss 0.0255 [0.0038,0.0586] share 0.030 | 3-6dB: miss 0.0649 [0.0383,0.0828] share 0.133 | >=6dB: miss 0.1055 [0.0917,0.1188] share 0.838
+  scenario 2 (tower A)
+    MOND: miss 0.0293 [0.0229,0.0345] se 0.0010 | reads 28.97
+      obs bins: O1<6: miss 0.0219 [0.0150,0.0296] share 0.398 reads 39.8 | O2 6-12: miss 0.0342 [0.0293,0.0392] share 0.602 reads 21.8 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0053 [0.0026,0.0325] share 0.083 | 3-6dB: miss 0.0200 [0.0123,0.0280] share 0.093 | >=6dB: miss 0.0328 [0.0293,0.0362] share 0.825
+    MARG: miss 0.0520 [0.0432,0.0600] se 0.0013 | reads 11.97
+      obs bins: O1<6: miss 0.0745 [0.0520,0.0966] share 0.398 reads 12.0 | O2 6-12: miss 0.0371 [0.0322,0.0418] share 0.602 reads 12.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0157 [0.0086,0.0958] share 0.083 | 3-6dB: miss 0.0648 [0.0442,0.0874] share 0.093 | >=6dB: miss 0.0542 [0.0492,0.0602] share 0.825
+  scenario 3 (tower B)
+    MOND: miss 0.0322 [0.0271,0.0382] se 0.0012 | reads 21.46
+      obs bins: O1<6: miss 0.0382 [0.0314,0.0484] share 0.837 reads 13.5 | O2 6-12: miss 0.0017 [0.0007,0.0030] share 0.163 reads 62.3 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0150 [0.0048,0.0312] share 0.133 | 3-6dB: miss 0.0397 [0.0320,0.0509] share 0.566 | >=6dB: miss 0.0258 [0.0168,0.0385] share 0.301
+    MARG: miss 0.0649 [0.0574,0.0740] se 0.0017 | reads 11.83
+      obs bins: O1<6: miss 0.0740 [0.0630,0.0900] share 0.837 reads 11.8 | O2 6-12: miss 0.0181 [0.0091,0.0270] share 0.163 reads 11.8 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0256 [0.0094,0.0505] share 0.133 | 3-6dB: miss 0.0771 [0.0648,0.0944] share 0.566 | >=6dB: miss 0.0592 [0.0467,0.0754] share 0.301
+  scenario 4 (tower B)
+    MOND: miss 0.0326 [0.0282,0.0371] se 0.0012 | reads 22.30
+      obs bins: O1<6: miss 0.0392 [0.0340,0.0456] share 0.819 reads 13.5 | O2 6-12: miss 0.0023 [0.0012,0.0038] share 0.181 reads 62.3 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0150 [0.0051,0.0293] share 0.121 | 3-6dB: miss 0.0409 [0.0358,0.0472] share 0.577 | >=6dB: miss 0.0237 [0.0170,0.0313] share 0.302
+    MARG: miss 0.0657 [0.0599,0.0715] se 0.0018 | reads 11.83
+      obs bins: O1<6: miss 0.0754 [0.0679,0.0851] share 0.819 reads 11.8 | O2 6-12: miss 0.0216 [0.0153,0.0282] share 0.181 reads 11.8 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0260 [0.0099,0.0479] share 0.121 | 3-6dB: miss 0.0776 [0.0710,0.0856] share 0.577 | >=6dB: miss 0.0587 [0.0492,0.0695] share 0.302
+  scenario 7 (tower E)
+    MOND: miss 0.0895 [0.0690,0.1103] se 0.0017 | reads 14.76
+      obs bins: O1<6: miss 0.0903 [0.0692,0.1118] share 0.991 reads 14.3 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0207 [0.0093,0.0342] share 0.552 | 3-6dB: miss 0.1673 [0.1364,0.1946] share 0.412 | >=6dB: miss 0.2510 [0.0505,0.3985] share 0.036
+    MARG: miss 0.0895 [0.0690,0.1103] se 0.0017 | reads 14.30
+      obs bins: O1<6: miss 0.0903 [0.0692,0.1118] share 0.991 reads 14.3 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 14.3 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0207 [0.0093,0.0342] share 0.552 | 3-6dB: miss 0.1673 [0.1364,0.1946] share 0.412 | >=6dB: miss 0.2510 [0.0505,0.3985] share 0.036
+
+=== DESCRIPTIVE: alpha 0.1, n 49, arm R ===
+  TOWER A
+    MOND: miss 0.0606 [0.0534,0.0690] se 0.0010 | reads 12.40
+      obs bins: O1<6: miss 0.0569 [0.0489,0.0657] share 0.399 reads 13.3 | O2 6-12: miss 0.0632 [0.0541,0.0740] share 0.599 reads 11.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.001 reads 64.0
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 5.3 / 5.2 / 0.001 / 20.3 | O2 6-12: 3.7 / 3.7 / 0.000 / 28.6 | O3>=12: 56.0 / nan / 1.000 / 0.1
+      true bins: <3dB: miss 0.0114 [0.0062,0.0256] share 0.039 | 3-6dB: miss 0.0442 [0.0370,0.0524] share 0.121 | >=6dB: miss 0.0652 [0.0570,0.0749] share 0.840
+    MARG: miss 0.0734 [0.0655,0.0823] se 0.0012 | reads 11.64
+      obs bins: O1<6: miss 0.0967 [0.0850,0.1093] share 0.399 reads 11.6 | O2 6-12: miss 0.0580 [0.0489,0.0684] share 0.599 reads 11.6 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.001 reads 11.6
+      marginal K mean 3.64
+      true bins: <3dB: miss 0.0178 [0.0102,0.0402] share 0.039 | 3-6dB: miss 0.0725 [0.0628,0.0833] share 0.121 | >=6dB: miss 0.0761 [0.0670,0.0864] share 0.840
+  TOWER B
+    MOND: miss 0.0561 [0.0519,0.0606] se 0.0010 | reads 14.46
+      obs bins: O1<6: miss 0.0588 [0.0536,0.0644] share 0.828 reads 12.2 | O2 6-12: miss 0.0432 [0.0366,0.0502] share 0.172 reads 25.3 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 4.2 / 4.2 / 0.000 / 38.1 | O2 6-12: 16.7 / 2.8 / 0.262 / 10.9 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0299 [0.0221,0.0382] share 0.165 | 3-6dB: miss 0.0644 [0.0580,0.0714] share 0.538 | >=6dB: miss 0.0557 [0.0500,0.0616] share 0.297
+    MARG: miss 0.0704 [0.0658,0.0754] se 0.0012 | reads 11.70
+      obs bins: O1<6: miss 0.0808 [0.0744,0.0875] share 0.828 reads 11.7 | O2 6-12: miss 0.0203 [0.0170,0.0237] share 0.172 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 3.70
+      true bins: <3dB: miss 0.0383 [0.0285,0.0490] share 0.165 | 3-6dB: miss 0.0879 [0.0805,0.0962] share 0.538 | >=6dB: miss 0.0565 [0.0512,0.0623] share 0.297
+  TOWER E
+    MOND: miss 0.0836 [0.0730,0.0950] se 0.0012 | reads 14.62
+      obs bins: O1<6: miss 0.0838 [0.0733,0.0953] share 0.996 reads 14.4 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 6.4 / 6.4 / 0.000 / 48.6 | O2 6-12: 56.0 / nan / 1.000 / 0.4 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0234 [0.0151,0.0319] share 0.534 | 3-6dB: miss 0.1481 [0.1310,0.1645] share 0.446 | >=6dB: miss 0.2530 [0.1130,0.3625] share 0.020
+    MARG: miss 0.0898 [0.0783,0.1022] se 0.0013 | reads 14.10
+      obs bins: O1<6: miss 0.0901 [0.0786,0.1025] share 0.996 reads 14.1 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 14.1 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 6.09
+      true bins: <3dB: miss 0.0247 [0.0164,0.0335] share 0.534 | 3-6dB: miss 0.1595 [0.1415,0.1766] share 0.446 | >=6dB: miss 0.2751 [0.1292,0.3881] share 0.020
+  scenario 1 (tower A)
+    MOND: miss 0.0818 [0.0715,0.0928] se 0.0013 | reads 12.52
+      obs bins: O1<6: miss 0.0672 [0.0542,0.0827] share 0.433 reads 13.3 | O2 6-12: miss 0.0934 [0.0836,0.1030] share 0.563 reads 11.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 64.0
+      true bins: <3dB: miss 0.0109 [0.0022,0.0267] share 0.037 | 3-6dB: miss 0.0433 [0.0343,0.0533] share 0.157 | >=6dB: miss 0.0925 [0.0831,0.1029] share 0.806
+    MARG: miss 0.0971 [0.0874,0.1070] se 0.0014 | reads 11.63
+      obs bins: O1<6: miss 0.1108 [0.0935,0.1307] share 0.433 reads 11.6 | O2 6-12: miss 0.0872 [0.0780,0.0964] share 0.563 reads 11.6 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 11.6
+      true bins: <3dB: miss 0.0181 [0.0054,0.0410] share 0.037 | 3-6dB: miss 0.0703 [0.0576,0.0830] share 0.157 | >=6dB: miss 0.1060 [0.0971,0.1156] share 0.806
+  scenario 2 (tower A)
+    MOND: miss 0.0434 [0.0392,0.0473] se 0.0008 | reads 12.30
+      obs bins: O1<6: miss 0.0471 [0.0383,0.0557] share 0.372 reads 13.3 | O2 6-12: miss 0.0411 [0.0360,0.0460] share 0.628 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0117 [0.0062,0.0432] share 0.041 | 3-6dB: miss 0.0454 [0.0352,0.0574] share 0.092 | >=6dB: miss 0.0446 [0.0417,0.0477] share 0.867
+    MARG: miss 0.0540 [0.0490,0.0599] se 0.0010 | reads 11.66
+      obs bins: O1<6: miss 0.0833 [0.0675,0.0974] share 0.372 reads 11.6 | O2 6-12: miss 0.0367 [0.0324,0.0407] share 0.628 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0175 [0.0091,0.0679] share 0.041 | 3-6dB: miss 0.0755 [0.0610,0.0917] share 0.092 | >=6dB: miss 0.0535 [0.0493,0.0587] share 0.867
+  scenario 3 (tower B)
+    MOND: miss 0.0586 [0.0523,0.0660] se 0.0011 | reads 14.80
+      obs bins: O1<6: miss 0.0617 [0.0543,0.0717] share 0.802 reads 12.2 | O2 6-12: miss 0.0457 [0.0371,0.0552] share 0.198 reads 25.3 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0246 [0.0139,0.0413] share 0.097 | 3-6dB: miss 0.0649 [0.0561,0.0767] share 0.571 | >=6dB: miss 0.0577 [0.0494,0.0658] share 0.331
+    MARG: miss 0.0723 [0.0658,0.0794] se 0.0013 | reads 11.70
+      obs bins: O1<6: miss 0.0848 [0.0754,0.0971] share 0.802 reads 11.7 | O2 6-12: miss 0.0217 [0.0173,0.0265] share 0.198 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0322 [0.0188,0.0539] share 0.097 | 3-6dB: miss 0.0883 [0.0781,0.1019] share 0.571 | >=6dB: miss 0.0565 [0.0489,0.0642] share 0.331
+  scenario 4 (tower B)
+    MOND: miss 0.0542 [0.0499,0.0586] se 0.0010 | reads 14.20
+      obs bins: O1<6: miss 0.0566 [0.0513,0.0621] share 0.849 reads 12.2 | O2 6-12: miss 0.0406 [0.0314,0.0510] share 0.151 reads 25.4 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0318 [0.0226,0.0421] share 0.219 | 3-6dB: miss 0.0640 [0.0575,0.0707] share 0.511 | >=6dB: miss 0.0538 [0.0467,0.0611] share 0.270
+    MARG: miss 0.0689 [0.0635,0.0746] se 0.0011 | reads 11.70
+      obs bins: O1<6: miss 0.0778 [0.0711,0.0853] share 0.849 reads 11.7 | O2 6-12: miss 0.0188 [0.0143,0.0236] share 0.151 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0405 [0.0292,0.0533] share 0.219 | 3-6dB: miss 0.0876 [0.0797,0.0958] share 0.511 | >=6dB: miss 0.0564 [0.0497,0.0642] share 0.270
+  scenario 7 (tower E)
+    MOND: miss 0.0836 [0.0737,0.0947] se 0.0012 | reads 14.62
+      obs bins: O1<6: miss 0.0838 [0.0739,0.0952] share 0.996 reads 14.4 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0234 [0.0153,0.0329] share 0.534 | 3-6dB: miss 0.1481 [0.1305,0.1664] share 0.446 | >=6dB: miss 0.2530 [0.1169,0.3635] share 0.020
+    MARG: miss 0.0898 [0.0793,0.1014] se 0.0013 | reads 14.10
+      obs bins: O1<6: miss 0.0901 [0.0795,0.1018] share 0.996 reads 14.1 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 14.1 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0247 [0.0165,0.0346] share 0.534 | 3-6dB: miss 0.1595 [0.1414,0.1783] share 0.446 | >=6dB: miss 0.2751 [0.1353,0.3938] share 0.020
+
+=== DESCRIPTIVE: alpha 0.1, n 49, arm T ===
+  TOWER A
+    MOND: miss 0.0644 [0.0519,0.0789] se 0.0010 | reads 12.35
+      obs bins: O1<6: miss 0.0534 [0.0407,0.0708] share 0.382 reads 13.2 | O2 6-12: miss 0.0716 [0.0570,0.0889] share 0.615 reads 11.6 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 64.0
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 5.2 / 5.2 / 0.000 / 21.3 | O2 6-12: 3.6 / 3.6 / 0.000 / 27.7 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0121 [0.0058,0.0379] share 0.059 | 3-6dB: miss 0.0397 [0.0282,0.0509] share 0.111 | >=6dB: miss 0.0714 [0.0579,0.0884] share 0.831
+    MARG: miss 0.0726 [0.0608,0.0862] se 0.0010 | reads 11.69
+      obs bins: O1<6: miss 0.0896 [0.0704,0.1114] share 0.382 reads 11.7 | O2 6-12: miss 0.0624 [0.0491,0.0787] share 0.615 reads 11.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 11.7
+      marginal K mean 3.69
+      true bins: <3dB: miss 0.0179 [0.0089,0.0569] share 0.059 | 3-6dB: miss 0.0645 [0.0479,0.0785] share 0.111 | >=6dB: miss 0.0776 [0.0645,0.0932] share 0.831
+  TOWER B
+    MOND: miss 0.0485 [0.0441,0.0531] se 0.0010 | reads 14.99
+      obs bins: O1<6: miss 0.0523 [0.0468,0.0587] share 0.827 reads 12.2 | O2 6-12: miss 0.0303 [0.0224,0.0385] share 0.173 reads 28.5 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 4.2 / 4.2 / 0.000 / 38.8 | O2 6-12: 20.5 / 2.9 / 0.331 / 10.2 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0206 [0.0100,0.0336] share 0.127 | 3-6dB: miss 0.0554 [0.0495,0.0627] share 0.572 | >=6dB: miss 0.0470 [0.0386,0.0556] share 0.301
+    MARG: miss 0.0614 [0.0569,0.0664] se 0.0011 | reads 11.72
+      obs bins: O1<6: miss 0.0708 [0.0647,0.0782] share 0.827 reads 11.7 | O2 6-12: miss 0.0165 [0.0118,0.0214] share 0.173 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 3.72
+      true bins: <3dB: miss 0.0259 [0.0138,0.0411] share 0.127 | 3-6dB: miss 0.0746 [0.0679,0.0826] share 0.572 | >=6dB: miss 0.0514 [0.0431,0.0603] share 0.301
+  TOWER E
+    MOND: miss 0.0921 [0.0710,0.1157] se 0.0012 | reads 14.32
+      obs bins: O1<6: miss 0.0930 [0.0713,0.1171] share 0.991 reads 13.9 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 5.9 / 5.9 / 0.000 / 49.0 | O2 6-12: 56.0 / nan / 1.000 / 0.0 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0214 [0.0097,0.0393] share 0.552 | 3-6dB: miss 0.1724 [0.1411,0.2053] share 0.412 | >=6dB: miss 0.2548 [0.0285,0.4102] share 0.036
+    MARG: miss 0.0921 [0.0710,0.1157] se 0.0012 | reads 13.86
+      obs bins: O1<6: miss 0.0930 [0.0713,0.1171] share 0.991 reads 13.9 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 13.9 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 5.86
+      true bins: <3dB: miss 0.0214 [0.0097,0.0393] share 0.552 | 3-6dB: miss 0.1724 [0.1411,0.2053] share 0.412 | >=6dB: miss 0.2548 [0.0285,0.4102] share 0.036
+  scenario 1 (tower A)
+    MOND: miss 0.0909 [0.0736,0.1094] se 0.0014 | reads 12.51
+      obs bins: O1<6: miss 0.0706 [0.0542,0.0959] share 0.363 reads 13.2 | O2 6-12: miss 0.1035 [0.0867,0.1203] share 0.630 reads 11.6 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.007 reads 64.0
+      true bins: <3dB: miss 0.0158 [0.0012,0.0411] share 0.030 | 3-6dB: miss 0.0425 [0.0218,0.0589] share 0.133 | >=6dB: miss 0.1012 [0.0845,0.1186] share 0.838
+    MARG: miss 0.0986 [0.0849,0.1131] se 0.0013 | reads 11.69
+      obs bins: O1<6: miss 0.1119 [0.0928,0.1405] share 0.363 reads 11.7 | O2 6-12: miss 0.0919 [0.0766,0.1070] share 0.630 reads 11.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.007 reads 11.7
+      true bins: <3dB: miss 0.0245 [0.0034,0.0577] share 0.030 | 3-6dB: miss 0.0651 [0.0349,0.0832] share 0.133 | >=6dB: miss 0.1065 [0.0920,0.1210] share 0.838
+  scenario 2 (tower A)
+    MOND: miss 0.0424 [0.0350,0.0483] se 0.0008 | reads 12.22
+      obs bins: O1<6: miss 0.0403 [0.0282,0.0526] share 0.398 reads 13.2 | O2 6-12: miss 0.0438 [0.0377,0.0484] share 0.602 reads 11.6 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0109 [0.0058,0.0662] share 0.083 | 3-6dB: miss 0.0363 [0.0227,0.0537] share 0.093 | >=6dB: miss 0.0462 [0.0420,0.0496] share 0.825
+    MARG: miss 0.0510 [0.0428,0.0586] se 0.0009 | reads 11.69
+      obs bins: O1<6: miss 0.0726 [0.0504,0.0938] share 0.398 reads 11.7 | O2 6-12: miss 0.0367 [0.0316,0.0411] share 0.602 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0159 [0.0085,0.0983] share 0.083 | 3-6dB: miss 0.0637 [0.0434,0.0908] share 0.093 | >=6dB: miss 0.0531 [0.0481,0.0585] share 0.825
+  scenario 3 (tower B)
+    MOND: miss 0.0475 [0.0410,0.0548] se 0.0010 | reads 14.83
+      obs bins: O1<6: miss 0.0517 [0.0434,0.0624] share 0.837 reads 12.2 | O2 6-12: miss 0.0263 [0.0126,0.0384] share 0.163 reads 28.5 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0198 [0.0066,0.0389] share 0.133 | 3-6dB: miss 0.0552 [0.0454,0.0692] share 0.566 | >=6dB: miss 0.0454 [0.0328,0.0579] share 0.301
+    MARG: miss 0.0611 [0.0543,0.0688] se 0.0011 | reads 11.72
+      obs bins: O1<6: miss 0.0700 [0.0599,0.0832] share 0.837 reads 11.7 | O2 6-12: miss 0.0154 [0.0070,0.0230] share 0.163 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0255 [0.0093,0.0487] share 0.133 | 3-6dB: miss 0.0744 [0.0628,0.0904] share 0.566 | >=6dB: miss 0.0517 [0.0382,0.0652] share 0.301
+  scenario 4 (tower B)
+    MOND: miss 0.0492 [0.0442,0.0542] se 0.0010 | reads 15.11
+      obs bins: O1<6: miss 0.0527 [0.0467,0.0599] share 0.819 reads 12.2 | O2 6-12: miss 0.0332 [0.0237,0.0429] share 0.181 reads 28.5 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0212 [0.0067,0.0422] share 0.121 | 3-6dB: miss 0.0556 [0.0495,0.0624] share 0.577 | >=6dB: miss 0.0482 [0.0384,0.0591] share 0.302
+    MARG: miss 0.0617 [0.0559,0.0674] se 0.0012 | reads 11.72
+      obs bins: O1<6: miss 0.0715 [0.0647,0.0798] share 0.819 reads 11.7 | O2 6-12: miss 0.0174 [0.0117,0.0235] share 0.181 reads 11.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0263 [0.0092,0.0497] share 0.121 | 3-6dB: miss 0.0747 [0.0677,0.0827] share 0.577 | >=6dB: miss 0.0511 [0.0419,0.0620] share 0.302
+  scenario 7 (tower E)
+    MOND: miss 0.0921 [0.0708,0.1155] se 0.0012 | reads 14.32
+      obs bins: O1<6: miss 0.0930 [0.0711,0.1171] share 0.991 reads 13.9 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0214 [0.0092,0.0343] share 0.552 | 3-6dB: miss 0.1724 [0.1393,0.2043] share 0.412 | >=6dB: miss 0.2548 [0.0593,0.4193] share 0.036
+    MARG: miss 0.0921 [0.0708,0.1155] se 0.0012 | reads 13.86
+      obs bins: O1<6: miss 0.0930 [0.0711,0.1171] share 0.991 reads 13.9 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 13.9 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0214 [0.0092,0.0343] share 0.552 | 3-6dB: miss 0.1724 [0.1393,0.2043] share 0.412 | >=6dB: miss 0.2548 [0.0593,0.4193] share 0.036
+
+=== DESCRIPTIVE: alpha 0.05, n 49, arm R ===
+  TOWER A
+    MOND: miss 0.0230 [0.0194,0.0275] se 0.0007 | reads 20.86
+      obs bins: O1<6: miss 0.0219 [0.0178,0.0270] share 0.399 reads 30.6 | O2 6-12: miss 0.0238 [0.0195,0.0293] share 0.599 reads 14.3 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.001 reads 64.0
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 22.2 / 6.8 / 0.313 / 20.3 | O2 6-12: 6.3 / 5.9 / 0.007 / 28.6 | O3>=12: 56.0 / nan / 1.000 / 0.1
+      true bins: <3dB: miss 0.0051 [0.0025,0.0114] share 0.039 | 3-6dB: miss 0.0177 [0.0140,0.0225] share 0.121 | >=6dB: miss 0.0246 [0.0205,0.0296] share 0.840
+    MARG: miss 0.0286 [0.0243,0.0334] se 0.0007 | reads 13.72
+      obs bins: O1<6: miss 0.0386 [0.0320,0.0457] share 0.399 reads 13.7 | O2 6-12: miss 0.0220 [0.0178,0.0272] share 0.599 reads 13.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.001 reads 13.7
+      marginal K mean 5.72
+      true bins: <3dB: miss 0.0091 [0.0048,0.0207] share 0.039 | 3-6dB: miss 0.0312 [0.0251,0.0383] share 0.121 | >=6dB: miss 0.0291 [0.0243,0.0347] share 0.840
+  TOWER B
+    MOND: miss 0.0198 [0.0175,0.0222] se 0.0006 | reads 22.38
+      obs bins: O1<6: miss 0.0237 [0.0206,0.0268] share 0.828 reads 14.0 | O2 6-12: miss 0.0010 [0.0005,0.0016] share 0.172 reads 62.6 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 6.0 / 6.0 / 0.000 / 38.1 | O2 6-12: 54.5 / 3.2 / 0.971 / 10.9 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0138 [0.0097,0.0186] share 0.165 | 3-6dB: miss 0.0263 [0.0223,0.0304] share 0.538 | >=6dB: miss 0.0115 [0.0087,0.0147] share 0.297
+    MARG: miss 0.0266 [0.0238,0.0295] se 0.0006 | reads 13.14
+      obs bins: O1<6: miss 0.0314 [0.0279,0.0352] share 0.828 reads 13.1 | O2 6-12: miss 0.0036 [0.0028,0.0043] share 0.172 reads 13.1 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 5.14
+      true bins: <3dB: miss 0.0182 [0.0130,0.0242] share 0.165 | 3-6dB: miss 0.0348 [0.0300,0.0399] share 0.538 | >=6dB: miss 0.0164 [0.0133,0.0202] share 0.297
+  TOWER E
+    MOND: miss 0.0376 [0.0319,0.0435] se 0.0008 | reads 18.14
+      obs bins: O1<6: miss 0.0377 [0.0321,0.0437] share 0.996 reads 18.0 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 10.0 / 10.0 / 0.000 / 48.6 | O2 6-12: 56.0 / nan / 1.000 / 0.4 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0125 [0.0063,0.0190] share 0.534 | 3-6dB: miss 0.0653 [0.0544,0.0758] share 0.446 | >=6dB: miss 0.0924 [0.0259,0.1528] share 0.020
+    MARG: miss 0.0376 [0.0319,0.0435] se 0.0008 | reads 17.98
+      obs bins: O1<6: miss 0.0377 [0.0321,0.0437] share 0.996 reads 18.0 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 17.9 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 9.98
+      true bins: <3dB: miss 0.0125 [0.0063,0.0190] share 0.534 | 3-6dB: miss 0.0653 [0.0544,0.0758] share 0.446 | >=6dB: miss 0.0924 [0.0259,0.1528] share 0.020
+  scenario 1 (tower A)
+    MOND: miss 0.0330 [0.0279,0.0389] se 0.0009 | reads 21.47
+      obs bins: O1<6: miss 0.0271 [0.0202,0.0363] share 0.433 reads 30.6 | O2 6-12: miss 0.0377 [0.0324,0.0440] share 0.563 reads 14.2 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 64.0
+      true bins: <3dB: miss 0.0046 [0.0005,0.0120] share 0.037 | 3-6dB: miss 0.0180 [0.0132,0.0239] share 0.157 | >=6dB: miss 0.0372 [0.0320,0.0435] share 0.806
+    MARG: miss 0.0408 [0.0351,0.0477] se 0.0009 | reads 13.70
+      obs bins: O1<6: miss 0.0475 [0.0365,0.0609] share 0.433 reads 13.7 | O2 6-12: miss 0.0360 [0.0310,0.0418] share 0.563 reads 13.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 13.7
+      true bins: <3dB: miss 0.0087 [0.0015,0.0210] share 0.037 | 3-6dB: miss 0.0310 [0.0233,0.0406] share 0.157 | >=6dB: miss 0.0442 [0.0380,0.0514] share 0.806
+  scenario 2 (tower A)
+    MOND: miss 0.0149 [0.0132,0.0165] se 0.0005 | reads 20.37
+      obs bins: O1<6: miss 0.0169 [0.0134,0.0207] share 0.372 reads 30.6 | O2 6-12: miss 0.0137 [0.0115,0.0157] share 0.628 reads 14.3 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0056 [0.0029,0.0194] share 0.041 | 3-6dB: miss 0.0173 [0.0125,0.0230] share 0.092 | >=6dB: miss 0.0151 [0.0136,0.0165] share 0.867
+    MARG: miss 0.0186 [0.0165,0.0211] se 0.0006 | reads 13.74
+      obs bins: O1<6: miss 0.0302 [0.0246,0.0360] share 0.372 reads 13.7 | O2 6-12: miss 0.0118 [0.0102,0.0135] share 0.628 reads 13.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0095 [0.0049,0.0331] share 0.041 | 3-6dB: miss 0.0314 [0.0231,0.0407] share 0.092 | >=6dB: miss 0.0177 [0.0158,0.0201] share 0.867
+  scenario 3 (tower B)
+    MOND: miss 0.0206 [0.0171,0.0241] se 0.0006 | reads 23.67
+      obs bins: O1<6: miss 0.0254 [0.0208,0.0315] share 0.802 reads 14.0 | O2 6-12: miss 0.0010 [0.0005,0.0017] share 0.198 reads 62.6 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0113 [0.0052,0.0203] share 0.097 | 3-6dB: miss 0.0270 [0.0215,0.0343] share 0.571 | >=6dB: miss 0.0122 [0.0080,0.0172] share 0.331
+    MARG: miss 0.0274 [0.0233,0.0319] se 0.0007 | reads 13.14
+      obs bins: O1<6: miss 0.0333 [0.0278,0.0399] share 0.802 reads 13.1 | O2 6-12: miss 0.0038 [0.0029,0.0048] share 0.198 reads 13.1 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0149 [0.0073,0.0259] share 0.097 | 3-6dB: miss 0.0354 [0.0287,0.0442] share 0.571 | >=6dB: miss 0.0174 [0.0123,0.0233] share 0.331
+  scenario 4 (tower B)
+    MOND: miss 0.0192 [0.0167,0.0220] se 0.0006 | reads 21.36
+      obs bins: O1<6: miss 0.0225 [0.0195,0.0257] share 0.849 reads 14.0 | O2 6-12: miss 0.0009 [0.0004,0.0016] share 0.151 reads 62.6 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0147 [0.0098,0.0206] share 0.219 | 3-6dB: miss 0.0256 [0.0216,0.0301] share 0.511 | >=6dB: miss 0.0108 [0.0075,0.0152] share 0.270
+    MARG: miss 0.0260 [0.0228,0.0294] se 0.0006 | reads 13.14
+      obs bins: O1<6: miss 0.0300 [0.0265,0.0338] share 0.849 reads 13.1 | O2 6-12: miss 0.0033 [0.0024,0.0044] share 0.151 reads 13.1 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0194 [0.0132,0.0267] share 0.219 | 3-6dB: miss 0.0344 [0.0296,0.0396] share 0.511 | >=6dB: miss 0.0154 [0.0116,0.0203] share 0.270
+  scenario 7 (tower E)
+    MOND: miss 0.0376 [0.0318,0.0437] se 0.0008 | reads 18.14
+      obs bins: O1<6: miss 0.0377 [0.0319,0.0439] share 0.996 reads 18.0 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0125 [0.0066,0.0195] share 0.534 | 3-6dB: miss 0.0653 [0.0538,0.0766] share 0.446 | >=6dB: miss 0.0924 [0.0271,0.1444] share 0.020
+    MARG: miss 0.0376 [0.0318,0.0437] se 0.0008 | reads 17.98
+      obs bins: O1<6: miss 0.0377 [0.0319,0.0439] share 0.996 reads 18.0 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.004 reads 17.9 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0125 [0.0066,0.0195] share 0.534 | 3-6dB: miss 0.0653 [0.0538,0.0766] share 0.446 | >=6dB: miss 0.0924 [0.0271,0.1444] share 0.020
+
+=== DESCRIPTIVE: alpha 0.05, n 49, arm T ===
+  TOWER A
+    MOND: miss 0.0279 [0.0213,0.0364] se 0.0007 | reads 18.44
+      obs bins: O1<6: miss 0.0235 [0.0167,0.0345] share 0.382 reads 25.4 | O2 6-12: miss 0.0308 [0.0226,0.0402] share 0.615 reads 13.9 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 64.0
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 17.4 / 6.8 / 0.215 / 21.3 | O2 6-12: 5.9 / 5.6 / 0.006 / 27.7 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0066 [0.0029,0.0209] share 0.059 | 3-6dB: miss 0.0177 [0.0117,0.0252] share 0.111 | >=6dB: miss 0.0308 [0.0230,0.0402] share 0.831
+    MARG: miss 0.0309 [0.0243,0.0396] se 0.0007 | reads 13.75
+      obs bins: O1<6: miss 0.0386 [0.0283,0.0539] share 0.382 reads 13.7 | O2 6-12: miss 0.0262 [0.0191,0.0350] share 0.615 reads 13.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.003 reads 13.7
+      marginal K mean 5.75
+      true bins: <3dB: miss 0.0100 [0.0048,0.0316] share 0.059 | 3-6dB: miss 0.0291 [0.0202,0.0394] share 0.111 | >=6dB: miss 0.0326 [0.0250,0.0423] share 0.831
+  TOWER B
+    MOND: miss 0.0175 [0.0146,0.0205] se 0.0006 | reads 22.41
+      obs bins: O1<6: miss 0.0211 [0.0177,0.0251] share 0.827 reads 13.8 | O2 6-12: miss 0.0001 [0.0000,0.0003] share 0.173 reads 63.4 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 5.8 / 5.8 / 0.000 / 38.8 | O2 6-12: 55.4 / 4.4 / 0.989 / 10.2 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0097 [0.0039,0.0171] share 0.127 | 3-6dB: miss 0.0222 [0.0183,0.0267] share 0.572 | >=6dB: miss 0.0119 [0.0071,0.0172] share 0.301
+    MARG: miss 0.0228 [0.0197,0.0262] se 0.0006 | reads 13.11
+      obs bins: O1<6: miss 0.0269 [0.0231,0.0313] share 0.827 reads 13.1 | O2 6-12: miss 0.0033 [0.0022,0.0044] share 0.173 reads 13.1 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 5.11
+      true bins: <3dB: miss 0.0122 [0.0052,0.0211] share 0.127 | 3-6dB: miss 0.0286 [0.0243,0.0338] share 0.572 | >=6dB: miss 0.0164 [0.0109,0.0224] share 0.301
+  TOWER E
+    MOND: miss 0.0352 [0.0264,0.0441] se 0.0009 | reads 18.57
+      obs bins: O1<6: miss 0.0355 [0.0266,0.0446] share 0.991 reads 18.1 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      per-bin K (mean over splits) / K excl. fallback / fallback freq / mean n_cal: O1<6: 10.2 / 10.2 / 0.000 / 49.0 | O2 6-12: 56.0 / nan / 1.000 / 0.0 | O3>=12: 56.0 / nan / 1.000 / 0.0
+      true bins: <3dB: miss 0.0088 [0.0033,0.0180] share 0.552 | 3-6dB: miss 0.0662 [0.0501,0.0822] share 0.412 | >=6dB: miss 0.0826 [0.0005,0.1488] share 0.036
+    MARG: miss 0.0352 [0.0264,0.0441] se 0.0009 | reads 18.15
+      obs bins: O1<6: miss 0.0355 [0.0266,0.0446] share 0.991 reads 18.1 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 18.1 | O3>=12: miss n/a share 0.000 reads nan
+      marginal K mean 10.15
+      true bins: <3dB: miss 0.0088 [0.0033,0.0180] share 0.552 | 3-6dB: miss 0.0662 [0.0501,0.0822] share 0.412 | >=6dB: miss 0.0826 [0.0005,0.1488] share 0.036
+  scenario 1 (tower A)
+    MOND: miss 0.0425 [0.0323,0.0532] se 0.0010 | reads 18.40
+      obs bins: O1<6: miss 0.0335 [0.0223,0.0522] share 0.363 reads 25.4 | O2 6-12: miss 0.0481 [0.0390,0.0576] share 0.630 reads 13.9 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.007 reads 64.0
+      true bins: <3dB: miss 0.0087 [0.0003,0.0236] share 0.030 | 3-6dB: miss 0.0203 [0.0099,0.0338] share 0.133 | >=6dB: miss 0.0472 [0.0372,0.0574] share 0.838
+    MARG: miss 0.0456 [0.0362,0.0561] se 0.0009 | reads 13.75
+      obs bins: O1<6: miss 0.0534 [0.0380,0.0787] share 0.363 reads 13.7 | O2 6-12: miss 0.0416 [0.0331,0.0503] share 0.630 reads 13.7 | O3>=12: miss 0.0000 [0.0000,0.0000] share 0.007 reads 13.7
+      true bins: <3dB: miss 0.0134 [0.0010,0.0347] share 0.030 | 3-6dB: miss 0.0320 [0.0160,0.0494] share 0.133 | >=6dB: miss 0.0489 [0.0388,0.0594] share 0.838
+  scenario 2 (tower A)
+    MOND: miss 0.0158 [0.0130,0.0183] se 0.0005 | reads 18.47
+      obs bins: O1<6: miss 0.0159 [0.0111,0.0212] share 0.398 reads 25.4 | O2 6-12: miss 0.0157 [0.0133,0.0178] share 0.602 reads 13.9 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0059 [0.0017,0.0340] share 0.083 | 3-6dB: miss 0.0146 [0.0082,0.0230] share 0.093 | >=6dB: miss 0.0169 [0.0151,0.0187] share 0.825
+    MARG: miss 0.0185 [0.0153,0.0220] se 0.0005 | reads 13.75
+      obs bins: O1<6: miss 0.0274 [0.0188,0.0358] share 0.398 reads 13.7 | O2 6-12: miss 0.0127 [0.0108,0.0145] share 0.602 reads 13.7 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0090 [0.0046,0.0533] share 0.083 | 3-6dB: miss 0.0256 [0.0149,0.0401] share 0.093 | >=6dB: miss 0.0187 [0.0163,0.0215] share 0.825
+  scenario 3 (tower B)
+    MOND: miss 0.0175 [0.0139,0.0217] se 0.0006 | reads 21.93
+      obs bins: O1<6: miss 0.0209 [0.0163,0.0273] share 0.837 reads 13.8 | O2 6-12: miss 0.0001 [0.0000,0.0003] share 0.163 reads 63.4 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0094 [0.0021,0.0198] share 0.133 | 3-6dB: miss 0.0217 [0.0161,0.0299] share 0.566 | >=6dB: miss 0.0132 [0.0056,0.0218] share 0.301
+    MARG: miss 0.0229 [0.0187,0.0278] se 0.0006 | reads 13.11
+      obs bins: O1<6: miss 0.0268 [0.0213,0.0341] share 0.837 reads 13.1 | O2 6-12: miss 0.0029 [0.0012,0.0045] share 0.163 reads 13.1 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0118 [0.0029,0.0249] share 0.133 | 3-6dB: miss 0.0283 [0.0216,0.0379] share 0.566 | >=6dB: miss 0.0176 [0.0089,0.0274] share 0.301
+  scenario 4 (tower B)
+    MOND: miss 0.0175 [0.0139,0.0214] se 0.0006 | reads 22.79
+      obs bins: O1<6: miss 0.0213 [0.0173,0.0264] share 0.819 reads 13.8 | O2 6-12: miss 0.0001 [0.0000,0.0004] share 0.181 reads 63.4 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0099 [0.0024,0.0222] share 0.121 | 3-6dB: miss 0.0226 [0.0183,0.0275] share 0.577 | >=6dB: miss 0.0108 [0.0056,0.0181] share 0.302
+    MARG: miss 0.0228 [0.0189,0.0270] se 0.0006 | reads 13.11
+      obs bins: O1<6: miss 0.0271 [0.0227,0.0328] share 0.819 reads 13.1 | O2 6-12: miss 0.0035 [0.0022,0.0051] share 0.181 reads 13.1 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0126 [0.0033,0.0276] share 0.121 | 3-6dB: miss 0.0288 [0.0241,0.0340] share 0.577 | >=6dB: miss 0.0154 [0.0093,0.0232] share 0.302
+  scenario 7 (tower E)
+    MOND: miss 0.0352 [0.0269,0.0439] se 0.0009 | reads 18.57
+      obs bins: O1<6: miss 0.0355 [0.0272,0.0443] share 0.991 reads 18.1 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 64.0 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0088 [0.0028,0.0159] share 0.552 | 3-6dB: miss 0.0662 [0.0501,0.0825] share 0.412 | >=6dB: miss 0.0826 [0.0015,0.1522] share 0.036
+    MARG: miss 0.0352 [0.0269,0.0439] se 0.0009 | reads 18.15
+      obs bins: O1<6: miss 0.0355 [0.0272,0.0443] share 0.991 reads 18.1 | O2 6-12: miss 0.0000 [0.0000,0.0000] share 0.009 reads 18.1 | O3>=12: miss n/a share 0.000 reads nan
+      true bins: <3dB: miss 0.0088 [0.0028,0.0159] share 0.552 | 3-6dB: miss 0.0662 [0.0501,0.0825] share 0.412 | >=6dB: miss 0.0826 [0.0015,0.1522] share 0.036
+
+=== Hypotheses (development evidence; pass rules exactly as PROTOCOL.md section 2; point estimates pooled over splits, tower level unless stated) ===
+E5-H1 (K3) Mondrian controls miss within observable bins (arm R, a .10, n 19): PASS -> K3 does not trigger
+    A O1<6: share 0.400, miss 0.0263 [0.0216,0.0317] vs 0.13 -> ok
+    A O2 6-12: share 0.598, miss 0.0504 [0.0423,0.0585] vs 0.13 -> ok
+    A O3>=12: share 0.001 < 0.05, not judged (miss 0.0000)
+    B O1<6: share 0.828, miss 0.0453 [0.0412,0.0503] vs 0.13 -> ok
+    B O2 6-12: share 0.172, miss 0.0035 [0.0021,0.0050] vs 0.13 -> ok
+    B O3>=12: share 0.000 < 0.05, not judged (miss nan)
+    E O1<6: share 0.996, miss 0.0822 [0.0703,0.0932] vs 0.13 -> ok
+    E O2 6-12: share 0.004 < 0.05, not judged (miss 0.0000)
+    E O3>=12: share 0.000 < 0.05, not judged (miss nan)
+E5-H2 Mondrian reduces worst true-SNR-bin miss: PASS (3/3 towers)
+    A: worst true-bin miss MOND 0.0453 (>=6dB) vs MARG 0.0730 (>=6dB) -> ok
+    B: worst true-bin miss MOND 0.0491 (3-6dB) vs MARG 0.0907 (3-6dB) -> ok
+    E: worst true-bin miss MOND 0.1454 (3-6dB) vs MARG 0.1575 (3-6dB) -> ok
+E5-H3 cost of conditioning modest (<= 3 readings): FAIL (1/5 scenarios)
+    s1: MOND 30.58 - MARG 11.95 = +18.64 -> no
+    s2: MOND 28.97 - MARG 11.98 = +16.98 -> no
+    s3: MOND 23.17 - MARG 11.80 = +11.36 -> no
+    s4: MOND 20.89 - MARG 11.80 = +9.09 -> no
+    s7: MOND 15.10 - MARG 14.45 = +0.65 -> ok
+E5-H4 holds under order shift (arm T, a .10, n 19, limit alpha+0.05): PASS
+    A O1<6: share 0.382, miss 0.0281 [0.0209,0.0372] vs 0.15 -> ok
+    A O2 6-12: share 0.615, miss 0.0548 [0.0433,0.0664] vs 0.15 -> ok
+    A O3>=12: share 0.003 < 0.05, not judged (miss 0.0000)
+    B O1<6: share 0.827, miss 0.0388 [0.0339,0.0441] vs 0.15 -> ok
+    B O2 6-12: share 0.173, miss 0.0021 [0.0011,0.0035] vs 0.15 -> ok
+    B O3>=12: share 0.000 < 0.05, not judged (miss nan)
+    E O1<6: share 0.991, miss 0.0903 [0.0694,0.1140] vs 0.15 -> ok
+    E O2 6-12: share 0.009 < 0.05, not judged (miss 0.0000)
+    E O3>=12: share 0.000 < 0.05, not judged (miss nan)
+
+=== Compact grid: tower-level miss / mean readings, MOND vs MARG, with per-obs-bin miss (MOND) ===
+  a0.10 n19 R A: MOND 0.0407/29.69  MARG 0.0707/11.97 | MOND bins 0.026 0.050 0.000 | MARG bins 0.094 0.055 0.000 | fallback 0.602 0.147 1.000
+  a0.10 n19 R B: MOND 0.0381/21.90  MARG 0.0742/11.80 | MOND bins 0.045 0.003 nan | MARG bins 0.085 0.025 nan | fallback 0.007 0.957 1.000
+  a0.10 n19 R E: MOND 0.0819/15.10  MARG 0.0885/14.45 | MOND bins 0.082 0.000 nan | MARG bins 0.089 0.000 nan | fallback 0.000 1.000 1.000
+  a0.10 n19 T A: MOND 0.0445/28.81  MARG 0.0728/11.97 | MOND bins 0.028 0.055 0.000 | MARG bins 0.091 0.062 0.000 | fallback 0.520 0.186 1.000
+  a0.10 n19 T B: MOND 0.0324/21.93  MARG 0.0653/11.83 | MOND bins 0.039 0.002 nan | MARG bins 0.075 0.020 nan | fallback 0.007 0.969 1.000
+  a0.10 n19 T E: MOND 0.0895/14.76  MARG 0.0895/14.30 | MOND bins 0.090 0.000 nan | MARG bins 0.090 0.000 nan | fallback 0.000 1.000 1.000
+  a0.10 n49 R A: MOND 0.0606/12.40  MARG 0.0734/11.64 | MOND bins 0.057 0.063 0.000 | MARG bins 0.097 0.058 0.000 | fallback 0.001 0.000 1.000
+  a0.10 n49 R B: MOND 0.0561/14.46  MARG 0.0704/11.70 | MOND bins 0.059 0.043 nan | MARG bins 0.081 0.020 nan | fallback 0.000 0.262 1.000
+  a0.10 n49 R E: MOND 0.0836/14.62  MARG 0.0898/14.10 | MOND bins 0.084 0.000 nan | MARG bins 0.090 0.000 nan | fallback 0.000 1.000 1.000
+  a0.10 n49 T A: MOND 0.0644/12.35  MARG 0.0726/11.69 | MOND bins 0.053 0.072 0.000 | MARG bins 0.090 0.062 0.000 | fallback 0.000 0.000 1.000
+  a0.10 n49 T B: MOND 0.0485/14.99  MARG 0.0614/11.72 | MOND bins 0.052 0.030 nan | MARG bins 0.071 0.017 nan | fallback 0.000 0.331 1.000
+  a0.10 n49 T E: MOND 0.0921/14.32  MARG 0.0921/13.86 | MOND bins 0.093 0.000 nan | MARG bins 0.093 0.000 nan | fallback 0.000 1.000 1.000
+  a0.05 n49 R A: MOND 0.0230/20.86  MARG 0.0286/13.72 | MOND bins 0.022 0.024 0.000 | MARG bins 0.039 0.022 0.000 | fallback 0.313 0.007 1.000
+  a0.05 n49 R B: MOND 0.0198/22.38  MARG 0.0266/13.14 | MOND bins 0.024 0.001 nan | MARG bins 0.031 0.004 nan | fallback 0.000 0.971 1.000
+  a0.05 n49 R E: MOND 0.0376/18.14  MARG 0.0376/17.98 | MOND bins 0.038 0.000 nan | MARG bins 0.038 0.000 nan | fallback 0.000 1.000 1.000
+  a0.05 n49 T A: MOND 0.0279/18.44  MARG 0.0309/13.75 | MOND bins 0.023 0.031 0.000 | MARG bins 0.039 0.026 0.000 | fallback 0.215 0.006 1.000
+  a0.05 n49 T B: MOND 0.0175/22.41  MARG 0.0228/13.11 | MOND bins 0.021 0.000 nan | MARG bins 0.027 0.003 nan | fallback 0.000 0.989 1.000
+  a0.05 n49 T E: MOND 0.0352/18.57  MARG 0.0352/18.15 | MOND bins 0.035 0.000 nan | MARG bins 0.035 0.000 nan | fallback 0.000 1.000 1.000
+
+Runtime 83 s (1.4 min). Peak RSS parent 0.32 GB; worker peaks A 0.33, B 0.33, E 0.33 GB (concurrent upper bound 1.31 GB).

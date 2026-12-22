@@ -60,7 +60,7 @@ If any check fails, stop, report, and do not run the hypotheses.
 | C-H3 | Efficiency trade-off | P mean readings < 20 **and** miss ≤ C4 + 0.02 at both towers |
 | C-H4 | Cheap calibration from fine reports | CR amortised readings < 20 **and** CR miss ≤ 0.03 at both towers |
 | C-H5 | Validity in arm R | P miss ≤ 0.02 + 2·SE at both towers |
-| C-H6 | (only if E5-H1 passes) Conditional control | M: every observable bin with ≥ 5% share has miss ≤ 0.13 at both towers |
+| C-H6 | (E5-H1 passed → included; observable-bin control only, reading cost reported) Conditional control | M: every observable bin with ≥ 5% share has miss ≤ 0.13 at both towers |
 
 **Descriptive:**
 - 2 and 3 dB KPIs, RSRP loss and SNR strata.

@@ -1,0 +1,32 @@
+[      1 s] self-checks passed (E1 self_check incl. guard raises for 5,6,8,9,32-34 and conf_K; E5 guard; observable-bin edges; fallback threshold == conf_K too-few rule; Mondrian toy)
+[      1 s] SMOKE=False; splits 1000; bootstrap 1000; seed base 122000; settings ((0.1, 19), (0.1, 49), (0.05, 49)); pretrain 4000 steps; fine-tune 600 steps lr 0.01
+   [tower A      0 s] loaded scenarios (1, 2): 5396 samples, 62 sequences, early half 32; observable-bin share (all samples) [0.40011119 0.59840623 0.00148258]; true-bin share [0.03928836 0.12138621 0.83932543]
+   [tower A      2 s] pretrained B8 MLP-B seed 0 on [3, 4, 7] (4210 samples); target top-1 before fine-tune 0.542
+   [tower A      5 s] pretrained B8 MLP-B seed 1 on [3, 4, 7] (4210 samples); target top-1 before fine-tune 0.560
+   [tower A      7 s] pretrained B8 MLP-B seed 2 on [3, 4, 7] (4210 samples); target top-1 before fine-tune 0.547
+   [tower A      8 s] designs ready (e1.designs, seed base 122000)
+   [tower A     49 s] arm R done (41 s)
+   [tower A     78 s] arm T done (29 s)
+   [tower A     78 s] bootstrap done; peak RSS 0.33 GB; checks {'S_gt_K_eq_served_below_thr_mismatch': 0, 'checked': 108554}
+[     80 s] tower A done in 78 s, worker peak RSS 0.33 GB
+   [tower B      0 s] loaded scenarios (3, 4): 3354 samples, 124 sequences, early half 62; observable-bin share (all samples) [0.82826476 0.17173524 0.        ]; true-bin share [0.16487776 0.53816339 0.29695886]
+   [tower B      2 s] pretrained B8 MLP-B seed 0 on [1, 2, 7] (6252 samples); target top-1 before fine-tune 0.464
+   [tower B      5 s] pretrained B8 MLP-B seed 1 on [1, 2, 7] (6252 samples); target top-1 before fine-tune 0.484
+   [tower B      7 s] pretrained B8 MLP-B seed 2 on [1, 2, 7] (6252 samples); target top-1 before fine-tune 0.463
+   [tower B      8 s] designs ready (e1.designs, seed base 122000)
+   [tower B     44 s] arm R done (36 s)
+   [tower B     72 s] arm T done (28 s)
+   [tower B     72 s] bootstrap done; peak RSS 0.33 GB; checks {'S_gt_K_eq_served_below_thr_mismatch': 0, 'checked': 79234}
+[     80 s] tower B done in 72 s, worker peak RSS 0.33 GB
+   [tower E      0 s] loaded scenarios (7,): 856 samples, 62 sequences, early half 31; observable-bin share (all samples) [0.99649533 0.00350467 0.        ]; true-bin share [0.5338785  0.44626168 0.01985981]
+   [tower E      2 s] pretrained B8 MLP-B seed 0 on [1, 2, 3, 4] (8750 samples); target top-1 before fine-tune 0.144
+   [tower E      5 s] pretrained B8 MLP-B seed 1 on [1, 2, 3, 4] (8750 samples); target top-1 before fine-tune 0.139
+   [tower E      7 s] pretrained B8 MLP-B seed 2 on [1, 2, 3, 4] (8750 samples); target top-1 before fine-tune 0.141
+   [tower E      7 s] designs ready (e1.designs, seed base 122000)
+   [tower E     37 s] arm R done (30 s)
+   [tower E     57 s] arm T done (20 s)
+   [tower E     58 s] bootstrap done; peak RSS 0.33 GB; checks {'S_gt_K_eq_served_below_thr_mismatch': 0, 'checked': 16742}
+[     80 s] tower E done in 58 s, worker peak RSS 0.33 GB
+[     81 s] per-split rows 60000 (counts per split x scenario x arm x setting x method)
+[     82 s] results.csv.gz 1.30 MB
+[     83 s] runtime 83 s; peak parent 0.32 GB; worker peaks sum 0.99 GB; concurrent upper bound 1.31 GB

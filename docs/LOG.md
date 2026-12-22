@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E5 SNR-Mondrian BM-Case1 (MEASURED dev) — BM/E5
+- Per-observable-bin K (Set-B spread <6/6–12/≥12 dB), α .10, n 19. 83 s; checker matched 108 split-settings exactly.
+- H1/K3 PASS (bins ≤ α+0.03) but via conservative max-score/fallback rule (fallback 60% A-O1, 96% B-O2). H2 PASS 3/3 but confounded by 2–2.5× readings; tower E 3–6 dB true bin still .145. H3 FAIL 1/5 (+9–19 readings s1–s4). H4 PASS.
+- No true-SNR control claim; tower E near-floor failure stays a limitation.
+
 ### 2026-12-22 E3 simulation rebuild + BM-Case1 on 51 SIMULATED towers — BM/E3
 - Fixes: 16-element 64-beam codebook, 6-candidate yaw, per-tower floor U[-6,0] dB vs median peak, 0 dB coverage cut. 15.7 min; checker rebuilt 240 users' beams and 30 pipeline numbers exactly.
 - H1 PASS at edge (2 beams within 1 dB) but floor reference ~35 dB too low (checker M1) → high-SNR stress test, not DeepSense-like. H2 FAIL → **K5 triggers**: drop sim heterogeneity claims (borrowed >4% at 3/51 towers, all 7 settings). H3 PASS (local miss 0.010–0.020 every tower). H4 PASS 78% (<20 readings, miss ≤ C4+0.02). H5 PASS 50/51 (fixed top-8 beats C8).
