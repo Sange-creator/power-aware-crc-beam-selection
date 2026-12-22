@@ -53,7 +53,7 @@ A conformal set built for the *named* beam has to be large because the label is 
 ## Limits a reviewer would raise
 
 1. The mathematics is elementary (Cauchy-Schwarz on repeated labels). Bayes error from soft labels is known (arXiv 2202.00395) and so are entropy bounds on conformal set size (arXiv 2405.02140). The possible novelty is the measurement and its use for beam sets.
-2. The dataset's authors already say the best beam can vary at one position and that near-equal beams make accuracy misleading. We found no measured ceiling, but the search was quick and did not cover full texts.
+2. The dataset's authors already say the best beam can vary at one position and that near-equal beams make accuracy misleading. A MILCOM 2024 paper (Vuckovic et al.) already proposes power-based metrics for this reason, so that advice is not new. We found no measured ceiling in the papers checked, but the search was quick; arXiv 2308.06868 was only partly read.
 3. The array has 16 elements and the 64-beam codebook is oversampled, so neighbours overlap heavily. A codebook with less overlap would have a higher ceiling. Everything is one dataset, one band and one metropolitan area.
 4. The position ceiling includes GPS and clock error. Stage 1c suggests per-drive offsets matter in scenarios 3 and 4, so better data would raise it there.
 5. Models are not at the ceiling: 0.08 to 0.21 is left between it and the best model listed. We do not claim they are finished.

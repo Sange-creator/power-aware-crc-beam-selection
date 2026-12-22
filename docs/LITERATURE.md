@@ -79,4 +79,5 @@ Working notes for the related-work section. "Read" says how deeply each item was
 - arXiv 2202.00395 (ICLR 2023), 2505.20761: Bayes error from soft or repeated labels. The method family we use.
 - arXiv 2405.02140 (NeurIPS 2024), 2610.08785: entropy lower bounds on conformal set size. Ours uses pair agreement instead, which repeated sweeps estimate directly.
 - arXiv 2308.06868: wrong top-1 guesses usually land on neighbouring beams.
-- To read in full: "Revisiting Performance Metrics for Multimodal mmWave Beam Prediction" (MILCOM 2024), closest by title; arXiv 2601.01033 (scenario 33).
+- Vuckovic, Hosseini, Rahnavard, MILCOM 2024 (text searched for limit, noise, label and similar-beam terms): **already argues that several beams perform alike and proposes power-based metrics.** So "judge by power" is not our idea. We found no measured ceiling or repeated-sweep test in it.
+- arXiv 2601.01033 (read in full by a helper agent): scenario 33 top-1 is 0.23-0.31 for camera, lidar, radar and GPS and 0.60 when mmWave power is used; one sweep's argmax is the truth and label noise is not discussed.
