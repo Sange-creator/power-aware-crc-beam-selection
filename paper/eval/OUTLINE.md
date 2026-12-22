@@ -3,6 +3,8 @@
 **2026-12-23, outline v1.** Replaces the direction of `paper/bm/DRAFT.md` (do not submit). Follows the rule fixed in the E8 protocol.
 **Status words:** *have* = committed result; *gap* = must be run or checked before submission.
 
+> **STOPPED, 2026-12-23.** E9 ended with "it depends", so this message is dropped by the rule in section 4. [Review 4](../../BM/REVIEW4/REVIEW.md) advises returning to the project's original question. Kept for the record.
+
 ## 1. The message
 
 > **Correction, 2026-12-23 (found while writing the E9 rules):** the message below is true for the **calibrated** list only. With a fixed list of 2 extra beams, the same network reads 10 beams at A and B and misses 0.0176 / 0.0169, where the best simple search needs 13. That is a saving of 3, not "less than 2". It still loses at E. The final wording waits for [E9](../../BM/E9/PROTOCOL.md); the likely message is "savings depend on the site".

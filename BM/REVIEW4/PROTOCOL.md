@@ -22,3 +22,7 @@ S4's timing uses standard 5G numerology (one 120 kHz symbol, about 8.9 µs) and 
 | S7 | The best all-round learner (SEQ 8/3 aug, 3 extra readings, 11 in total) was judged on noise-free replays | S2's noise test for it, against the interpolation search from start 1 with 2 extra readings (13) | At 0.3 dB its miss is above 0.02 at any tower where the search stays at or below 0.02 |
 
 The learners also had only a few read patterns, so S6 favours the searches. It is a limit on E9, not a new gate.
+
+| ID | Question (added last, before running) | Test |
+|---|---|---|
+| S8 | Does local calibration matter once the learners are varied? This is the project's original question | For each of the 60 learners with both rules and each tower: borrowed K = smallest K with miss ≤ 0.02 at both other towers. Compare its miss and readings at the target with calibrated K. Descriptive; learners are related, so counts are not independent evidence |

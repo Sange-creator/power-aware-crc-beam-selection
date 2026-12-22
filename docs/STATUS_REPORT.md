@@ -256,7 +256,8 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 ## 7. What to do next
 
 1. **Owner decision:** the status of scenario 6.
-2. **Evaluation paper:** outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper. The rules for that test are written ([BM/E9/PROTOCOL.md](../BM/E9/PROTOCOL.md)) and wait for the owner's go-ahead.
+2. **Owner decision (newest):** Review 4 advises stopping the evaluation paper and returning to the original question: is a list length borrowed from other sites safe? See [BM/REVIEW4/REVIEW.md](../BM/REVIEW4/REVIEW.md). E9 has been run: networks save 3 / 2 / 0 readings at A / B / E. The next lines describe the stopped plan.
+   Evaluation paper: outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper. That test is E9 ([report](../BM/E9/REPORT.md)), and it did stop the paper.
 3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository

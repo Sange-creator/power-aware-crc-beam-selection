@@ -10,6 +10,8 @@ Every claim the paper may make, with its evidence and its limits. Anything not l
 >
 > **2026-12-23, E8 ([E8/REPORT.md](E8/REPORT.md)): the untuned network also failed its gate** at all three dev towers against the best simple search (saving +1.0 / +1.8 / −7.5 readings; 2 needed). Claims 3 and 4 are **withdrawn as general claims**. What remains, on dev only: at 9–12 readings the network is far better at towers A and B, and far worse at E.
 
+> **2026-12-23, E9 and Review 4 ([REVIEW4/REVIEW.md](REVIEW4/REVIEW.md)):** no claim about which method reads fewer beams may be made in general. Networks save 2–3 readings at A and B and none at E, in noise-free replay only. **Best-supported claim now, exploratory:** a list length borrowed from other towers misses the 2% target for 35 of 57 learners at E and 16 of 45 at A (worst 17.9%), while local calibration never missed by more than 2.3%. Three towers, related learners. All miss rates are noise-free replays (ERRATA E23).
+
 ## The paper in one sentence
 
 At a new mmWave cell, a small model that reads 8 of 64 beams, with a conformally calibrated top-K, keeps a per-tower miss guarantee under realistic feedback and drive-order shift. It finds a beam within 1 dB far more often than coarse search at equal readings. It does not beat a 20-reading coarse search on reliability, and its saving holds **given a calibrated cell**.

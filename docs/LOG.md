@@ -4,6 +4,16 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 Review 4 (EXPLORATORY) — BM/REVIEW4
+- Verdict: reject, stop the evaluation paper. Reading noise of 0.3 dB pushes the best all-round network over 2% at all towers; 3 readings are 0.13% of airtime; the grid start matters; the claim changed three times on the same towers.
+- S8, the original question: borrowed list length over target for 35 of 57 learners at E, 16 of 45 at A, 1 of 43 at B; calibrated worst miss 0.023.
+- Advice: return to borrowed against local calibration, add reading noise, read prior work, find new sites.
+
+### 2026-12-23 E9 stronger learners (MEASURED dev; one group pretrained on SIMULATED) — BM/E9
+- Outcome 2, "it depends": at the 2% target networks save 3 / 2 / 0 readings at A / B / E. E8's loss at E was a training problem.
+- Binding rule gave +16 at A, an artefact at zero misses; at-target comparison added after the smoke run, before full results.
+- Training took 54 min, not the 10–15 estimated.
+
 ### 2026-12-23 E9 protocol written, not run — BM/E9/PROTOCOL.md
 - 62 learners (sizes, goals, augmentation, sequential, trees, simulated pretraining, local adaptation) against the same 925 searches; fixed and calibrated lists; three outcomes fixed in advance.
 - Found while writing: E8's network with a fixed list of 2 saves 3 readings at A and B (10 against 13). Notes added to the E8 report and the outline. Tower E decides E9.

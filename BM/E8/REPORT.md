@@ -4,6 +4,8 @@
 **Data:** MEASURED dev scenarios 1, 2, 3, 4, 7. **Development evidence only.** No locked or College Ave data was loaded.
 **Files:** [e8.py](e8.py), [summary.txt](summary.txt), [results.csv.gz](results.csv.gz), [check.txt](check.txt), [fair.txt](fair.txt). Runtime 30 s.
 
+> **Correction note, 2026-12-23:** the numbers stand, two conclusions do not. The loss at tower E came from how the network was trained ([E9](../E9/REPORT.md)). The 13-reading search depends on its grid start ([Review 4](../REVIEW4/REVIEW.md)). See ERRATA E21–E23.
+
 ## Result: the gate failed at every tower
 
 The network (U: no local tuning, 49 calibration sweeps, 2% target) was compared with the best of 925 simple searches. The best one was picked separately per tower, in the baseline's favour.

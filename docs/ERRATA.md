@@ -36,6 +36,9 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 | E18 | The frozen method's 6-sweep fine-tuning (E1–E7) | It raises the top-8 miss at all three dev towers (0.0099 / 0.0040 / 0.0533 with, 0.0017 / 0.0006 / 0.0284 without). No ablation was run before. |
 | E19 | Amortised readings and break-even (E2, E4, E7) | They count 49 calibration sweeps and leave out the 6 fit sweeps. Break-even with all 55 is about 560–650 requests against C4 and 1,500–2,500 against C5. |
 | E20 | C-H1 and C-H3 as separate confirmations (E4) | The miss part of C-H3 follows from a miss of at most 0.02, because C4's miss cannot be negative. |
+| E21 | "The network costs 7.5 more readings at tower E" (E8, outline) | True only for E8's network. With weak-signal training data, networks match the search there (E9: 12 readings, miss 0.0011). |
+| E22 | "A 13-reading search works at every tower" (E8) | Depends on the grid start: four of six starts miss 2–5% at A and B (Review 4, S1). Three other 13-reading searches also work, with hindsight. |
+| E23 | All replayed miss rates (every experiment) | Reading and truth come from the same recording. With 0.3–0.5 dB of independent reading noise, misses rise several-fold (Review 4, S2 and S7). |
 
 ## What still stands
 

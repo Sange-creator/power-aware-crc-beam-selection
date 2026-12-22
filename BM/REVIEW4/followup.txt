@@ -1,0 +1,21 @@
+Review 4 follow-up. EXPLORATORY, MEASURED dev data.
+S7 A SEQ 11: miss at noise 0/0.3/0.5 dB 0.0141 / 0.0235 / 0.0451
+S7 A interp 13: miss at noise 0/0.3/0.5 dB 0.0096 / 0.0175 / 0.0397
+S7 A: retrained network repeats 1.0000 of the saved reads
+S7 B SEQ 11: miss at noise 0/0.3/0.5 dB 0.0134 / 0.0352 / 0.0925
+S7 B interp 13: miss at noise 0/0.3/0.5 dB 0.0018 / 0.0150 / 0.0704
+S7 B: retrained network repeats 1.0000 of the saved reads
+S7 E SEQ 11: miss at noise 0/0.3/0.5 dB 0.0082 / 0.0518 / 0.1316
+S7 E interp 13: miss at noise 0/0.3/0.5 dB 0.0012 / 0.0132 / 0.0697
+S7 E: retrained network repeats 1.0000 of the saved reads
+S6 A: 5005 searches, target 0.02: fewest readings 13.00 (s6o1-interp2, miss 0.0097); next s6o2-interp2 13.00, s7o6-interp4 13.00
+S6 A: 5005 searches, target 0.01: fewest readings 13.00 (s6o1-interp2, miss 0.0097); next s6o1-interp3 14.00, s7o3-side5 14.00
+S6 B: 5005 searches, target 0.02: fewest readings 12.00 (s6o2-interp1, miss 0.0176); next s6o1-interp1 12.00, s7o6-win2 12.89
+S6 B: 5005 searches, target 0.01: fewest readings 13.00 (s6o1-interp2, miss 0.0018); next s6o2-interp2 13.00, s6o2-side3 14.00
+S6 E: 5005 searches, target 0.02: fewest readings 10.00 (s8o4-interp2, miss 0.0175); next s7o3-interp1 10.00, s9o1-win2 10.91
+S6 E: 5005 searches, target 0.01: fewest readings 11.00 (s7o3-interp2, miss 0.0012); next s7o4-interp2 11.00, s7o2-interp2 11.00
+S6 one search for all three towers, target 0.02: s6o1-interp2 13.00 readings, worst miss 0.0097; s6o2-interp2 13.00 readings, worst miss 0.0105; s7o6-interp4 13.00 readings, worst miss 0.0153; s7o3-interp4 13.00 readings, worst miss 0.0183; s6o1-interp3 14.00 readings, worst miss 0.0041
+S6 one search for all three towers, target 0.01: s6o1-interp2 13.00 readings, worst miss 0.0097; s6o1-interp3 14.00 readings, worst miss 0.0041; s6o1-side3 14.00 readings, worst miss 0.0058; s6o2-interp3 14.00 readings, worst miss 0.0062; s6o2-side3 14.00 readings, worst miss 0.0083
+S6 chosen on ['B', 'E'], used at A: s6o2-interp1 miss 0.0422 readings 12.00
+S6 chosen on ['A', 'E'], used at B: s6o1-interp2 miss 0.0018 readings 13.00
+S6 chosen on ['A', 'B'], used at E: s6o1-interp2 miss 0.0011 readings 13.00
