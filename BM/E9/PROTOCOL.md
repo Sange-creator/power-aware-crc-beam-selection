@@ -93,3 +93,14 @@ Towers and learner groups run as separate parallel jobs (at most 4), each saving
 - Two training towers. Failure at E may come from too little variety in training, not from learning itself. The ceiling and SIM help to judge this but do not settle it.
 - No position, camera or history input. The claim covers beam-power inputs only.
 - Data already used many times.
+
+## 10. Amendment (2026-12-23, during training, before any full result was read)
+
+**What was seen.** The comparison code was tested on scores from a 20-step smoke run. These were expected to be meaningless but were not: networks trained for 20 steps are already good, and the trees were fully trained. The smoke output showed learner wins at A and B and a near tie at E (+1.00). This amendment was written knowing that.
+
+**Problem found.** Section 4 lets a learner win at any miss below 0.02. Near zero misses, one or two samples decide. In the smoke run a tree at A had 0 misses at 17 readings, and the only searches with 0 misses needed 33, so it "saved 16". At 17 readings the best search missed 0.0007, which is no practical difference.
+
+**What changes.** Nothing in sections 4 and 5: they stay binding and decide the outcome. One comparison is **added** and always reported beside it:
+
+- **At the target:** fewest readings with miss ≤ 0.02 for each side, each picked per tower. The same at ≤ 0.01. Intervals from the same resamples, with both picked again.
+- If the two comparisons disagree about a tower, the report says so and the paper uses the more cautious wording.
