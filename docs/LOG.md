@@ -4,6 +4,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 Draft v1 + mock review 2; E4 draft revised (no College Ave beam data read)
+- Draft v1: E6 added, overclaims removed, Lemma→Remark, recomputed numbers. Mock review 2 (TMLCN R1): 5/10 major revision; 43 numbers checked, 1 wording fix.
+- E4 draft: arm T made feasible (first 23 drives early; old 50% rule gave 16–17 < 23); confirmatory family C-H1..H3 with Holm-adjusted bootstrap p; C-H4 labelled hypothetical 1 dB reports; floor-subtracted, per-draw, ONE, per-drive weighting descriptive.
+
+### 2026-12-22 Mock review 2 (TMLCN Reviewer 1) — paper/bm/MOCK_REVIEW_2.md
+- 5/10, major revision. 43 numbers checked against E0–E6 summary/REPORT/REVIEW; 1 wording mismatch fixed in DRAFT Sec. VI-B (arm-T ONE: 26/25 are early drives left after 6 fit drives, of 32/31). Logged as DRAFT CHANGES item 19.
+- Top asks: run E4; make ONE primary and check drive-length weighting / exchangeability; confirmatory vs descriptive hypotheses with Holm; 3GPP overhead model, 2 dB standard reports cannot certify 1 dB, floor-subtracted KPI co-primary; one shift-aware baseline (multi-environment CP).
+
 ### 2026-12-22 E6 reviewer asks (MEASURED dev) — BM/E6
 - A-H1 PASS: BM-Case1 borrowed K under-covers tower E (0.054, 2.7× α), over-reads A/B (~42 vs ~15). B-H1 PASS: one sample per drive valid, no extra cost (arm R). B-H2 vacuous (our error: PAC needs n≥57). Per-draw P(miss>0.04) 5–12%. C-H1 FAIL 0/5: on 16-beam codebook network needs 11–14.5 vs coarse 10 readings (but 1.2–1.6% vs 4.8–7.6% miss s1–s4).
 - Claims ledger updated: efficiency only for oversampled codebook; average-not-per-draw guarantee.

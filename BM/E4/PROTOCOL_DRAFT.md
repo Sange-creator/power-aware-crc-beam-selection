@@ -41,11 +41,12 @@ If any check fails, stop, report, and do not run the hypotheses.
 
 ## 3. Design
 
-**Arm T (primary):**
+**Arm T (primary), revised 2026-12-22 before any College Ave beam data was read:**
 - Order each tower's sequences by first timestamp.
-- Fit and calibration come from the earliest 50% (6 fit sweeps, then 49 calibration sweeps, ≤ 3 per sequence).
-- The test set is every sample of the latest 50%.
-- Repeat over 200 random draws of which early-half sequences and samples are used.
+- The **first 23 drives** form the early set: 6 fit drives plus 17 calibration drives, giving 49 calibration sweeps at ≤ 3 per drive, as on dev.
+- **Test** = every sample of all later drives: 10 at CA1, 8 at CA2.
+- Repeat over 200 random draws. Each draw randomises which early drives are fit and which samples are used for calibration.
+- *Why the change:* the earlier "earliest 50%" rule gives only 16–17 early drives, fewer than the 23 needed, so it was infeasible.
 
 **Arm R (secondary):** random sequence splits, 1000 splits.
 
@@ -66,6 +67,18 @@ If any check fails, stop, report, and do not run the hypotheses.
 - 2 and 3 dB KPIs, RSRP loss and SNR strata.
 - A borrowed K taken from the dev towers.
 - The per-calibration-draw violation rate.
+
+## 4b. Revisions after mock reviews 1–2 (2026-12-22, before any College Ave beam data was read)
+
+- **Confirmatory family = C-H1, C-H2, C-H3.**
+  - The pass rules above decide them.
+  - We also report one-sided two-level-bootstrap p-values for the three, Holm-adjusted at a family-wise level of 0.05.
+  - C-H4, C-H5 and C-H6 are **secondary**. They are reported, but no headline claim rests on them.
+- **Report resolution.** C-H4 uses 1 dB differential steps. That is finer than standard 3GPP L1-RSRP reporting (2 dB), so it is labelled a hypothetical fine-report mode.
+- **Co-reported KPI (descriptive).** Miss with the noise floor subtracted, which dev shows is 0.024–0.037 (E6).
+- **Per-draw risk (descriptive).** P_draw(miss > 0.04), compared with the dev range of 0.05–0.12.
+- **One-sample-per-drive calibration (descriptive only).** The early set has only 17 calibration drives, so n = 17 < 49 and K would be all beams. That is infeasible as a primary.
+- **Per-drive weighting (descriptive).** Miss with each test drive weighted equally, alongside the per-request miss.
 
 ## 5. Reporting
 
