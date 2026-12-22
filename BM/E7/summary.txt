@@ -1,0 +1,448 @@
+E7 report-error sensitivity (A), pooled multi-site baseline (B), overhead model (C). MEASURED development
+data (scenarios 1,2,3,4,7; towers A={1,2}, B={3,4}, E={7}). DEVELOPMENT EVIDENCE ONLY. Locked 5,6,8,9 and
+College Ave not loaded (E1 guard, raises).
+Method: E1 primary frozen (B8, MLP-B, alpha 0.02, n 49, fit 6). Splits 1000 per (tower, arm); two-level bootstrap 1000 draws; seed base 155000. Calibration at tower level.
+Miss = served beam more than x dB below the best of 64 (true measured powers). Readings = 8 + K.
+Cell format: miss [two-level 95% CI] MC-SE, mean readings, mean K.
+
+=== Data / sanity notes ===
+  tower A: 5396 samples, 62 sequences; sanity {'conf_eq': 0, 'sigma0_lemma_viol': 0, 'pool_n': [147]}
+    source B (scored by model pretrained on E): score mean 3.16, P(S=0) 0.568
+    source E (scored by model pretrained on B): score mean 1.24, P(S=0) 0.745
+    pretrained B8 MLP-B on towers ['B', 'E'] seed 0 (4210 samples): source top-1 0.624
+    pretrained B8 MLP-B on towers ['B', 'E'] seed 1 (4210 samples): source top-1 0.618
+    pretrained B8 MLP-B on towers ['B', 'E'] seed 2 (4210 samples): source top-1 0.620
+    pretrained source-scoring B8 MLP-B on tower E (for source B) seed 0 (856 samples): source top-1 0.674
+    pretrained source-scoring B8 MLP-B on tower E (for source B) seed 1 (856 samples): source top-1 0.661
+    pretrained source-scoring B8 MLP-B on tower E (for source B) seed 2 (856 samples): source top-1 0.666
+    pretrained source-scoring B8 MLP-B on tower B (for source E) seed 0 (3354 samples): source top-1 0.676
+    pretrained source-scoring B8 MLP-B on tower B (for source E) seed 1 (3354 samples): source top-1 0.667
+    pretrained source-scoring B8 MLP-B on tower B (for source E) seed 2 (3354 samples): source top-1 0.670
+  tower B: 3354 samples, 124 sequences; sanity {'conf_eq': 0, 'sigma0_lemma_viol': 0, 'pool_n': [147]}
+    source A (scored by model pretrained on E): score mean 3.66, P(S=0) 0.454
+    source E (scored by model pretrained on A): score mean 1.59, P(S=0) 0.744
+    pretrained B8 MLP-B on towers ['A', 'E'] seed 0 (6252 samples): source top-1 0.653
+    pretrained B8 MLP-B on towers ['A', 'E'] seed 1 (6252 samples): source top-1 0.645
+    pretrained B8 MLP-B on towers ['A', 'E'] seed 2 (6252 samples): source top-1 0.659
+    pretrained source-scoring B8 MLP-B on tower E (for source A) seed 0 (856 samples): source top-1 0.674
+    pretrained source-scoring B8 MLP-B on tower E (for source A) seed 1 (856 samples): source top-1 0.661
+    pretrained source-scoring B8 MLP-B on tower E (for source A) seed 2 (856 samples): source top-1 0.666
+    pretrained source-scoring B8 MLP-B on tower A (for source E) seed 0 (5396 samples): source top-1 0.698
+    pretrained source-scoring B8 MLP-B on tower A (for source E) seed 1 (5396 samples): source top-1 0.687
+    pretrained source-scoring B8 MLP-B on tower A (for source E) seed 2 (5396 samples): source top-1 0.693
+  tower E: 856 samples, 62 sequences; sanity {'conf_eq': 0, 'sigma0_lemma_viol': 0, 'pool_n': [147]}
+    source A (scored by model pretrained on B): score mean 1.20, P(S=0) 0.455
+    source B (scored by model pretrained on A): score mean 1.13, P(S=0) 0.565
+    pretrained B8 MLP-B on towers ['A', 'B'] seed 0 (8750 samples): source top-1 0.664
+    pretrained B8 MLP-B on towers ['A', 'B'] seed 1 (8750 samples): source top-1 0.657
+    pretrained B8 MLP-B on towers ['A', 'B'] seed 2 (8750 samples): source top-1 0.660
+    pretrained source-scoring B8 MLP-B on tower B (for source A) seed 0 (3354 samples): source top-1 0.676
+    pretrained source-scoring B8 MLP-B on tower B (for source A) seed 1 (3354 samples): source top-1 0.667
+    pretrained source-scoring B8 MLP-B on tower B (for source A) seed 2 (3354 samples): source top-1 0.670
+    pretrained source-scoring B8 MLP-B on tower A (for source B) seed 0 (5396 samples): source top-1 0.698
+    pretrained source-scoring B8 MLP-B on tower A (for source B) seed 1 (5396 samples): source top-1 0.687
+    pretrained source-scoring B8 MLP-B on tower A (for source B) seed 2 (5396 samples): source top-1 0.693
+
+=== Part A diagnostics on calibration sweeps: share S_c < S | share with a certified beam not truly good | share S_c > S | mean S_c - S ===
+  tower A arm R x1 N4q1s0 : 0.0000 | 0.0000 | 0.0841 | +0.23  (sweeps 49000)
+  tower A arm R x1 N4q2s0 : 0.0000 | 0.0000 | 0.6952 | +3.15  (sweeps 49000)
+  tower A arm R x1 N4q1s1 : 0.0580 | 0.3001 | 0.4525 | +1.79  (sweeps 49000)
+  tower A arm R x1 N4q2s1 : 0.0145 | 0.0873 | 0.7375 | +4.75  (sweeps 49000)
+  tower A arm R x1 N4q1s2 : 0.0819 | 0.4333 | 0.6104 | +3.67  (sweeps 49000)
+  tower A arm R x1 N4q2s2 : 0.0391 | 0.2556 | 0.7620 | +6.53  (sweeps 49000)
+  tower A arm R x1 N4q1s3 : 0.0932 | 0.5509 | 0.6767 | +5.81  (sweeps 49000)
+  tower A arm R x1 N4q2s3 : 0.0555 | 0.4096 | 0.7836 | +9.10  (sweeps 49000)
+  tower A arm R x2 N4q1s0 : 0.0000 | 0.0000 | 0.2878 | +0.70  (sweeps 49000)
+  tower A arm R x2 N4q2s0 : 0.0000 | 0.0000 | 0.2878 | +0.70  (sweeps 49000)
+  tower A arm R x2 N4q1s1 : 0.0191 | 0.1477 | 0.4108 | +1.25  (sweeps 49000)
+  tower A arm R x2 N4q2s1 : 0.0191 | 0.1477 | 0.4108 | +1.25  (sweeps 49000)
+  tower A arm R x2 N4q1s2 : 0.0466 | 0.3898 | 0.5667 | +2.55  (sweeps 49000)
+  tower A arm R x2 N4q2s2 : 0.0466 | 0.3898 | 0.5667 | +2.55  (sweeps 49000)
+  tower A arm R x2 N4q1s3 : 0.0595 | 0.5276 | 0.6473 | +4.24  (sweeps 49000)
+  tower A arm R x2 N4q2s3 : 0.0595 | 0.5276 | 0.6473 | +4.24  (sweeps 49000)
+  tower A arm T x1 N4q1s0 : 0.0000 | 0.0000 | 0.0759 | +0.19  (sweeps 49000)
+  tower A arm T x1 N4q2s0 : 0.0000 | 0.0000 | 0.6968 | +3.05  (sweeps 49000)
+  tower A arm T x1 N4q1s1 : 0.0601 | 0.2936 | 0.4522 | +1.77  (sweeps 49000)
+  tower A arm T x1 N4q2s1 : 0.0154 | 0.0844 | 0.7355 | +4.57  (sweeps 49000)
+  tower A arm T x1 N4q1s2 : 0.0835 | 0.4330 | 0.6116 | +3.61  (sweeps 49000)
+  tower A arm T x1 N4q2s2 : 0.0400 | 0.2561 | 0.7626 | +6.51  (sweeps 49000)
+  tower A arm T x1 N4q1s3 : 0.0955 | 0.5527 | 0.6801 | +5.87  (sweeps 49000)
+  tower A arm T x1 N4q2s3 : 0.0564 | 0.4143 | 0.7855 | +9.15  (sweeps 49000)
+  tower A arm T x2 N4q1s0 : 0.0000 | 0.0000 | 0.2855 | +0.66  (sweeps 49000)
+  tower A arm T x2 N4q2s0 : 0.0000 | 0.0000 | 0.2855 | +0.66  (sweeps 49000)
+  tower A arm T x2 N4q1s1 : 0.0196 | 0.1468 | 0.4057 | +1.19  (sweeps 49000)
+  tower A arm T x2 N4q2s1 : 0.0196 | 0.1468 | 0.4057 | +1.19  (sweeps 49000)
+  tower A arm T x2 N4q1s2 : 0.0477 | 0.4007 | 0.5700 | +2.57  (sweeps 49000)
+  tower A arm T x2 N4q2s2 : 0.0477 | 0.4007 | 0.5700 | +2.57  (sweeps 49000)
+  tower A arm T x2 N4q1s3 : 0.0614 | 0.5436 | 0.6488 | +4.26  (sweeps 49000)
+  tower A arm T x2 N4q2s3 : 0.0614 | 0.5436 | 0.6488 | +4.26  (sweeps 49000)
+  tower B arm R x1 N4q1s0 : 0.0000 | 0.0000 | 0.1961 | +0.59  (sweeps 49000)
+  tower B arm R x1 N4q2s0 : 0.0000 | 0.0000 | 0.7453 | +3.28  (sweeps 49000)
+  tower B arm R x1 N4q1s1 : 0.0546 | 0.4101 | 0.5116 | +2.15  (sweeps 49000)
+  tower B arm R x1 N4q2s1 : 0.0131 | 0.1299 | 0.7809 | +6.02  (sweeps 49000)
+  tower B arm R x1 N4q1s2 : 0.0781 | 0.5866 | 0.6549 | +5.30  (sweeps 49000)
+  tower B arm R x1 N4q2s2 : 0.0343 | 0.3848 | 0.8107 | +10.51  (sweeps 49000)
+  tower B arm R x1 N4q1s3 : 0.0838 | 0.6822 | 0.7196 | +8.81  (sweeps 49000)
+  tower B arm R x1 N4q2s3 : 0.0463 | 0.5467 | 0.8280 | +13.96  (sweeps 49000)
+  tower B arm R x2 N4q1s0 : 0.0000 | 0.0000 | 0.4231 | +1.21  (sweeps 49000)
+  tower B arm R x2 N4q2s0 : 0.0000 | 0.0000 | 0.4231 | +1.21  (sweeps 49000)
+  tower B arm R x2 N4q1s1 : 0.0153 | 0.2485 | 0.4894 | +1.74  (sweeps 49000)
+  tower B arm R x2 N4q2s1 : 0.0153 | 0.2485 | 0.4894 | +1.74  (sweeps 49000)
+  tower B arm R x2 N4q1s2 : 0.0353 | 0.5300 | 0.6064 | +3.52  (sweeps 49000)
+  tower B arm R x2 N4q2s2 : 0.0353 | 0.5300 | 0.6064 | +3.52  (sweeps 49000)
+  tower B arm R x2 N4q1s3 : 0.0422 | 0.6188 | 0.6712 | +6.10  (sweeps 49000)
+  tower B arm R x2 N4q2s3 : 0.0422 | 0.6188 | 0.6712 | +6.10  (sweeps 49000)
+  tower B arm T x1 N4q1s0 : 0.0000 | 0.0000 | 0.1894 | +0.60  (sweeps 49000)
+  tower B arm T x1 N4q2s0 : 0.0000 | 0.0000 | 0.7315 | +3.29  (sweeps 49000)
+  tower B arm T x1 N4q1s1 : 0.0569 | 0.4280 | 0.5096 | +2.20  (sweeps 49000)
+  tower B arm T x1 N4q2s1 : 0.0146 | 0.1434 | 0.7813 | +6.40  (sweeps 49000)
+  tower B arm T x1 N4q1s2 : 0.0814 | 0.5978 | 0.6554 | +5.55  (sweeps 49000)
+  tower B arm T x1 N4q2s2 : 0.0360 | 0.3978 | 0.8115 | +10.92  (sweeps 49000)
+  tower B arm T x1 N4q1s3 : 0.0868 | 0.6897 | 0.7206 | +9.03  (sweeps 49000)
+  tower B arm T x1 N4q2s3 : 0.0478 | 0.5559 | 0.8283 | +14.29  (sweeps 49000)
+  tower B arm T x2 N4q1s0 : 0.0000 | 0.0000 | 0.4289 | +1.27  (sweeps 49000)
+  tower B arm T x2 N4q2s0 : 0.0000 | 0.0000 | 0.4289 | +1.27  (sweeps 49000)
+  tower B arm T x2 N4q1s1 : 0.0147 | 0.2465 | 0.5001 | +1.86  (sweeps 49000)
+  tower B arm T x2 N4q2s1 : 0.0147 | 0.2465 | 0.5001 | +1.86  (sweeps 49000)
+  tower B arm T x2 N4q1s2 : 0.0351 | 0.5189 | 0.6113 | +3.68  (sweeps 49000)
+  tower B arm T x2 N4q2s2 : 0.0351 | 0.5189 | 0.6113 | +3.68  (sweeps 49000)
+  tower B arm T x2 N4q1s3 : 0.0430 | 0.6033 | 0.6727 | +6.30  (sweeps 49000)
+  tower B arm T x2 N4q2s3 : 0.0430 | 0.6033 | 0.6727 | +6.30  (sweeps 49000)
+  tower E arm R x1 N4q1s0 : 0.0000 | 0.0000 | 0.3638 | +1.27  (sweeps 49000)
+  tower E arm R x1 N4q2s0 : 0.0000 | 0.0000 | 0.8452 | +5.52  (sweeps 49000)
+  tower E arm R x1 N4q1s1 : 0.0413 | 0.4349 | 0.5783 | +3.99  (sweeps 49000)
+  tower E arm R x1 N4q2s1 : 0.0092 | 0.1567 | 0.8357 | +11.84  (sweeps 49000)
+  tower E arm R x1 N4q1s2 : 0.0633 | 0.5829 | 0.6844 | +8.60  (sweeps 49000)
+  tower E arm R x1 N4q2s2 : 0.0287 | 0.4028 | 0.8401 | +16.57  (sweeps 49000)
+  tower E arm R x1 N4q1s3 : 0.0668 | 0.6393 | 0.7367 | +12.44  (sweeps 49000)
+  tower E arm R x1 N4q2s3 : 0.0384 | 0.5304 | 0.8439 | +19.17  (sweeps 49000)
+  tower E arm R x2 N4q1s0 : 0.0000 | 0.0000 | 0.5103 | +2.01  (sweeps 49000)
+  tower E arm R x2 N4q2s0 : 0.0000 | 0.0000 | 0.5103 | +2.01  (sweeps 49000)
+  tower E arm R x2 N4q1s1 : 0.0119 | 0.1870 | 0.5488 | +3.25  (sweeps 49000)
+  tower E arm R x2 N4q2s1 : 0.0119 | 0.1870 | 0.5488 | +3.25  (sweeps 49000)
+  tower E arm R x2 N4q1s2 : 0.0291 | 0.3904 | 0.6209 | +5.57  (sweeps 49000)
+  tower E arm R x2 N4q2s2 : 0.0291 | 0.3904 | 0.6209 | +5.57  (sweeps 49000)
+  tower E arm R x2 N4q1s3 : 0.0334 | 0.4298 | 0.6741 | +8.68  (sweeps 49000)
+  tower E arm R x2 N4q2s3 : 0.0334 | 0.4298 | 0.6741 | +8.68  (sweeps 49000)
+  tower E arm T x1 N4q1s0 : 0.0000 | 0.0000 | 0.3316 | +1.22  (sweeps 49000)
+  tower E arm T x1 N4q2s0 : 0.0000 | 0.0000 | 0.8425 | +5.67  (sweeps 49000)
+  tower E arm T x1 N4q1s1 : 0.0440 | 0.4565 | 0.5708 | +3.87  (sweeps 49000)
+  tower E arm T x1 N4q2s1 : 0.0099 | 0.1688 | 0.8324 | +11.61  (sweeps 49000)
+  tower E arm T x1 N4q1s2 : 0.0622 | 0.6060 | 0.6851 | +8.57  (sweeps 49000)
+  tower E arm T x1 N4q2s2 : 0.0281 | 0.4253 | 0.8413 | +16.54  (sweeps 49000)
+  tower E arm T x1 N4q1s3 : 0.0641 | 0.6651 | 0.7405 | +12.56  (sweeps 49000)
+  tower E arm T x1 N4q2s3 : 0.0360 | 0.5511 | 0.8477 | +19.10  (sweeps 49000)
+  tower E arm T x2 N4q1s0 : 0.0000 | 0.0000 | 0.4848 | +2.02  (sweeps 49000)
+  tower E arm T x2 N4q2s0 : 0.0000 | 0.0000 | 0.4848 | +2.02  (sweeps 49000)
+  tower E arm T x2 N4q1s1 : 0.0105 | 0.1983 | 0.5433 | +3.22  (sweeps 49000)
+  tower E arm T x2 N4q2s1 : 0.0105 | 0.1983 | 0.5433 | +3.22  (sweeps 49000)
+  tower E arm T x2 N4q1s2 : 0.0253 | 0.4100 | 0.6226 | +5.53  (sweeps 49000)
+  tower E arm T x2 N4q2s2 : 0.0253 | 0.4100 | 0.6226 | +5.53  (sweeps 49000)
+  tower E arm T x2 N4q1s3 : 0.0291 | 0.4465 | 0.6779 | +8.73  (sweeps 49000)
+  tower E arm T x2 N4q2s3 : 0.0291 | 0.4465 | 0.6779 | +8.73  (sweeps 49000)
+
+=== Part A tower level, arm R (alpha 0.02) ===
+  x1 tower A FULL     0.0142 [0.0116,0.0172] se0.0005 r15.76 K 7.76
+  x1 tower A N4q1s0   0.0099 [0.0078,0.0123] se0.0004 r16.88 K 8.88
+  x1 tower A N4q2s0   0.0008 [0.0003,0.0016] se0.0000 r25.87 K17.87
+  x1 tower A N4q1s1   0.0011 [0.0005,0.0020] se0.0001 r25.56 K17.57
+  x1 tower A N4q2s1   0.0001 [0.0000,0.0003] se0.0000 r41.04 K33.07
+  x1 tower A N4q1s2   0.0001 [0.0000,0.0004] se0.0000 r39.51 K31.51
+  x1 tower A N4q2s2   0.0000 [0.0000,0.0001] se0.0000 r50.88 K42.88
+  x1 tower A N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r50.80 K42.81
+  x1 tower A N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r57.31 K49.31
+  x1 tower B FULL     0.0139 [0.0122,0.0159] se0.0005 r14.67 K 6.67
+  x1 tower B N4q1s0   0.0059 [0.0048,0.0073] se0.0002 r16.29 K 8.29
+  x1 tower B N4q2s0   0.0005 [0.0002,0.0010] se0.0000 r27.00 K18.99
+  x1 tower B N4q1s1   0.0006 [0.0003,0.0009] se0.0000 r29.07 K21.07
+  x1 tower B N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r51.10 K43.11
+  x1 tower B N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r51.20 K43.21
+  x1 tower B N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r59.68 K51.68
+  x1 tower B N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r58.03 K50.03
+  x1 tower B N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r61.56 K53.56
+  x1 tower E FULL     0.0193 [0.0152,0.0231] se0.0006 r20.92 K12.94
+  x1 tower E N4q1s0   0.0128 [0.0096,0.0157] se0.0004 r22.40 K14.41
+  x1 tower E N4q2s0   0.0011 [0.0004,0.0022] se0.0001 r35.43 K27.46
+  x1 tower E N4q1s1   0.0009 [0.0003,0.0015] se0.0001 r41.02 K33.07
+  x1 tower E N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r60.00 K52.01
+  x1 tower E N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r56.96 K48.98
+  x1 tower E N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r62.21 K54.21
+  x1 tower E N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r60.55 K52.55
+  x1 tower E N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r62.64 K54.64
+  x2 tower A FULL     0.0131 [0.0106,0.0162] se0.0004 r13.32 K 5.33
+  x2 tower A N4q1s0   0.0035 [0.0025,0.0049] se0.0002 r16.24 K 8.24
+  x2 tower A N4q2s0   0.0035 [0.0025,0.0049] se0.0002 r16.24 K 8.24
+  x2 tower A N4q1s1   0.0011 [0.0006,0.0019] se0.0001 r20.14 K12.15
+  x2 tower A N4q2s1   0.0011 [0.0006,0.0019] se0.0001 r20.14 K12.15
+  x2 tower A N4q1s2   0.0002 [0.0000,0.0005] se0.0000 r29.40 K21.40
+  x2 tower A N4q2s2   0.0002 [0.0000,0.0005] se0.0000 r29.40 K21.40
+  x2 tower A N4q1s3   0.0000 [0.0000,0.0001] se0.0000 r42.23 K34.24
+  x2 tower A N4q2s3   0.0000 [0.0000,0.0001] se0.0000 r42.23 K34.24
+  x2 tower B FULL     0.0112 [0.0091,0.0134] se0.0004 r12.97 K 4.97
+  x2 tower B N4q1s0   0.0018 [0.0011,0.0026] se0.0001 r16.12 K 8.12
+  x2 tower B N4q2s0   0.0018 [0.0011,0.0026] se0.0001 r16.12 K 8.12
+  x2 tower B N4q1s1   0.0006 [0.0003,0.0010] se0.0000 r21.77 K13.77
+  x2 tower B N4q2s1   0.0006 [0.0003,0.0010] se0.0000 r21.77 K13.77
+  x2 tower B N4q1s2   0.0001 [0.0000,0.0001] se0.0000 r37.53 K29.54
+  x2 tower B N4q2s2   0.0001 [0.0000,0.0001] se0.0000 r37.53 K29.54
+  x2 tower B N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r51.48 K43.49
+  x2 tower B N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r51.48 K43.49
+  x2 tower E FULL     0.0171 [0.0128,0.0220] se0.0005 r17.62 K 9.63
+  x2 tower E N4q1s0   0.0050 [0.0032,0.0070] se0.0002 r21.82 K13.83
+  x2 tower E N4q2s0   0.0050 [0.0032,0.0070] se0.0002 r21.82 K13.83
+  x2 tower E N4q1s1   0.0010 [0.0005,0.0017] se0.0001 r31.29 K23.30
+  x2 tower E N4q2s1   0.0010 [0.0005,0.0017] se0.0001 r31.29 K23.30
+  x2 tower E N4q1s2   0.0001 [0.0000,0.0002] se0.0000 r46.42 K38.44
+  x2 tower E N4q2s2   0.0001 [0.0000,0.0002] se0.0000 r46.42 K38.44
+  x2 tower E N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r55.89 K47.90
+  x2 tower E N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r55.89 K47.90
+
+=== Part A tower level, arm T (alpha 0.02) ===
+  x1 tower A FULL     0.0159 [0.0114,0.0214] se0.0005 r15.41 K 7.41
+  x1 tower A N4q1s0   0.0125 [0.0086,0.0175] se0.0004 r16.07 K 8.06
+  x1 tower A N4q2s0   0.0015 [0.0004,0.0036] se0.0000 r23.94 K15.94
+  x1 tower A N4q1s1   0.0017 [0.0006,0.0037] se0.0001 r25.24 K17.24
+  x1 tower A N4q2s1   0.0003 [0.0000,0.0008] se0.0000 r39.10 K31.10
+  x1 tower A N4q1s2   0.0003 [0.0000,0.0009] se0.0000 r38.91 K30.91
+  x1 tower A N4q2s2   0.0000 [0.0000,0.0001] se0.0000 r50.48 K42.48
+  x1 tower A N4q1s3   0.0000 [0.0000,0.0001] se0.0000 r50.82 K42.82
+  x1 tower A N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r57.31 K49.31
+  x1 tower B FULL     0.0113 [0.0091,0.0137] se0.0004 r14.62 K 6.62
+  x1 tower B N4q1s0   0.0051 [0.0035,0.0069] se0.0002 r16.26 K 8.26
+  x1 tower B N4q2s0   0.0005 [0.0001,0.0011] se0.0000 r27.52 K19.52
+  x1 tower B N4q1s1   0.0005 [0.0002,0.0010] se0.0000 r29.68 K21.68
+  x1 tower B N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r52.71 K44.71
+  x1 tower B N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r52.24 K44.24
+  x1 tower B N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r60.17 K52.17
+  x1 tower B N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r58.60 K50.60
+  x1 tower B N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r61.67 K53.67
+  x1 tower E FULL     0.0161 [0.0119,0.0204] se0.0006 r21.62 K13.62
+  x1 tower E N4q1s0   0.0091 [0.0062,0.0125] se0.0004 r23.04 K15.04
+  x1 tower E N4q2s0   0.0004 [0.0002,0.0007] se0.0001 r37.10 K29.10
+  x1 tower E N4q1s1   0.0004 [0.0002,0.0007] se0.0001 r40.05 K32.05
+  x1 tower E N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r59.89 K51.89
+  x1 tower E N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r57.25 K49.25
+  x1 tower E N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r62.20 K54.20
+  x1 tower E N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r60.64 K52.64
+  x1 tower E N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r62.64 K54.64
+  x2 tower A FULL     0.0142 [0.0101,0.0195] se0.0004 r13.05 K 5.05
+  x2 tower A N4q1s0   0.0048 [0.0027,0.0081] se0.0002 r15.36 K 7.36
+  x2 tower A N4q2s0   0.0048 [0.0027,0.0081] se0.0002 r15.36 K 7.36
+  x2 tower A N4q1s1   0.0017 [0.0006,0.0036] se0.0001 r19.50 K11.51
+  x2 tower A N4q2s1   0.0017 [0.0006,0.0036] se0.0001 r19.50 K11.51
+  x2 tower A N4q1s2   0.0004 [0.0000,0.0010] se0.0000 r29.50 K21.50
+  x2 tower A N4q2s2   0.0004 [0.0000,0.0010] se0.0000 r29.50 K21.50
+  x2 tower A N4q1s3   0.0001 [0.0000,0.0002] se0.0000 r41.90 K33.90
+  x2 tower A N4q2s3   0.0001 [0.0000,0.0002] se0.0000 r41.90 K33.90
+  x2 tower B FULL     0.0123 [0.0094,0.0159] se0.0005 r12.80 K 4.80
+  x2 tower B N4q1s0   0.0017 [0.0008,0.0028] se0.0001 r16.16 K 8.15
+  x2 tower B N4q2s0   0.0017 [0.0008,0.0028] se0.0001 r16.16 K 8.15
+  x2 tower B N4q1s1   0.0006 [0.0002,0.0013] se0.0000 r22.63 K14.63
+  x2 tower B N4q2s1   0.0006 [0.0002,0.0013] se0.0000 r22.63 K14.63
+  x2 tower B N4q1s2   0.0001 [0.0000,0.0002] se0.0000 r38.45 K30.45
+  x2 tower B N4q2s2   0.0001 [0.0000,0.0002] se0.0000 r38.45 K30.45
+  x2 tower B N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r52.49 K44.49
+  x2 tower B N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r52.49 K44.49
+  x2 tower E FULL     0.0210 [0.0130,0.0302] se0.0006 r17.39 K 9.39
+  x2 tower E N4q1s0   0.0042 [0.0023,0.0065] se0.0002 r21.95 K13.95
+  x2 tower E N4q2s0   0.0042 [0.0023,0.0065] se0.0002 r21.95 K13.95
+  x2 tower E N4q1s1   0.0006 [0.0002,0.0010] se0.0001 r30.88 K22.88
+  x2 tower E N4q2s1   0.0006 [0.0002,0.0010] se0.0001 r30.88 K22.88
+  x2 tower E N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r45.99 K37.99
+  x2 tower E N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r45.99 K37.99
+  x2 tower E N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r56.24 K48.24
+  x2 tower E N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r56.24 K48.24
+
+=== Part A compact, tower level miss / readings (rows sigma, cols q; arm R) ===
+  x1 q1: s0: A 0.0099/16.88 B 0.0059/16.29 E 0.0128/22.40 || s1: A 0.0011/25.56 B 0.0006/29.07 E 0.0009/41.02 || s2: A 0.0001/39.51 B 0.0000/51.20 E 0.0000/56.96 || s3: A 0.0000/50.80 B 0.0000/58.03 E 0.0000/60.55
+  x1 q2: s0: A 0.0008/25.87 B 0.0005/27.00 E 0.0011/35.43 || s1: A 0.0001/41.04 B 0.0000/51.10 E 0.0000/60.00 || s2: A 0.0000/50.88 B 0.0000/59.68 E 0.0000/62.21 || s3: A 0.0000/57.31 B 0.0000/61.56 E 0.0000/62.64
+  x1 FULL: A 0.0142/15.76 B 0.0139/14.67 E 0.0193/20.92
+  x2 q1: s0: A 0.0035/16.24 B 0.0018/16.12 E 0.0050/21.82 || s1: A 0.0011/20.14 B 0.0006/21.77 E 0.0010/31.29 || s2: A 0.0002/29.40 B 0.0001/37.53 E 0.0001/46.42 || s3: A 0.0000/42.23 B 0.0000/51.48 E 0.0000/55.89
+  x2 q2: s0: A 0.0035/16.24 B 0.0018/16.12 E 0.0050/21.82 || s1: A 0.0011/20.14 B 0.0006/21.77 E 0.0010/31.29 || s2: A 0.0002/29.40 B 0.0001/37.53 E 0.0001/46.42 || s3: A 0.0000/42.23 B 0.0000/51.48 E 0.0000/55.89
+  x2 FULL: A 0.0131/13.32 B 0.0112/12.97 E 0.0171/17.62
+
+=== Part A per scenario (descriptive), arm R ===
+  x1 s1 FULL     0.0211 [0.0167,0.0262] se0.0007 r15.76 K 7.76
+  x1 s1 N4q1s0   0.0152 [0.0115,0.0196] se0.0005 r16.89 K 8.88
+  x1 s1 N4q2s0   0.0015 [0.0004,0.0033] se0.0001 r25.82 K17.87
+  x1 s1 N4q1s1   0.0020 [0.0008,0.0038] se0.0001 r25.60 K17.57
+  x1 s1 N4q2s1   0.0002 [0.0000,0.0007] se0.0000 r41.10 K33.07
+  x1 s1 N4q1s2   0.0003 [0.0000,0.0008] se0.0000 r39.53 K31.51
+  x1 s1 N4q2s2   0.0000 [0.0000,0.0001] se0.0000 r50.89 K42.88
+  x1 s1 N4q1s3   0.0000 [0.0000,0.0001] se0.0000 r50.87 K42.81
+  x1 s1 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r57.31 K49.31
+  x1 s2 FULL     0.0085 [0.0073,0.0099] se0.0003 r15.76 K 7.76
+  x1 s2 N4q1s0   0.0056 [0.0047,0.0065] se0.0003 r16.88 K 8.88
+  x1 s2 N4q2s0   0.0002 [0.0001,0.0003] se0.0000 r25.90 K17.87
+  x1 s2 N4q1s1   0.0003 [0.0002,0.0005] se0.0000 r25.53 K17.57
+  x1 s2 N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r41.00 K33.07
+  x1 s2 N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r39.50 K31.51
+  x1 s2 N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r50.87 K42.88
+  x1 s2 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r50.75 K42.81
+  x1 s2 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r57.31 K49.31
+  x1 s3 FULL     0.0146 [0.0119,0.0177] se0.0005 r14.67 K 6.67
+  x1 s3 N4q1s0   0.0067 [0.0048,0.0090] se0.0002 r16.29 K 8.29
+  x1 s3 N4q2s0   0.0007 [0.0003,0.0013] se0.0000 r27.00 K18.99
+  x1 s3 N4q1s1   0.0007 [0.0003,0.0013] se0.0000 r29.07 K21.07
+  x1 s3 N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r51.10 K43.11
+  x1 s3 N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r51.20 K43.21
+  x1 s3 N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r59.70 K51.68
+  x1 s3 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r58.05 K50.03
+  x1 s3 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r61.56 K53.56
+  x1 s4 FULL     0.0133 [0.0111,0.0157] se0.0005 r14.67 K 6.67
+  x1 s4 N4q1s0   0.0053 [0.0040,0.0068] se0.0002 r16.28 K 8.29
+  x1 s4 N4q2s0   0.0004 [0.0001,0.0010] se0.0000 r27.00 K18.99
+  x1 s4 N4q1s1   0.0004 [0.0001,0.0009] se0.0000 r29.07 K21.07
+  x1 s4 N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r51.10 K43.11
+  x1 s4 N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r51.20 K43.21
+  x1 s4 N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r59.66 K51.68
+  x1 s4 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r58.01 K50.03
+  x1 s4 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r61.55 K53.56
+  x1 s7 FULL     0.0193 [0.0156,0.0230] se0.0006 r20.92 K12.94
+  x1 s7 N4q1s0   0.0128 [0.0099,0.0158] se0.0004 r22.40 K14.41
+  x1 s7 N4q2s0   0.0011 [0.0003,0.0021] se0.0001 r35.43 K27.46
+  x1 s7 N4q1s1   0.0009 [0.0004,0.0015] se0.0001 r41.02 K33.07
+  x1 s7 N4q2s1   0.0000 [0.0000,0.0000] se0.0000 r60.00 K52.01
+  x1 s7 N4q1s2   0.0000 [0.0000,0.0000] se0.0000 r56.96 K48.98
+  x1 s7 N4q2s2   0.0000 [0.0000,0.0000] se0.0000 r62.21 K54.21
+  x1 s7 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r60.55 K52.55
+  x1 s7 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r62.64 K54.64
+  x2 s1 FULL     0.0200 [0.0162,0.0247] se0.0006 r13.31 K 5.33
+  x2 s1 N4q1s0   0.0058 [0.0038,0.0086] se0.0003 r16.25 K 8.24
+  x2 s1 N4q2s0   0.0058 [0.0038,0.0086] se0.0003 r16.25 K 8.24
+  x2 s1 N4q1s1   0.0019 [0.0009,0.0035] se0.0001 r20.12 K12.15
+  x2 s1 N4q2s1   0.0019 [0.0009,0.0035] se0.0001 r20.12 K12.15
+  x2 s1 N4q1s2   0.0004 [0.0000,0.0010] se0.0000 r29.42 K21.40
+  x2 s1 N4q2s2   0.0004 [0.0000,0.0010] se0.0000 r29.42 K21.40
+  x2 s1 N4q1s3   0.0000 [0.0000,0.0001] se0.0000 r42.25 K34.24
+  x2 s1 N4q2s3   0.0000 [0.0000,0.0001] se0.0000 r42.25 K34.24
+  x2 s2 FULL     0.0075 [0.0063,0.0089] se0.0003 r13.33 K 5.33
+  x2 s2 N4q1s0   0.0016 [0.0012,0.0020] se0.0001 r16.24 K 8.24
+  x2 s2 N4q2s0   0.0016 [0.0012,0.0020] se0.0001 r16.24 K 8.24
+  x2 s2 N4q1s1   0.0004 [0.0003,0.0006] se0.0000 r20.16 K12.15
+  x2 s2 N4q2s1   0.0004 [0.0003,0.0006] se0.0000 r20.16 K12.15
+  x2 s2 N4q1s2   0.0000 [0.0000,0.0001] se0.0000 r29.38 K21.40
+  x2 s2 N4q2s2   0.0000 [0.0000,0.0001] se0.0000 r29.38 K21.40
+  x2 s2 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r42.22 K34.24
+  x2 s2 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r42.22 K34.24
+  x2 s3 FULL     0.0146 [0.0113,0.0186] se0.0005 r12.97 K 4.97
+  x2 s3 N4q1s0   0.0027 [0.0015,0.0042] se0.0001 r16.12 K 8.12
+  x2 s3 N4q2s0   0.0027 [0.0015,0.0042] se0.0001 r16.12 K 8.12
+  x2 s3 N4q1s1   0.0009 [0.0004,0.0016] se0.0001 r21.78 K13.77
+  x2 s3 N4q2s1   0.0009 [0.0004,0.0016] se0.0001 r21.78 K13.77
+  x2 s3 N4q1s2   0.0001 [0.0000,0.0002] se0.0000 r37.51 K29.54
+  x2 s3 N4q2s2   0.0001 [0.0000,0.0002] se0.0000 r37.51 K29.54
+  x2 s3 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r51.48 K43.49
+  x2 s3 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r51.48 K43.49
+  x2 s4 FULL     0.0085 [0.0066,0.0106] se0.0004 r12.96 K 4.97
+  x2 s4 N4q1s0   0.0010 [0.0005,0.0018] se0.0001 r16.11 K 8.12
+  x2 s4 N4q2s0   0.0010 [0.0005,0.0018] se0.0001 r16.11 K 8.12
+  x2 s4 N4q1s1   0.0004 [0.0001,0.0009] se0.0000 r21.77 K13.77
+  x2 s4 N4q2s1   0.0004 [0.0001,0.0009] se0.0000 r21.77 K13.77
+  x2 s4 N4q1s2   0.0000 [0.0000,0.0001] se0.0000 r37.55 K29.54
+  x2 s4 N4q2s2   0.0000 [0.0000,0.0001] se0.0000 r37.55 K29.54
+  x2 s4 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r51.48 K43.49
+  x2 s4 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r51.48 K43.49
+  x2 s7 FULL     0.0171 [0.0128,0.0216] se0.0005 r17.62 K 9.63
+  x2 s7 N4q1s0   0.0050 [0.0033,0.0069] se0.0002 r21.82 K13.83
+  x2 s7 N4q2s0   0.0050 [0.0033,0.0069] se0.0002 r21.82 K13.83
+  x2 s7 N4q1s1   0.0010 [0.0005,0.0017] se0.0001 r31.29 K23.30
+  x2 s7 N4q2s1   0.0010 [0.0005,0.0017] se0.0001 r31.29 K23.30
+  x2 s7 N4q1s2   0.0001 [0.0000,0.0002] se0.0000 r46.42 K38.44
+  x2 s7 N4q2s2   0.0001 [0.0000,0.0002] se0.0000 r46.42 K38.44
+  x2 s7 N4q1s3   0.0000 [0.0000,0.0000] se0.0000 r55.89 K47.90
+  x2 s7 N4q2s3   0.0000 [0.0000,0.0000] se0.0000 r55.89 K47.90
+
+=== Part B: POOL (49 target + 98 leak-free source scores) vs LOCAL (49 target), x 1 ===
+  R tower A LOCAL 0.0142 [0.0116,0.0172] se0.0005 r15.76 K 7.76
+  R tower A POOL  0.0006 [0.0003,0.0012] se0.0000 r33.12 K25.11
+  R tower B LOCAL 0.0139 [0.0122,0.0159] se0.0005 r14.67 K 6.67
+  R tower B POOL  0.0002 [0.0001,0.0003] se0.0000 r34.52 K26.51
+  R tower E LOCAL 0.0193 [0.0152,0.0231] se0.0006 r20.92 K12.94
+  R tower E POOL  0.0289 [0.0233,0.0338] se0.0006 r18.87 K10.88
+  R s1 LOCAL 0.0211 [0.0167,0.0262] se0.0007 r15.76 K 7.76
+  R s1 POOL  0.0012 [0.0004,0.0024] se0.0001 r33.09 K25.11
+  R s2 LOCAL 0.0085 [0.0073,0.0099] se0.0003 r15.76 K 7.76
+  R s2 POOL  0.0002 [0.0001,0.0003] se0.0000 r33.15 K25.11
+  R s3 LOCAL 0.0146 [0.0119,0.0177] se0.0005 r14.67 K 6.67
+  R s3 POOL  0.0002 [0.0001,0.0005] se0.0000 r34.52 K26.51
+  R s4 LOCAL 0.0133 [0.0111,0.0157] se0.0005 r14.67 K 6.67
+  R s4 POOL  0.0001 [0.0000,0.0004] se0.0000 r34.51 K26.51
+  R s7 LOCAL 0.0193 [0.0156,0.0230] se0.0006 r20.92 K12.94
+  R s7 POOL  0.0289 [0.0237,0.0338] se0.0006 r18.87 K10.88
+  T tower A LOCAL 0.0159 [0.0114,0.0214] se0.0005 r15.41 K 7.41
+  T tower A POOL  0.0008 [0.0002,0.0020] se0.0001 r33.13 K25.13
+  T tower B LOCAL 0.0113 [0.0091,0.0137] se0.0004 r14.62 K 6.62
+  T tower B POOL  0.0002 [0.0001,0.0005] se0.0000 r34.53 K26.53
+  T tower E LOCAL 0.0161 [0.0119,0.0204] se0.0006 r21.62 K13.62
+  T tower E POOL  0.0258 [0.0196,0.0321] se0.0007 r19.11 K11.11
+  T s1 LOCAL 0.0248 [0.0175,0.0328] se0.0007 r15.41 K 7.41
+  T s1 POOL  0.0017 [0.0004,0.0038] se0.0001 r33.13 K25.13
+  T s2 LOCAL 0.0084 [0.0068,0.0101] se0.0003 r15.41 K 7.41
+  T s2 POOL  0.0001 [0.0001,0.0002] se0.0000 r33.13 K25.13
+  T s3 LOCAL 0.0112 [0.0082,0.0147] se0.0004 r14.62 K 6.62
+  T s3 POOL  0.0002 [0.0000,0.0003] se0.0000 r34.53 K26.53
+  T s4 LOCAL 0.0113 [0.0082,0.0145] se0.0004 r14.62 K 6.62
+  T s4 POOL  0.0003 [0.0000,0.0007] se0.0000 r34.53 K26.53
+  T s7 LOCAL 0.0161 [0.0121,0.0206] se0.0006 r21.62 K13.62
+  T s7 POOL  0.0258 [0.0199,0.0330] se0.0007 r19.11 K11.11
+
+=== Hypotheses (development evidence; pass rules exactly as PROTOCOL.md) ===
+A-H1 (N4, q1, x1, sigma 2 dB; arm R; every tower miss <= 0.02 + 2 SE): PASS
+    tower A: N4 q1 x1 sigma 2 miss 0.0001 [0.0000,0.0004] vs bound 0.0200 (reads 39.51) -> ok
+    tower B: N4 q1 x1 sigma 2 miss 0.0000 [0.0000,0.0000] vs bound 0.0200 (reads 51.20) -> ok
+    tower E: N4 q1 x1 sigma 2 miss 0.0000 [0.0000,0.0000] vs bound 0.0200 (reads 56.96) -> ok
+B-H1 (arm R; >= 1 tower with POOL miss outside [0.01,0.03] and CI excluding 0.02): PASS (2/3 towers)
+    tower A: POOL miss 0.0006 [0.0003,0.0012] outside [0.01,0.03]: True; CI excludes 0.02: True -> POOL fails here
+    tower B: POOL miss 0.0002 [0.0001,0.0003] outside [0.01,0.03]: True; CI excludes 0.02: True -> POOL fails here
+    tower E: POOL miss 0.0289 [0.0233,0.0338] outside [0.01,0.03]: False; CI excludes 0.02: True -> no
+
+=== Part C: overhead per request, arm R, x 1 (descriptive; no pass rule) ===
+  Readings = Set-B + top-K + 49*64/H probe readings (probe term 0 for coarse search). Report = N*(7+4) bits per request with N = 4 -> 44 bits for every scheme (kept in bits: the protocol gives no bits-to-readings conversion).
+  scenario 1 (tower A):
+    scheme                        SetB   topK  probe H500 probe H2000 probe H5000  total H500 total H2000 total H5000  bits    miss
+    LOCAL (E1, full-info cal)        8   7.76        6.27        1.57        0.63       22.03       17.32       16.38    44  0.0211
+    CENS N4q2 s0 (E2 primary)        8  17.82        6.27        1.57        0.63       32.09       27.39       26.45    44  0.0015
+    CENS N4q1 s2 (A-H1 cfg)          8  31.53        6.27        1.57        0.63       45.80       41.10       40.16    44  0.0003
+    POOL                             8  25.09        6.27        1.57        0.63       39.36       34.66       33.72    44  0.0012
+    C4                              16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0025
+    C8                               8   8.00        0.00        0.00        0.00       16.00       16.00       16.00    44  0.0607
+    NR-like (= C4)                  16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0025
+  scenario 2 (tower A):
+    scheme                        SetB   topK  probe H500 probe H2000 probe H5000  total H500 total H2000 total H5000  bits    miss
+    LOCAL (E1, full-info cal)        8   7.76        6.27        1.57        0.63       22.03       17.32       16.38    44  0.0085
+    CENS N4q2 s0 (E2 primary)        8  17.90        6.27        1.57        0.63       32.18       27.47       26.53    44  0.0002
+    CENS N4q1 s2 (A-H1 cfg)          8  31.50        6.27        1.57        0.63       45.77       41.07       40.12    44  0.0000
+    POOL                             8  25.15        6.27        1.57        0.63       39.42       34.72       33.78    44  0.0002
+    C4                              16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0000
+    C8                               8   8.00        0.00        0.00        0.00       16.00       16.00       16.00    44  0.0689
+    NR-like (= C4)                  16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0000
+  scenario 3 (tower B):
+    scheme                        SetB   topK  probe H500 probe H2000 probe H5000  total H500 total H2000 total H5000  bits    miss
+    LOCAL (E1, full-info cal)        8   6.67        6.27        1.57        0.63       20.94       16.24       15.30    44  0.0146
+    CENS N4q2 s0 (E2 primary)        8  19.00        6.27        1.57        0.63       33.28       28.57       27.63    44  0.0007
+    CENS N4q1 s2 (A-H1 cfg)          8  43.20        6.27        1.57        0.63       57.47       52.77       51.83    44  0.0000
+    POOL                             8  26.52        6.27        1.57        0.63       40.79       36.09       35.15    44  0.0002
+    C4                              16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0034
+    C8                               8   8.00        0.00        0.00        0.00       16.00       16.00       16.00    44  0.0954
+    NR-like (= C4)                  16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0034
+  scenario 4 (tower B):
+    scheme                        SetB   topK  probe H500 probe H2000 probe H5000  total H500 total H2000 total H5000  bits    miss
+    LOCAL (E1, full-info cal)        8   6.67        6.27        1.57        0.63       20.94       16.23       15.29    44  0.0133
+    CENS N4q2 s0 (E2 primary)        8  19.00        6.27        1.57        0.63       33.27       28.57       27.63    44  0.0004
+    CENS N4q1 s2 (A-H1 cfg)          8  43.20        6.27        1.57        0.63       57.47       52.76       51.82    44  0.0000
+    POOL                             8  26.51        6.27        1.57        0.63       40.78       36.08       35.14    44  0.0001
+    C4                              16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0000
+    C8                               8   8.00        0.00        0.00        0.00       16.00       16.00       16.00    44  0.0642
+    NR-like (= C4)                  16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0000
+  scenario 7 (tower E):
+    scheme                        SetB   topK  probe H500 probe H2000 probe H5000  total H500 total H2000 total H5000  bits    miss
+    LOCAL (E1, full-info cal)        8  12.92        6.27        1.57        0.63       27.19       22.49       21.54    44  0.0193
+    CENS N4q2 s0 (E2 primary)        8  27.43        6.27        1.57        0.63       41.70       37.00       36.06    44  0.0011
+    CENS N4q1 s2 (A-H1 cfg)          8  48.96        6.27        1.57        0.63       63.23       58.53       57.59    44  0.0000
+    POOL                             8  10.87        6.27        1.57        0.63       25.15       20.44       19.50    44  0.0289
+    C4                              16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0000
+    C8                               8   8.00        0.00        0.00        0.00       16.00       16.00       16.00    44  0.0152
+    NR-like (= C4)                  16   4.00        0.00        0.00        0.00       20.00       20.00       20.00    44  0.0000
+
+Runtime 177 s (3.0 min). Peak RSS parent 0.32 GB; worker peaks A 0.23, B 0.23, E 0.23 GB (concurrent upper bound 1.02 GB).

@@ -75,6 +75,7 @@ If any check fails, stop, report, and do not run the hypotheses.
   - We also report one-sided two-level-bootstrap p-values for the three, Holm-adjusted at a family-wise level of 0.05.
   - C-H4, C-H5 and C-H6 are **secondary**. They are reported, but no headline claim rests on them.
 - **Report resolution.** C-H4 uses 1 dB differential steps. That is finer than standard 3GPP L1-RSRP reporting (2 dB), so it is labelled a hypothetical fine-report mode.
+- **C-H4 expectation (stated before the data):** E7 shows report noise inflates censored K to 40–57 readings on dev, so C-H4 is expected to fail if College Ave reports are noisy; it stays secondary.
 - **Co-reported KPI (descriptive).** Miss with the noise floor subtracted, which dev shows is 0.024–0.037 (E6).
 - **Per-draw risk (descriptive).** P_draw(miss > 0.04), compared with the dev range of 0.05–0.12.
 - **One-sample-per-drive calibration (descriptive only).** The early set has only 17 calibration drives, so n = 17 < 49 and K would be all beams. That is infeasible as a primary.

@@ -1,0 +1,80 @@
+[      1 s] self-checks passed (E1 checks incl. guard raises for 5,6,8,9,32-34; explicit guard raise 5,6,8,9; sigma=0 noisy report == E2 censored score and S_c >= S on 500 random profiles; noisy S_c finite; noise seed reproducible; pooled conf_K at n=147 is the 146th smallest; overhead formula; 44 report bits)
+[      1 s] SMOKE=False; splits 1000; bootstrap 1000; pretrain 4000 steps lr 0.001 batch 256; fine-tune 600 steps lr 0.01; seed base 155000
+   [tower A      0 s] loaded target (1, 2): 5396 samples, 62 sequences, early half 32
+   [tower A      3 s] pretrained B8 MLP-B on towers ['B', 'E'] seed 0 (4210 samples): source top-1 0.624
+   [tower A      5 s] pretrained B8 MLP-B on towers ['B', 'E'] seed 1 (4210 samples): source top-1 0.618
+   [tower A      7 s] pretrained B8 MLP-B on towers ['B', 'E'] seed 2 (4210 samples): source top-1 0.620
+   [tower A      8 s] designs ready
+   [tower A     10 s] pretrained source-scoring B8 MLP-B on tower E (for source B) seed 0 (856 samples): source top-1 0.674
+   [tower A     12 s] pretrained source-scoring B8 MLP-B on tower E (for source B) seed 1 (856 samples): source top-1 0.661
+   [tower A     14 s] pretrained source-scoring B8 MLP-B on tower E (for source B) seed 2 (856 samples): source top-1 0.666
+   [tower A     47 s] source B (scored by model pretrained on E): score mean 3.16, P(S=0) 0.568
+   [tower A     49 s] pretrained source-scoring B8 MLP-B on tower B (for source E) seed 0 (3354 samples): source top-1 0.676
+   [tower A     50 s] pretrained source-scoring B8 MLP-B on tower B (for source E) seed 1 (3354 samples): source top-1 0.667
+   [tower A     52 s] pretrained source-scoring B8 MLP-B on tower B (for source E) seed 2 (3354 samples): source top-1 0.670
+   [tower A     85 s] source E (scored by model pretrained on B): score mean 1.24, P(S=0) 0.745
+   [tower A    121 s] arm R: 250 splits (36 s)
+   [tower A    125 s] arm R: 500 splits (40 s)
+   [tower A    131 s] arm R: 750 splits (45 s)
+   [tower A    135 s] arm R: 1000 splits (50 s)
+   [tower A    135 s] arm R done (50 s)
+   [tower A    163 s] arm T: 250 splits (27 s)
+   [tower A    166 s] arm T: 500 splits (30 s)
+   [tower A    169 s] arm T: 750 splits (34 s)
+   [tower A    172 s] arm T: 1000 splits (37 s)
+   [tower A    172 s] arm T done (37 s)
+   [tower A    172 s] bootstrap done; peak RSS 0.23 GB; sanity {'conf_eq': 0, 'sigma0_lemma_viol': 0, 'pool_n': [147]}
+[    174 s] tower A done in 172 s, worker peak RSS 0.23 GB
+   [tower B      0 s] loaded target (3, 4): 3354 samples, 124 sequences, early half 62
+   [tower B      3 s] pretrained B8 MLP-B on towers ['A', 'E'] seed 0 (6252 samples): source top-1 0.653
+   [tower B      5 s] pretrained B8 MLP-B on towers ['A', 'E'] seed 1 (6252 samples): source top-1 0.645
+   [tower B      7 s] pretrained B8 MLP-B on towers ['A', 'E'] seed 2 (6252 samples): source top-1 0.659
+   [tower B      8 s] designs ready
+   [tower B     10 s] pretrained source-scoring B8 MLP-B on tower E (for source A) seed 0 (856 samples): source top-1 0.674
+   [tower B     12 s] pretrained source-scoring B8 MLP-B on tower E (for source A) seed 1 (856 samples): source top-1 0.661
+   [tower B     14 s] pretrained source-scoring B8 MLP-B on tower E (for source A) seed 2 (856 samples): source top-1 0.666
+   [tower B     47 s] source A (scored by model pretrained on E): score mean 3.66, P(S=0) 0.454
+   [tower B     49 s] pretrained source-scoring B8 MLP-B on tower A (for source E) seed 0 (5396 samples): source top-1 0.698
+   [tower B     50 s] pretrained source-scoring B8 MLP-B on tower A (for source E) seed 1 (5396 samples): source top-1 0.687
+   [tower B     52 s] pretrained source-scoring B8 MLP-B on tower A (for source E) seed 2 (5396 samples): source top-1 0.693
+   [tower B     85 s] source E (scored by model pretrained on A): score mean 1.59, P(S=0) 0.744
+   [tower B    120 s] arm R: 250 splits (35 s)
+   [tower B    123 s] arm R: 500 splits (38 s)
+   [tower B    126 s] arm R: 750 splits (41 s)
+   [tower B    130 s] arm R: 1000 splits (45 s)
+   [tower B    130 s] arm R done (45 s)
+   [tower B    159 s] arm T: 250 splits (29 s)
+   [tower B    162 s] arm T: 500 splits (31 s)
+   [tower B    164 s] arm T: 750 splits (34 s)
+   [tower B    166 s] arm T: 1000 splits (36 s)
+   [tower B    166 s] arm T done (36 s)
+   [tower B    166 s] bootstrap done; peak RSS 0.23 GB; sanity {'conf_eq': 0, 'sigma0_lemma_viol': 0, 'pool_n': [147]}
+[    174 s] tower B done in 166 s, worker peak RSS 0.23 GB
+   [tower E      0 s] loaded target (7,): 856 samples, 62 sequences, early half 31
+   [tower E      3 s] pretrained B8 MLP-B on towers ['A', 'B'] seed 0 (8750 samples): source top-1 0.664
+   [tower E      5 s] pretrained B8 MLP-B on towers ['A', 'B'] seed 1 (8750 samples): source top-1 0.657
+   [tower E      7 s] pretrained B8 MLP-B on towers ['A', 'B'] seed 2 (8750 samples): source top-1 0.660
+   [tower E      8 s] designs ready
+   [tower E     10 s] pretrained source-scoring B8 MLP-B on tower B (for source A) seed 0 (3354 samples): source top-1 0.676
+   [tower E     12 s] pretrained source-scoring B8 MLP-B on tower B (for source A) seed 1 (3354 samples): source top-1 0.667
+   [tower E     14 s] pretrained source-scoring B8 MLP-B on tower B (for source A) seed 2 (3354 samples): source top-1 0.670
+   [tower E     47 s] source A (scored by model pretrained on B): score mean 1.20, P(S=0) 0.455
+   [tower E     49 s] pretrained source-scoring B8 MLP-B on tower A (for source B) seed 0 (5396 samples): source top-1 0.698
+   [tower E     50 s] pretrained source-scoring B8 MLP-B on tower A (for source B) seed 1 (5396 samples): source top-1 0.687
+   [tower E     52 s] pretrained source-scoring B8 MLP-B on tower A (for source B) seed 2 (5396 samples): source top-1 0.693
+   [tower E     85 s] source B (scored by model pretrained on A): score mean 1.13, P(S=0) 0.565
+   [tower E    118 s] arm R: 250 splits (33 s)
+   [tower E    119 s] arm R: 500 splits (35 s)
+   [tower E    121 s] arm R: 750 splits (36 s)
+   [tower E    122 s] arm R: 1000 splits (37 s)
+   [tower E    122 s] arm R done (37 s)
+   [tower E    147 s] arm T: 250 splits (25 s)
+   [tower E    149 s] arm T: 500 splits (27 s)
+   [tower E    150 s] arm T: 750 splits (29 s)
+   [tower E    152 s] arm T: 1000 splits (30 s)
+   [tower E    152 s] arm T done (30 s)
+   [tower E    152 s] bootstrap done; peak RSS 0.23 GB; sanity {'conf_eq': 0, 'sigma0_lemma_viol': 0, 'pool_n': [147]}
+[    174 s] tower E done in 152 s, worker peak RSS 0.23 GB
+[    176 s] per-split rows 210000
+[    177 s] results.csv.gz 1.47 MB
+[    177 s] runtime 177 s; peak parent 0.32 GB; worker peaks sum 0.70 GB; concurrent upper bound 1.02 GB

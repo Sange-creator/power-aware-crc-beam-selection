@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E7 report noise, pooled baseline, overhead (MEASURED dev) — BM/E7
+- A-H1 PASS but via near-exhaustive lists: σ=2 dB report noise → 39.5/51.2/57.0 readings (A/B/E), miss ≈0; noisy reports mis-certify 43–59% of sweeps, lemma broken 6–8%. B-H1 PASS 2/3: POOL A/B over-read (~33–35), E under-covers 0.029. Overhead: LOCAL < C4 only s1–s4 with H ≥ 2000.
+- Ledger: noisy-report calibration safe but not cheap; pooling ≠ per-site control. E4 C-H4 expected to fail (stated before data).
+
 ### 2026-12-22 Draft v1 + mock review 2; E4 draft revised (no College Ave beam data read)
 - Draft v1: E6 added, overclaims removed, Lemma→Remark, recomputed numbers. Mock review 2 (TMLCN R1): 5/10 major revision; 43 numbers checked, 1 wording fix.
 - E4 draft: arm T made feasible (first 23 drives early; old 50% rule gave 16–17 < 23); confirmatory family C-H1..H3 with Holm-adjusted bootstrap p; C-H4 labelled hypothetical 1 dB reports; floor-subtracted, per-draw, ONE, per-drive weighting descriptive.

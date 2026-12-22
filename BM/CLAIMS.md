@@ -19,13 +19,15 @@ At a new mmWave cell, a small model that reads 8 of 64 beams, with a conformally
 | 4 | Trade-off vs coarse4: about 15 readings at 1–2% miss vs 20 readings at about 0% | E1-H1 (4/5), E3-H4 (78% of towers) | **Not** a matched-KPI win; holds only for the 4×-oversampled codebook — on a 16-beam codebook no readings gain (E6-C FAIL), only reliability gain |
 | 5 | Calibration adapts K per site where a fixed K fails | E1: s7 fixed top-8 misses 5.3%, conformal holds 2.0% | One tower |
 | 6 | The guarantee survives drive-order shift for the E1 method | E1-H4, E2-H4, E5-H4 | No timestamps on dev data (seq_index order) |
-| 7 | Calibration from censored top-N reports stays valid (conservative by construction) | E2-H1, E2-H5 (lemma, 0 violations in 7.9M) | Assumes error-free reports |
+| 7 | Calibration from censored top-N reports stays valid (conservative by construction) | E2-H1, E2-H5 (lemma, 0 violations in 7.9M); E7-A: still safe with 1–3 dB report noise | Cost: with σ=2 dB report noise lists grow to 40–57 readings (E7) — safe but not cheap |
 | 8 | Marginal coverage hides SNR-dependent misses | E0-H4 (E ≥ 6 dB 0.179, E 3–6 dB 0.152, B ≥ 6 dB 0.123); E5 (E 3–6 dB 0.145 even under Mondrian); E6 floor-subtracted miss 0.024–0.037 | Thin bins |
 | 9 | Per-observable-bin (Mondrian) K keeps per-bin miss ≤ α + 0.03 with 19 sweeps | E5-H1 | Only via a conservative rule; costs +9–19 readings (E5-H3 FAIL) |
 | 10 | The 2% target holds on average over calibration draws; one sample per drive is equally valid at no extra cost | E6-B1, B-H1 | Per-draw P(miss>4%) 5–12%; floor-subtracted miss above α |
 
 ## May NOT claim
 
+- That calibration from realistic (noisy) reports is cheap (E7-A: 40–57 readings at σ = 2 dB).
+- That pooling source sites with local calibration fixes borrowing (E7-B: tower E 0.029, A/B +18–20 readings).
 - A readings saving on a non-oversampled codebook (E6-C: 11–14.5 vs 10 readings).
 - Per-draw (PAC) control at the 49-sweep budget (E6-B: P(miss > 2α) is 5–12% per draw; PAC needs ≥ 57 sweeps).
 - That the method is more efficient than coarse search at matched reliability (E1 M1; ERRATA E1).
