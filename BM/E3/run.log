@@ -1,0 +1,25 @@
+[      1 s] self-checks passed (guard raises for 16/17/19/boston/DeepSense/other; conf_K; Set-B score logic and S>K <=> served<thr; vectorised coarse == e1 loop and nominal reads 20/16; batched fine-tune == single)
+[      1 s] SIMULATED only. SMOKE=False; splits 200; pretrain 4000 steps lr 0.001 batch 256; fine-tune 600 steps lr 0.01; settings ['primary', 'floor0', 'floor-6', 'floor-15', 'floor-25', 'cut5', 'old']; workers 6
+[      4 s] loaded 51 towers (e3 clean + g1 old)
+[     40 s] [primary] pretrained 51 LOCO models (36 s); source top-1 mean 0.743 (min 0.673); training users per model ~293788
+[    139 s] [primary] towers evaluated (135 s); worker peak RSS 0.22 GB
+[    140 s] [primary] done in 135 s; main RSS 0.45 GB
+[    174 s] [floor0] pretrained 51 LOCO models (34 s); source top-1 mean 0.750 (min 0.677); training users per model ~267970
+[    277 s] [floor0] towers evaluated (137 s); worker peak RSS 0.22 GB
+[    278 s] [floor0] done in 138 s; main RSS 0.45 GB
+[    304 s] [floor-6] pretrained 51 LOCO models (26 s); source top-1 mean 0.735 (min 0.662); training users per model ~323553
+[    400 s] [floor-6] towers evaluated (122 s); worker peak RSS 0.22 GB
+[    401 s] [floor-6] done in 123 s; main RSS 0.45 GB
+[    435 s] [floor-15] pretrained 51 LOCO models (33 s); source top-1 mean 0.700 (min 0.622); training users per model ~399160
+[    535 s] [floor-15] towers evaluated (134 s); worker peak RSS 0.22 GB
+[    536 s] [floor-15] done in 135 s; main RSS 0.49 GB
+[    584 s] [floor-25] pretrained 51 LOCO models (48 s); source top-1 mean 0.694 (min 0.655); training users per model ~450759
+[    685 s] [floor-25] towers evaluated (150 s); worker peak RSS 0.22 GB
+[    687 s] [floor-25] done in 151 s; main RSS 0.49 GB
+[    715 s] [cut5] pretrained 51 LOCO models (28 s); source top-1 mean 0.783 (min 0.743); training users per model ~242158
+[    802 s] [cut5] towers evaluated (116 s); worker peak RSS 0.22 GB
+[    803 s] [cut5] done in 116 s; main RSS 0.49 GB
+[    837 s] [old] pretrained 51 LOCO models (34 s); source top-1 mean 0.407 (min 0.349); training users per model ~660171
+[    936 s] [old] towers evaluated (133 s); worker peak RSS 0.22 GB
+[    937 s] [old] done in 134 s; main RSS 0.54 GB
+[    943 s] total runtime 943 s; peak RSS main 0.54 GB, largest worker 0.22 GB

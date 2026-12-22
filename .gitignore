@@ -10,3 +10,6 @@ data/
 .claude/settings.local.json
 # Regenerable simulated beam arrays (rebuild with Sim/deepmimo_check.py)
 Sim/out/deepmimo/**/*_beams.npz
+
+# E3 regenerable simulated beam files
+Sim/out/deepmimo/*/e3_bs*.npz

@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-22 E3 simulation rebuild + BM-Case1 on 51 SIMULATED towers — BM/E3
+- Fixes: 16-element 64-beam codebook, 6-candidate yaw, per-tower floor U[-6,0] dB vs median peak, 0 dB coverage cut. 15.7 min; checker rebuilt 240 users' beams and 30 pipeline numbers exactly.
+- H1 PASS at edge (2 beams within 1 dB) but floor reference ~35 dB too low (checker M1) → high-SNR stress test, not DeepSense-like. H2 FAIL → **K5 triggers**: drop sim heterogeneity claims (borrowed >4% at 3/51 towers, all 7 settings). H3 PASS (local miss 0.010–0.020 every tower). H4 PASS 78% (<20 readings, miss ≤ C4+0.02). H5 PASS 50/51 (fixed top-8 beats C8).
+- Fine-tune on 6 users lowers top-1 0.59→0.22 (frozen E1 settings; limitation).
+
 ### 2026-12-22 E2 censored-report calibration (MEASURED dev) — BM/E2
 - Calibrate E1's K from top-N reports with q-dB differential RSRP; probes amortised over H requests. 1.8 min; independent check 8,400/8,400 rows.
 - H1 PASS (miss 0.05–0.15%), H2 FAIL 0/5 (+10.6–13.8 readings), H3 FAIL 0/5 (27–35 amortised vs C4 20), H4 PASS, H5 PASS (0 violations in 7.9M).
