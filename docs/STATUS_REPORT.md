@@ -256,7 +256,7 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 ## 7. What to do next
 
 1. **Owner decision:** the status of scenario 6.
-2. **Owner decision:** go ahead with the negative evaluation paper (E8 outcome).
+2. **Evaluation paper:** outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper.
 3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository

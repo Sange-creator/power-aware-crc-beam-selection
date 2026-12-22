@@ -68,3 +68,8 @@ Working notes for the related-work section. "Read" says how deeply each item was
 - **Tsiligkaridis, Sadler, Hero (IEEE T-IT 2014, arXiv 1306.1922).** Noisy 20 questions: entropy reduction ≤ capacity per query; tool for a D4 proof, but bounds entropy/MSE, not miss probability, no beamwidth term.
 - Seen, to read: Chiu–Ronquillo–Javidi (JSAC 2019) hierarchical posterior matching; Hussain & Michelusi beam-alignment latency bounds; large-deviation hierarchical-search miss bounds (arXiv 1611.04212).
 
+## Evaluation paper: simple search vs learned prediction (2026-12-23, abstracts only)
+- arXiv 2602.21664: power ratio of two DFT beams for super-resolution alignment, plus a GRU. Closest to our interpolation search; must cite.
+- arXiv 2404.15326, 2310.19323: 3GPP-style learned spatial beam prediction; non-learned baselines still to be checked.
+- arXiv 2209.08198: learned probing beams, large reported gains over codebook search.
+- To read: 3GPP TR 38.843 non-AI baselines for BM-Case1. Search was quick and does not establish novelty (paper/eval/OUTLINE.md, section 5).

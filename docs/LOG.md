@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 Outline of the evaluation paper — paper/eval/OUTLINE.md
+- One message, letter length. Main gap: only one small network was tested (G1), which could overturn the message. Prior-work check was quick and inconclusive; nothing with the same message found.
+- Order: prior work and stronger learners first, then beam overlap and noise, then one unseen test (scenario 6, needs owner approval).
+
 ### 2026-12-23 E8 untuned ranker vs best simple search (MEASURED dev) — BM/E8
 - Gate FAIL at all towers: saving +1.01 / +1.84 / −7.48 readings (A / B / E), 2 needed. H2 validity PASS, H3 drive order FAIL. Expected pass at A and B was wrong.
 - Winner: every 6th beam from index 1 plus parabola interpolation plus 2 beams = 13 readings, miss 0.0097 / 0.0018 / 0.0011, no training or calibration (best of 925 on the same data; classical trick).
