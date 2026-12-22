@@ -1,0 +1,31 @@
+Review 4 stress tests. EXPLORATORY, MEASURED. College Ave post hoc, descriptive.
+S1 A: miss by grid start 0-5: 0.0222 0.0096 0.0104 0.0317 0.0513 0.0369
+S1 B: miss by grid start 0-5: 0.0316 0.0018 0.0024 0.0417 0.0492 0.0376
+S1 CA1 (post hoc): miss by grid start 0-5: 0.0037 0.0036 0.0030 0.0024 0.0019 0.0039
+S1 CA2 (post hoc): miss by grid start 0-5: 0.0036 0.0045 0.0036 0.0038 0.0059 0.0061
+S1 E: miss by grid start 0-5: 0.0292 0.0012 0.0000 0.0000 0.0000 0.0164
+S2 A E8 network, 10 readings: miss at noise 0/0.3/0.5 dB: 0.0174 / 0.0413 / 0.0805; S4 mean loss (no noise) 0.077 dB, 2 dB miss 0.0098
+S2 A augmented network, 12 readings: miss at noise 0/0.3/0.5 dB: 0.0245 / 0.0365 / 0.0643; S4 mean loss (no noise) 0.172 dB, 2 dB miss 0.0022
+S2 A full sweep, 64 readings: miss at noise 0/0.3/0.5 dB: 0.0000 / 0.0005 / 0.0114; S4 mean loss (no noise) 0.000 dB, 2 dB miss 0.0000
+S2 A interpolation, 13 readings: miss at noise 0/0.3/0.5 dB: 0.0096 / 0.0172 / 0.0398; S4 mean loss (no noise) 0.075 dB, 2 dB miss 0.0009
+S2 B E8 network, 10 readings: miss at noise 0/0.3/0.5 dB: 0.0140 / 0.0906 / 0.1633; S4 mean loss (no noise) 0.080 dB, 2 dB miss 0.0033
+S2 B augmented network, 12 readings: miss at noise 0/0.3/0.5 dB: 0.0069 / 0.0277 / 0.0834; S4 mean loss (no noise) 0.157 dB, 2 dB miss 0.0003
+S2 B full sweep, 64 readings: miss at noise 0/0.3/0.5 dB: 0.0000 / 0.0008 / 0.0157; S4 mean loss (no noise) 0.000 dB, 2 dB miss 0.0000
+S2 B interpolation, 13 readings: miss at noise 0/0.3/0.5 dB: 0.0018 / 0.0172 / 0.0703; S4 mean loss (no noise) 0.073 dB, 2 dB miss 0.0000
+S2 E E8 network, 10 readings: miss at noise 0/0.3/0.5 dB: 0.1787 / 0.1914 / 0.2311; S4 mean loss (no noise) 0.501 dB, 2 dB miss 0.0701
+S2 E augmented network, 12 readings: miss at noise 0/0.3/0.5 dB: 0.0012 / 0.0178 / 0.0832; S4 mean loss (no noise) 0.113 dB, 2 dB miss 0.0000
+S2 E full sweep, 64 readings: miss at noise 0/0.3/0.5 dB: 0.0000 / 0.0002 / 0.0166; S4 mean loss (no noise) 0.000 dB, 2 dB miss 0.0000
+S2 E interpolation, 13 readings: miss at noise 0/0.3/0.5 dB: 0.0012 / 0.0138 / 0.0727; S4 mean loss (no noise) 0.032 dB, 2 dB miss 0.0000
+S3 A E8 network, 10 readings: 94 misses in 5396 samples, from 42 of 62 drives; worst 3 hold 22%
+S3 A augmented network, 12 readings: 132 misses in 5396 samples, from 51 of 62 drives; worst 3 hold 17%
+S3 A interpolation, 13 readings: 52 misses in 5396 samples, from 30 of 62 drives; worst 3 hold 21%
+S3 B E8 network, 10 readings: 47 misses in 3354 samples, from 38 of 124 drives; worst 3 hold 15%
+S3 B augmented network, 12 readings: 23 misses in 3354 samples, from 23 of 124 drives; worst 3 hold 13%
+S3 B interpolation, 13 readings: 6 misses in 3354 samples, from 6 of 124 drives; worst 3 hold 50%
+S3 E E8 network, 10 readings: 153 misses in 856 samples, from 56 of 62 drives; worst 3 hold 17%
+S3 E augmented network, 12 readings: 1 misses in 856 samples, from 1 of 62 drives; worst 3 hold 100%
+S3 E interpolation, 13 readings: 1 misses in 856 samples, from 1 of 62 drives; worst 3 hold 100%
+S4 airtime: 3 readings = 27 us = 0.13% of a 20 ms period; 13 readings 0.58%; 64 readings 2.85%
+S5 A: 13 fixed beams chosen from 49 local sweeps: miss 0.2139
+S5 B: 13 fixed beams chosen from 49 local sweeps: miss 0.1547
+S5 E: 13 fixed beams chosen from 49 local sweeps: miss 0.1274
