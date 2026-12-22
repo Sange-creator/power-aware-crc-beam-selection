@@ -225,7 +225,7 @@ Each experiment had its rules committed before code. An independent agent then r
   - Tuning the network on 6 local sweeps makes it worse. Without tuning it needs only 11–12 readings at towers A and B: our best lead, not yet confirmed.
   - Full review: [BM/REVIEW3/REVIEW.md](../BM/REVIEW3/REVIEW.md).
 - **E8 (2026-12-23), untuned network against the best of 925 simple searches: failed at all three towers.**
-  - It saved 1.0 and 1.8 beam readings at towers A and B (2 were needed) and used 7.5 more at tower E.
+  - With a calibrated list it saved 1.0 and 1.8 beam readings at towers A and B (2 were needed) and used 7.5 more at tower E. With a fixed list it saves about 3 at A and B, and still loses at E.
   - A 13-reading search with a classical curve-fitting trick misses 1.0%, 0.2% and 0.1%, with no training or calibration.
   - By the rule set in advance, the next step is an honest paper on this negative result.
 
@@ -256,7 +256,7 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 ## 7. What to do next
 
 1. **Owner decision:** the status of scenario 6.
-2. **Evaluation paper:** outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper.
+2. **Evaluation paper:** outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper. The rules for that test are written ([BM/E9/PROTOCOL.md](../BM/E9/PROTOCOL.md)) and wait for the owner's go-ahead.
 3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository

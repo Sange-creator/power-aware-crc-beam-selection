@@ -31,6 +31,10 @@ Read every 6th beam starting at the second (11 readings). Fit a parabola in dB t
 - Parabolic peak interpolation is a classical trick, not a new idea.
 - It was the best of 925 on these towers, so these misses are somewhat optimistic. Chosen on the other two towers, it was picked for B and for E; for A, a 12-reading version was picked and missed 0.036.
 
+## Added 2026-12-23: fixed list against calibrated list
+
+The gate compared the **calibrated** list. With a fixed list of 2 extra beams the network reads 10 beams and misses 0.0176 (A) and 0.0169 (B); the best simple search needs 13 readings to match. That is a saving of 3 at A and B. At E it still loses. The gate result does not change (it needed all three towers), but "saves less than 2 readings" must always say "with a calibrated list". The number 2 was read off this same data.
+
 ## Where the network does help
 
 At a very small fixed budget, A and B only (miss, network / best simple search):

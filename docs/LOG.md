@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 E9 protocol written, not run — BM/E9/PROTOCOL.md
+- 62 learners (sizes, goals, augmentation, sequential, trees, simulated pretraining, local adaptation) against the same 925 searches; fixed and calibrated lists; three outcomes fixed in advance.
+- Found while writing: E8's network with a fixed list of 2 saves 3 readings at A and B (10 against 13). Notes added to the E8 report and the outline. Tower E decides E9.
+
 ### 2026-12-23 Outline of the evaluation paper — paper/eval/OUTLINE.md
 - One message, letter length. Main gap: only one small network was tested (G1), which could overturn the message. Prior-work check was quick and inconclusive; nothing with the same message found.
 - Order: prior work and stronger learners first, then beam overlap and noise, then one unseen test (scenario 6, needs owner approval).
