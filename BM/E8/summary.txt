@@ -1,0 +1,79 @@
+E8 untuned ranker vs best simple search. MEASURED DEVELOPMENT DATA. 925 simple searches, 1000 splits, 2000 resamples.
+
+=== Arm R ===
+A: U miss 0.0131 [0.0100,0.0165] se 0.0004 readings 11.99 | best simple s6o1-interp2 miss 0.0097 readings 13.00 | SAVING +1.01 [+0.83,+1.27] | best simple at miss <= 0.02: s6o1-interp2 13.00
+   deployable simple (chosen on ['B', 'E']): s6o1-interp1 miss 0.0359 readings 12.00
+   pay-back of 49 sweeps against best simple: 2524 requests
+   U-s6: miss 0.0073 readings 13.22; best simple at that miss 14.00
+   U-s11: miss 0.0162 readings 20.14; best simple at that miss 13.00
+   U-s16: miss 0.0176 readings 20.41; best simple at that miss 13.00
+   s1: U 0.0196 / 11.97; best simple s6o1-interp2 13.00; saving +1.03
+   s2: U 0.0077 / 12.01; best simple s6o1-interp2 13.00; saving +0.99
+   true SNR bin <3 dB (share 0.039): U miss 0.0163; best simple at that miss 10.00 readings; saving -1.99
+   true SNR bin 3-6 dB (share 0.121): U miss 0.0450; best simple at that miss 12.00 readings; saving +0.01
+   true SNR bin >=6 dB (share 0.840): U miss 0.0083; best simple at that miss 14.00 readings; saving +2.01
+   lowest miss at readings, U fixed K / simple: 8: 0.5359/0.3389, 9: 0.0373/0.2800, 10: 0.0176/0.1984, 11: 0.0118/0.1027, 12: 0.0076/0.0359, 13: 0.0048/0.0097, 14: 0.0029/0.0041, 15: 0.0019/0.0024, 16: 0.0018/0.0009, 17: 0.0014/0.0007, 18: 0.0010/0.0007, 19: 0.0008/0.0007, 20: 0.0004/0.0007
+B: U miss 0.0136 [0.0111,0.0163] se 0.0004 readings 11.16 | best simple s6o1-interp2 miss 0.0018 readings 13.00 | SAVING +1.84 [+1.65,+1.97] | best simple at miss <= 0.02: s6o1-interp1 12.00
+   deployable simple (chosen on ['A', 'E']): s6o1-interp2 miss 0.0018 readings 13.00
+   pay-back of 49 sweeps against best simple: 1410 requests
+   U-s6: miss 0.0045 readings 12.50; best simple at that miss 13.00
+   U-s11: miss 0.0169 readings 17.49; best simple at that miss 13.00
+   U-s16: miss 0.0180 readings 18.12; best simple at that miss 13.00
+   s3: U 0.0131 / 11.16; best simple s6o1-interp2 13.00; saving +1.84
+   s4: U 0.0140 / 11.17; best simple s6o1-interp2 13.00; saving +1.83
+   true SNR bin <3 dB (share 0.165): U miss 0.0058; best simple at that miss 10.00 readings; saving -1.16
+   true SNR bin 3-6 dB (share 0.538): U miss 0.0206; best simple at that miss 13.00 readings; saving +1.84
+   true SNR bin >=6 dB (share 0.297): U miss 0.0053; best simple at that miss 13.00 readings; saving +1.84
+   lowest miss at readings, U fixed K / simple: 8: 0.4131/0.2758, 9: 0.0415/0.1902, 10: 0.0169/0.1207, 11: 0.0063/0.0658, 12: 0.0032/0.0194, 13: 0.0018/0.0018, 14: 0.0015/0.0012, 15: 0.0010/0.0000, 16: 0.0006/0.0000, 17: 0.0005/0.0000, 18: 0.0004/0.0000, 19: 0.0002/0.0000, 20: 0.0001/0.0000
+E: U miss 0.0201 [0.0148,0.0252] se 0.0006 readings 18.48 | best simple s8o3-interp3 miss 0.0117 readings 11.00 | SAVING -7.48 [-7.85,-6.61] | best simple at miss <= 0.02: s8o3-interp3 11.00
+   deployable simple (chosen on ['A', 'B']): s6o1-interp2 miss 0.0011 readings 13.00
+   U-s6: miss 0.0153 readings 18.03; best simple at that miss 11.00
+   U-s11: miss 0.0196 readings 24.03; best simple at that miss 11.00
+   U-s16: miss 0.0211 readings 35.21; best simple at that miss 11.00
+   s7: U 0.0201 / 18.48; best simple s8o3-interp3 11.00; saving -7.48
+   true SNR bin <3 dB (share 0.533): U miss 0.0113; best simple at that miss 10.00 readings; saving -8.48
+   true SNR bin 3-6 dB (share 0.447): U miss 0.0303; best simple at that miss 11.00 readings; saving -7.48
+   true SNR bin >=6 dB (share 0.020): U miss 0.0259; best simple at that miss 12.00 readings; saving -6.48
+   lowest miss at readings, U fixed K / simple: 8: 0.2537/0.1839, 9: 0.1968/0.0970, 10: 0.1777/0.0316, 11: 0.1458/0.0117, 12: 0.1074/0.0023, 13: 0.0791/0.0011, 14: 0.0538/0.0000, 15: 0.0340/0.0000, 16: 0.0287/0.0000, 17: 0.0203/0.0000, 18: 0.0136/0.0000, 19: 0.0093/0.0000, 20: 0.0063/0.0000
+
+=== Arm T ===
+A: U miss 0.0141 [0.0098,0.0190] se 0.0004 readings 11.81 | best simple s6o1-interp2 miss 0.0093 readings 13.00 | SAVING +1.19 [+1.04,+2.08] | best simple at miss <= 0.02: s6o1-interp2 13.00
+   deployable simple (chosen on ['B', 'E']): s6o1-interp1 miss 0.0395 readings 12.00
+   pay-back of 49 sweeps against best simple: 2153 requests
+   U-s6: miss 0.0113 readings 12.90; best simple at that miss 13.00
+   U-s11: miss 0.0193 readings 19.39; best simple at that miss 13.00
+   U-s16: miss 0.0215 readings 19.59; best simple at that miss 13.00
+   s1: U 0.0212 / 11.81; best simple s6o1-interp2 13.00; saving +1.19
+   s2: U 0.0081 / 11.81; best simple s6o1-interp2 13.00; saving +1.19
+   true SNR bin <3 dB (share 0.059): U miss 0.0174; best simple at that miss 10.00 readings; saving -1.81
+   true SNR bin 3-6 dB (share 0.111): U miss 0.0363; best simple at that miss 12.00 readings; saving +0.19
+   true SNR bin >=6 dB (share 0.831): U miss 0.0109; best simple at that miss 13.00 readings; saving +1.19
+   lowest miss at readings, U fixed K / simple: 8: 0.5168/0.3512, 9: 0.0416/0.2769, 10: 0.0176/0.1851, 11: 0.0113/0.1023, 12: 0.0081/0.0395, 13: 0.0058/0.0093, 14: 0.0038/0.0025, 15: 0.0028/0.0017, 16: 0.0027/0.0004, 17: 0.0023/0.0004, 18: 0.0018/0.0004, 19: 0.0017/0.0004, 20: 0.0008/0.0000
+B: U miss 0.0134 [0.0099,0.0174] se 0.0003 readings 10.90 | best simple s6o1-interp2 miss 0.0025 readings 13.00 | SAVING +2.10 [+1.17,+2.20] | best simple at miss <= 0.02: s6o1-interp2 13.00
+   deployable simple (chosen on ['A', 'E']): s6o1-interp2 miss 0.0025 readings 13.00
+   pay-back of 49 sweeps against best simple: 1241 requests
+   U-s6: miss 0.0064 readings 12.30; best simple at that miss 13.00
+   U-s11: miss 0.0135 readings 17.73; best simple at that miss 13.00
+   U-s16: miss 0.0144 readings 18.13; best simple at that miss 13.00
+   s3: U 0.0112 / 10.90; best simple s6o1-interp2 13.00; saving +2.10
+   s4: U 0.0152 / 10.90; best simple s6o1-interp2 13.00; saving +2.10
+   true SNR bin <3 dB (share 0.127): U miss 0.0042; best simple at that miss 11.00 readings; saving +0.10
+   true SNR bin 3-6 dB (share 0.572): U miss 0.0190; best simple at that miss 12.00 readings; saving +1.10
+   true SNR bin >=6 dB (share 0.301): U miss 0.0067; best simple at that miss 13.00 readings; saving +2.10
+   lowest miss at readings, U fixed K / simple: 8: 0.4062/0.2905, 9: 0.0371/0.2022, 10: 0.0170/0.1221, 11: 0.0070/0.0623, 12: 0.0038/0.0216, 13: 0.0019/0.0025, 14: 0.0015/0.0013, 15: 0.0008/0.0000, 16: 0.0006/0.0000, 17: 0.0006/0.0000, 18: 0.0006/0.0000, 19: 0.0004/0.0000, 20: 0.0002/0.0000
+E: U miss 0.0124 [0.0070,0.0189] se 0.0005 readings 19.72 | best simple s8o3-interp4 miss 0.0000 readings 12.00 | SAVING -7.72 [-8.98,-7.44] | best simple at miss <= 0.02: s8o3-interp3 11.00
+   deployable simple (chosen on ['A', 'B']): s6o1-interp2 miss 0.0000 readings 13.00
+   U-s6: miss 0.0072 readings 19.47; best simple at that miss 12.00
+   U-s11: miss 0.0184 readings 23.77; best simple at that miss 11.00
+   U-s16: miss 0.0212 readings 34.69; best simple at that miss 11.00
+   s7: U 0.0124 / 19.72; best simple s8o3-interp4 12.00; saving -7.72
+   true SNR bin <3 dB (share 0.552): U miss 0.0043; best simple at that miss 10.00 readings; saving -9.72
+   true SNR bin 3-6 dB (share 0.412): U miss 0.0240; best simple at that miss 11.00 readings; saving -8.72
+   true SNR bin >=6 dB (share 0.036): U miss 0.0038; best simple at that miss 10.00 readings; saving -9.72
+   lowest miss at readings, U fixed K / simple: 8: 0.2485/0.1697, 9: 0.1909/0.0879, 10: 0.1798/0.0333, 11: 0.1485/0.0152, 12: 0.1091/0.0000, 13: 0.0717/0.0000, 14: 0.0505/0.0000, 15: 0.0283/0.0000, 16: 0.0212/0.0000, 17: 0.0141/0.0000, 18: 0.0081/0.0000, 19: 0.0061/0.0000, 20: 0.0040/0.0000
+
+E8-H1 (gate) saving >= 2 and interval above 0: FAIL A no, B no, E no
+E8-H2 validity: PASS A ok, B ok, E ok
+E8-H3 saving >= 2 in arm T: FAIL A no, B ok, E no
+
+Runtime 30 s.

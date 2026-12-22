@@ -50,3 +50,7 @@ Intervals: two-level bootstrap (splits × drives, 2,000 resamples). The best sim
 - Other grids for U: strides 6, 11 and 16 (11, 6 and 4 beams), conformal K. Not used in the gate.
 - Saving per scenario, and per true-SNR bin (< 3, 3–6, ≥ 6 dB) with the tower's K.
 - Requests needed to pay back 49 sweeps.
+
+## 5. Post-gate fairness check (added after the gate result, before running it; EXPLORATORY)
+
+The gate failed at all towers and stays failed. The winning searches use shifted grids (stride 6 from index 1, stride 8 from index 3, 0-based), while U used stride 8 from index 0. The network is therefore also tried on grids 6/1, 8/3, 10/1 and 12/3 (stride/start), untuned, with conformal K and with fixed K, on 300 arm R splits. All are reported against the same family of simple searches.
