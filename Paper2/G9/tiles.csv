@@ -1,0 +1,16 @@
+city,lat,lon,use,place
+kathmandu,27.7075,85.3120,train,Asan / Thamel
+lalitpur,27.6730,85.3250,train,Patan old town
+bhaktapur,27.6720,85.4280,train,old town
+varanasi,25.3100,83.0080,train,Godowlia
+dhaka,23.7150,90.4070,train,old Dhaka
+shimla,31.1045,77.1720,train,Mall Road
+paris,48.8690,2.3420,train,2nd district
+rome,41.8990,12.4730,train,historic centre
+prague,50.0860,14.4230,train,old town
+singapore,1.2835,103.8480,train,Chinatown / Raffles Place
+tokyo,35.6940,139.7620,train,Kanda
+nairobi,-1.2840,36.8240,train,centre
+tempe,33.4230,-111.9400,train,downtown
+biratnagar,26.4550,87.2790,gate,centre
+darjeeling,27.0420,88.2650,gate,centre
