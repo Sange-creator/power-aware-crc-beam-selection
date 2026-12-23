@@ -1,0 +1,12 @@
+train ('RayNet', 0) KL LoS 0.23 NLoS 0.80 | first pick within 1 dB LoS 0.96 NLoS 0.51
+train ('RayNet-nomap', 0) KL LoS 0.91 NLoS 2.76 | first pick within 1 dB LoS 0.98 NLoS 0.01
+train ('lookup', 0) KL LoS 3.92 NLoS 1.84 | first pick within 1 dB LoS 0.06 NLoS 0.30
+train ('RayNet', 25) KL LoS 0.22 NLoS 0.79 | first pick within 1 dB LoS 0.96 NLoS 0.52
+train ('RayNet-nomap', 25) KL LoS 0.50 NLoS 1.68 | first pick within 1 dB LoS 0.96 NLoS 0.28
+train ('lookup', 25) KL LoS 3.92 NLoS 1.84 | first pick within 1 dB LoS 0.06 NLoS 0.30
+dev ('RayNet', 0) KL LoS 0.53 NLoS 2.79 | first pick within 1 dB LoS 0.86 NLoS 0.07
+dev ('RayNet-nomap', 0) KL LoS 0.76 NLoS 2.98 | first pick within 1 dB LoS 0.99 NLoS 0.03
+dev ('lookup', 0) KL LoS 4.14 NLoS 1.86 | first pick within 1 dB LoS 0.05 NLoS 0.32
+dev ('RayNet', 25) KL LoS 0.50 NLoS 2.58 | first pick within 1 dB LoS 0.87 NLoS 0.11
+dev ('RayNet-nomap', 25) KL LoS 0.56 NLoS 1.85 | first pick within 1 dB LoS 0.93 NLoS 0.25
+dev ('lookup', 25) KL LoS 4.14 NLoS 1.86 | first pick within 1 dB LoS 0.05 NLoS 0.32

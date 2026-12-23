@@ -138,6 +138,7 @@ def batch(ts, qs, cs):
     b["m"] = torch.tensor(np.stack([np.arange(NC) < len(c) for c in cs]), dtype=torch.float32, device=DEV)
     for k, a in (("cU", "U"), ("cxy", "xy"), ("cp", "prof")):
         b[k] = torch.stack([g[a][c] for g, c in zip(G, C)]) * b["m"][..., None]
+    b["cF"] = torch.stack([g["F"][c] for g, c in zip(G, C)]).float() * b["m"][..., None, None]
     b["maps"] = torch.stack([g["map"] for g in G])[:, None] / 30
     return b
 
@@ -145,7 +146,7 @@ def batch(ts, qs, cs):
 def mirror(b):
     s = torch.ones(b["F"].shape[-1], device=DEV)
     s[list(SIGN)] = -1
-    b["F"], b["Y"], b["cp"] = b["F"].flip(1) * s, b["Y"].flip(1), b["cp"].flip(2)
+    b["F"], b["Y"], b["cp"], b["cF"] = b["F"].flip(1) * s, b["Y"].flip(1), b["cp"].flip(2), b["cF"].flip(2) * s
     f2, fu = torch.tensor([1., -1], device=DEV), torch.tensor([1., -1, 1, 1], device=DEV)
     b["xy"], b["cxy"], b["U"], b["cU"], b["maps"] = b["xy"] * f2, b["cxy"] * f2, b["U"] * fu, b["cU"] * fu, b["maps"].flip(3)
     return b
@@ -169,7 +170,12 @@ def train(model, data, steps, seed=0, lr=2e-3, T=4, n=96, log=0):
         b = batch(ts, qs, cs)
         if rng.random() < .5:
             b = mirror(b)
-        loss = -(b["Y"] * Fn.log_softmax(model(b), -1)).sum(-1).mean()
+        z = model(b)
+        if "k" in b:
+            import ray2
+            loss = ray2.loss(z, b["Y"], b)
+        else:
+            loss = -(b["Y"] * Fn.log_softmax(z, -1)).sum(-1).mean()
         op.zero_grad()
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1)

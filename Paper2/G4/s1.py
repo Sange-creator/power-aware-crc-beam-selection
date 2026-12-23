@@ -24,7 +24,8 @@ MIX = (0, .5, 1, 2, 4, 8)
 
 def make(name):
     import models as M
-    return {"RayNet": M.RayNet, "RayNet-nomap": lambda: M.RayNet(use_map=False), "MapNet": M.MapNet, "UNet": M.UNet}[name]()
+    import ray2
+    return {"Ray2": ray2.Ray2, "Ray2-link": lambda: ray2.Ray2(link=True), "RayNet": M.RayNet, "RayNet-nomap": lambda: M.RayNet(use_map=False), "MapNet": M.MapNet, "UNet": M.UNet}[name]()
 
 
 def splits(t, seed, n):
@@ -126,7 +127,7 @@ def evaluate(cities, nets, n=40, cap=None, seed=1, mix=None):
                     R = simple(t, c[:nc], q)
                     for nm, net in nets.items():
                         a = M.predict(net, t, q, c[:nc])
-                        if nm.startswith("RayNet"):
+                        if nm.startswith("Ray"):
                             R[nm] = a
                             continue
                         a = a - np.log(np.exp(a - a.max(1, keepdims=True)).sum(1, keepdims=True)) - a.max(1, keepdims=True)
@@ -158,7 +159,8 @@ if __name__ == "__main__":
         nm, steps = sys.argv[2], int(sys.argv[3])
         t0 = time.time()
         torch.manual_seed(0)
-        net = M.train(make(nm), [M.load(c, i) for c in TRAIN for i in range(3)], steps, log=250)
+        kw = dict(T=8, n=32) if nm.startswith("Ray2") else {}  # more towers per step
+        net = M.train(make(nm), [M.load(c, i) for c in TRAIN for i in range(3)], steps, log=250, **kw)
         torch.save(net.cpu().state_dict(), CK / f"s1_{nm}.pt")
         print(nm, "done", round(time.time() - t0), "s", flush=True)
     else:
