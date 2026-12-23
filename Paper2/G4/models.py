@@ -15,7 +15,7 @@ SIGN = (0,)  # feature channels that change sign under a left-right mirror
 
 
 def load(city, i):
-    z = np.load(OUT / CITIES[city] / f"g4_bs{i}.npz")
+    z = np.load(OUT / CITIES[city] / f"g4_bs{i}{os.environ.get('G4_DAMAGE', '')}.npz")
     t = {k: z[k] for k in z.files}
     dB = 10 * np.log10(t["P"] / t["P"].max(1, keepdims=True))
     t["Y"] = np.exp(dB / 2)

@@ -29,8 +29,22 @@ def blocked(m, ax, ay, bx, by, za, zb, n):
     return s / n
 
 
+def damage(kind, m, xy, i):
+    """Errors in the inputs (PROTOCOL_ATTACK.md)."""
+    g = np.random.default_rng([77, i])
+    if kind.startswith("gps"):
+        xy = (xy + g.normal(0, float(kind[3:]), xy.shape)).astype(np.float32)
+    if kind == "flat":
+        m = np.where(m > 3, 9, m).astype(m.dtype)
+    if kind == "drop":
+        from scipy.ndimage import label
+        lab, n = label(m > 3)
+        m = np.where(np.isin(lab, 1 + np.flatnonzero(g.random(n) < .2)), 0, m).astype(m.dtype)
+    return m, xy
+
+
 def tower(a):
-    city, i = a
+    city, i, kind = (*a, "")[:3]
     d = OUT / CITIES[city]
     z, m = np.load(d / f"g1_bs{i}_beams.npz"), np.load(d / f"g4_bs{i}_map.npy")
     P, xy, h = z["power"].astype(np.float64), z["xy"].astype(np.float32), float(z["tx_height"])
@@ -43,6 +57,8 @@ def tower(a):
     st = np.flatnonzero(np.r_[True, np.diff(tile[p]) > 0])
     u = p[np.arange(len(p)) - np.repeat(st, np.diff(np.r_[st, len(p)])) < PER_TILE]
     P, xy, tile, los = (P[u] + fl).astype(np.float32), xy[u], tile[u], z["los"][u] == 1
+    if kind:
+        m, xy = damage(kind, m, xy, i)
     x, y = xy[:, :1], xy[:, 1:]
     r = np.hypot(x, y)
     ul = y / np.sqrt(r ** 2 + (h - HU) ** 2)
@@ -83,7 +99,7 @@ def tower(a):
     vs, near = np.stack(vs), np.stack(near)
     t = np.clip(x * cx + y * cy, 0, d1)
     F += [vs.mean(0), near.min(0) / 100, np.where(vs.any(0), vs.argmax(0) / 6, 1), np.hypot(x - t * cx, y - t * cy) / 100, (d1 > r).astype(np.float32)]
-    np.savez(d / f"g4_bs{i}.npz", F=np.stack(F, 2).astype(np.float16), P=P, xy=xy, tile=tile, los=los, vis=vis[:, 0], r=r[:, 0], ul=ul[:, 0], map=m)
+    np.savez(d / f"g4_bs{i}{kind}.npz", F=np.stack(F, 2).astype(np.float16), P=P, xy=xy, tile=tile, los=los, vis=vis[:, 0], r=r[:, 0], ul=ul[:, 0], map=m)
     return f"{city} {i}: {len(u)} users, {len(np.unique(tile))} tiles; map line of sight right {((vis[:, 0] == 0) == los).mean():.3f}"
 
 
