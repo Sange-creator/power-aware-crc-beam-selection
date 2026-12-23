@@ -1,0 +1,15 @@
+kathmandu 300
+lalitpur 600
+bhaktapur 900
+dhaka 1200
+shimla 1500
+rome 1800
+prague 2100
+Traceback (most recent call last):
+  File "/Users/saangetamang/Documents/ChatGPT/Paper Dec 25/Week19/episodes.py", line 59, in <module>
+    start=time.time();generate();print('seconds',time.time()-start)
+                      ~~~~~~~~^^
+  File "/Users/saangetamang/Documents/ChatGPT/Paper Dec 25/Week19/episodes.py", line 40, in generate
+    if len(np.unique(t['tile'][idx]))!=144:raise ValueError((city,i,j))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('paris', 1, 0)
