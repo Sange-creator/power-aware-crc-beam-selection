@@ -1,0 +1,26 @@
+S3 cities Ray2. SIMULATED. ('sanfrancisco', 'columbus')
+sweeps  0 Free search      readings  38.8 [ 42.5  35.1] miss 0.089 fallback 0.00 rank90   0.0 top-1 LoS 0.00 NLoS 0.00
+sweeps  0 Point            readings  33.9 [ 40.6  27.3] miss 0.100 fallback 0.54 rank90 152.5 top-1 LoS 0.73 NLoS 0.00
+sweeps  0 Lookup           readings  33.9 [ 40.6  27.3] miss 0.100 fallback 0.54 rank90 152.5 top-1 LoS 0.73 NLoS 0.00
+sweeps  0 Hybrid           readings  33.9 [ 40.6  27.3] miss 0.100 fallback 0.54 rank90 152.5 top-1 LoS 0.73 NLoS 0.00
+sweeps  0 Ray 3 cities     readings  32.5 [ 40.2  24.9] miss 0.103 fallback 0.30 rank90 122.2 top-1 LoS 0.69 NLoS 0.02
+sweeps  0 Ray 6 cities     readings  29.0 [ 41.0  17.0] miss 0.099 fallback 0.40 rank90 119.3 top-1 LoS 0.72 NLoS 0.01
+sweeps  0 Ray 10 cities    readings  27.9 [ 41.0  14.9] miss 0.098 fallback 0.34 rank90 111.1 top-1 LoS 0.72 NLoS 0.01
+sweeps  0 Ray 15 cities    readings  28.0 [ 40.9  15.2] miss 0.097 fallback 0.31 rank90 104.2 top-1 LoS 0.73 NLoS 0.02
+sweeps  0 Ray 15 no map    readings  35.5 [ 42.6  28.3] miss 0.100 fallback 0.56 rank90 164.1 top-1 LoS 0.77 NLoS 0.00
+sweeps  6 Point            readings  33.9 [ 40.6  27.3] miss 0.100 fallback 0.54 rank90 152.5 top-1 LoS 0.73 NLoS 0.00
+sweeps  6 Lookup           readings  29.4 [ 38.6  20.1] miss 0.092 fallback 0.25 rank90  90.8 top-1 LoS 0.02 NLoS 0.13
+sweeps  6 Hybrid           readings  23.8 [ 34.5  13.0] miss 0.083 fallback 0.18 rank90  65.5 top-1 LoS 0.64 NLoS 0.13
+sweeps  6 Ray 3 cities     readings  23.3 [ 33.8  12.7] miss 0.087 fallback 0.15 rank90  58.0 top-1 LoS 0.58 NLoS 0.09
+sweeps  6 Ray 6 cities     readings  24.4 [ 35.6  13.1] miss 0.090 fallback 0.20 rank90  67.0 top-1 LoS 0.61 NLoS 0.11
+sweeps  6 Ray 10 cities    readings  23.6 [ 35.3  11.9] miss 0.085 fallback 0.19 rank90  67.5 top-1 LoS 0.61 NLoS 0.11
+sweeps  6 Ray 15 cities    readings  22.5 [ 34.1  10.9] miss 0.083 fallback 0.15 rank90  57.3 top-1 LoS 0.61 NLoS 0.12
+sweeps  6 Ray 15 no map    readings  23.2 [ 35.0  11.4] miss 0.081 fallback 0.18 rank90  67.5 top-1 LoS 0.59 NLoS 0.08
+sweeps 25 Point            readings  33.9 [ 40.6  27.3] miss 0.100 fallback 0.54 rank90 152.5 top-1 LoS 0.73 NLoS 0.00
+sweeps 25 Lookup           readings  25.7 [ 33.0  18.5] miss 0.093 fallback 0.15 rank90  67.6 top-1 LoS 0.03 NLoS 0.23
+sweeps 25 Hybrid           readings  17.4 [ 24.6  10.3] miss 0.075 fallback 0.07 rank90  29.8 top-1 LoS 0.64 NLoS 0.23
+sweeps 25 Ray 3 cities     readings  18.1 [ 26.9   9.2] miss 0.078 fallback 0.07 rank90  38.0 top-1 LoS 0.63 NLoS 0.15
+sweeps 25 Ray 6 cities     readings  17.8 [ 26.2   9.5] miss 0.077 fallback 0.06 rank90  32.9 top-1 LoS 0.67 NLoS 0.19
+sweeps 25 Ray 10 cities    readings  16.3 [ 23.8   8.8] miss 0.074 fallback 0.06 rank90  27.8 top-1 LoS 0.66 NLoS 0.21
+sweeps 25 Ray 15 cities    readings  15.2 [ 22.1   8.4] miss 0.075 fallback 0.05 rank90  24.4 top-1 LoS 0.67 NLoS 0.21
+sweeps 25 Ray 15 no map    readings  16.1 [ 23.3   8.9] miss 0.075 fallback 0.07 rank90  27.1 top-1 LoS 0.66 NLoS 0.18

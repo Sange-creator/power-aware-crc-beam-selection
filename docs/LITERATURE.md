@@ -89,3 +89,11 @@ Working notes for the related-work section. "Read" says how deeply each item was
 - **Sason and Verdú, IEEE Trans. Inf. Theory 2018 (arXiv 1701.01974), Theorem 10, read in part:** list-decoding bound with Rényi entropy for a FIXED list size. At order 2 it implies our floor for fixed lists (our derivation). No average-length version found in the parts read. **Credit it.**
 - Correia et al., NeurIPS 2024 (arXiv 2405.02140), read in part: eq. (8), rearranged, is the entropy floor used in E16b (for many calibration samples). Nothing based on pairs of labels found.
 - SCAN-BEST v1 read mostly verbatim (end summarised): loss is "no beam within a spectral-efficiency ratio 1-eps"; ray-traced data; no size floor, no comparison with exact-best sets. The published version was not read.
+
+## Unseen-city beam prediction (2026-12-23, for G4; read in part through a web reader)
+
+- **arXiv 2612.31604 (BeamCast):** DeepMIMO v4, 19 cities split by city, predicts from held beam powers and motion. No map, no lookup baseline, no miss guarantee.
+- **arXiv 2510.17738 (Jaensch et al.):** image network from a height map to a beam index, Berlin only, no new-city test and no local sweeps. Our U-Net candidate follows its style.
+- **arXiv 2612.02118:** radio map from terrain, corrected in context with 8 to 128 local measurements. Path gain, not beams. Source of the idea to feed local sweeps as input.
+- **arXiv 2602.09685:** 16 coarse powers to fine beams, tested across cities. No map or local sweeps.
+- Not found: building map + few local sweeps + unseen city + miss-rate control + strong local baselines. Quick search, not a full review.

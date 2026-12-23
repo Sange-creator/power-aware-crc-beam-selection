@@ -1,1 +1,60 @@
 0 6.079
+500 4.193
+1000 3.328
+1500 3.617
+Ray2 0 3 ['charlotte', 'losangeles', 'santaclara'] 288 s
+0 5.357
+500 4.084
+1000 3.424
+1500 3.549
+Ray2 1 3 ['charlotte', 'losangeles', 'santaclara'] 230 s
+0 5.889
+500 4.282
+1000 3.894
+1500 3.443
+Ray2 2 3 ['charlotte', 'losangeles', 'santaclara'] 227 s
+0 6.07
+500 4.061
+1000 3.423
+1500 3.555
+Ray2 0 6 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego'] 220 s
+0 6.027
+500 3.754
+1000 3.535
+1500 3.662
+Ray2 1 6 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego'] 216 s
+0 5.841
+500 3.652
+1000 3.815
+1500 3.663
+Ray2 2 6 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego'] 216 s
+0 5.594
+500 3.753
+1000 3.667
+1500 4.047
+Ray2 0 10 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego', 'austin', 'dallas', 'indianapolis', 'miami'] 217 s
+0 5.651
+500 4.239
+1000 3.638
+1500 3.525
+Ray2 1 10 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego', 'austin', 'dallas', 'indianapolis', 'miami'] 217 s
+0 5.789
+500 3.866
+1000 3.985
+1500 3.796
+Ray2 2 10 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego', 'austin', 'dallas', 'indianapolis', 'miami'] 217 s
+0 5.465
+500 4.229
+1000 4.37
+1500 4.114
+Ray2-nomap 0 15 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego', 'austin', 'dallas', 'indianapolis', 'miami', 'phoenix', 'houston', 'philadelphia', 'fortworth', 'denver'] 218 s
+0 5.223
+500 4.34
+1000 4.087
+1500 4.118
+Ray2-nomap 1 15 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego', 'austin', 'dallas', 'indianapolis', 'miami', 'phoenix', 'houston', 'philadelphia', 'fortworth', 'denver'] 224 s
+0 5.628
+500 4.45
+1000 3.873
+1500 4.316
+Ray2-nomap 2 15 ['charlotte', 'losangeles', 'santaclara', 'newyork', 'chicago', 'sandiego', 'austin', 'dallas', 'indianapolis', 'miami', 'phoenix', 'houston', 'philadelphia', 'fortworth', 'denver'] 223 s

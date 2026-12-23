@@ -4,6 +4,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-23, G4 complete (SIMULATED, D59).** Three design rounds on four dev cities, recipe frozen, one gate run on San Francisco and Columbus. Learned Ray2 average: 20.3 / 8.0 readings; untrained Hybrid rule 22.5 / 10.4; model-free search 42.0 / 34.6. **Gate P2 fails** (9.6% in San Francisco, 10% needed), P1 and P3 pass, P4 fails. Afterwards: 3 / 6 / 10 / 15 training cities give 18.1 / 17.8 / 16.3 / 15.2 readings; a 3 m GPS error removes the model's advantage; missing buildings and unknown heights hardly matter. Report: `Paper2/G4/REPORT.md`.
+
 - **2026-12-23, plain-language report and first G4 result (SIMULATED).** `docs/FULL_STORY.md` and PDF explain the whole project for a non-specialist. G4 stage S1 is partly done: RayNet (first version, 11 training cities) needs 38.8 readings on the four dev cities with 25 local sweeps, against 28.4 for the untrained rule "point if visible, else lookup", 32.0 for lookup and 46.6 for the model-free search (`Paper2/G4/s1_partial.txt`). It gains little from local sweeps (41.4 to 38.8), cause unknown. MapNet, U-Net and the no-map version are still training. No conclusion about S1 yet.
 
 ### 2026-12-23 Letter drafted; E17 robustness (MEASURED, post hoc) — paper/label, BM/E17

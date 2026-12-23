@@ -16,7 +16,7 @@ This document explains everything we have done, what came out, what we still hav
 | Simulated cities for training | 17 cities and 51 towers ready |
 | First city model | Trained and tested. It failed its test |
 | Why it failed | Several causes found and fixed. So far that has not been enough |
-| Second city model | **In progress.** Its first version lost to a simple method |
+| Second city model | Trained and checked. Better than every other method, but it narrowly failed its pass mark |
 | Test on locked cities (Pokhara and nine others) | Not started, on purpose |
 | Short paper (a letter) on the limits of beam prediction | Draft complete, 4 pages. Needs your details and your reading |
 | Main journal paper on the city model | Not started. It depends on the second city model |
@@ -27,7 +27,7 @@ This document explains everything we have done, what came out, what we still hav
 2. Asking for a beam that is *almost as good* as the best makes the list of beams to try 2 to 4.7 times shorter. The cost is a small loss of power.
 3. Simple methods are very strong. Several of our own ideas lost to them, and we wrote that down each time.
 
-**The honest summary.** We have careful tests, one real finding and one drafted letter. We do not yet have a model that beats simple methods in an unseen city. That is the main work now.
+**The honest summary.** We have careful tests, one real finding and one drafted letter. We have a simple method that works well in new simulated cities, and a model that is a little better but has not passed its test. That is the main work now.
 
 ## 2. The problem, from zero
 
@@ -231,7 +231,7 @@ Everything in this section is **simulated**.
 | An input was missing | The plan listed tower height, but the code did not use it | Height is now used in the geometry |
 | Cars with no signal were counted | About 12% of cars had almost no signal and counted as success for every method | Removed |
 
-### G4: the second try, in progress
+### G4: the second try
 
 We compare several models in the same test, together with strong simple methods.
 
@@ -248,29 +248,11 @@ We compare several models in the same test, together with strong simple methods.
 
 ![How RayNet works](full_story/raynet.png)
 
-### First result (23 December, on the 4 choosing cities)
+### What happened (23 December)
 
-One of the four models is trained and tested so far. **It does not beat the simple method.**
+**First version: failed.** RayNet lost to a simple method. The reason was memorising. It recognised each training tower by its walls and remembered the answers. In training cities its first pick was good for 51% of blocked cars. In new cities it was 7%.
 
-![First result of the second try](full_story/g4.png)
-
-| With 25 local sweeps | Beams tried | Misses |
-|---|---|---|
-| Search without a model | 46.6 | 9.5% |
-| Point at the car | 42.0 | 10.7% |
-| Nearby measurements | 32.0 | 10.9% |
-| **Point if visible, else nearby** | **28.4** | **9.9%** |
-| RayNet, first version | 38.8 | 10.4% |
-
-**What this tells us**
-
-- RayNet is better than searching without a model, but clearly worse than two simple methods.
-- It hardly improves when it gets local measurements: 41.4 beams with none, 38.8 with 25. The simple method improves from 42.0 to 28.4. So RayNet is not using them well.
-- For cars behind buildings it names the exact best beam only 5% of the time. Copying nearby measurements gives 21%.
-- We do not know yet if this is a design fault, too little variety in training, or a mistake in the code. Checking that comes first.
-- The simple method is itself useful. With the map and 25 local sweeps, it tries 39% fewer beams than a search without a model. It needs no training, but it has not had its final check in San Francisco and Columbus.
-
-These numbers cannot be compared with the first city model in G1, because the cities and the counted cars are different.
+**The repair: Ray2.** We turned and stretched the training towers at random, sometimes hid the map, made the network smaller, and let it start from the nearby measurements. We allowed ourselves three rounds of changes on the four choosing cities. Ray2 needed 24.4 beams there, against 28.4 for the best simple method.
 
 **The pass marks for the final check** (San Francisco and Columbus, fixed before training):
 
@@ -279,7 +261,25 @@ These numbers cannot be compared with the first city model in G1, because the ci
 3. Misses at 10% or below, allowing for chance.
 4. Mark 2 should also hold with only 6 local measurements.
 
-If 1 to 3 pass, we add more cities and prepare the locked test. If mark 2 fails, the simple method is the answer, and we do not claim that learning helps.
+**Final check: it narrowly failed.**
+
+![Final check of the city model](full_story/g4.png)
+
+| Pass mark | San Francisco | Columbus | Result |
+|---|---|---|---|
+| 1. 30% fewer than searching without a model | 52% | 77% | Passed |
+| 2. 10% fewer than the best simple method | **9.6%** | 23% | **Failed** |
+| 3. Misses at about 10% or less | 9.2% | 7.1% | Passed |
+| 4. Mark 2 with only 6 local measurements | 3% | 21% | Failed |
+
+We do not move the mark, even for 0.4 points. So for now **the simple method is our method**, and we do not claim that learning helps.
+
+**What we learned after the check**
+
+- **More cities help.** With 3, 6, 10 and 15 training cities the model needs 18.1, 17.8, 16.3 and 15.2 beams. The line is still going down.
+- **GPS errors are a serious problem.** With a 3 m error, the model is no better than the simple method. It was never trained with such errors, so this may be repairable.
+- **A poor map is not a big problem for the model.** With 20% of the buildings missing it needs only 2% more beams. With all building heights unknown, as in much of Nepal, 4% more.
+- **The map helps a little:** 3 to 9% fewer beams than the same model without a map.
 
 ## 10. What we have in hand
 
@@ -292,7 +292,8 @@ If 1 to 3 pass, we add more cities and prepare the locked test. If mark 2 fails,
 | Setting the list length with local sweeps keeps misses under control | Good, but this is known theory. We confirm it |
 | Simple searches are as good as networks, or nearly, on this real data | Good. Three towers |
 | With 256 narrow beams there is much more room for a model | Simulation only |
-| "Point if visible, else copy nearby" tries 39% fewer beams than searching without a model | Early. Simulation only, 4 cities, not finally checked |
+| "Point if visible, else copy nearby" tries 46% and 70% fewer beams than searching without a model | Good, but simulation only. Two cities, six towers |
+| Our city model is better still, by 14% on average | Promising, not proven. It missed its pass mark |
 
 **Claims we withdrew**
 
@@ -320,7 +321,7 @@ If 1 to 3 pass, we add more cities and prepare the locked test. If mark 2 fails,
 | Is it ready for a top journal? | No. That needs a city model that works |
 | Do we have enough real data? | It is thin. The beam results all come from one data collection in one area |
 | Is the idea new? | In our search we found no paper that joins a building map, a few local measurements, an unseen city, a miss-rate promise and a comparison with simple local methods. Parts of it exist. We must keep checking |
-| Will the second model work? | We do not know. The first version did not beat a simple method |
+| Will the second model work? | Partly. It beat the simple method by 9.6% and 23%, but needed 10% in both cities |
 
 ## 12. What is left to do, in order
 
@@ -328,14 +329,10 @@ If 1 to 3 pass, we add more cities and prepare the locked test. If mark 2 fails,
 
 | Step | What | State |
 |---|---|---|
-| A1 | Train and compare all models on the 4 choosing cities | Started. 1 of 4 models tested, and it lost to a simple method |
-| A2 | Find out why RayNet ignores local measurements, then improve the best model. At most three rounds | Next |
-| A3 | Freeze it. Train on 15 cities, twice, to check that luck does not decide | To do |
-| A4 | One final check on San Francisco and Columbus | To do |
-| A5 | Train with 3, 6, 10 and 15 cities. Does more variety help? | To do |
-| A6 | Attack our own result: noise, wrong maps, wrong positions | To do |
-| A7 | Build cities outside the USA for training, including Nepal | Only if A4 passes |
-| A8 | Write the rules for the locked test. You approve them | Only if A4 passes |
+| A1 to A5 | Compare models, improve the best, final check, test with fewer cities | **Done.** Narrowly failed |
+| A6 | Test with damaged maps and wrong positions | **Done.** GPS errors hurt, bad maps hardly |
+| A7 | Train with GPS errors included | Next |
+| A8 | Get many more, more varied cities, including Nepal. Then repeat the check on cities never used before. After that, write the rules for the locked test | Needs your approval for downloads |
 | A9 | Run the locked cities once, including Pokhara | After your approval |
 | A10 | Look for real measurements that include buildings blocking the path | Open. This is the hardest gap |
 | A11 | Write the main journal paper | After A9 |
@@ -360,10 +357,10 @@ If 1 to 3 pass, we add more cities and prepare the locked test. If mark 2 fails,
 
 | Risk | What we do about it |
 |---|---|
-| The new model does not beat "point if visible, else nearby" | Then we say so. The simple method becomes the result |
+| The new model does not beat "point if visible, else nearby" clearly enough | This happened, narrowly. We say so. The simple method becomes the result |
 | It works in US cities but not in Pokhara | Add training cities with similar streets before the locked test |
 | Simulation is not reality | Label it clearly. Look for real data with blocked paths |
-| Maps can be wrong or old | Test with damaged maps in step A6. In Nepal most building heights are missing from the open map |
+| Maps can be wrong or old | Tested. Missing buildings and unknown heights hardly hurt the model |
 | Someone publishes the same idea first | Check new papers before each big step |
 | We drift away from the goal again | Each new experiment must say how it helps the unseen-city model |
 
@@ -375,11 +372,11 @@ If 1 to 3 pass, we add more cities and prepare the locked test. If mark 2 fails,
 |---|---|
 | "Why not just try every 4th beam?" | On our real 64-beam data, that is a good answer, and we say so. With 256 narrow beams it costs far more |
 | "Is this only simulation?" | The city part, yes. The label findings use real data |
-| "Does the model beat simply copying nearby measurements?" | Not yet. This is why we test against it |
+| "Does the model beat simply copying nearby measurements?" | Yes, clearly. But against our best simple method it missed the pass mark |
 | "Did you tune on the test data?" | The locked cities have not been opened. Used recordings are listed as used |
 | "San Francisco and Columbus were seen before" | True, by the first model. So they are a check, not the final proof |
 | "Is conformal calibration new?" | No. We use it, we did not invent it |
-| "Three towers per city, all in the USA?" | A real weakness. More varied cities are step A7 |
+| "Three towers per city, all in the USA?" | A real weakness. More varied cities are step A8 |
 
 ## 15. Technical settings, for a collaborator
 
@@ -436,7 +433,7 @@ If 1 to 3 pass, we add more cities and prepare the locked test. If mark 2 fails,
 | E15 | Why does one paper score higher? | Its model also reads beam powers |
 | E16 | Our new list method | Failed. A simple version works well |
 | E17 | Is the letter's result stable? | Stable to matching distance, not to stricter targets |
-| G4 | Second city model | In progress |
+| G4 | Second city model | Better than every rival, but narrowly failed its pass mark |
 
 ## 17. Where each number comes from
 

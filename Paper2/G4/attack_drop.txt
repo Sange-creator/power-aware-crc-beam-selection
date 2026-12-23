@@ -1,0 +1,9 @@
+sweeps  0 Lookup           readings  33.9 [ 40.6  27.3] miss 0.100 fallback 0.54 rank90 152.5 top-1 LoS 0.73 NLoS 0.00
+sweeps  0 Hybrid           readings  33.9 [ 40.6  27.3] miss 0.100 fallback 0.54 rank90 152.5 top-1 LoS 0.73 NLoS 0.00
+sweeps  0 Ray2 average     readings  25.9 [ 39.0  12.8] miss 0.097 fallback 0.26 rank90  94.8 top-1 LoS 0.73 NLoS 0.02
+sweeps  6 Lookup           readings  29.4 [ 38.6  20.1] miss 0.092 fallback 0.25 rank90  90.8 top-1 LoS 0.02 NLoS 0.13
+sweeps  6 Hybrid           readings  25.1 [ 37.6  12.7] miss 0.079 fallback 0.18 rank90  75.4 top-1 LoS 0.66 NLoS 0.13
+sweeps  6 Ray2 average     readings  21.4 [ 32.6  10.3] miss 0.082 fallback 0.12 rank90  53.9 top-1 LoS 0.61 NLoS 0.12
+sweeps 25 Lookup           readings  25.7 [ 33.0  18.5] miss 0.093 fallback 0.15 rank90  67.6 top-1 LoS 0.03 NLoS 0.23
+sweeps 25 Hybrid           readings  19.9 [ 30.1   9.8] miss 0.074 fallback 0.08 rank90  47.4 top-1 LoS 0.66 NLoS 0.22
+sweeps 25 Ray2 average     readings  15.5 [ 23.2   7.9] miss 0.074 fallback 0.06 rank90  25.6 top-1 LoS 0.67 NLoS 0.20

@@ -1,6 +1,5 @@
 """Pictures for docs/FULL_STORY.pdf. Numbers are copied from the reports named beside each chart.
 Run: python3 docs/full_story/figures.py"""
-import re
 from pathlib import Path
 
 import matplotlib
@@ -10,7 +9,6 @@ import numpy as np
 from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 
 H = Path(__file__).resolve().parent
-ROOT = H.parents[1]
 BLUE, ORANGE, AQUA, GREY, INK, SOFT = "#257de0", "#f47230", "#00b894", "#b9bec6", "#191919", "#666666"
 plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.edgecolor": "#cccccc", "xtick.color": SOFT, "ytick.color": SOFT, "axes.labelcolor": SOFT, "text.color": INK})
@@ -132,31 +130,9 @@ for p, q in [((27.6, 26), (36.8, 21)), ((27.6, 8), (36.8, 15)), ((63.6, 19), (72
     a.annotate("", q, p, arrowprops=dict(arrowstyle="-|>", color=SOFT, lw=1.6))
 save(f, "raynet")
 
-# 9 development cities (G4 S1), read from the output file once it exists
-R = {}
-p = ROOT / "Paper2/G4/s1.txt"
-p = p if p.exists() else p.with_name("s1_partial.txt")
-if p.exists():
-    for m in re.finditer(r"sweeps +(\d+) (.+?) +readings +([\d.]+)", p.read_text()):
-        R[int(m[1]), m[2].strip()] = float(m[3])
-else:
-    R = {(0, "Free search"): 46.6, (0, "Point"): 42.0, (6, "Point"): 42.0, (25, "Point"): 42.0, (6, "Lookup"): 39.6, (25, "Lookup"): 32.0, (6, "Hybrid"): 37.6, (25, "Hybrid"): 28.4}
-
-
-def best(nc, k):
-    v = [b for (n, m), b in R.items() if n == nc and (m == k or m.startswith(k + "+"))]
-    return min(v) if v else None
-
-
-rows = [("Search without model", R[0, "Free search"], GREY), ("Point at the car", best(25, "Point"), ORANGE), ("Nearby measurements", best(25, "Lookup"), ORANGE), ("Point if visible, else nearby", best(25, "Hybrid"), ORANGE)]
-rows += [(t, best(25, k), BLUE) for t, k in (("Old map network", "MapNet"), ("Image network (U-Net)", "UNet"), ("RayNet without map", "RayNet-nomap"), ("RayNet, first version", "RayNet")) if best(25, k)]
-f, a = plt.subplots(figsize=(8, .43 * len(rows) + .8))
-a.barh(range(len(rows)), [r[1] for r in rows], color=[r[2] for r in rows], height=.66)
-for i, r in enumerate(rows):
-    a.text(r[1] + .5, i, f"{r[1]:.1f}", va="center", fontsize=10)
-a.set_yticks(range(len(rows)), [r[0] for r in rows])
-a.invert_yaxis()
-a.set(xlabel="average beams tried (of 256), with 25 local sweeps; fewer is better", xlim=(0, 54))
-a.tick_params(length=0)
+# 9 final check (Paper2/G4/s2.txt)
+f, a = plt.subplots(figsize=(8.4, 3.6))
+bars(a, ["San Francisco", "Columbus"], {"Search without model": [42.0, 34.6], "Nearby measurements": [32.4, 18.8], "Point if visible, else nearby": [22.5, 10.4], "Our model": [20.3, 8.0]}, [GREY, AQUA, ORANGE, BLUE], fmt="{:.1f}")
+a.set(ylabel="beams tried (of 256)", ylim=(0, 48))
+a.legend(frameon=False, loc="lower center", bbox_to_anchor=(.5, 1), ncol=4, fontsize=9)
 save(f, "g4")
-print([(r[0], r[1]) for r in rows])

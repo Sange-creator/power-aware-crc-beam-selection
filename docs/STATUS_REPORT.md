@@ -14,6 +14,8 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 >
 > **Update 2026-12-23 (E16):** a list that must contain the exact best beam has a minimum length that no position-only model can beat. Accepting a beam within 1 dB gives lists below that minimum in 9 of 11 scenarios with 64 beams (4 of 11 with 16), for 0.1–0.45 dB. Our own new method failed its frozen test and was dropped. See [E16](../BM/E16/REPORT.md) and the [letter outline](../paper/label/OUTLINE.md).
 
+> **Update 2026-12-23 (G4, main line again, simulated):** a new model for unseen cities needs 20.3 and 8.0 beam readings in San Francisco and Columbus, against 22.5 and 10.4 for the best untrained rule. It narrowly failed its gate (9.6% saving, 10% needed). See [G4](../Paper2/G4/REPORT.md) and the plain-language [full story](FULL_STORY.pdf).
+
 ## 1. The problem in plain words
 
 A 5G/6G millimetre-wave (mmWave) base station sends its signal as a narrow beam. Our real
