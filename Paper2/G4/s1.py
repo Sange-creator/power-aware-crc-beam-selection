@@ -23,9 +23,10 @@ MIX = (0, .5, 1, 2, 4, 8)
 
 
 def make(name):
+    name = name.split("@")[0]  # name@seed
     import models as M
     import ray2
-    return {"Ray2": ray2.Ray2, "Ray2-long": ray2.Ray2, "Ray2-climb": lambda: ray2.Ray2(climb=True), "Ray2-climb-nomap": lambda: ray2.Ray2(climb=True, use_map=False), "Ray2-link": lambda: ray2.Ray2(link=True), "RayNet": M.RayNet, "RayNet-nomap": lambda: M.RayNet(use_map=False), "MapNet": M.MapNet, "UNet": M.UNet}[name]()
+    return {"Ray2": ray2.Ray2, "Ray2-long": ray2.Ray2, "Ray2-nomap": lambda: ray2.Ray2(use_map=False), "Ray2-climb": lambda: ray2.Ray2(climb=True), "Ray2-climb-nomap": lambda: ray2.Ray2(climb=True, use_map=False), "Ray2-link": lambda: ray2.Ray2(link=True), "RayNet": M.RayNet, "RayNet-nomap": lambda: M.RayNet(use_map=False), "MapNet": M.MapNet, "UNet": M.UNet}[name]()
 
 
 def splits(t, seed, n):
@@ -158,9 +159,10 @@ if __name__ == "__main__":
     if sys.argv[1] == "train":
         nm, steps = sys.argv[2], int(sys.argv[3])
         t0 = time.time()
-        torch.manual_seed(0)
+        seed = int(nm.split("@")[1]) if "@" in nm else 0
+        torch.manual_seed(seed)
         kw = dict(T=8, n=32) if nm.startswith("Ray2") else {}  # more towers per step
-        net = M.train(make(nm), [M.load(c, i) for c in TRAIN for i in range(3)], steps, log=250, **kw)
+        net = M.train(make(nm), [M.load(c, i) for c in TRAIN for i in range(3)], steps, seed=seed, log=250, **kw)
         torch.save(net.cpu().state_dict(), CK / f"s1_{nm}.pt")
         print(nm, "done", round(time.time() - t0), "s", flush=True)
     else:

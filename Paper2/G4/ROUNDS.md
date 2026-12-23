@@ -30,3 +30,19 @@ The search climbs to the nearest peak, so any beam on the slope of a good peak i
 - **Ray2-climb:** loss = minus the log of the total probability on beams from which the climb ends within 1 dB of the best, plus 0.3 times the old loss. 4000 steps.
 - **Ray2-long:** old loss, 4000 steps. Control for training length.
 - **Ray2-climb-nomap:** clean ablation of the map.
+
+### Result of round 2 (`r2.txt`)
+| Average readings | 0 sweeps | 6 sweeps | 25 sweeps |
+|---|---|---|---|
+| Hybrid | 42.0 | 37.6 | 28.4 |
+| Ray2, 2000 steps (round 1) | 40.1 | **33.0** | **25.6** |
+| Ray2-long, 4000 steps | 40.7 | 36.5 | 27.8 |
+| Ray2-climb, 4000 steps | 39.2 | 34.2 | 27.7 |
+| Ray2-climb-nomap, 4000 steps | 42.0 | 36.0 | 26.6 |
+
+Longer training is worse: the training loss keeps falling and the dev cities get worse, so memorising is still the limit. The climb loss is no better at 25 sweeps. At 25 sweeps the version without the map is better than with it at 4000 steps. All of this is one seed each.
+
+## Round 3, the last (written before training)
+All at 2000 steps, three seeds each: Ray2, Ray2-climb, Ray2-nomap (old loss). Candidates: the average of the three seeds of Ray2 (**E-ce**), of Ray2-climb (**E-climb**), of Ray2-nomap (**E-nomap**), and of Ray2 and Ray2-climb together (**E-six**). **Choice rule: fewest average readings over 6 and 25 sweeps.** If E-six wins by less than 0.5 the smaller one is taken. Single seeds are shown to see how much is luck.
+
+S2 will train the chosen recipe on 15 cities. Because the choice is now an average of seeds, S2 uses the whole average once instead of "2 seeds"; the gate values stay as fixed.
