@@ -1,0 +1,19 @@
+S  gps3: Free 45.5 [39.3 50.6 46.5]  Point 42.7 [39.5 50.7 38.1]  Lookup 41.0 [34.5 46.6 41.8]  Hybrid 38.3 [34.4 42.4 38.1]  Ray2 33.1 [29.3 38.5 31.5]
+   Hybrid vs free +15.8%; Ray2 vs Hybrid +13.6%, fewer at 3/3; miss Hybrid 0.123 (limit 0.107) Ray2 0.115 (limit 0.107)
+D  gps3: Free 45.0 [43.3 48.  43.8]  Point 42.7 [43.6 45.6 38.8]  Lookup 37.4 [30.5 44.  37.7]  Hybrid 35.3 [30.5 41.8 33.5]  Ray2 30.7 [28.  38.6 25.7]
+   Hybrid vs free +21.7%; Ray2 vs Hybrid +12.9%, fewer at 3/3; miss Hybrid 0.107 (limit 0.107) Ray2 0.104 (limit 0.107)
+DO gps3: Free 45.0 [43.3 48.  43.8]  Point 42.7 [43.6 45.6 38.8]  Lookup 37.4 [30.5 44.  37.7]  Hybrid 35.2 [30.3 41.8 33.5]  Ray2 30.7 [27.6 39.2 25.2]
+   Hybrid vs free +21.9%; Ray2 vs Hybrid +12.8%, fewer at 3/3; miss Hybrid 0.107 (limit 0.107) Ray2 0.103 (limit 0.107)
+  sweeps  0 Free search      readings  45.2 [ 45.5  45.0  45.0] miss 0.108 fallback 0.00 rank90   0.0 top-1 LoS 0.00 NLoS 0.00
+  sweeps  0 Point            readings  42.7 [ 42.7  42.7  42.7] miss 0.114 fallback 0.58 rank90 160.9 top-1 LoS 0.08 NLoS 0.00
+  sweeps  0 Lookup           readings  42.7 [ 42.7  42.7  42.7] miss 0.114 fallback 0.58 rank90 160.9 top-1 LoS 0.08 NLoS 0.00
+  sweeps  0 Hybrid           readings  42.7 [ 42.7  42.7  42.7] miss 0.114 fallback 0.58 rank90 160.9 top-1 LoS 0.08 NLoS 0.00
+  sweeps  0 Ray2             readings  32.7 [ 35.2  31.3  31.5] miss 0.109 fallback 0.26 rank90  93.2 top-1 LoS 0.09 NLoS 0.06
+  sweeps  6 Point            readings  42.7 [ 42.7  42.7  42.7] miss 0.114 fallback 0.58 rank90 160.9 top-1 LoS 0.08 NLoS 0.00
+  sweeps  6 Lookup           readings  41.3 [ 43.2  40.4  40.4] miss 0.114 fallback 0.52 rank90 134.7 top-1 LoS 0.02 NLoS 0.11
+  sweeps  6 Hybrid           readings  39.7 [ 41.5  38.8  38.7] miss 0.115 fallback 0.48 rank90 124.4 top-1 LoS 0.07 NLoS 0.11
+  sweeps  6 Ray2             readings  33.6 [ 35.5  32.8  32.6] miss 0.108 fallback 0.26 rank90  84.9 top-1 LoS 0.08 NLoS 0.11
+  sweeps 25 Point            readings  42.7 [ 42.7  42.7  42.7] miss 0.114 fallback 0.58 rank90 160.9 top-1 LoS 0.08 NLoS 0.00
+  sweeps 25 Lookup           readings  35.9 [ 38.7  34.5  34.5] miss 0.113 fallback 0.36 rank90 104.1 top-1 LoS 0.03 NLoS 0.20
+  sweeps 25 Hybrid           readings  32.8 [ 35.1  31.8  31.6] miss 0.110 fallback 0.30 rank90  82.4 top-1 LoS 0.07 NLoS 0.20
+  sweeps 25 Ray2             readings  29.4 [ 30.7  28.7  28.8] miss 0.107 fallback 0.22 rank90  62.0 top-1 LoS 0.08 NLoS 0.18

@@ -1,0 +1,2 @@
+Hybrid, 6 sweeps: model-free search misses 0.108 over all splits, 0.113 in the 54% of splits that switch to it; own list always used: miss 0.104
+Hybrid, 25 sweeps: model-free search misses 0.108 over all splits, 0.108 in the 40% of splits that switch to it; own list always used: miss 0.106

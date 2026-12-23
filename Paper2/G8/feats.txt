@@ -1,0 +1,19 @@
+S 0: 569 users, 114 tiles; map line of sight right 0.972
+S 0: 569 users, 114 tiles; map line of sight right 0.949
+S 1: 733 users, 150 tiles; map line of sight right 0.990
+S 1: 733 users, 150 tiles; map line of sight right 0.969
+S 2: 977 users, 184 tiles; map line of sight right 0.979
+S 2: 977 users, 184 tiles; map line of sight right 0.954
+D 0: 501 users, 101 tiles; map line of sight right 0.974
+D 0: 501 users, 101 tiles; map line of sight right 0.942
+D 1: 598 users, 119 tiles; map line of sight right 0.978
+D 1: 598 users, 119 tiles; map line of sight right 0.948
+D 2: 639 users, 137 tiles; map line of sight right 0.973
+D 2: 639 users, 137 tiles; map line of sight right 0.928
+DO 0: 501 users, 101 tiles; map line of sight right 0.974
+DO 0: 501 users, 101 tiles; map line of sight right 0.944
+DO 1: 598 users, 119 tiles; map line of sight right 0.987
+DO 1: 598 users, 119 tiles; map line of sight right 0.960
+DO 2: 639 users, 137 tiles; map line of sight right 0.973
+DO 2: 639 users, 137 tiles; map line of sight right 0.930
+36 more training inputs
