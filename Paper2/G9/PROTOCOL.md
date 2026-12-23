@@ -29,3 +29,6 @@ Order: build and trace the training cities, check them, train, freeze, commit; o
 
 ## Limits known now
 Simulated by one program that disagrees with another on blocked users (G7). Heights are mostly guesses in South Asia. Flat ground. Two gate cities, both South Asian. No claim about reality.
+
+## Amendment 1 (2026-12-23, before any training; seen: maps of Kathmandu, Lalitpur, Bhaktapur, Varanasi)
+"Too few buildings" (`README.md`) is made exact: a city is dropped if mapped buildings cover less than 15% of the 400 m around the tile centre. Varanasi has 7% (87 buildings in a dense old town: the map is incomplete) and is dropped; the other three have 32 to 39%. The rule also holds for the gate cities; a dropped gate city makes the gate inconclusive.

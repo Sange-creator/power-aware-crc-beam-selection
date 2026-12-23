@@ -114,6 +114,10 @@ if __name__ == "__main__":
         assert (H / "FROZEN").exists(), "gate city before the freeze"
     t = time.time()
     B, z, T = plan(c)
+    disc = shapely.Point(0, 0).buffer(400)
+    cov = shapely.union_all([p for p, _ in B if p.distance(shapely.Point(0, 0)) < 400]).intersection(disc).area / disc.area
+    if cov < .15:  # amendment 1
+        sys.exit(f"{c}: dropped, only {cov:.0%} of the centre is covered by mapped buildings")
     told = [h if h is not None else 9. for _, h in B]
     print(c, len(B), "buildings,", [f"tower {i}: {len(o['users'])} users, visible {o['vis'].mean():.0%}" for i, o in enumerate(T)], f"{time.time() - t:.0f} s", flush=True)
     if len(sys.argv) > 2:
