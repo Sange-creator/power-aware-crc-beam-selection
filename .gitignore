@@ -26,3 +26,4 @@ BM/E10/scores/
 # G4 regenerable maps, inputs and model weights (Paper2/G4)
 Sim/out/deepmimo/*/g4_bs*
 Sim/out/g4_models/
+Sim/out/g7/

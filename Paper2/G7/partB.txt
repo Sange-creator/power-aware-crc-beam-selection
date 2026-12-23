@@ -1,0 +1,5 @@
+Part B. SIMULATED against SIMULATED
+B0: LoS 0.996  reach 0.923  visible 0.881  blocked 0.345 | outside_reach 0.90 reach_D 0.50 reach_S 0.56 n_vis 135 n_blk 412 blk_point 0.00 blk_lookup 0.44 blk_noscatter 0.09 blk_2deg 0.44 gap_med 1.71 gap_sd 8.59
+B1: LoS 0.999  reach 0.916  visible 0.980  blocked 0.142 | outside_reach 0.88 reach_D 0.34 reach_S 0.41 n_vis 202 n_blk 443 blk_point 0.01 blk_lookup 0.54 blk_noscatter 0.11 blk_2deg 0.33 gap_med 2.61 gap_sd 8.58
+B2: LoS 0.996  reach 0.776  visible 0.856  blocked 0.205 | outside_reach 0.70 reach_D 0.41 reach_S 0.63 n_vis 291 n_blk 410 blk_point 0.01 blk_lookup 0.29 blk_noscatter 0.11 blk_2deg 0.28 gap_med 1.49 gap_sd 9.38
+mean: LoS 0.997 (mark 0.9) pass  reach 0.872 (mark 0.75) pass  visible 0.906 (mark 0.85) pass  blocked 0.231 (mark 0.4) FAIL; Point 0.009, Lookup 0.422

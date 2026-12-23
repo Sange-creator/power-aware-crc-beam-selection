@@ -39,7 +39,7 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
-**2026-12-23, G5/G6 (SIMULATED):** training with GPS errors [works on the dev cities](Paper2/G5/REPORT.md). 20 more city scenes are on disk, five of them [closed for a new gate](Paper2/G6/README.md). **G6 result:** the extra cities [did not help enough](Paper2/G6/REPORT.md) (0.8%, 2% needed); closed cities stay closed. Advice: build own 28 GHz cities.
+**2026-12-23, G5/G6 (SIMULATED):** training with GPS errors [works on the dev cities](Paper2/G5/REPORT.md). 20 more city scenes are on disk, five of them [closed for a new gate](Paper2/G6/README.md). **G6 result:** the extra cities [did not help enough](Paper2/G6/REPORT.md) (0.8%, 2% needed); closed cities stay closed. Advice: build own 28 GHz cities. **G7:** [Sionna and DeepMIMO disagree](Paper2/G7/REPORT.md) on the beam for about three of four blocked users on the same streets; Kathmandu not built yet.
 
 **2026-12-23, G4 (main line again, SIMULATED):** [the unseen-city model](Paper2/G4/REPORT.md) beats every rival but missed its gate (9.6% against the untrained Hybrid rule in San Francisco; 10% needed). Hybrid is the method for now. Next: train with GPS errors and many more cities, then a new gate on unused cities.
 

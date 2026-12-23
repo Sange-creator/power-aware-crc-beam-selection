@@ -4,6 +4,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-23, G7 failed (SIMULATED against SIMULATED, D62).** Sionna against DeepMIMO on the same New York tile: line of sight 99.7% equal, visible users 90.6% within 1 dB, **blocked users 23.1%** (40% needed; Lookup 42%). OSM footprints match DeepMIMO's buildings to 0.08 m (median). Not chance: Sionna agrees with itself for 96.5%. DeepMIMO's scene files hold simplified outlines, not the traced walls. Setup errors found and repaired before the full runs: missing pavements, ground material, one reflection too many. Kathmandu not built. Report: `Paper2/G7/REPORT.md`.
+
 - **2026-12-23, G6 stage A failed (SIMULATED, D61).** Adding 13 DeepMIMO 3.5 GHz cities (30 sectors) to the 11 US training cities saves 0.8% readings on the dev cities (28.9 against 29.2; 2% needed). The five closed gate cities were not opened. Found on the way: DeepMIMO stores buildings as convex outlines, which broke the maps of Rome and parts of other European scenes; repaired by amendment 1 before training. Report: `Paper2/G6/REPORT.md`.
 
 - **2026-12-23, G5 and G6 data (SIMULATED, D60).** G5: training Ray2 with position errors passes its rule on the dev cities. At 3 m error 29.6 readings against 33.8 for Hybrid (12.4% fewer) and 31.2 for the old Ray2; exact positions cost 0.5%. G6: 20 DeepMIMO 3.5 GHz city scenes downloaded (user approved), split fixed first: 1 frequency check, 14 training, 5 closed gate cities. New York check: the 3.5 GHz best beam is within 1 dB at 28 GHz for 75 to 92% of blocked users. Concern: 11 of the 14 training scenes have one tower and no scattering, so few blocked users have signal. See `Paper2/G5/REPORT.md`, `Paper2/G6/README.md`.

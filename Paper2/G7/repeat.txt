@@ -1,0 +1,5 @@
+other random numbers       within 1 dB in DeepMIMO 0.405; agrees with the standard Sionna run 0.965
+no diffraction             within 1 dB in DeepMIMO 0.395; agrees with the standard Sionna run 0.825
+25 strongest paths only    within 1 dB in DeepMIMO 0.195; agrees with the standard Sionna run 0.545
+both                       within 1 dB in DeepMIMO 0.275; agrees with the standard Sionna run 0.630
+standard                   within 1 dB in DeepMIMO 0.405

@@ -78,7 +78,7 @@ def paths(sc, tx, rx, **kw):
     sc.add(rt.Transmitter("tx", position=[float(v) for v in tx]))
     for i, r in enumerate(rx):
         sc.add(rt.Receiver(f"r{i}", position=[float(r[0]), float(r[1]), HU]))
-    p = rt.PathSolver()(sc, refraction=False, seed=1, **kw)
+    p = rt.PathSolver()(sc, **({"refraction": False, "seed": 1} | kw))
     re, im = p.a
     v = np.array(p.valid).reshape(len(rx), -1).astype(bool)
     a = np.where(v, (np.array(re) + 1j * np.array(im)).reshape(len(rx), -1), 0)
