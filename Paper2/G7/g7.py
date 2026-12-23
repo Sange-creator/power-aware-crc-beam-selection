@@ -82,6 +82,8 @@ def paths(sc, tx, rx, **kw):
     re, im = p.a
     v = np.array(p.valid).reshape(len(rx), -1).astype(bool)
     a = np.where(v, (np.array(re) + 1j * np.array(im)).reshape(len(rx), -1), 0)
+    if not v.shape[1]:  # no receiver in this group has a path
+        return a, a.real, a.real, v
     inter = np.array(p.interactions).reshape(-1, len(rx), v.shape[1])
     return a, np.array(p.phi_t).reshape(len(rx), -1), np.array(p.theta_t).reshape(len(rx), -1), v & (inter == 0).all(0)
 
