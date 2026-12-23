@@ -46,3 +46,19 @@ Longer training is worse: the training loss keeps falling and the dev cities get
 All at 2000 steps, three seeds each: Ray2, Ray2-climb, Ray2-nomap (old loss). Candidates: the average of the three seeds of Ray2 (**E-ce**), of Ray2-climb (**E-climb**), of Ray2-nomap (**E-nomap**), and of Ray2 and Ray2-climb together (**E-six**). **Choice rule: fewest average readings over 6 and 25 sweeps.** If E-six wins by less than 0.5 the smaller one is taken. Single seeds are shown to see how much is luck.
 
 S2 will train the chosen recipe on 15 cities. Because the choice is now an average of seeds, S2 uses the whole average once instead of "2 seeds"; the gate values stay as fixed.
+
+### Result of round 3 (`r3.txt`)
+| Average readings | 0 sweeps | 6 sweeps | 25 sweeps | Mean of 6 and 25 |
+|---|---|---|---|---|
+| Hybrid | 42.0 | 37.6 | 28.4 | 33.0 |
+| **E-ce (three Ray2)** | 38.9 | 32.7 | 24.4 | **28.55** |
+| E-climb | 37.9 | 32.7 | 24.8 | 28.75 |
+| E-six | 37.6 | 32.5 | 24.5 | 28.5 |
+| E-nomap | 42.3 | 36.1 | 26.4 | 31.25 |
+
+- E-six leads by 0.05, under the 0.5 margin, so by the rule **E-ce is chosen**. It saves 13% and 14% against Hybrid on the dev cities (chosen on them, so optimistic). It still loses in Denver at 25 sweeps (28.3 against 27.5).
+- **The map helps** in this clean test: 36.1 to 32.7 at 6 sweeps, 26.4 to 24.4 at 25. Every seed with the map beats every seed without it.
+- Seeds differ by about 1 reading, less than the gain.
+
+## Frozen for S2 (before training on 15 cities)
+Three Ray2 (seeds 0, 1, 2), 2000 steps, 8 towers and 32 users each per step, averaged log-probabilities, cap 43, all as in round 3. One run on San Francisco and Columbus with 100 splits per tower. After the gate, descriptive only: the same without map, and 3, 6 and 10 cities.

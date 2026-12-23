@@ -1,0 +1,50 @@
+Round 3, dev cities. SIMULATED.
+sweeps  0 Free search      readings  46.6 [ 42.2  53.9  45.4  44.9] miss 0.095 fallback 0.00 rank90   0.0 top-1 LoS 0.00 NLoS 0.00
+sweeps  0 Point            readings  42.0 [ 37.5  43.8  44.6  42.2] miss 0.107 fallback 0.42 rank90 142.2 top-1 LoS 0.70 NLoS 0.01
+sweeps  0 Lookup           readings  42.0 [ 37.5  43.8  44.6  42.2] miss 0.107 fallback 0.42 rank90 142.2 top-1 LoS 0.70 NLoS 0.01
+sweeps  0 Hybrid           readings  42.0 [ 37.5  43.8  44.6  42.2] miss 0.107 fallback 0.42 rank90 142.2 top-1 LoS 0.70 NLoS 0.01
+sweeps  0 Ray2@0           readings  40.1 [ 33.4  51.4  33.1  42.7] miss 0.109 fallback 0.52 rank90 124.3 top-1 LoS 0.66 NLoS 0.05
+sweeps  0 Ray2@1           readings  39.0 [ 34.4  47.4  31.6  42.5] miss 0.102 fallback 0.47 rank90 121.9 top-1 LoS 0.63 NLoS 0.05
+sweeps  0 Ray2@2           readings  38.8 [ 32.0  50.4  33.0  39.7] miss 0.103 fallback 0.43 rank90 123.0 top-1 LoS 0.65 NLoS 0.06
+sweeps  0 Ray2-climb@0     readings  38.6 [ 33.5  48.5  32.8  39.6] miss 0.105 fallback 0.42 rank90 117.5 top-1 LoS 0.59 NLoS 0.04
+sweeps  0 Ray2-climb@1     readings  39.0 [ 35.2  49.2  30.4  41.0] miss 0.104 fallback 0.44 rank90 122.6 top-1 LoS 0.56 NLoS 0.04
+sweeps  0 Ray2-climb@2     readings  38.4 [ 32.6  50.3  29.9  40.9] miss 0.101 fallback 0.38 rank90 116.9 top-1 LoS 0.57 NLoS 0.05
+sweeps  0 Ray2-nomap@0     readings  42.1 [ 37.5  43.6  45.4  41.9] miss 0.105 fallback 0.40 rank90 139.4 top-1 LoS 0.79 NLoS 0.01
+sweeps  0 Ray2-nomap@1     readings  42.5 [ 37.4  46.6  44.3  41.8] miss 0.104 fallback 0.42 rank90 139.4 top-1 LoS 0.79 NLoS 0.01
+sweeps  0 Ray2-nomap@2     readings  41.8 [ 37.9  44.0  43.7  41.6] miss 0.108 fallback 0.43 rank90 139.3 top-1 LoS 0.79 NLoS 0.01
+sweeps  0 Ray E-ce         readings  38.9 [ 33.1  49.6  31.1  41.8] miss 0.103 fallback 0.43 rank90 120.5 top-1 LoS 0.66 NLoS 0.06
+sweeps  0 Ray E-climb      readings  37.9 [ 33.3  48.2  29.7  40.3] miss 0.099 fallback 0.39 rank90 114.9 top-1 LoS 0.59 NLoS 0.05
+sweeps  0 Ray E-nomap      readings  42.3 [ 37.7  45.1  44.6  41.9] miss 0.105 fallback 0.42 rank90 139.6 top-1 LoS 0.80 NLoS 0.01
+sweeps  0 Ray E-six        readings  37.6 [ 32.8  48.4  29.4  39.5] miss 0.104 fallback 0.42 rank90 115.4 top-1 LoS 0.62 NLoS 0.06
+sweeps  6 Point            readings  42.0 [ 37.5  43.8  44.6  42.2] miss 0.107 fallback 0.42 rank90 142.2 top-1 LoS 0.70 NLoS 0.01
+sweeps  6 Lookup           readings  39.6 [ 37.8  45.0  38.7  37.0] miss 0.108 fallback 0.38 rank90 121.5 top-1 LoS 0.02 NLoS 0.11
+sweeps  6 Hybrid           readings  37.6 [ 36.2  43.4  34.4  36.6] miss 0.102 fallback 0.36 rank90 104.9 top-1 LoS 0.56 NLoS 0.11
+sweeps  6 Ray2@0           readings  33.0 [ 29.5  41.4  25.9  35.2] miss 0.101 fallback 0.31 rank90  77.3 top-1 LoS 0.59 NLoS 0.10
+sweeps  6 Ray2@1           readings  33.9 [ 32.3  41.1  26.0  36.4] miss 0.097 fallback 0.28 rank90  77.5 top-1 LoS 0.57 NLoS 0.10
+sweeps  6 Ray2@2           readings  33.0 [ 29.2  41.2  27.0  34.8] miss 0.101 fallback 0.25 rank90  75.9 top-1 LoS 0.57 NLoS 0.10
+sweeps  6 Ray2-climb@0     readings  33.3 [ 28.6  42.6  25.1  37.0] miss 0.099 fallback 0.27 rank90  78.4 top-1 LoS 0.49 NLoS 0.07
+sweeps  6 Ray2-climb@1     readings  33.5 [ 30.9  42.5  23.8  37.1] miss 0.101 fallback 0.30 rank90  81.2 top-1 LoS 0.48 NLoS 0.08
+sweeps  6 Ray2-climb@2     readings  33.4 [ 30.4  41.8  25.3  35.9] miss 0.094 fallback 0.26 rank90  76.2 top-1 LoS 0.48 NLoS 0.08
+sweeps  6 Ray2-nomap@0     readings  36.5 [ 35.0  43.2  31.2  36.6] miss 0.100 fallback 0.33 rank90  97.0 top-1 LoS 0.60 NLoS 0.06
+sweeps  6 Ray2-nomap@1     readings  36.1 [ 34.4  42.6  31.0  36.4] miss 0.100 fallback 0.30 rank90  94.6 top-1 LoS 0.60 NLoS 0.06
+sweeps  6 Ray2-nomap@2     readings  36.4 [ 34.8  43.1  31.3  36.3] miss 0.098 fallback 0.30 rank90  97.1 top-1 LoS 0.61 NLoS 0.06
+sweeps  6 Ray E-ce         readings  32.7 [ 29.7  41.0  25.1  35.1] miss 0.100 fallback 0.27 rank90  74.2 top-1 LoS 0.60 NLoS 0.11
+sweeps  6 Ray E-climb      readings  32.7 [ 29.4  40.9  24.0  36.3] miss 0.096 fallback 0.24 rank90  75.5 top-1 LoS 0.49 NLoS 0.09
+sweeps  6 Ray E-nomap      readings  36.1 [ 34.7  42.7  31.0  36.0] miss 0.098 fallback 0.30 rank90  95.9 top-1 LoS 0.62 NLoS 0.06
+sweeps  6 Ray E-six        readings  32.5 [ 29.5  40.6  24.1  35.9] miss 0.097 fallback 0.24 rank90  73.4 top-1 LoS 0.54 NLoS 0.10
+sweeps 25 Point            readings  42.0 [ 37.5  43.8  44.6  42.2] miss 0.107 fallback 0.42 rank90 142.2 top-1 LoS 0.70 NLoS 0.01
+sweeps 25 Lookup           readings  32.0 [ 29.9  36.2  33.4  28.6] miss 0.109 fallback 0.28 rank90  82.7 top-1 LoS 0.02 NLoS 0.21
+sweeps 25 Hybrid           readings  28.4 [ 24.9  34.4  26.9  27.5] miss 0.099 fallback 0.23 rank90  56.4 top-1 LoS 0.56 NLoS 0.21
+sweeps 25 Ray2@0           readings  25.6 [ 24.7  28.2  20.7  28.9] miss 0.095 fallback 0.18 rank90  45.3 top-1 LoS 0.62 NLoS 0.19
+sweeps 25 Ray2@1           readings  24.8 [ 22.0  27.3  21.6  28.2] miss 0.096 fallback 0.16 rank90  43.1 top-1 LoS 0.60 NLoS 0.19
+sweeps 25 Ray2@2           readings  24.2 [ 21.8  26.1  20.6  28.5] miss 0.095 fallback 0.16 rank90  44.0 top-1 LoS 0.60 NLoS 0.19
+sweeps 25 Ray2-climb@0     readings  25.5 [ 22.4  31.0  19.8  28.7] miss 0.098 fallback 0.17 rank90  44.9 top-1 LoS 0.53 NLoS 0.15
+sweeps 25 Ray2-climb@1     readings  25.8 [ 23.0  31.5  19.4  29.3] miss 0.092 fallback 0.18 rank90  44.7 top-1 LoS 0.51 NLoS 0.15
+sweeps 25 Ray2-climb@2     readings  24.9 [ 22.6  28.8  20.4  27.9] miss 0.093 fallback 0.16 rank90  43.8 top-1 LoS 0.52 NLoS 0.16
+sweeps 25 Ray2-nomap@0     readings  26.5 [ 24.4  29.1  25.1  27.4] miss 0.100 fallback 0.19 rank90  52.3 top-1 LoS 0.64 NLoS 0.15
+sweeps 25 Ray2-nomap@1     readings  26.3 [ 24.9  28.9  24.6  26.6] miss 0.101 fallback 0.18 rank90  51.3 top-1 LoS 0.65 NLoS 0.15
+sweeps 25 Ray2-nomap@2     readings  26.5 [ 24.8  28.8  24.9  27.6] miss 0.098 fallback 0.19 rank90  51.9 top-1 LoS 0.65 NLoS 0.15
+sweeps 25 Ray E-ce         readings  24.4 [ 22.5  26.3  20.5  28.3] miss 0.095 fallback 0.17 rank90  42.9 top-1 LoS 0.62 NLoS 0.20
+sweeps 25 Ray E-climb      readings  24.8 [ 22.7  29.5  19.2  27.8] miss 0.094 fallback 0.16 rank90  41.9 top-1 LoS 0.54 NLoS 0.17
+sweeps 25 Ray E-nomap      readings  26.4 [ 24.9  29.0  24.8  26.8] miss 0.100 fallback 0.18 rank90  51.8 top-1 LoS 0.66 NLoS 0.15
+sweeps 25 Ray E-six        readings  24.5 [ 22.6  27.9  19.5  28.0] miss 0.092 fallback 0.16 rank90  41.7 top-1 LoS 0.57 NLoS 0.19

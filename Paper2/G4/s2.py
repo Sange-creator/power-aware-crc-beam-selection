@@ -1,7 +1,7 @@
-"""SIMULATED. S2 gate and S3 city curve (PROTOCOL.md).
+"""SIMULATED. S2 gate and S3 city curve (PROTOCOL.md; frozen recipe in ROUNDS.md: average of seeds 0, 1, 2).
   python3 s2.py train <model> <seed> <number of cities> <steps>
-  python3 s2.py eval <model> [mix]      gate on San Francisco and Columbus, models trained on 15 cities, seeds 0 and 1
-  python3 s2.py curve <model>           seed 0, by number of training cities"""
+  python3 s2.py eval <model>            gate on San Francisco and Columbus, 15 cities
+  python3 s2.py curve <model>           by number of training cities, and without the map"""
 import sys
 import time
 
@@ -10,6 +10,7 @@ import numpy as np
 import s1
 import torch
 import models as M
+from r3 import Mean
 
 ALL = tuple(c for c in s1.CITIES if c not in s1.VAL)
 ORDER = [ALL[i] for i in np.random.default_rng(4).permutation(len(ALL))]  # nested city sets
@@ -20,6 +21,10 @@ def get(nm, tag):
     net = s1.make(nm)
     net.load_state_dict(torch.load(s1.CK / f"s2_{nm}_{tag}.pt", weights_only=True))
     return net.to(M.DEV).eval()
+
+
+def group(nm, nc):
+    return Mean([get(nm, f"{nc}_{s}") for s in (0, 1, 2)]).eval()
 
 
 def boot(x, y):
@@ -35,12 +40,15 @@ def main():
         seed, nc, steps = map(int, sys.argv[3:6])
         t = time.time()
         torch.manual_seed(seed)
-        net = M.train(s1.make(nm), [M.load(c, i) for c in ORDER[:nc] for i in range(3)], steps, seed=seed, log=500)
+        net = M.train(s1.make(nm), [M.load(c, i) for c in ORDER[:nc] for i in range(3)], steps, seed=seed, T=8, n=32, log=500)
         torch.save(net.cpu().state_dict(), s1.CK / f"s2_{nm}_{nc}_{seed}.pt")
         print(nm, seed, nc, ORDER[:nc], round(time.time() - t), "s", flush=True)
         return
     curve = sys.argv[1] == "curve"
-    nets = {f"{nm}:{c}": get(nm, f"{c}_0") for c in (3, 6, 10, 15)} if curve else {f"{nm}:s{s}": get(nm, f"15_{s}") for s in (0, 1)}
+    if curve:
+        nets = {f"Ray {c} cities": group(nm, c) for c in (3, 6, 10, 15)} | {"Ray 15 no map": group(nm + "-nomap", 15)}
+    else:
+        nets = {"Ray2 average": group(nm, 15)}
     r, _ = s1.evaluate(s1.VAL, nets, n=40 if curve else 100, cap=CAP, seed=2)
     L = [f"{'S3 cities' if curve else 'S2 gate'} {nm}. SIMULATED. {s1.VAL}"] + s1.show(r, s1.VAL)
     if not curve:
