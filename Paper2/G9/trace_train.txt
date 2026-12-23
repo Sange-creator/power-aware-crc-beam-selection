@@ -1,0 +1,20 @@
+lalitpur 7453 buildings, ['tower 0: 1290 users, visible 11%', 'tower 1: 1290 users, visible 10%', 'tower 2: 1271 users, visible 11%'] 2 s
+  lalitpur 0: 1290 users, with path 0.93, line of sight 0.12 (planned 0.11, same 0.98), 1079 buildings, 79 s
+  lalitpur 1: 1290 users, with path 0.88, line of sight 0.10 (planned 0.10, same 0.99), 1205 buildings, 76 s
+  lalitpur 2: 1271 users, with path 0.78, line of sight 0.12 (planned 0.11, same 0.99), 1204 buildings, 72 s
+dhaka 13768 buildings, ['tower 0: 1297 users, visible 19%', 'tower 1: 1043 users, visible 27%', 'tower 2: 1145 users, visible 42%'] 3 s
+  dhaka 0: 1297 users, with path 0.95, line of sight 0.19 (planned 0.19, same 1.00), 1929 buildings, 76 s
+  dhaka 1: 1043 users, with path 0.87, line of sight 0.27 (planned 0.27, same 0.99), 1845 buildings, 54 s
+  dhaka 2: 1145 users, with path 0.99, line of sight 0.42 (planned 0.42, same 0.99), 1417 buildings, 67 s
+paris 3042 buildings, ['tower 0: 924 users, visible 21%', 'tower 1: 896 users, visible 28%', 'tower 2: 971 users, visible 19%'] 1 s
+  paris 0: 924 users, with path 0.79, line of sight 0.23 (planned 0.21, same 0.99), 501 buildings, 71 s
+  paris 1: 896 users, with path 0.58, line of sight 0.28 (planned 0.28, same 0.99), 450 buildings, 61 s
+  paris 2: 971 users, with path 0.78, line of sight 0.21 (planned 0.19, same 0.99), 418 buildings, 78 s
+rome 2242 buildings, ['tower 0: 1140 users, visible 13%', 'tower 1: 946 users, visible 32%', 'tower 2: 912 users, visible 20%'] 1 s
+  rome 0: 1140 users, with path 0.70, line of sight 0.14 (planned 0.13, same 0.99), 423 buildings, 80 s
+  rome 1: 946 users, with path 0.82, line of sight 0.32 (planned 0.32, same 1.00), 515 buildings, 56 s
+  rome 2: 912 users, with path 0.70, line of sight 0.22 (planned 0.20, same 0.98), 533 buildings, 55 s
+prague 1960 buildings, ['tower 0: 924 users, visible 25%', 'tower 1: 903 users, visible 17%', 'tower 2: 891 users, visible 38%'] 1 s
+  prague 0: 924 users, with path 0.71, line of sight 0.28 (planned 0.25, same 0.97), 386 buildings, 65 s
+  prague 1: 903 users, with path 0.93, line of sight 0.17 (planned 0.17, same 0.99), 422 buildings, 57 s
+  prague 2: 891 users, with path 0.93, line of sight 0.38 (planned 0.38, same 1.00), 354 buildings, 62 s
