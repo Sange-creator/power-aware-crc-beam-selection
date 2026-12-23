@@ -1,3 +1,6 @@
+## 2026-12-24 | Week19, simulated development
+Initial tile check stopped at Paris before training. Amended test size to 94 everywhere. Trained nine MLPs and compared six other policies, 3,600 paired splits. Miss 9.01%, 34.49 reads vs nested 32.79. Hindsight saving bound 2.55% (exploratory). [Report](../Week19/REPORT.md). No external data opened.
+
 ## 2026-12-23 | Week18 SIMULATED external test
 Approved and verified frozen sources. One OSM snapshot per city. Six towers passed eligibility. [Result](../Week18/REPORT.md) failed joint savings gate. Extracted NepalConfirmation.zip replay matched cached input hashes, all 1,200 split-method rows and accounting. Archive SHA256 d30413452329936b0e70546a4e6458ca8f4a9d6faee75dba62c4f02c747e1f7d.
 
@@ -14,6 +17,8 @@ Approved and verified frozen sources. One OSM snapshot per city. Six towers pass
 Newest first. One entry per run, result, data change or decision. Each entry: what was done, result in one or two lines, where the files are, what it changed.
 
 ## 2026-12-19
+
+- **2026-12-24, G11 (SIMULATED, D71): the network is not needed.** Kernel and GP rivals tuned on the 12 training cities, safe nested search for all. Pokhara, 25 sweeps: kernel 27.5, Ray2 27.7, GP 30.6, Hybrid 35.2, model-free 52.1 readings. Biratnagar: 36.9, 35.2, 41.1, 39.9, 61.1. E28 confirmed by recount; G9 fails its savings marks after the repair, G10 still passes. [Report](../Paper2/G11/REPORT.md). Week 19 report checked against its files: numbers match.
 
 - **2026-12-23, G10 PASSED (SIMULATED, D67): the locked Pokhara test.** Frozen model of 12 cities, nine towers, 3 m error, 25 sweeps: 27.0 readings against Hybrid 34.4 (21.5% fewer [13.7, 30.4], 9/9 towers) and model-free 50.2 (46.2% fewer), miss 9.1%. Holds with 6 sweeps (18.0%) and with other height guesses (17.4%). Without sweeps no clear gain. The map adds only 3%, and US-trained weights do nearly as well. Three of nine grid points qualified, the minimum. [Report](../Paper2/G10/REPORT.md).
 

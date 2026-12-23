@@ -1,0 +1,39 @@
+pokhara, 3 m error. SIMULATED. 9 towers, safe search (infinite cutoff reads all 256)
+NESTED search (main)
+ 0 sweeps: Free 52.1 (miss 0.084) Point 40.8 (miss 0.086) Lookup 40.8 (miss 0.086) Hybrid 40.8 (miss 0.086) kernel 41.3 (miss 0.087) gp 41.7 (miss 0.089) Ray2 38.2 (miss 0.092) Ray2 no map 40.2 (miss 0.087); infinite 0.000; classical rival: kernel
+   Ray2 against Free: +26.7% [+14.5%, +41.6%], fewer at 9/9 | Ray2 43.8 53.8 36.4 45.8 45.0 43.3 32.0 33.8 10.2 | Free 54.7 55.0 48.3 51.0 61.5 47.4 58.1 46.0 47.3
+   Ray2 against Point: +6.3% [-2.2%, +13.9%], fewer at 6/9 | Ray2 43.8 53.8 36.4 45.8 45.0 43.3 32.0 33.8 10.2 | Point 52.5 52.7 47.2 48.2 42.7 36.6 37.5 38.6 11.3
+   Ray2 against Hybrid: +6.3% [-2.2%, +13.9%], fewer at 6/9 | Ray2 43.8 53.8 36.4 45.8 45.0 43.3 32.0 33.8 10.2 | Hybrid 52.5 52.7 47.2 48.2 42.7 36.6 37.5 38.6 11.3
+   Ray2 against kernel (rival): +7.3% [+1.3%, +13.7%], fewer at 7/9 | Ray2 43.8 53.8 36.4 45.8 45.0 43.3 32.0 33.8 10.2 | kernel 55.5 55.7 37.7 47.7 43.5 41.2 37.9 40.6 11.6
+   Ray2 against gp: +8.2% [+0.1%, +15.3%], fewer at 7/9 | Ray2 43.8 53.8 36.4 45.8 45.0 43.3 32.0 33.8 10.2 | gp 57.5 59.2 31.9 51.0 45.7 40.0 38.8 39.2 11.7
+ 6 sweeps: Free 52.1 (miss 0.084) Point 40.8 (miss 0.086) Lookup 48.0 (miss 0.093) Hybrid 42.0 (miss 0.092) kernel 35.9 (miss 0.090) gp 34.2 (miss 0.089) Ray2 33.4 (miss 0.089) Ray2 no map 35.8 (miss 0.089); infinite 0.000; classical rival: gp
+   Ray2 against Free: +36.0% [+26.1%, +48.1%], fewer at 9/9 | Ray2 40.9 46.1 26.2 40.6 41.2 34.2 31.7 29.6 9.9 | Free 54.7 55.0 48.3 51.0 61.5 47.4 58.1 46.0 47.3
+   Ray2 against Point: +18.2% [+10.9%, +26.8%], fewer at 9/9 | Ray2 40.9 46.1 26.2 40.6 41.2 34.2 31.7 29.6 9.9 | Point 52.5 52.7 47.2 48.2 42.7 36.6 37.5 38.6 11.3
+   Ray2 against Hybrid: +20.5% [+14.7%, +28.0%], fewer at 9/9 | Ray2 40.9 46.1 26.2 40.6 41.2 34.2 31.7 29.6 9.9 | Hybrid 46.3 53.6 45.0 44.7 48.6 43.3 44.3 38.7 13.6
+   Ray2 against kernel: +7.0% [+3.0%, +11.3%], fewer at 7/9 | Ray2 40.9 46.1 26.2 40.6 41.2 34.2 31.7 29.6 9.9 | kernel 41.9 50.7 30.3 40.2 40.8 37.2 38.4 32.6 11.0
+   Ray2 against gp (rival): +2.5% [-1.5%, +6.6%], fewer at 6/9 | Ray2 40.9 46.1 26.2 40.6 41.2 34.2 31.7 29.6 9.9 | gp 40.5 49.9 23.8 41.0 39.8 34.4 36.4 31.0 11.6
+25 sweeps: Free 52.1 (miss 0.084) Point 40.8 (miss 0.086) Lookup 42.7 (miss 0.093) Hybrid 35.2 (miss 0.089) kernel 27.5 (miss 0.090) gp 30.6 (miss 0.089) Ray2 27.7 (miss 0.089) Ray2 no map 28.5 (miss 0.089); infinite 0.000; classical rival: kernel
+   Ray2 against Free: +46.8% [+39.5%, +55.8%], fewer at 9/9 | Ray2 33.3 37.1 25.1 33.3 32.9 28.8 25.5 23.5 10.0 | Free 54.7 55.0 48.3 51.0 61.5 47.4 58.1 46.0 47.3
+   Ray2 against Point: +32.1% [+26.4%, +37.2%], fewer at 9/9 | Ray2 33.3 37.1 25.1 33.3 32.9 28.8 25.5 23.5 10.0 | Point 52.5 52.7 47.2 48.2 42.7 36.6 37.5 38.6 11.3
+   Ray2 against Hybrid: +21.2% [+13.7%, +29.8%], fewer at 9/9 | Ray2 33.3 37.1 25.1 33.3 32.9 28.8 25.5 23.5 10.0 | Hybrid 41.9 44.0 45.5 35.0 37.0 34.9 35.9 30.1 12.3
+   Ray2 against kernel (rival): -0.7% [-5.0%, +3.4%], fewer at 5/9 | Ray2 33.3 37.1 25.1 33.3 32.9 28.8 25.5 23.5 10.0 | kernel 33.9 38.6 22.6 32.1 31.1 26.2 27.6 24.8 10.9
+   Ray2 against gp: +9.6% [+0.6%, +15.8%], fewer at 8/9 | Ray2 33.3 37.1 25.1 33.3 32.9 28.8 25.5 23.5 10.0 | gp 37.1 42.8 19.0 38.8 34.4 30.4 32.8 30.1 10.5
+EVERY 4TH BEAM only (corrected G9/G10)
+ 0 sweeps: Free 56.0 (miss 0.087) Point 45.8 (miss 0.087) Lookup 45.8 (miss 0.087) Hybrid 45.8 (miss 0.087) kernel 46.3 (miss 0.089) gp 46.9 (miss 0.090) Ray2 43.4 (miss 0.093) Ray2 no map 45.3 (miss 0.088); infinite 0.031; classical rival: kernel
+   Ray2 against Free: +22.5% [+10.4%, +37.1%], fewer at 8/9 | Ray2 53.0 66.4 43.4 46.5 51.7 44.3 38.1 35.5 12.0 | Free 62.5 64.8 55.2 50.1 67.3 46.3 62.8 46.5 48.7
+   Ray2 against Point: +5.2% [-2.5%, +12.2%], fewer at 6/9 | Ray2 53.0 66.4 43.4 46.5 51.7 44.3 38.1 35.5 12.0 | Point 60.4 64.7 54.3 48.8 49.2 37.5 44.2 40.2 13.2
+   Ray2 against Hybrid: +5.2% [-2.5%, +12.2%], fewer at 6/9 | Ray2 53.0 66.4 43.4 46.5 51.7 44.3 38.1 35.5 12.0 | Hybrid 60.4 64.7 54.3 48.8 49.2 37.5 44.2 40.2 13.2
+   Ray2 against kernel (rival): +6.2% [+1.2%, +11.5%], fewer at 7/9 | Ray2 53.0 66.4 43.4 46.5 51.7 44.3 38.1 35.5 12.0 | kernel 63.6 67.5 44.9 48.2 50.5 42.4 44.8 41.6 13.5
+   Ray2 against gp: +7.3% [+0.5%, +13.2%], fewer at 7/9 | Ray2 53.0 66.4 43.4 46.5 51.7 44.3 38.1 35.5 12.0 | gp 65.5 71.2 39.1 51.8 52.7 41.3 45.8 40.9 13.6
+ 6 sweeps: Free 56.0 (miss 0.087) Point 45.8 (miss 0.087) Lookup 52.9 (miss 0.094) Hybrid 47.1 (miss 0.094) kernel 41.0 (miss 0.091) gp 39.5 (miss 0.090) Ray2 38.6 (miss 0.090) Ray2 no map 41.0 (miss 0.090); infinite 0.031; classical rival: gp
+   Ray2 against Free: +31.1% [+21.2%, +43.3%], fewer at 9/9 | Ray2 50.3 57.9 33.3 41.9 47.7 35.4 38.3 31.0 11.8 | Free 62.5 64.8 55.2 50.1 67.3 46.3 62.8 46.5 48.7
+   Ray2 against Point: +15.7% [+9.3%, +23.3%], fewer at 9/9 | Ray2 50.3 57.9 33.3 41.9 47.7 35.4 38.3 31.0 11.8 | Point 60.4 64.7 54.3 48.8 49.2 37.5 44.2 40.2 13.2
+   Ray2 against Hybrid: +18.0% [+12.3%, +24.8%], fewer at 9/9 | Ray2 50.3 57.9 33.3 41.9 47.7 35.4 38.3 31.0 11.8 | Hybrid 55.3 63.9 52.3 46.1 54.8 44.8 51.1 40.1 15.2
+   Ray2 against kernel: +5.9% [+2.4%, +9.8%], fewer at 8/9 | Ray2 50.3 57.9 33.3 41.9 47.7 35.4 38.3 31.0 11.8 | kernel 50.4 62.0 37.1 41.9 47.2 38.5 45.3 34.2 12.8
+   Ray2 against gp (rival): +2.3% [-1.4%, +6.2%], fewer at 6/9 | Ray2 50.3 57.9 33.3 41.9 47.7 35.4 38.3 31.0 11.8 | gp 49.1 62.0 31.0 42.3 46.1 35.9 43.4 32.7 13.4
+25 sweeps: Free 56.0 (miss 0.087) Point 45.8 (miss 0.087) Lookup 47.9 (miss 0.095) Hybrid 40.3 (miss 0.090) kernel 32.7 (miss 0.091) gp 35.9 (miss 0.090) Ray2 32.9 (miss 0.090) Ray2 no map 33.7 (miss 0.090); infinite 0.031; classical rival: kernel
+   Ray2 against Free: +41.4% [+33.8%, +50.7%], fewer at 9/9 | Ray2 42.6 48.2 32.4 34.5 39.7 30.0 31.7 24.8 11.9 | Free 62.5 64.8 55.2 50.1 67.3 46.3 62.8 46.5 48.7
+   Ray2 against Point: +28.3% [+23.5%, +32.9%], fewer at 9/9 | Ray2 42.6 48.2 32.4 34.5 39.7 30.0 31.7 24.8 11.9 | Point 60.4 64.7 54.3 48.8 49.2 37.5 44.2 40.2 13.2
+   Ray2 against Hybrid: +18.4% [+11.8%, +25.9%], fewer at 9/9 | Ray2 42.6 48.2 32.4 34.5 39.7 30.0 31.7 24.8 11.9 | Hybrid 51.0 54.6 52.6 36.0 44.0 36.2 42.9 31.3 13.7
+   Ray2 against kernel (rival): -0.5% [-4.5%, +3.2%], fewer at 5/9 | Ray2 42.6 48.2 32.4 34.5 39.7 30.0 31.7 24.8 11.9 | kernel 43.2 50.0 29.9 32.8 38.0 27.4 34.2 26.2 12.6
+   Ray2 against gp: +8.5% [+0.9%, +14.4%], fewer at 8/9 | Ray2 42.6 48.2 32.4 34.5 39.7 30.0 31.7 24.8 11.9 | gp 46.3 54.5 26.5 39.8 41.4 31.3 39.8 31.4 12.4

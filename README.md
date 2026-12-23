@@ -27,7 +27,7 @@ base-station site when only a few full beam sweeps are allowed**.
 
 > **2026-12-22 audit:** several earlier claims are corrected or withdrawn; read [docs/ERRATA.md](docs/ERRATA.md) first.
 
-> **2026-12-23 (simulated):** the frozen unseen-city model passed the locked [Pokhara test](Paper2/G10/REPORT.md): 21.5% fewer beam readings than the best untrained rule at nine of nine towers, 9.1% misses, given 25 local sweeps.
+> **2026-12-24 (simulated):** a classical kernel method tuned on 12 cities [matches our neural network](Paper2/G11/REPORT.md) in unseen Pokhara (27.5 and 27.7 beam readings; best simple rule 35.2). The [Pokhara test](Paper2/G10/REPORT.md) stays passed after a calibration repair (18.4% fewer than the simple rule), the Biratnagar test does not.
 
 ## Status (2026-12-22)
 
@@ -153,3 +153,5 @@ The exact command, runtime and seed are in each folder's `REPORT.md`.
 - [Reviewer replay](reviewer/README.md) and [archive](BeamReview.zip). Rebuild locally with bash reviewer/check.sh using the existing feature caches and Week1 data. Run replay.py inside the extracted folder.
 
 [Week18 result](Week18/REPORT.md) supersedes pending status. [Nepal confirmation replay](NepalConfirmation.zip) reproduces the simulated comparison from cached inputs.
+
+[Week19](Week19/REPORT.md) — out-of-city fallback prediction, matched classical policies, nine checkpoints and [replay package](FallbackReview.zip).

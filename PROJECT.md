@@ -1,3 +1,5 @@
+> **2026-12-24 [Week19](Week19/REPORT.md), SIMULATED development.** The neural pre-calibration switch cost 5.18% more than always using nested Hybrid. Even a hindsight switch could save only 2.55% on these paired splits. Keep nested as the reference and investigate ordinary search costs before changing the model.
+
 > **2026-12-23 [Week18 confirmation](Week18/REPORT.md) completed, SIMULATED.** Joint gate failed. Bharatpur saved 5.62% with 8.48% misses, Butwal saved 12.97% with 9.21% misses. Both sites are spent. No neural comparison. Next investigate fallback frequency on development data only.
 
 > **2026-12-23 current status, after E28.** [Week15](Week15/REPORT.md) preserves Pokhara's original GPS3 result. Its percentage marks survive an exhaustive fallback correction, unlike Biratnagar. Both cities are spent. [Week16](Week16/REPORT.md) tests a safe nested search on simulated development cities. Hybrid saves 27.7% over its safe coarse version; the new neural scorer failed its comparison. [Week17](Week17/REPORT.md) finds shorter lists but instability across measured drive partitions. Next proposed test is [Week18](Week18/PROTOCOL.md), frozen and locked pending approval. Historical instructions below are superseded by the city registry and CLAUDE.md.
@@ -44,6 +46,8 @@ We give each approach the same measurement budget. On separate vehicle sequences
 - [Gate 0](Sim/gate0/REPORT.md) (pre-registered): Sionna twins of DeepSense development sites failed the realism bar; simulation is used only as a labelled stress test. The fairer [Gate 0b](Sim/gate0b/REPORT.md) (ceiling-relative) also failed: these line-of-sight routes cannot certify a ray tracer, so realism is not claimed.
 
 ## Next research decision
+
+**2026-12-24, G11 (current, SIMULATED): [a tuned kernel method matches the network](Paper2/G11/REPORT.md)** in Pokhara (27.5 against 27.7 readings), so the claim that a network helps is withdrawn (D71). Learning widths and beam patterns from 12 cities still beats the simple rules. The G9 and G10 entries below carry the E28 flaw: corrected savings against Hybrid are 8.4% (marks not met) and 18.4% (met). Next: the kernel method with safe search on measured DeepSense development sites.
 
 **2026-12-23, G10 (main result so far, SIMULATED): the locked Pokhara test [passed](Paper2/G10/REPORT.md).** 21.5% fewer readings than the best untrained rule, 9 of 9 towers, 9.1% misses, with 25 local sweeps. The map adds only 3%. Next: a tuned classical rival that also uses the local sweeps, then the journal paper.
 

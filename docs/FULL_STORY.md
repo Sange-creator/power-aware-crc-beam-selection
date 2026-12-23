@@ -17,9 +17,9 @@ This document explains everything we have done, what came out, what we still hav
 | First city model | Trained and tested. It failed its test |
 | Why it failed | Several causes found and fixed. So far that has not been enough |
 | Second city model | Trained and checked. Better than every other method, but it narrowly failed its pass mark |
-| Test on locked cities | **Pokhara: passed** on 23 December, in simulation. The other nine are still closed |
+| Test on locked cities | **Pokhara: passed** on 23 December, in simulation. Bharatpur and Butwal were used for another test, which failed as a pair. Seven are still closed |
 | Short paper (a letter) on the limits of beam prediction | Draft complete, 4 pages. Needs your details and your reading |
-| Main journal paper on the city model | Not started. It can now be built on the Pokhara result, after one more fair rival |
+| Main journal paper on the city model | Not started. It must be built on the classical method, not on a neural network |
 
 **The three most useful things we learned**
 
@@ -27,7 +27,7 @@ This document explains everything we have done, what came out, what we still hav
 2. Asking for a beam that is *almost as good* as the best makes the list of beams to try 2 to 4.7 times shorter. The cost is a small loss of power.
 3. Simple methods are very strong. Several of our own ideas lost to them, and we wrote that down each time.
 
-**The honest summary.** We have careful tests, one real finding and one drafted letter. In simulation, our city model passed its test in Pokhara, a city it had never seen. It needs local measurements to do so, and we have not yet compared it with a strong classical method. That comparison is the main work now.
+**The honest summary.** In simulation, learning from many cities helps in a city never seen before, if we also take local measurements there. But a well-tuned classical method does this as well as our neural network. So the paper should be about that method and its safety rule, not about a neural network. None of the city results are measured yet.
 
 ## 2. The problem, from zero
 
@@ -332,9 +332,9 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | A1 to A5 | Compare models, improve the best, final check, test with fewer cities | **Done.** Narrowly failed |
 | A6 | Test with damaged maps and wrong positions | **Done.** GPS errors hurt, bad maps hardly |
 | A7 | Train with GPS errors included | **Done.** With a 3 m error the model now needs 12% fewer beams than the simple method, in the four choosing cities |
-| A8 | Get many more, more varied cities, including Nepal. Then repeat the check on cities never used before. After that, write the rules for the locked test | 20 more cities downloaded. 13 could be used for training, but saved only 0.8% (we asked for 2%). So the 5 closed cities stay closed. We then checked our own simulation program (Sionna) against DeepMIMO on the same streets in New York. Visible cars agree (91%), blocked cars do not (23%, we asked for 40%). So we asked: is our model still better in Sionna? Yes, in New York, a city it never saw: 18% fewer beams than the simple method. This came after we repaired a flaw in how we set the list length, so it still needs a fresh test. We then built 12 own cities with Sionna, trained and froze the model, and tested it once in Biratnagar: 13% fewer beams than the simple method, 9.3% misses. Darjeeling had to be dropped because its map was almost empty, so this is a good result in one city, not a full pass |
-| A9 | Run Pokhara once | **Done, passed.** 21.5% fewer beams than the best simple method, better at all 9 towers, 9.1% misses. The map itself helped only 3%; the model mostly learned to use the local measurements well |
-| A9b | Compare with a stronger classical method that uses the same local measurements | Next |
+| A8 | Get many more, more varied cities, including Nepal. Then repeat the check on cities never used before. After that, write the rules for the locked test | 20 more cities downloaded. 13 could be used for training, but saved only 0.8% (we asked for 2%). So the 5 closed cities stay closed. We then checked our own simulation program (Sionna) against DeepMIMO on the same streets in New York. Visible cars agree (91%), blocked cars do not (23%, we asked for 40%). So we asked: is our model still better in Sionna? Yes, in New York, a city it never saw: 18% fewer beams than the simple method. This came after we repaired a flaw in how we set the list length, so it still needs a fresh test. We then built 12 own cities with Sionna, trained and froze the model, and tested it once in Biratnagar: first reported as 13% fewer beams than the simple method, 8.4% after a repair of our calibration, so just short of the 10% mark. Darjeeling had to be dropped because its map was almost empty |
+| A9 | Run Pokhara once | **Done, passed.** After a repair: 18.4% fewer beams than the best simple method (first reported as 21.5%), better at all 9 towers, 9.0% misses. The map itself helped only 3%; the model mostly learned to use the local measurements well |
+| A9b | Compare with a stronger classical method that uses the same local measurements | **Done.** It needs 27.5 beams in Pokhara, our network 27.7. So the network is not needed |
 | A10 | Look for real measurements that include buildings blocking the path | Open. This is the hardest gap |
 | A11 | Write the main journal paper | After A9 |
 
@@ -435,8 +435,9 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | E16 | Our new list method | Failed. A simple version works well |
 | E17 | Is the letter's result stable? | Stable to matching distance, not to stricter targets |
 | G4 | Second city model | Better than every rival, but narrowly failed its pass mark |
-| G9 | Model from 12 own cities, tested in Biratnagar | Met all marks in this one city; the map itself helped little |
-| G10 | The same frozen model in Pokhara, opened once | Passed: 21.5% fewer beams than the best simple method, 9 of 9 towers |
+| G9 | Model from 12 own cities, tested in Biratnagar | First reported as met. After a repair the saving is 8.4%, so **not met** |
+| G10 | The same frozen model in Pokhara, opened once | Passed: 18.4% fewer beams than the best simple method after a repair, 9 of 9 towers |
+| G11 | A strong classical method against our network | Equal in Pokhara. The network is not needed |
 
 ## 17. Where each number comes from
 

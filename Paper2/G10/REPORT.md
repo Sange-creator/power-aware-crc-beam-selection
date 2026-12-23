@@ -1,5 +1,8 @@
 # G10 report: the locked Pokhara test (SIMULATED, 2026-12-23)
 
+> **Corrected 2026-12-24 (E28).** Repaired numbers: 18.4% fewer than Hybrid [11.8, 25.9] at 9 of 9 towers, 41.4% fewer than model-free, misses 9.0%. **All marks are still met.** But a tuned classical method does as well as the network ([G11](../G11/REPORT.md)), so this is no evidence that a network is needed. The numbers below are the original ones.
+
+
 ## Verdict: passed. All three marks are met.
 A model trained on 12 other cities, frozen beforehand, needs fewer beam readings in unseen Pokhara than the model-free search and than every untrained rule tested, given 25 local sweeps, at the same miss target.
 

@@ -77,3 +77,6 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 | D69 | 2026-12-23 | Approve frozen Week18 protocol and one OSM snapshot each for Bharatpur and Butwal. | User replied “ok” to the pending approval request. | **User** | No replacements or tuning |
 
 | D70 | 2026-12-23 | Record failure of joint Week18 threshold; retire both test cities. | Bharatpur missed the fixed savings mark. | Frozen protocol | No retuning on these sites |
+| D71 | 2026-12-24 | The claim that a neural network helps is withdrawn: a tuned kernel method matches it in Pokhara (27.5 against 27.7 readings). The kernel method with safe nested search is the method. G9 verdict corrected to "savings marks not met". (The number D67 was used twice on 2026-12-23: G10 result, and the safe-scan decision.) | Paper2/G11/REPORT.md | Protocol (outcome) | A fresh test shows a clear gain for a network |
+
+| W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
