@@ -1,0 +1,6 @@
+tower 0 LoS  users  1135: the 3.5 GHz best beam is within 1 dB at 28 GHz 0.996, within 2 degrees 1.000; power gap 18.1 dB (10-90%: 16.3 to 20.8)
+tower 0 NLoS users  4681: the 3.5 GHz best beam is within 1 dB at 28 GHz 0.752, within 2 degrees 0.788; power gap 18.0 dB (10-90%: 14.7 to 21.1)
+tower 1 LoS  users  2244: the 3.5 GHz best beam is within 1 dB at 28 GHz 0.988, within 2 degrees 0.993; power gap 18.1 dB (10-90%: 17.1 to 19.3)
+tower 1 NLoS users  4891: the 3.5 GHz best beam is within 1 dB at 28 GHz 0.924, within 2 degrees 0.948; power gap 18.1 dB (10-90%: 16.4 to 20.1)
+tower 2 LoS  users  3180: the 3.5 GHz best beam is within 1 dB at 28 GHz 0.966, within 2 degrees 0.967; power gap 18.1 dB (10-90%: 15.3 to 20.6)
+tower 2 NLoS users  4738: the 3.5 GHz best beam is within 1 dB at 28 GHz 0.768, within 2 degrees 0.823; power gap 18.1 dB (10-90%: 15.2 to 21.3)

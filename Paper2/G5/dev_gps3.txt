@@ -1,0 +1,16 @@
+sweeps  0 Free search      readings  46.6 [ 42.2  53.9  45.4  44.9] miss 0.095 fallback 0.00 rank90   0.0 top-1 LoS 0.00 NLoS 0.00
+sweeps  0 Point            readings  42.1 [ 38.0  43.7  44.4  42.2] miss 0.107 fallback 0.43 rank90 142.2 top-1 LoS 0.06 NLoS 0.01
+sweeps  0 Lookup           readings  42.1 [ 38.0  43.7  44.4  42.2] miss 0.107 fallback 0.43 rank90 142.2 top-1 LoS 0.06 NLoS 0.01
+sweeps  0 Hybrid           readings  42.1 [ 38.0  43.7  44.4  42.2] miss 0.107 fallback 0.43 rank90 142.2 top-1 LoS 0.06 NLoS 0.01
+sweeps  0 Ray2 (G4)        readings  40.1 [ 34.5  49.8  34.8  41.2] miss 0.104 fallback 0.45 rank90 130.2 top-1 LoS 0.06 NLoS 0.06
+sweeps  0 Ray2-gps         readings  38.2 [ 32.4  48.7  32.0  39.9] miss 0.107 fallback 0.40 rank90 123.7 top-1 LoS 0.06 NLoS 0.07
+sweeps  6 Point            readings  42.1 [ 38.0  43.7  44.4  42.2] miss 0.107 fallback 0.43 rank90 142.2 top-1 LoS 0.06 NLoS 0.01
+sweeps  6 Lookup           readings  39.7 [ 38.5  45.0  38.5  36.9] miss 0.109 fallback 0.38 rank90 122.0 top-1 LoS 0.01 NLoS 0.10
+sweeps  6 Hybrid           readings  37.6 [ 35.9  43.8  34.4  36.4] miss 0.106 fallback 0.37 rank90 107.9 top-1 LoS 0.05 NLoS 0.10
+sweeps  6 Ray2 (G4)        readings  35.3 [ 33.1  42.4  30.3  35.3] miss 0.096 fallback 0.30 rank90  87.1 top-1 LoS 0.06 NLoS 0.11
+sweeps  6 Ray2-gps         readings  33.3 [ 29.7  40.6  27.0  35.8] miss 0.098 fallback 0.25 rank90  79.8 top-1 LoS 0.06 NLoS 0.11
+sweeps 25 Point            readings  42.1 [ 38.0  43.7  44.4  42.2] miss 0.107 fallback 0.43 rank90 142.2 top-1 LoS 0.06 NLoS 0.01
+sweeps 25 Lookup           readings  32.4 [ 30.8  36.0  33.4  29.3] miss 0.106 fallback 0.27 rank90  83.1 top-1 LoS 0.02 NLoS 0.20
+sweeps 25 Hybrid           readings  30.0 [ 27.8  34.4  29.2  28.7] miss 0.098 fallback 0.25 rank90  62.3 top-1 LoS 0.05 NLoS 0.20
+sweeps 25 Ray2 (G4)        readings  27.1 [ 25.9  28.4  25.4  28.8] miss 0.097 fallback 0.18 rank90  55.6 top-1 LoS 0.06 NLoS 0.19
+sweeps 25 Ray2-gps         readings  25.9 [ 24.9  28.6  22.9  27.3] miss 0.095 fallback 0.17 rank90  49.6 top-1 LoS 0.06 NLoS 0.20

@@ -331,8 +331,8 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 |---|---|---|
 | A1 to A5 | Compare models, improve the best, final check, test with fewer cities | **Done.** Narrowly failed |
 | A6 | Test with damaged maps and wrong positions | **Done.** GPS errors hurt, bad maps hardly |
-| A7 | Train with GPS errors included | Next |
-| A8 | Get many more, more varied cities, including Nepal. Then repeat the check on cities never used before. After that, write the rules for the locked test | Needs your approval for downloads |
+| A7 | Train with GPS errors included | **Done.** With a 3 m error the model now needs 12% fewer beams than the simple method, in the four choosing cities |
+| A8 | Get many more, more varied cities, including Nepal. Then repeat the check on cities never used before. After that, write the rules for the locked test | 20 more cities downloaded, 5 kept closed for the new check. Next: write the rules |
 | A9 | Run the locked cities once, including Pokhara | After your approval |
 | A10 | Look for real measurements that include buildings blocking the path | Open. This is the hardest gap |
 | A11 | Write the main journal paper | After A9 |

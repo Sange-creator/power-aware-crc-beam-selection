@@ -104,3 +104,7 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 ## Derived maps and inputs for G4 (SIMULATED, 2026-12-23)
 
 `Sim/out/deepmimo/<city>/g4_bs<i>_map.npy` (512 x 512 m height map, 2 m cells, `Paper2/G4/build_maps.py`) and `g4_bs<i>.npz` (inputs per user and beam pair, `Paper2/G4/feats.py`, 6 s). Gitignored, rebuilt from the 17 cities on disk. San Francisco and Columbus have now served in G1 and G4 and are no longer usable as a check.
+
+## DeepMIMO 3.5 GHz city scenes for G6 (SIMULATED, 2026-12-23)
+
+20 scenes `city_*_3p5` from the DeepMIMO v4 database (`deepmimo.download`), user approved, in `data/deepmimo/deepmimo_scenarios/` (gitignored, about 2 GB with zips). List, sizes and hashes: `Paper2/G6/downloads.txt`; split: `Paper2/G6/CITIES.md`. **Closed gate cities: Amsterdam, Bangkok, Santiago, Athens, Chennai.** Settings differ from the 28 GHz scenes, see `Paper2/G6/README.md`.

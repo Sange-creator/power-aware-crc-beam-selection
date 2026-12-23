@@ -39,6 +39,8 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
+**2026-12-23, G5/G6 (SIMULATED):** training with GPS errors [works on the dev cities](Paper2/G5/REPORT.md). 20 more city scenes are on disk, five of them [closed for a new gate](Paper2/G6/README.md). Next: G6 protocol.
+
 **2026-12-23, G4 (main line again, SIMULATED):** [the unseen-city model](Paper2/G4/REPORT.md) beats every rival but missed its gate (9.6% against the untrained Hybrid rule in San Francisco; 10% needed). Hybrid is the method for now. Next: train with GPS errors and many more cities, then a new gate on unused cities.
 
 **2026-12-23, E11 (current lead):** [the best-beam label itself is unreliable](BM/E11/REPORT.md). Two drives at the same spot agree on it 18–41% of the time, which caps every position-only model at 42–64% top-1 and forces large sets for the named beam. Overlapping beams cause much of it: with 16 beams the cap is 65–89% ([E12](BM/E12/REPORT.md)). In commercial 5G with wide beams the best beam usually stands out ([E13](BM/E13/REPORT.md)). The closest papers were checked: power-based metrics are already proposed (MILCOM 2024), a measured ceiling was not found. Latest: power-aware lists are shorter than any named-beam list could be in 9 of 11 scenarios with 64 beams, 4 of 11 with 16 ([E16](BM/E16/REPORT.md)); our own covering method failed and was dropped. Now: [letter draft](paper/label/main.pdf) ([source](paper/label/main.tex), D58), a study of limits; the unseen-city model stays the goal of the later journal paper. [Outline](paper/label/OUTLINE.md); a "sweep again" method was tested and dropped ([E14](BM/E14/REPORT.md)).
