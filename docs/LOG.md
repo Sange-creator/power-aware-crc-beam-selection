@@ -4,6 +4,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-23, G6 stage A failed (SIMULATED, D61).** Adding 13 DeepMIMO 3.5 GHz cities (30 sectors) to the 11 US training cities saves 0.8% readings on the dev cities (28.9 against 29.2; 2% needed). The five closed gate cities were not opened. Found on the way: DeepMIMO stores buildings as convex outlines, which broke the maps of Rome and parts of other European scenes; repaired by amendment 1 before training. Report: `Paper2/G6/REPORT.md`.
+
 - **2026-12-23, G5 and G6 data (SIMULATED, D60).** G5: training Ray2 with position errors passes its rule on the dev cities. At 3 m error 29.6 readings against 33.8 for Hybrid (12.4% fewer) and 31.2 for the old Ray2; exact positions cost 0.5%. G6: 20 DeepMIMO 3.5 GHz city scenes downloaded (user approved), split fixed first: 1 frequency check, 14 training, 5 closed gate cities. New York check: the 3.5 GHz best beam is within 1 dB at 28 GHz for 75 to 92% of blocked users. Concern: 11 of the 14 training scenes have one tower and no scattering, so few blocked users have signal. See `Paper2/G5/REPORT.md`, `Paper2/G6/README.md`.
 
 - **2026-12-23, G4 complete (SIMULATED, D59).** Three design rounds on four dev cities, recipe frozen, one gate run on San Francisco and Columbus. Learned Ray2 average: 20.3 / 8.0 readings; untrained Hybrid rule 22.5 / 10.4; model-free search 42.0 / 34.6. **Gate P2 fails** (9.6% in San Francisco, 10% needed), P1 and P3 pass, P4 fails. Afterwards: 3 / 6 / 10 / 15 training cities give 18.1 / 17.8 / 16.3 / 15.2 readings; a 3 m GPS error removes the model's advantage; missing buildings and unknown heights hardly matter. Report: `Paper2/G4/REPORT.md`.

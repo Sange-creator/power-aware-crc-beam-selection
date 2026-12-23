@@ -108,3 +108,5 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 ## DeepMIMO 3.5 GHz city scenes for G6 (SIMULATED, 2026-12-23)
 
 20 scenes `city_*_3p5` from the DeepMIMO v4 database (`deepmimo.download`), user approved, in `data/deepmimo/deepmimo_scenarios/` (gitignored, about 2 GB with zips). List, sizes and hashes: `Paper2/G6/downloads.txt`; split: `Paper2/G6/CITIES.md`. **Closed gate cities: Amsterdam, Bangkok, Santiago, Athens, Chennai.** Settings differ from the 28 GHz scenes, see `Paper2/G6/README.md`.
+
+**Known defect (2026-12-23):** the DeepMIMO city scenes store each building as its convex outline (courtyards are lost). In Rome and Prague an outline covers the tower. Repair and map check: `Paper2/G6/PROTOCOL.md`, amendment 1. 30 of 42 training sectors usable, Rome none.
