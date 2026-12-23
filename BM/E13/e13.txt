@@ -1,0 +1,57 @@
+E13. MEASURED, descriptive.
+Commercial 5G, SSB beams, downlink
+  verizon_boston         n   1485  median  3.82 dB  below 0.25: 0.032  0.5: 0.066  1: 0.139  3: 0.403
+  verizon_charlotte      n   1024  median  2.80 dB  below 0.25: 0.044  0.5: 0.086  1: 0.175  3: 0.530
+  verizon_miami          n   2441  median  2.75 dB  below 0.25: 0.064  0.5: 0.127  1: 0.225  3: 0.525
+  att_boston             n    730  median  2.96 dB  below 0.25: 0.036  0.5: 0.078  1: 0.147  3: 0.505
+  att_charlotte          n    427  median  4.04 dB  below 0.25: 0.030  0.5: 0.061  1: 0.105  3: 0.382
+  att_vegas              n   1179  median  3.05 dB  below 0.25: 0.043  0.5: 0.081  1: 0.147  3: 0.488
+  below 1 dB at least 20% in 1/6; under 10% in 0/6
+DeepSense, 64 beams kept (raw power, noise floor included)
+  scenario 1             n   2422  median  0.20 dB  below 0.25: 0.593  0.5: 0.890  1: 0.988  3: 1.000
+  scenario 2             n   2974  median  0.15 dB  below 0.25: 0.709  0.5: 0.939  1: 0.998  3: 1.000
+  scenario 3             n   1487  median  0.15 dB  below 0.25: 0.721  0.5: 0.943  1: 0.999  3: 1.000
+  scenario 4             n   1867  median  0.13 dB  below 0.25: 0.756  0.5: 0.948  1: 0.997  3: 1.000
+  scenario 7             n    856  median  0.08 dB  below 0.25: 0.905  0.5: 0.992  1: 1.000  3: 1.000
+  scenario 5             n   2300  median  0.17 dB  below 0.25: 0.658  0.5: 0.910  1: 0.995  3: 1.000
+  scenario 8             n   4043  median  0.17 dB  below 0.25: 0.642  0.5: 0.889  1: 0.997  3: 1.000
+  scenario 9             n   5964  median  0.21 dB  below 0.25: 0.560  0.5: 0.806  1: 0.953  3: 1.000
+  scenario 32            n   3235  median  0.07 dB  below 0.25: 0.938  0.5: 0.996  1: 1.000  3: 1.000
+  scenario 33            n   3981  median  0.06 dB  below 0.25: 0.934  0.5: 0.991  1: 1.000  3: 1.000
+  scenario 34            n   4439  median  0.05 dB  below 0.25: 0.955  0.5: 0.995  1: 1.000  3: 1.000
+DeepSense, 32 beams kept (raw power, noise floor included)
+  scenario 1             n   4844  median  0.49 dB  below 0.25: 0.276  0.5: 0.506  1: 0.811  3: 0.999
+  scenario 2             n   5948  median  0.38 dB  below 0.25: 0.353  0.5: 0.620  1: 0.911  3: 1.000
+  scenario 3             n   2974  median  0.32 dB  below 0.25: 0.405  0.5: 0.689  1: 0.935  3: 0.999
+  scenario 4             n   3734  median  0.29 dB  below 0.25: 0.442  0.5: 0.719  1: 0.948  3: 1.000
+  scenario 7             n   1712  median  0.19 dB  below 0.25: 0.616  0.5: 0.848  1: 0.976  3: 1.000
+  scenario 5             n   4600  median  0.42 dB  below 0.25: 0.322  0.5: 0.573  1: 0.872  3: 1.000
+  scenario 8             n   8086  median  0.44 dB  below 0.25: 0.305  0.5: 0.553  1: 0.857  3: 1.000
+  scenario 9             n  11928  median  0.49 dB  below 0.25: 0.287  0.5: 0.509  1: 0.768  3: 0.985
+  scenario 32            n   6470  median  0.17 dB  below 0.25: 0.635  0.5: 0.893  1: 0.998  3: 1.000
+  scenario 33            n   7962  median  0.14 dB  below 0.25: 0.693  0.5: 0.905  1: 0.993  3: 1.000
+  scenario 34            n   8878  median  0.10 dB  below 0.25: 0.796  0.5: 0.941  1: 0.994  3: 1.000
+DeepSense, 16 beams kept (raw power, noise floor included)
+  scenario 1             n   9688  median  1.75 dB  below 0.25: 0.078  0.5: 0.156  1: 0.301  3: 0.790
+  scenario 2             n  11896  median  1.50 dB  below 0.25: 0.090  0.5: 0.175  1: 0.341  3: 0.865
+  scenario 3             n   5948  median  1.05 dB  below 0.25: 0.119  0.5: 0.242  1: 0.481  3: 0.955
+  scenario 4             n   7468  median  0.91 dB  below 0.25: 0.149  0.5: 0.287  1: 0.542  3: 0.965
+  scenario 7             n   3424  median  0.63 dB  below 0.25: 0.250  0.5: 0.431  1: 0.676  3: 0.985
+  scenario 5             n   9200  median  1.51 dB  below 0.25: 0.090  0.5: 0.172  1: 0.338  3: 0.864
+  scenario 8             n  16172  median  1.25 dB  below 0.25: 0.124  0.5: 0.220  1: 0.401  3: 0.925
+  scenario 9             n  23856  median  1.70 dB  below 0.25: 0.084  0.5: 0.164  1: 0.317  3: 0.762
+  scenario 32            n  12940  median  0.50 dB  below 0.25: 0.312  0.5: 0.498  1: 0.767  3: 1.000
+  scenario 33            n  15924  median  0.50 dB  below 0.25: 0.291  0.5: 0.497  1: 0.749  3: 1.000
+  scenario 34            n  17756  median  0.41 dB  below 0.25: 0.330  0.5: 0.568  1: 0.810  3: 1.000
+DeepSense, 8 beams kept (raw power, noise floor included)
+  scenario 1             n  19376  median  3.50 dB  below 0.25: 0.048  0.5: 0.084  1: 0.151  3: 0.415
+  scenario 2             n  23792  median  3.30 dB  below 0.25: 0.048  0.5: 0.088  1: 0.161  3: 0.449
+  scenario 3             n  11896  median  1.93 dB  below 0.25: 0.070  0.5: 0.131  1: 0.255  3: 0.759
+  scenario 4             n  14936  median  1.60 dB  below 0.25: 0.085  0.5: 0.164  1: 0.314  3: 0.798
+  scenario 7             n   6848  median  1.11 dB  below 0.25: 0.151  0.5: 0.267  1: 0.461  3: 0.899
+  scenario 5             n  18400  median  3.05 dB  below 0.25: 0.047  0.5: 0.085  1: 0.161  3: 0.492
+  scenario 8             n  32344  median  2.24 dB  below 0.25: 0.111  0.5: 0.179  1: 0.282  3: 0.661
+  scenario 9             n  47712  median  3.63 dB  below 0.25: 0.048  0.5: 0.089  1: 0.164  3: 0.421
+  scenario 32            n  25880  median  0.82 dB  below 0.25: 0.240  0.5: 0.365  1: 0.561  3: 0.944
+  scenario 33            n  31848  median  1.21 dB  below 0.25: 0.127  0.5: 0.222  1: 0.425  3: 0.903
+  scenario 34            n  35512  median  1.18 dB  below 0.25: 0.099  0.5: 0.194  1: 0.421  3: 0.940

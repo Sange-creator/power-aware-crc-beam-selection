@@ -4,6 +4,10 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 E13 beam gaps in commercial 5G (MEASURED, descriptive) — BM/E13
+- Northeastern dataset downloaded (owner approved). Best and second-best SSB beam are within 1 dB in 11–23% of reports, median gap 2.8–4.0 dB; DeepSense with 64 beams: 95–100% and 0.05–0.21 dB.
+- Outcome "mixed" by the pre-set rule. The label problem is mainly one of narrow, closely spaced beams. No repeated sweeps in this data, so it is not the second dataset we need.
+
 ### 2026-12-23 E12 label ceiling with wider beam spacing (MEASURED, descriptive) — BM/E12
 - Ceiling on position-only top-1 rises from 0.42–0.64 (64 beams) to 0.65–0.89 (16 beams). Q1–Q4 held in 11 of 11, but Q2's bar was easy. Overlap is a major cause; what remains matters at scenarios 3, 4, 7, 8, 9 and hardly at 1, 32–34.
 - Correction to E11's wording: power is stable for stopped cars, not between drives (within 1 dB 0.55–0.97).

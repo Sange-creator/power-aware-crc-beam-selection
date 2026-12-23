@@ -97,5 +97,6 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 | Dataset | What it has | Fit |
 |---|---|---|
 | Sacramento State, github.com/72784/MMWAVE-Dataset (arXiv 2512.00036) | 60 GHz lab, 56 spots, 19 x 36 beam pairs, 3 readings **averaged**; no licence stated | Needs the raw repeats; email drafted |
-| Northeastern, Zenodo 15392076 (CC BY 4.0, 63.5 MB) | Commercial 5G in several US cities; processed files behind the figures, including RSRP differences between top beams | Supporting evidence on near-equal beams; no repeated full sweeps described. Files are pickles: open only with a restricted loader |
+| Northeastern, Zenodo 15392076 (CC BY 4.0, 63.5 MB) | Commercial 5G in several US cities; processed files behind the figures, including RSRP differences between top beams | **Downloaded 2026-12-23** to `data/northeastern5g/` (gitignored; sha256 0c2bea2281c088c8…, publisher MD5 matches). No repeated sweeps or positions. Used in E13. Pickles: open only with `BM/E13/safe.py` |
+| IIT Madras and Nokia, arXiv 2605.12453 | Commercial 5G, band n78 (below 6 GHz), up to 8 SSB beams per report, GPS | Data promised on acceptance, no link yet; not mmWave |
 | Piraeus / Aegean, arXiv 2606.30023 | 26.5 GHz office corridor, measured | No public data link found |

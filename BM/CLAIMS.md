@@ -55,7 +55,7 @@ At a new mmWave cell, a small model that reads 8 of 64 beams, with a conformally
 
 ## New lead (E11, 2026-12-23)
 
-- **Label ceiling:** no position-only model can exceed 0.42–0.64 top-1 on DeepSense, and any 90% set for the named beam needs 2.0–4.6 beams on average. With 16 beams the ceiling is 0.65–0.89 and the set floor 1.0–1.9 ([E12](E12/REPORT.md)); always quote both. Frozen repeat held in 6 of 6 scenarios ([E11/REPORT.md](E11/REPORT.md)). Limits: one dataset, oversampled codebook, GPS error included, sites used before for other questions.
+- **Label ceiling:** no position-only model can exceed 0.42–0.64 top-1 on DeepSense, and any 90% set for the named beam needs 2.0–4.6 beams on average. With 16 beams the ceiling is 0.65–0.89 and the set floor 1.0–1.9 ([E12](E12/REPORT.md)); always quote both. Not for wide SSB beams in commercial 5G, where only 11–23% of reports have two beams within 1 dB ([E13](E13/REPORT.md)). Frozen repeat held in 6 of 6 scenarios ([E11/REPORT.md](E11/REPORT.md)). Limits: one dataset, oversampled codebook, GPS error included, sites used before for other questions.
 - **Not claimed:** that models are at the ceiling; a sensor-independent ceiling for driving cars; that nobody has reported this (quick search only).
 
 ## Still needed for a journal paper
