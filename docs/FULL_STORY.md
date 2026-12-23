@@ -440,6 +440,7 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | G11 | A strong classical method against our network | Equal in Pokhara. The network is not needed |
 | G12 | The classical method on real recordings | First reported as better at 2 of 3 sites. Site A was later corrected: a well-tuned rival is equal there |
 | G13 | Same method, fixed settings, three more real sites | Better at 2 of 3, worse at College Ave. No reliable edge over simpler position methods. All of them beat searching without position at 6 of 6 sites, except pointing at one site |
+| G14 | Is it enough to copy the search length from other sites? | Usually yes (5 of 6 sites), but 27% misses at the sixth. Dropped as a main claim |
 
 ## 17. Where each number comes from
 

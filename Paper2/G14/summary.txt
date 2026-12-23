@@ -1,0 +1,43 @@
+MEASURED, six used sites, exploratory. Target 10%. Splits: 100 per target tower, 20 per source tower
+A: copied / cautious length Lookup 5 / 8 (sources 8 5 3 3 3), Point 7 / 13 (sources 8 4 3 5 13), Kernel 4 / 8 (sources 8 4 2 3 5), Free 8 / 11 (sources 9 8 11 11 7)
+B: copied / cautious length Lookup 4 / 5 (sources 4 5 3 3 3), Point 6 / 13 (sources 1 5 3 4 13), Kernel 3 / 6 (sources 3 4 2 3 6), Free 8 / 11 (sources 8 8 11 11 7)
+E: copied / cautious length Lookup 5 / 8 (sources 4 8 3 3 3), Point 7 / 13 (sources 2 8 3 5 13), Kernel 4 / 7 (sources 3 7 2 3 7), Free 9 / 11 (sources 8 9 11 11 7)
+F: copied / cautious length Lookup 5 / 8 (sources 4 8 5 3 3), Point 8 / 13 (sources 1 8 5 5 13), Kernel 4 / 7 (sources 3 7 4 3 6), Free 8 / 11 (sources 8 9 8 11 7)
+H: copied / cautious length Lookup 5 / 8 (sources 4 8 5 3 3), Point 7 / 13 (sources 1 8 5 4 13), Kernel 4 / 7 (sources 3 7 4 2 6), Free 8 / 11 (sources 8 9 8 11 7)
+C1: copied / cautious length Lookup 5 / 8 (sources 4 8 5 3 3), Point 5 / 8 (sources 1 8 5 4 5), Kernel 4 / 7 (sources 3 7 4 2 3), Free 8 / 11 (sources 8 9 8 11 11)
+C2: copied / cautious length Lookup 5 / 8 (sources 4 8 5 3 3), Point 5 / 8 (sources 1 8 5 4 5), Kernel 4 / 7 (sources 3 7 4 2 3), Free 8 / 11 (sources 8 9 8 11 11)
+local numbers equal G13 at every split
+Lookup A: local: miss 0.069, 8.1 readings, over 20% in 3% | copied: miss 0.048, 8.3 readings, over 20% in 0% | copied, 44 in map: miss 0.025, 8.2 readings, over 20% in 0% | copied, cautious: miss 0.015, 11.1 readings, over 20% in 0%
+Lookup B: local: miss 0.085, 12.2 readings, over 20% in 7% | copied: miss 0.268 FAILS, 7.3 readings, over 20% in 95% | copied, 44 in map: miss 0.227 FAILS, 7.3 readings, over 20% in 82% | copied, cautious: miss 0.209 FAILS, 8.3 readings, over 20% in 57%
+Lookup E: local: miss 0.079, 8.5 readings, over 20% in 2% | copied: miss 0.077, 8.2 readings, over 20% in 2% | copied, 44 in map: miss 0.037, 8.1 readings, over 20% in 0% | copied, cautious: miss 0.031, 11.1 readings, over 20% in 1%
+Lookup F: local: miss 0.073, 7.5 readings, over 20% in 4% | copied: miss 0.043, 8.2 readings, over 20% in 1% | copied, 44 in map: miss 0.020, 8.1 readings, over 20% in 0% | copied, cautious: miss 0.016, 11.1 readings, over 20% in 1%
+Lookup H: local: miss 0.063, 7.3 readings, over 20% in 1% | copied: miss 0.037, 8.3 readings, over 20% in 0% | copied, 44 in map: miss 0.027, 8.2 readings, over 20% in 0% | copied, cautious: miss 0.024, 11.2 readings, over 20% in 0%
+Lookup C: local: miss 0.059, 6.6 readings, over 20% in 2% | copied: miss 0.027, 8.0 readings, over 20% in 1% | copied, 44 in map: miss 0.012, 8.0 readings, over 20% in 0% | copied, cautious: miss 0.011, 10.9 readings, over 20% in 0% | towers, copied: 0.021 / 0.033
+Lookup fails at: local 0 of 6, copied 1 of 6, copied, 44 in map 1 of 6, copied, cautious 1 of 6; mean readings 8.36 / 8.03 / 7.99 / 10.63
+Point  A: local: miss 0.057, 6.2 readings, over 20% in 2% | copied: miss 0.004, 10.1 readings, over 20% in 0% | copied, 44 in map: miss 0.005, 10.1 readings, over 20% in 0% | copied, cautious: miss 0.001, 16.1 readings, over 20% in 0%
+Point  B: local: miss 0.087, 11.8 readings, over 20% in 8% | copied: miss 0.155 FAILS, 9.1 readings, over 20% in 3% | copied, 44 in map: miss 0.144 FAILS, 9.1 readings, over 20% in 0% | copied, cautious: miss 0.008, 16.1 readings, over 20% in 0%
+Point  E: local: miss 0.071, 7.8 readings, over 20% in 3% | copied: miss 0.007, 10.0 readings, over 20% in 0% | copied, 44 in map: miss 0.006, 10.0 readings, over 20% in 0% | copied, cautious: miss 0.000, 15.9 readings, over 20% in 0%
+Point  F: local: miss 0.069, 7.1 readings, over 20% in 9% | copied: miss 0.001, 11.0 readings, over 20% in 0% | copied, 44 in map: miss 0.001, 11.0 readings, over 20% in 0% | copied, cautious: miss 0.001, 16.0 readings, over 20% in 0%
+Point  H: local: miss 0.067, 8.4 readings, over 20% in 4% | copied: miss 0.018, 10.2 readings, over 20% in 0% | copied, 44 in map: miss 0.018, 10.2 readings, over 20% in 0% | copied, cautious: miss 0.016, 16.2 readings, over 20% in 0%
+Point  C: local: miss 0.076, 15.2 readings, over 20% in 4% | copied: miss 0.447 FAILS, 7.9 readings, over 20% in 100% | copied, 44 in map: miss 0.430 FAILS, 7.9 readings, over 20% in 100% | copied, cautious: miss 0.282 FAILS, 10.9 readings, over 20% in 76% | towers, copied: 0.397 / 0.497
+Point  fails at: local 0 of 6, copied 2 of 6, copied, 44 in map 2 of 6, copied, cautious 1 of 6; mean readings 9.40 / 9.71 / 9.71 / 15.19
+Kernel A: local: miss 0.056, 6.6 readings, over 20% in 0% | copied: miss 0.032, 7.2 readings, over 20% in 0% | copied, 44 in map: miss 0.018, 7.1 readings, over 20% in 0% | copied, cautious: miss 0.003, 11.1 readings, over 20% in 0%
+Kernel B: local: miss 0.077, 12.0 readings, over 20% in 4% | copied: miss 0.312 FAILS, 6.3 readings, over 20% in 99% | copied, 44 in map: miss 0.269 FAILS, 6.3 readings, over 20% in 98% | copied, cautious: miss 0.146 FAILS, 9.2 readings, over 20% in 11%
+Kernel E: local: miss 0.068, 7.1 readings, over 20% in 0% | copied: miss 0.059, 7.1 readings, over 20% in 4% | copied, 44 in map: miss 0.036, 7.1 readings, over 20% in 0% | copied, cautious: miss 0.009, 10.0 readings, over 20% in 0%
+Kernel F: local: miss 0.076, 5.5 readings, over 20% in 5% | copied: miss 0.021, 7.1 readings, over 20% in 1% | copied, 44 in map: miss 0.009, 7.1 readings, over 20% in 0% | copied, cautious: miss 0.003, 10.0 readings, over 20% in 0%
+Kernel H: local: miss 0.056, 6.5 readings, over 20% in 0% | copied: miss 0.033, 7.2 readings, over 20% in 0% | copied, 44 in map: miss 0.027, 7.2 readings, over 20% in 0% | copied, cautious: miss 0.017, 10.2 readings, over 20% in 0%
+Kernel C: local: miss 0.080, 9.0 readings, over 20% in 6% | copied: miss 0.113 FAILS, 7.1 readings, over 20% in 10% | copied, 44 in map: miss 0.058, 7.0 readings, over 20% in 0% | copied, cautious: miss 0.058, 10.0 readings, over 20% in 2% | towers, copied: 0.089 / 0.138
+Kernel fails at: local 0 of 6, copied 2 of 6, copied, 44 in map 1 of 6, copied, cautious 1 of 6; mean readings 7.77 / 7.01 / 6.98 / 10.07
+Free   A: local: miss 0.068, 13.8 readings, over 20% in 2% | copied: miss 0.076, 11.9 readings, over 20% in 0% | copied, 44 in map: miss 0.076, 11.9 readings, over 20% in 0% | copied, cautious: miss 0.066, 14.6 readings, over 20% in 0%
+Free   B: local: miss 0.071, 14.6 readings, over 20% in 6% | copied: miss 0.092, 11.8 readings, over 20% in 0% | copied, 44 in map: miss 0.092, 11.8 readings, over 20% in 0% | copied, cautious: miss 0.070, 14.4 readings, over 20% in 0%
+Free   E: local: miss 0.045, 11.8 readings, over 20% in 4% | copied: miss 0.001, 12.9 readings, over 20% in 0% | copied, 44 in map: miss 0.001, 12.9 readings, over 20% in 0% | copied, cautious: miss 0.002, 14.7 readings, over 20% in 0%
+Free   F: local: miss 0.062, 14.8 readings, over 20% in 2% | copied: miss 0.081, 11.8 readings, over 20% in 0% | copied, 44 in map: miss 0.081, 11.8 readings, over 20% in 0% | copied, cautious: miss 0.068, 14.5 readings, over 20% in 0%
+Free   H: local: miss 0.068, 16.6 readings, over 20% in 3% | copied: miss 0.196 FAILS, 11.8 readings, over 20% in 27% | copied, 44 in map: miss 0.196 FAILS, 11.8 readings, over 20% in 27% | copied, cautious: miss 0.092, 14.5 readings, over 20% in 0%
+Free   C: local: miss 0.053, 10.9 readings, over 20% in 2% | copied: miss 0.024, 11.6 readings, over 20% in 0% | copied, 44 in map: miss 0.024, 11.6 readings, over 20% in 0% | copied, cautious: miss 0.009, 14.2 readings, over 20% in 0% | towers, copied: 0.025 / 0.024
+Free   fails at: local 0 of 6, copied 1 of 6, copied, 44 in map 1 of 6, copied, cautious 0 of 6; mean readings 13.74 / 11.98 / 11.98 / 14.49
+fixed search copied to A: s6o1-side1, miss 0.075, 12.0 readings (whole site)
+fixed search copied to B: s6o1-side1, miss 0.027, 12.0 readings (whole site)
+fixed search copied to E: s6o1-side1, miss 0.004, 12.0 readings (whole site)
+fixed search copied to F: s6o1-side1, miss 0.075, 12.0 readings (whole site)
+fixed search copied to H: s6o0-side1, miss 0.234, 12.0 readings (whole site)
+fixed search copied to C: s6o1-side1, miss 0.010, 12.0 readings (whole site)

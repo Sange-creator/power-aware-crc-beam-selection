@@ -18,6 +18,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-24, G14 (MEASURED, six used sites, exploratory; D75).** Search length copied from five other sites against 19 local calibration sweeps. Lookup: copied fails at 1 of 6 sites (B, 26.8% misses at a 10% target), so by the stop rule the claim that copied settings fail is dropped as a main claim. Local fails at 0 of 6 for all four methods; copied at 1, 2, 2 and 1. [Report](../Paper2/G14/REPORT.md).
+
 - **2026-12-24, journal outline (D74).** [Outline v1](../paper/journal/OUTLINE.md): lead method Lookup, five claims with evidence and weakest point, eight gaps, stop rules. New related work noted: Va et al. 2018 is close to our Lookup. No experiment was run.
 
 - **2026-12-24, G13 (MEASURED, frozen repeat on used sites 5, 8/9, College Ave; D73, E29).** Kernel wins at 5 (5.5 against 7.1) and 8/9 (6.5 against 7.3), loses at College Ave (9.0 against 6.6 for Lookup); 0 of 3 wins at the development sites with the same design. No dependable edge of the kernel over simple calibrated rivals. Kernel and Lookup need 17 to 63% fewer readings than the calibrated model-free search at 6 of 6 sites, misses below 9%; a borrowed fixed search misses 23% at 8/9. [Report](../Paper2/G13/REPORT.md).

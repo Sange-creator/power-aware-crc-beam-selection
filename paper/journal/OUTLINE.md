@@ -1,4 +1,6 @@
-# Journal paper outline, version 1 (2026-12-24)
+# Journal paper outline, version 2 (2026-12-24)
+
+> **Changed after [G14](../../Paper2/G14/REPORT.md).** The stop rule for gap 1 was met: a copied length failed at 1 of 6 sites for Lookup. C3 is no longer a main claim. The title and introduction must not promise that calibration breaks under deployment shift.
 
 Status words: **have** = committed result; **gap** = must be run, proved or read before submission. The claims in section 2 were chosen **after** seeing the results, on sites used before. They are candidates until gap 1 and gap 6 are closed.
 
@@ -6,7 +8,7 @@ Status words: **have** = committed result; **gap** = must be run, proved or read
 
 > At a new site, a base station can use vehicle position and a few local full sweeps to shorten its beam search, and use a few more to set the search length so that misses stay at or below a chosen target on average. On six measured 60 GHz sites this took fewer readings than a calibrated search without position at every site.
 
-**Title (kept):** Power-Aware Conformal Risk Control Under Deployment Shift: *Calibrated Beam Search at New mmWave Sites*
+**Working title (proposed, owner decides):** *Position-Aided Beam Search With a Calibrated Miss Rate at New mmWave Sites: A Measured Six-Site Study*. The old title, Power-Aware Conformal Risk Control Under Deployment Shift, promised more than G14 supports.
 
 **Kind of paper:** a method assembled from known parts, a guarantee, and a measured multi-site study. It does **not** offer a new predictor.
 
@@ -18,7 +20,7 @@ Status words: **have** = committed result; **gap** = must be run, proved or read
 |---|---|---|---|---|
 | C1 | Position plus 25 local sweeps shortens a calibrated search. Lookup needs 17 to 56% fewer readings, the kernel 17 to 63%, at 6 of 6 sites | [G13](../../Paper2/G13/REPORT.md), MEASURED | Pattern seen after the fact | have, exploratory |
 | C2 | Local calibration with a full-scan fallback keeps the miss rate at or below the target on average | Theorem 1; mean misses 4.5 to 8.9% at a 10% target, G13 | Average over calibration draws only (section 4) | proof to write; numbers have |
-| C3 | Settings taken from other sites have no guarantee at a new one | One fixed search missed 23.4% at site H (G13); borrowed lengths failed at one of three towers ([E10](../../BM/E10/REPORT.md)) | **One bad site each time.** The copied search stayed at or below 10% at the other five sites | **gap 1** |
+| C3 | **Secondary, reported as found:** a length copied from other sites usually works (5 of 6 for Lookup), but can miss 27% at a site, and nothing at the site warns of it without local sweeps | [G14](../../Paper2/G14/REPORT.md), MEASURED | Site B has a known GPS lag; one bad site | **dropped as a main claim** |
 | C4 | No single position method is best at all sites, and a neural network was not needed | G13; [G11](../../Paper2/G11/REPORT.md), SIMULATED | The network was not run on the measured sites in this design | have, worded narrowly |
 | C5 | In two simulated unseen cities with blocked users the saving over a calibrated search without position is also present | G11: Pokhara 27.5 against 52.1, Biratnagar 36.9 against 61.1 readings of 256 | Simulated, cities opened more than once | have, supporting only |
 
@@ -48,7 +50,7 @@ The last column is the hardest rival: the best of 925 searches chosen with the s
 
 | # | Section | Content | Status |
 |---|---|---|---|
-| I | Introduction | A new site has no data. Reading 64 beams for every car is slow; copying settings from another site carries no guarantee | write |
+| I | Introduction | A new site has no data. Reading 64 beams for every car is slow. Position and a few local sweeps shorten the search; a few more give a miss rate that holds on average | write |
 | II | Problem | One request, readings, power, a miss = no read beam within 1 dB of the best. Site shift. What a local full sweep costs | write |
 | III | Method | (a) order the beams by position and 25 local sweeps, (b) read an even grid first, then fill, (c) climb to a stronger neighbour, (d) set the length on 19 other sweeps, (e) read all beams if no length is safe | have, code in G12 and G13 |
 | IV | Guarantee | Theorem 1: if the 19 calibration requests and the new request are exchangeable, the miss probability is at most 10%. Holds for any beam order and any dependence on other sites. Then its limits | **gap 7** |
@@ -64,8 +66,8 @@ The last column is the hardest rival: the best of 925 searches chosen with the s
 
 | # | What | Why a reviewer will ask | Data |
 |---|---|---|---|
-| **1** | **Copied against local calibration**, for every method, each site in turn as the new one | It is the title of the paper, and C3 rests on single bad sites | Used sites, on disk |
-| 2 | Stronger rivals on the same 44 sweeps: a fixed search **chosen and calibrated locally**; weighted calibration as in SCAN-BEST; the few-shot in-context method (2611.07306) if it can be reproduced; probability-ranked lists from Va et al. | The search without position is one design. A fair rival may use the local sweeps too | On disk |
+| 1 | Copied against local calibration | **Done, G14. Claim C3 dropped** | – |
+| **2 (next)** | Stronger rivals on the same 44 sweeps: a fixed search **chosen and calibrated locally**; weighted calibration as in SCAN-BEST; the few-shot in-context method (2611.07306) if it can be reproduced; probability-ranked lists from Va et al. | The search without position is one design. A fair rival may use the local sweeps too | On disk |
 | 3 | Fewer sweeps: 6, 10, 25 local; 9, 19, 39 for calibration (9 is the smallest number that allows a 10% target) | 44 sweeps cost 2,816 readings. Lookup repays them after about 300 to 1,130 requests against the search without position, and 600 to 1,880 against the hindsight search (never at B) | On disk |
 | 4 | Calibrate on early drives, test on later ones; add 0.2 to 0.5 dB reading noise | Random splits hide drift. One recording is both reading and truth (E23) | On disk; time order is known only where stamps exist |
 | 5 | The neural network in the same measured design | C4 needs it | On disk |
@@ -85,7 +87,7 @@ The last column is the hardest rival: the best of 925 searches chosen with the s
 | Conformal calibration for wireless AI (2504.09310) | Reviews calibration before, during and after deployment, with a beam-set example. Seen as a search summary only | To be read |
 | AL-Fadhli et al. (code only) | Conformal near-best sets on DeepSense | New-site question. **Closest on data; may appear before us** |
 
-What remains new, if the gaps close: a measured study across six sites of what a new site must pay for a calibrated beam search, and what goes wrong with settings copied from elsewhere. The search for related work was quick and does not establish novelty.
+What remains new, if the gaps close: a measured study across six sites of what a new site must pay for a calibrated beam search, and how often settings copied from elsewhere would have done. The search for related work was quick and does not establish novelty.
 
 ## 7. Limits to print
 - Six sites from one dataset family, 60 GHz, wide overlapping beams, mostly clear view.
