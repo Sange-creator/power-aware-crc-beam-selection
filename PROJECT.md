@@ -47,7 +47,7 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
-**2026-12-24, G13 (current, MEASURED, used sites): [frozen repeat](Paper2/G13/REPORT.md).** The kernel wins at 2 of 3 further sites but has no dependable edge over simple calibrated rivals (G12's win at site A was an artefact, E29). What holds at all six real sites: position plus local sweeps plus safe calibration needs 17 to 63% fewer readings than the calibrated model-free search, with misses below 9%. A fixed search borrowed from other sites missed 23% at one site. Next proposal: outline the journal paper around this claim.
+**2026-12-24, G13 (current, MEASURED, used sites): [frozen repeat](Paper2/G13/REPORT.md).** The kernel wins at 2 of 3 further sites but has no dependable edge over simple calibrated rivals (G12's win at site A was an artefact, E29). What holds at all six real sites: position plus local sweeps plus safe calibration needs 17 to 63% fewer readings than the calibrated model-free search, with misses below 9%. A fixed search borrowed from other sites missed 23% at one site. The [journal paper is outlined](paper/journal/OUTLINE.md) (D74), with Lookup as lead method. Next proposal: gap 1, copied against local calibration on the six used sites.
 
 **2026-12-24, G12 (MEASURED development sites): the kernel method [wins at 2 of 3 real sites](Paper2/G12/REPORT.md)** (6.3 / 10.8 / 6.3 readings against 9.2 / 11.6 / 7.5 for the best rival, misses 5 to 8%). "It depends on the site." Next proposal: freeze the settings and repeat on sites 5, 8/9 and College Ave, which are used but were never seen by this method.
 
