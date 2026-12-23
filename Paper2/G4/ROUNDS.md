@@ -11,3 +11,22 @@ Changes, all aimed at memorising:
 4. The output starts from the local-sweep average, and the network learns a correction.
 
 Two versions: **Ray2** (above) and **Ray2-link**, which also weights each sweep separately per beam: a sweep counts for beam b if that user and the new user stand alike relative to where beam b hits a wall.
+
+### Result of round 1 (`s1.txt`, 20 splits per tower)
+| Average readings | 0 sweeps | 6 sweeps | 25 sweeps |
+|---|---|---|---|
+| Best simple rule (Hybrid) | 42.0 | 37.6 | 28.4 |
+| First RayNet | 41.4 | 40.2 | 38.8 |
+| RayNet, no map | 42.6 | 35.3 | 26.3 |
+| U-Net + lookup, best mix | 45.7 | 39.6 | 28.2 |
+| MapNet + lookup, best mix | 46.4 | 40.0 | 29.9 |
+| **Ray2** | 40.1 | **33.0** | **25.6** |
+| Ray2-link | **38.0** | 34.1 | 25.8 |
+
+Ray2 beats the simple rule by 12% and 10% on average, but not in Denver (28.9 against 27.5 at 25 sweeps). The link part adds nothing with sweeps and is dropped. The map helps little once sweeps are used: 26.3 without it, 25.6 with it (different networks, so not a clean ablation).
+
+## Round 2 (written before training)
+The search climbs to the nearest peak, so any beam on the slope of a good peak is a right answer. The present loss rewards only the shape around the best beam.
+- **Ray2-climb:** loss = minus the log of the total probability on beams from which the climb ends within 1 dB of the best, plus 0.3 times the old loss. 4000 steps.
+- **Ray2-long:** old loss, 4000 steps. Control for training length.
+- **Ray2-climb-nomap:** clean ablation of the map.

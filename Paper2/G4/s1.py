@@ -25,7 +25,7 @@ MIX = (0, .5, 1, 2, 4, 8)
 def make(name):
     import models as M
     import ray2
-    return {"Ray2": ray2.Ray2, "Ray2-link": lambda: ray2.Ray2(link=True), "RayNet": M.RayNet, "RayNet-nomap": lambda: M.RayNet(use_map=False), "MapNet": M.MapNet, "UNet": M.UNet}[name]()
+    return {"Ray2": ray2.Ray2, "Ray2-long": ray2.Ray2, "Ray2-climb": lambda: ray2.Ray2(climb=True), "Ray2-climb-nomap": lambda: ray2.Ray2(climb=True, use_map=False), "Ray2-link": lambda: ray2.Ray2(link=True), "RayNet": M.RayNet, "RayNet-nomap": lambda: M.RayNet(use_map=False), "MapNet": M.MapNet, "UNet": M.UNet}[name]()
 
 
 def splits(t, seed, n):
@@ -165,7 +165,8 @@ if __name__ == "__main__":
         print(nm, "done", round(time.time() - t0), "s", flush=True)
     else:
         nets = {}
-        for f in sorted(CK.glob("s1_*.pt")):
+        pick = sys.argv[3].split(",") if len(sys.argv) > 3 else None
+        for f in sorted(x for x in CK.glob("s1_*.pt") if not pick or x.stem[3:] in pick):
             nets[f.stem[3:]] = make(f.stem[3:])
             nets[f.stem[3:]].load_state_dict(torch.load(f, weights_only=True))
             nets[f.stem[3:]].to(M.DEV).eval()

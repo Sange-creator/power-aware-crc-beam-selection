@@ -22,6 +22,11 @@ def load(city, i):
     t["Y"] = (t["Y"] / t["Y"].sum(1, keepdims=True)).astype(np.float32)
     t["prof"] = 10 ** (np.maximum(dB, -30) / 10).astype(np.float32)
     t["U"] = np.stack([t["r"] / 100, t["ul"], t["vis"] == 0, t["vis"]], 1).astype(np.float32)
+    st = np.stack([t["P"], np.pad(t["P"], ((0, 0), (1, 0)), constant_values=-1)[:, :-1], np.pad(t["P"], ((0, 0), (0, 1)), constant_values=-1)[:, 1:]]).argmax(0)
+    nx = np.arange(K) + np.array([0, -1, 1])[st]
+    for _ in range(8):
+        nx = np.take_along_axis(nx, nx, 1)
+    t["good"] = (np.take_along_axis(dB, nx, 1) >= -1).astype(np.float32)  # the climb from here ends well
     t["name"] = (city, i)
     return t
 
@@ -125,7 +130,7 @@ class UNet(nn.Module):
 def dev_(t):
     """Tower arrays on the GPU, made once."""
     if "g" not in t:
-        t["g"] = {a: torch.from_numpy(np.asarray(t[a], np.float16 if a == "F" else np.float32)).to(DEV) for a in ("F", "U", "xy", "Y", "prof", "map")}
+        t["g"] = {a: torch.from_numpy(np.asarray(t[a], np.float16 if a == "F" else np.float32)).to(DEV) for a in ("F", "U", "xy", "Y", "good", "prof", "map")}
     return t["g"]
 
 
@@ -133,7 +138,7 @@ def batch(ts, qs, cs):
     """ts towers, qs query rows per tower (same length), cs rows of local sweeps per tower (at most NC)."""
     G = [dev_(t) for t in ts]
     Q = [torch.from_numpy(np.asarray(q)).to(DEV) for q in qs]
-    b = {a: torch.cat([g[a][q] for g, q in zip(G, Q)]).float() for a in ("F", "U", "xy", "Y")}
+    b = {a: torch.cat([g[a][q] for g, q in zip(G, Q)]).float() for a in ("F", "U", "xy", "Y", "good")}
     C = [torch.from_numpy(np.r_[c, np.zeros(NC - len(c), int)].astype(int)).to(DEV) for c in cs]
     b["m"] = torch.tensor(np.stack([np.arange(NC) < len(c) for c in cs]), dtype=torch.float32, device=DEV)
     for k, a in (("cU", "U"), ("cxy", "xy"), ("cp", "prof")):
@@ -146,6 +151,7 @@ def batch(ts, qs, cs):
 def mirror(b):
     s = torch.ones(b["F"].shape[-1], device=DEV)
     s[list(SIGN)] = -1
+    b["good"] = b["good"].flip(1)
     b["F"], b["Y"], b["cp"], b["cF"] = b["F"].flip(1) * s, b["Y"].flip(1), b["cp"].flip(2), b["cF"].flip(2) * s
     f2, fu = torch.tensor([1., -1], device=DEV), torch.tensor([1., -1, 1, 1], device=DEV)
     b["xy"], b["cxy"], b["U"], b["cU"], b["maps"] = b["xy"] * f2, b["cxy"] * f2, b["U"] * fu, b["cU"] * fu, b["maps"].flip(3)
