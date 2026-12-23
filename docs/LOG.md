@@ -4,6 +4,11 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 E12 label ceiling with wider beam spacing (MEASURED, descriptive) — BM/E12
+- Ceiling on position-only top-1 rises from 0.42–0.64 (64 beams) to 0.65–0.89 (16 beams). Q1–Q4 held in 11 of 11, but Q2's bar was easy. Overlap is a major cause; what remains matters at scenarios 3, 4, 7, 8, 9 and hardly at 1, 32–34.
+- Correction to E11's wording: power is stable for stopped cars, not between drives (within 1 dB 0.55–0.97).
+- Prior work: no measured or derived ceiling found in four more papers (some only partly read). Dataset search: see DATA.md. Email to the Sacramento authors drafted, not sent.
+
 ### 2026-12-23 E11 how reliable is the best-beam label? (MEASURED; dev exploratory, then frozen repeat) — BM/E11
 - Two drives at the same spot name the same best beam in only 18–41% of cases. No position-only model can exceed 42–64% top-1 (11 scenarios); published networks are all below this.
 - Frozen predictions on 5, 8, 9, 32–34: P1–P4 hold in 6 of 6; P5 in 2 of 3 (scenario 33: 98.8%, needed 99%).

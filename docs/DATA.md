@@ -91,3 +91,11 @@ Scenario 3 (calibrated GPS) is misaligned with its beam data by about 6 samples 
 ## Data-quality note: best-beam label (E11, 2026-12-23)
 
 The recorded best beam is not repeatable: 18–41% agreement between drives within 0.25 m, 40–63% between sweeps 0.1 s apart for stopped cars at College Ave. Scenarios 5, 8, 9, 32, 33, 34 were read again for this measurement (frozen code, nothing tuned). Scenario 6 not read.
+
+## Second-dataset candidates (2026-12-23, descriptions read, nothing downloaded)
+
+| Dataset | What it has | Fit |
+|---|---|---|
+| Sacramento State, github.com/72784/MMWAVE-Dataset (arXiv 2512.00036) | 60 GHz lab, 56 spots, 19 x 36 beam pairs, 3 readings **averaged**; no licence stated | Needs the raw repeats; email drafted |
+| Northeastern, Zenodo 15392076 (CC BY 4.0, 63.5 MB) | Commercial 5G in several US cities; processed files behind the figures, including RSRP differences between top beams | Supporting evidence on near-equal beams; no repeated full sweeps described. Files are pickles: open only with a restricted loader |
+| Piraeus / Aegean, arXiv 2606.30023 | 26.5 GHz office corridor, measured | No public data link found |

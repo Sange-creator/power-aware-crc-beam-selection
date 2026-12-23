@@ -3,6 +3,8 @@
 MEASURED DeepSense, 60 GHz, 64 beams. Rules: [PROTOCOL.md](PROTOCOL.md) (frozen in commit 428915d before stage 2), attacks: [PROTOCOL_CHECKS.md](PROTOCOL_CHECKS.md).
 Outputs: `stage1*.txt`, `stage2_dev.txt`, `stage2_frozen.txt`, `checks.txt`. About 1 minute in total.
 
+> **Update after [E12](../E12/REPORT.md), same day:** beam overlap causes much of this. With 16 beams instead of 64 the ceiling rises to 0.65-0.89. Also, "the power is not unreliable" holds for stopped cars; between two drives the named beam is within 1 dB only 0.55-0.97 of the time.
+
 ## In plain words
 
 Papers score beam prediction by "did the model name the strongest beam?" We asked the data itself: when two cars pass the same spot, do their sweeps name the same strongest beam? Usually not. That puts a ceiling on every model that uses position, whatever its size. The reason is simple: the runner-up beam is typically only 0.05 to 0.21 dB weaker, and that gap itself moves by 0.13 to 0.22 dB (standard deviation, stopped cars) from one sweep to the next.

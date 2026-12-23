@@ -1,0 +1,60 @@
+E12. MEASURED. Mean over all starting beams.
+scenario 1
+  64 beams: R2 0.408; ceiling 0.639 [0.608,0.667]; position model 0.522; 90% set floor 1.98; named beam within 1 dB for another drive 0.885; runner-up gap median 0.20 dB; power given up 0.00 dB
+  32 beams: R2 0.604; ceiling 0.777 [0.746,0.802]; position model 0.696; 90% set floor 1.34; named beam within 1 dB for another drive 0.889; runner-up gap median 0.49 dB; power given up 0.14 dB
+  16 beams: R2 0.798; ceiling 0.893 [0.878,0.907]; position model 0.859; 90% set floor 1.01; named beam within 1 dB for another drive 0.905; runner-up gap median 1.75 dB; power given up 0.44 dB
+   8 beams: R2 0.874; ceiling 0.935 [0.927,0.943]; position model 0.914; 90% set floor 0.93; named beam within 1 dB for another drive 0.927; runner-up gap median 3.50 dB; power given up 1.40 dB
+scenario 2
+  64 beams: R2 0.355; ceiling 0.596 [0.549,0.651]; position model 0.472; 90% set floor 2.28; named beam within 1 dB for another drive 0.836; runner-up gap median 0.15 dB; power given up 0.00 dB; stopped cars agree 0.877 (n 219)
+  32 beams: R2 0.490; ceiling 0.700 [0.655,0.754]; position model 0.582; 90% set floor 1.65; named beam within 1 dB for another drive 0.836; runner-up gap median 0.38 dB; power given up 0.10 dB; stopped cars agree 0.888 (n 219)
+  16 beams: R2 0.699; ceiling 0.836 [0.803,0.873]; position model 0.767; 90% set floor 1.16; named beam within 1 dB for another drive 0.832; runner-up gap median 1.50 dB; power given up 0.34 dB; stopped cars agree 0.965 (n 219)
+   8 beams: R2 0.822; ceiling 0.906 [0.892,0.926]; position model 0.868; 90% set floor 0.99; named beam within 1 dB for another drive 0.875; runner-up gap median 3.30 dB; power given up 1.16 dB; stopped cars agree 0.979 (n 219)
+scenario 3
+  64 beams: R2 0.215; ceiling 0.464 [0.399,0.513]; position model 0.329; 90% set floor 3.77; named beam within 1 dB for another drive 0.596; runner-up gap median 0.15 dB; power given up 0.00 dB
+  32 beams: R2 0.306; ceiling 0.553 [0.480,0.610]; position model 0.407; 90% set floor 2.64; named beam within 1 dB for another drive 0.608; runner-up gap median 0.32 dB; power given up 0.10 dB
+  16 beams: R2 0.464; ceiling 0.681 [0.610,0.738]; position model 0.571; 90% set floor 1.75; named beam within 1 dB for another drive 0.627; runner-up gap median 1.05 dB; power given up 0.32 dB
+   8 beams: R2 0.649; ceiling 0.806 [0.755,0.848]; position model 0.736; 90% set floor 1.25; named beam within 1 dB for another drive 0.736; runner-up gap median 1.93 dB; power given up 0.92 dB
+scenario 4
+  64 beams: R2 0.177; ceiling 0.420 [0.362,0.468]; position model 0.260; 90% set floor 4.58; named beam within 1 dB for another drive 0.550; runner-up gap median 0.13 dB; power given up 0.00 dB
+  32 beams: R2 0.272; ceiling 0.521 [0.458,0.572]; position model 0.338; 90% set floor 2.98; named beam within 1 dB for another drive 0.554; runner-up gap median 0.29 dB; power given up 0.09 dB
+  16 beams: R2 0.420; ceiling 0.648 [0.588,0.698]; position model 0.492; 90% set floor 1.93; named beam within 1 dB for another drive 0.581; runner-up gap median 0.91 dB; power given up 0.29 dB
+   8 beams: R2 0.592; ceiling 0.769 [0.722,0.807]; position model 0.657; 90% set floor 1.37; named beam within 1 dB for another drive 0.700; runner-up gap median 1.60 dB; power given up 0.84 dB
+scenario 7
+  64 beams: R2 0.200; ceiling 0.447 [0.379,0.505]; position model 0.259; 90% set floor 4.06; named beam within 1 dB for another drive 0.671; runner-up gap median 0.08 dB; power given up 0.00 dB
+  32 beams: R2 0.292; ceiling 0.541 [0.487,0.587]; position model 0.366; 90% set floor 2.77; named beam within 1 dB for another drive 0.692; runner-up gap median 0.19 dB; power given up 0.06 dB
+  16 beams: R2 0.479; ceiling 0.692 [0.648,0.729]; position model 0.568; 90% set floor 1.69; named beam within 1 dB for another drive 0.694; runner-up gap median 0.63 dB; power given up 0.19 dB
+   8 beams: R2 0.666; ceiling 0.816 [0.786,0.844]; position model 0.752; 90% set floor 1.22; named beam within 1 dB for another drive 0.788; runner-up gap median 1.11 dB; power given up 0.61 dB
+scenario 5
+  64 beams: R2 0.362; ceiling 0.601 [0.553,0.648]; position model 0.432; 90% set floor 2.24; named beam within 1 dB for another drive 0.810; runner-up gap median 0.17 dB; power given up 0.00 dB
+  32 beams: R2 0.512; ceiling 0.716 [0.661,0.766]; position model 0.575; 90% set floor 1.58; named beam within 1 dB for another drive 0.804; runner-up gap median 0.42 dB; power given up 0.12 dB
+  16 beams: R2 0.706; ceiling 0.840 [0.782,0.887]; position model 0.746; 90% set floor 1.15; named beam within 1 dB for another drive 0.816; runner-up gap median 1.51 dB; power given up 0.37 dB
+   8 beams: R2 0.799; ceiling 0.894 [0.849,0.929]; position model 0.841; 90% set floor 1.01; named beam within 1 dB for another drive 0.856; runner-up gap median 3.05 dB; power given up 1.21 dB
+scenario 8
+  64 beams: R2 0.312; ceiling 0.558 [0.528,0.589]; position model 0.428; 90% set floor 2.60; named beam within 1 dB for another drive 0.678; runner-up gap median 0.17 dB; power given up 0.00 dB
+  32 beams: R2 0.432; ceiling 0.658 [0.623,0.691]; position model 0.545; 90% set floor 1.87; named beam within 1 dB for another drive 0.688; runner-up gap median 0.44 dB; power given up 0.12 dB
+  16 beams: R2 0.570; ceiling 0.755 [0.719,0.789]; position model 0.676; 90% set floor 1.42; named beam within 1 dB for another drive 0.709; runner-up gap median 1.25 dB; power given up 0.39 dB
+   8 beams: R2 0.712; ceiling 0.844 [0.814,0.871]; position model 0.792; 90% set floor 1.14; named beam within 1 dB for another drive 0.810; runner-up gap median 2.24 dB; power given up 1.09 dB
+scenario 9
+  64 beams: R2 0.259; ceiling 0.508 [0.487,0.527]; position model 0.371; 90% set floor 3.13; named beam within 1 dB for another drive 0.595; runner-up gap median 0.21 dB; power given up 0.00 dB
+  32 beams: R2 0.365; ceiling 0.604 [0.582,0.626]; position model 0.478; 90% set floor 2.22; named beam within 1 dB for another drive 0.609; runner-up gap median 0.49 dB; power given up 0.16 dB
+  16 beams: R2 0.542; ceiling 0.736 [0.713,0.758]; position model 0.653; 90% set floor 1.50; named beam within 1 dB for another drive 0.657; runner-up gap median 1.70 dB; power given up 0.53 dB
+   8 beams: R2 0.700; ceiling 0.836 [0.819,0.853]; position model 0.790; 90% set floor 1.16; named beam within 1 dB for another drive 0.761; runner-up gap median 3.63 dB; power given up 1.55 dB
+scenario 32
+  64 beams: R2 0.366; ceiling 0.605 [0.565,0.636]; position model 0.460; 90% set floor 2.21; named beam within 1 dB for another drive 0.967; runner-up gap median 0.07 dB; power given up 0.00 dB; stopped cars agree 0.565 (n 635)
+  32 beams: R2 0.598; ceiling 0.774 [0.734,0.801]; position model 0.700; 90% set floor 1.35; named beam within 1 dB for another drive 0.969; runner-up gap median 0.17 dB; power given up 0.05 dB; stopped cars agree 0.832 (n 635)
+  16 beams: R2 0.763; ceiling 0.873 [0.849,0.892]; position model 0.843; 90% set floor 1.06; named beam within 1 dB for another drive 0.967; runner-up gap median 0.50 dB; power given up 0.17 dB; stopped cars agree 0.891 (n 635)
+   8 beams: R2 0.808; ceiling 0.899 [0.879,0.914]; position model 0.878; 90% set floor 1.00; named beam within 1 dB for another drive 0.967; runner-up gap median 0.82 dB; power given up 0.49 dB; stopped cars agree 0.906 (n 635)
+scenario 33
+  64 beams: R2 0.362; ceiling 0.602 [0.556,0.657]; position model 0.484; 90% set floor 2.24; named beam within 1 dB for another drive 0.945; runner-up gap median 0.06 dB; power given up 0.00 dB; stopped cars agree 0.634 (n 598)
+  32 beams: R2 0.575; ceiling 0.759 [0.720,0.788]; position model 0.671; 90% set floor 1.41; named beam within 1 dB for another drive 0.950; runner-up gap median 0.14 dB; power given up 0.05 dB; stopped cars agree 0.793 (n 598)
+  16 beams: R2 0.773; ceiling 0.879 [0.842,0.905]; position model 0.838; 90% set floor 1.05; named beam within 1 dB for another drive 0.949; runner-up gap median 0.50 dB; power given up 0.16 dB; stopped cars agree 0.859 (n 598)
+   8 beams: R2 0.829; ceiling 0.910 [0.869,0.936]; position model 0.886; 90% set floor 0.98; named beam within 1 dB for another drive 0.944; runner-up gap median 1.21 dB; power given up 0.50 dB; stopped cars agree 0.893 (n 598)
+scenario 34
+  64 beams: R2 0.346; ceiling 0.588 [0.559,0.619]; position model 0.430; 90% set floor 2.34; named beam within 1 dB for another drive 0.969; runner-up gap median 0.05 dB; power given up 0.00 dB; stopped cars agree 0.396 (n 222)
+  32 beams: R2 0.560; ceiling 0.748 [0.732,0.769]; position model 0.648; 90% set floor 1.45; named beam within 1 dB for another drive 0.970; runner-up gap median 0.10 dB; power given up 0.04 dB; stopped cars agree 0.649 (n 222)
+  16 beams: R2 0.794; ceiling 0.891 [0.880,0.905]; position model 0.840; 90% set floor 1.02; named beam within 1 dB for another drive 0.969; runner-up gap median 0.41 dB; power given up 0.13 dB; stopped cars agree 0.887 (n 222)
+   8 beams: R2 0.870; ceiling 0.933 [0.924,0.943]; position model 0.902; 90% set floor 0.93; named beam within 1 dB for another drive 0.959; runner-up gap median 1.18 dB; power given up 0.42 dB; stopped cars agree 0.961 (n 222)
+Q1 ceiling rises 64 -> 16 beams: 11/11
+Q2 upper end below 0.95 at 16 beams: 11/11 (need 9)
+Q3 position model below upper end: 11/11
+Q4 within-1-dB minus agreement >= 0.05 at 16 beams: 11/11 (need 9)
