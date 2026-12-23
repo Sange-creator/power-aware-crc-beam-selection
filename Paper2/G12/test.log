@@ -1,0 +1,15 @@
+MEASURED development sites. 25 or 6 local sweeps, 19 calibration sweeps, target 10%
+25 sweeps, site A: kernel 6.3 (miss 0.053) Free 15.0 (miss 0.066) Point 9.2 (miss 0.058) Lookup 10.3 (miss 0.073) simple 11.0 (miss 0.101) hindsight 12.0 (miss 0.093) | limit 0.111; rival Point: kernel +32.2%, splits 2.5-97.5% [-0.07  0.57], against hindsight +47.7%: WIN
+     simple = s8o3-side3, hindsight = s16o0-halving; calibration miss range over splits: kernel [0.   0.18]
+25 sweeps, site B: kernel 10.8 (miss 0.076) Free 14.9 (miss 0.069) Point 11.6 (miss 0.090) Lookup 11.8 (miss 0.079) simple 12.0 (miss 0.075) hindsight 11.0 (miss 0.073) | limit 0.112; rival Point: kernel +7.0%, splits 2.5-97.5% [-0.35  0.36], against hindsight +2.1%: no win
+     simple = s6o0-side1, hindsight = s8o3-side3; calibration miss range over splits: kernel [0.   0.23]
+25 sweeps, site E: kernel 6.3 (miss 0.071) Free 11.8 (miss 0.039) Point 7.5 (miss 0.082) Lookup 8.0 (miss 0.084) simple 12.0 (miss 0.032) hindsight 10.0 (miss 0.065) | limit 0.110; rival Point: kernel +15.5%, splits 2.5-97.5% [-0.25  0.38], against hindsight +36.5%: WIN
+     simple = s6o0-side1, hindsight = s8o0-interp2; calibration miss range over splits: kernel [0.   0.16]
+25 sweeps: wins at 2 of 3
+ 6 sweeps, site A: kernel 7.0 (miss 0.058) Free 15.0 (miss 0.066) Point 9.4 (miss 0.055) Lookup 12.0 (miss 0.072) simple 11.0 (miss 0.101) hindsight 12.0 (miss 0.093) | limit 0.112; rival Point: kernel +25.5%, splits 2.5-97.5% [-0.41  0.56], against hindsight +41.6%: WIN
+     simple = s8o3-side3, hindsight = s16o0-halving; calibration miss range over splits: kernel [0.   0.21]
+ 6 sweeps, site B: kernel 12.0 (miss 0.073) Free 14.9 (miss 0.069) Point 11.7 (miss 0.092) Lookup 13.0 (miss 0.074) simple 12.0 (miss 0.075) hindsight 11.0 (miss 0.073) | limit 0.111; rival Point: kernel -2.9%, splits 2.5-97.5% [-0.45  0.25], against hindsight -9.2%: no win
+     simple = s6o0-side1, hindsight = s8o3-side3; calibration miss range over splits: kernel [0.   0.21]
+ 6 sweeps, site E: kernel 7.3 (miss 0.086) Free 11.8 (miss 0.039) Point 7.8 (miss 0.079) Lookup 11.9 (miss 0.073) simple 12.0 (miss 0.032) hindsight 10.0 (miss 0.065) | limit 0.114; rival Point: kernel +6.0%, splits 2.5-97.5% [-0.23  0.33], against hindsight +27.0%: no win
+     simple = s6o0-side1, hindsight = s8o0-interp2; calibration miss range over splits: kernel [0.   0.26]
+6 sweeps: wins at 1 of 3

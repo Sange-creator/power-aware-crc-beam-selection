@@ -27,7 +27,7 @@ This document explains everything we have done, what came out, what we still hav
 2. Asking for a beam that is *almost as good* as the best makes the list of beams to try 2 to 4.7 times shorter. The cost is a small loss of power.
 3. Simple methods are very strong. Several of our own ideas lost to them, and we wrote that down each time.
 
-**The honest summary.** In simulation, learning from many cities helps in a city never seen before, if we also take local measurements there. But a well-tuned classical method does this as well as our neural network. So the paper should be about that method and its safety rule, not about a neural network. None of the city results are measured yet.
+**The honest summary.** In simulation, learning from many cities helps in a city never seen before, if we also take local measurements there. But a well-tuned classical method does this as well as our neural network. So the paper should be about that method and its safety rule, not about a neural network. On real recordings the method was better at two of three sites, so there it depends on the place.
 
 ## 2. The problem, from zero
 
@@ -438,6 +438,7 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | G9 | Model from 12 own cities, tested in Biratnagar | First reported as met. After a repair the saving is 8.4%, so **not met** |
 | G10 | The same frozen model in Pokhara, opened once | Passed: 18.4% fewer beams than the best simple method after a repair, 9 of 9 towers |
 | G11 | A strong classical method against our network | Equal in Pokhara. The network is not needed |
+| G12 | The classical method on real recordings | Clearly better at 2 of 3 sites, about equal at the third |
 
 ## 17. Where each number comes from
 

@@ -18,6 +18,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-24, G12 (MEASURED, development sites, D72).** Kernel method with safe calibrated search, 25 local + 19 calibration sweeps, 10% target. Readings kernel / best rival (Point): A 6.3 / 9.2, B 10.8 / 11.6, E 6.3 / 7.5; misses 5.3, 7.6, 7.1%. Win (10% fewer) at 2 of 3 sites: "it depends". With 6 sweeps 1 of 3. [Report](../Paper2/G12/REPORT.md).
+
 - **2026-12-24, G11 (SIMULATED, D71): the network is not needed.** Kernel and GP rivals tuned on the 12 training cities, safe nested search for all. Pokhara, 25 sweeps: kernel 27.5, Ray2 27.7, GP 30.6, Hybrid 35.2, model-free 52.1 readings. Biratnagar: 36.9, 35.2, 41.1, 39.9, 61.1. E28 confirmed by recount; G9 fails its savings marks after the repair, G10 still passes. [Report](../Paper2/G11/REPORT.md). Week 19 report checked against its files: numbers match.
 
 - **2026-12-23, G10 PASSED (SIMULATED, D67): the locked Pokhara test.** Frozen model of 12 cities, nine towers, 3 m error, 25 sweeps: 27.0 readings against Hybrid 34.4 (21.5% fewer [13.7, 30.4], 9/9 towers) and model-free 50.2 (46.2% fewer), miss 9.1%. Holds with 6 sweeps (18.0%) and with other height guesses (17.4%). Without sweeps no clear gain. The map adds only 3%, and US-trained weights do nearly as well. Three of nine grid points qualified, the minimum. [Report](../Paper2/G10/REPORT.md).

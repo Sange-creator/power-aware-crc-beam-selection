@@ -47,7 +47,9 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
-**2026-12-24, G11 (current, SIMULATED): [a tuned kernel method matches the network](Paper2/G11/REPORT.md)** in Pokhara (27.5 against 27.7 readings), so the claim that a network helps is withdrawn (D71). Learning widths and beam patterns from 12 cities still beats the simple rules. The G9 and G10 entries below carry the E28 flaw: corrected savings against Hybrid are 8.4% (marks not met) and 18.4% (met). Next: the kernel method with safe search on measured DeepSense development sites.
+**2026-12-24, G12 (current, MEASURED development sites): the kernel method [wins at 2 of 3 real sites](Paper2/G12/REPORT.md)** (6.3 / 10.8 / 6.3 readings against 9.2 / 11.6 / 7.5 for the best rival, misses 5 to 8%). "It depends on the site." Next proposal: freeze the settings and repeat on sites 5, 8/9 and College Ave, which are used but were never seen by this method.
+
+**2026-12-24, G11 (current, SIMULATED): [a tuned kernel method matches the network](Paper2/G11/REPORT.md)** in Pokhara (27.5 against 27.7 readings), so the claim that a network helps is withdrawn (D71). Learning widths and beam patterns from 12 cities still beats the simple rules. The G9 and G10 entries below carry the E28 flaw: corrected savings against Hybrid are 8.4% (marks not met) and 18.4% (met).
 
 **2026-12-23, G10 (main result so far, SIMULATED): the locked Pokhara test [passed](Paper2/G10/REPORT.md).** 21.5% fewer readings than the best untrained rule, 9 of 9 towers, 9.1% misses, with 25 local sweeps. The map adds only 3%. Next: a tuned classical rival that also uses the local sweeps, then the journal paper.
 

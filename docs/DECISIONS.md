@@ -78,5 +78,6 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 
 | D70 | 2026-12-23 | Record failure of joint Week18 threshold; retire both test cities. | Bharatpur missed the fixed savings mark. | Frozen protocol | No retuning on these sites |
 | D71 | 2026-12-24 | The claim that a neural network helps is withdrawn: a tuned kernel method matches it in Pokhara (27.5 against 27.7 readings). The kernel method with safe nested search is the method. G9 verdict corrected to "savings marks not met". (The number D67 was used twice on 2026-12-23: G10 result, and the safe-scan decision.) | Paper2/G11/REPORT.md | Protocol (outcome) | A fresh test shows a clear gain for a network |
+| D72 | 2026-12-24 | Kernel method on measured development sites: win at 2 of 3, so site-by-site reporting and no general claim. Proposed next: a frozen repeat on the already used sites 5, 8/9 and College Ave, labelled as such | Paper2/G12/REPORT.md | **User** (run) / Protocol (outcome) | The frozen repeat shows no gain |
 
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
