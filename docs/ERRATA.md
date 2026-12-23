@@ -54,3 +54,4 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 - **E6:** cross-fitted transfer borrowed miss is 0.058 / 0.148 / 0.082 (A / B / E). It was 0.115 / 0.239 / 0.129 in-sample. It still misses α in both directions, so K2 does not trigger.
 - **E7:** with lookup and local conformal, tower E misses 0.152 in the 3–6 dB bin and 0.179 in the ≥ 6 dB bin; tower B misses 0.123 in the ≥ 6 dB bin.
 - **New:** under drive-order splits, tower B with the transfer ranker misses 0.145. This is an order-dependent shift, since there are no timestamps.
+- **E25 (2026-12-23), E11:** the ceiling sqrt(R2) was credited only to Bayes-error work from soft labels. It is a loose form of the Cover-Hart (1967) nearest-neighbour bound. Numbers unchanged; the claim to novelty is limited to the measurement and the set-size use.

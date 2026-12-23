@@ -8,7 +8,7 @@ Status 2026-12-23: outline, not a draft. Candidate venue: IEEE Wireless Communic
 
 ## Contributions (each must survive review)
 
-1. A ceiling on top-1, sqrt(R2), and a floor on the average size of any set that must contain the named beam, (1-a)^2/R2, both from agreement between repeated passes. Elementary proofs.
+1. A ceiling on top-1, sqrt(R2), and a floor on the average size of any set that must contain the named beam, (1-a)^2/R2, both from agreement between repeated passes. The ceiling is the Cover-Hart (1967) nearest-neighbour bound applied across drives and must be credited as such; only the set-size floor and the measurement can be claimed.
 2. The measurement: 11 scenarios, 64 to 8 beams, with a frozen repeat on 6.
 3. The cause and cost: runner-up gaps, stopped-car sweeps, commercial 5G contrast.
 4. A reporting recipe: give the ceiling and the power loss next to top-1.
