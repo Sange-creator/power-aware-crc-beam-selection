@@ -2,7 +2,7 @@
 
 > **Changed after [G14](../../Paper2/G14/REPORT.md).** The stop rule for gap 1 was met: a copied length failed at 1 of 6 sites for Lookup. C3 is no longer a main claim. The title and introduction must not promise that calibration breaks under deployment shift.
 
-Status words: **have** = committed result; **gap** = must be run, proved or read before submission. The claims in section 2 were chosen **after** seeing the results, on sites used before. They are candidates until gap 1 and gap 6 are closed.
+Status words: **have** = committed result; **gap** = must be run, proved or read before submission. The claims in section 2 were chosen **after** seeing the results, on sites used before. They are candidates until gap 2 and gap 6 are closed.
 
 ## 1. The message
 
