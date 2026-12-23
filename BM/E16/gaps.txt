@@ -1,0 +1,38 @@
+E16b. G1 MEASURED, 16 beams, post hoc.
+start 0: list / fair floor below 1: P-named 4/11, P-skip1 4/11
+  scenario 1: N-APS  size 1.11 coverage 0.901 loss 0.10 dB, ratio 1.10 [1.06,1.14]; P-named size 1.00 coverage 0.946 loss 0.16 dB, ratio 0.89 [0.86,0.92]  BELOW; P-skip1 size 1.00 coverage 0.933 loss 0.19 dB, ratio 0.92 [0.88,0.96]  BELOW
+  scenario 2: N-APS  size 1.52 coverage 0.940 loss 0.05 dB, ratio 1.20 [1.14,1.28]; P-named size 1.22 coverage 0.944 loss 0.16 dB, ratio 0.96 [0.90,1.03]; P-skip1 size 8.06 coverage 0.934 loss 0.18 dB, ratio 6.46 [5.73,7.41]
+  scenario 3: N-APS  size 3.22 coverage 0.937 loss 0.13 dB, ratio 1.75 [1.47,1.97]; P-named size 2.38 coverage 0.921 loss 0.26 dB, ratio 1.34 [1.13,1.51]; P-skip1 size 22.91 coverage 0.920 loss 0.23 dB, ratio 12.95 [10.66,14.73]
+  scenario 4: N-APS  size 3.39 coverage 0.900 loss 0.20 dB, ratio 1.74 [1.45,2.02]; P-named size 2.64 coverage 0.882 loss 0.36 dB, ratio 1.41 [1.17,1.66]; P-skip1 size 22.68 coverage 0.890 loss 0.27 dB, ratio 11.88 [9.85,13.75]
+  scenario 7: N-APS  size 2.55 coverage 0.900 loss 0.14 dB, ratio 1.62 [1.43,1.81]; P-named size 1.66 coverage 0.893 loss 0.28 dB, ratio 1.07 [0.94,1.21]; P-skip1 size 10.07 coverage 0.890 loss 0.27 dB, ratio 6.54 [5.66,7.48]
+  scenario 5: N-APS  size 1.90 coverage 0.904 loss 0.23 dB, ratio 1.65 [1.53,1.86]; P-named size 1.58 coverage 0.917 loss 0.31 dB, ratio 1.33 [1.23,1.51]; P-skip1 size 7.65 coverage 0.904 loss 0.33 dB, ratio 6.65 [5.68,7.73]
+  scenario 8: N-APS  size 1.88 coverage 0.893 loss 0.16 dB, ratio 1.30 [1.24,1.37]; P-named size 1.39 coverage 0.888 loss 0.34 dB, ratio 0.98 [0.94,1.02]; P-skip1 size 8.61 coverage 0.886 loss 0.31 dB, ratio 6.08 [5.67,6.48]
+  scenario 9: N-APS  size 1.82 coverage 0.888 loss 0.24 dB, ratio 1.30 [1.26,1.35]; P-named size 1.47 coverage 0.887 loss 0.43 dB, ratio 1.05 [1.02,1.09]; P-skip1 size 12.36 coverage 0.891 loss 0.35 dB, ratio 8.78 [8.39,9.17]
+  scenario 32: N-APS  size 1.19 coverage 0.905 loss 0.02 dB, ratio 1.15 [1.10,1.20]; P-named size 1.00 coverage 0.995 loss 0.04 dB, ratio 0.80 [0.75,0.84]  BELOW; P-skip1 size 1.00 coverage 0.994 loss 0.04 dB, ratio 0.80 [0.75,0.84]  BELOW
+  scenario 33: N-APS  size 1.26 coverage 0.904 loss 0.03 dB, ratio 1.19 [1.12,1.25]; P-named size 1.00 coverage 0.986 loss 0.07 dB, ratio 0.79 [0.73,0.85]  BELOW; P-skip1 size 1.00 coverage 0.986 loss 0.07 dB, ratio 0.79 [0.73,0.85]  BELOW
+  scenario 34: N-APS  size 1.28 coverage 0.919 loss 0.03 dB, ratio 1.20 [1.17,1.24]; P-named size 1.00 coverage 0.984 loss 0.06 dB, ratio 0.82 [0.79,0.85]  BELOW; P-skip1 size 1.00 coverage 0.979 loss 0.08 dB, ratio 0.83 [0.80,0.86]  BELOW
+start 2: list / fair floor below 1: P-named 4/11, P-skip1 3/11
+  scenario 1: N-APS  size 1.13 coverage 0.903 loss 0.08 dB, ratio 1.11 [1.07,1.14]; P-named size 1.00 coverage 0.946 loss 0.16 dB, ratio 0.90 [0.86,0.92]  BELOW; P-skip1 size 1.11 coverage 0.932 loss 0.20 dB, ratio 1.02 [0.95,1.13]
+  scenario 2: N-APS  size 1.52 coverage 0.935 loss 0.06 dB, ratio 1.22 [1.15,1.33]; P-named size 1.23 coverage 0.937 loss 0.18 dB, ratio 0.98 [0.91,1.07]; P-skip1 size 9.29 coverage 0.921 loss 0.22 dB, ratio 7.70 [6.99,8.62]
+  scenario 3: N-APS  size 3.29 coverage 0.930 loss 0.13 dB, ratio 1.73 [1.47,2.00]; P-named size 2.45 coverage 0.922 loss 0.26 dB, ratio 1.31 [1.11,1.52]; P-skip1 size 23.79 coverage 0.925 loss 0.20 dB, ratio 12.66 [10.61,14.70]
+  scenario 4: N-APS  size 3.50 coverage 0.902 loss 0.19 dB, ratio 1.79 [1.48,2.05]; P-named size 2.68 coverage 0.887 loss 0.37 dB, ratio 1.41 [1.15,1.65]; P-skip1 size 24.96 coverage 0.888 loss 0.29 dB, ratio 13.15 [10.71,15.22]
+  scenario 7: N-APS  size 2.82 coverage 0.916 loss 0.12 dB, ratio 1.56 [1.34,1.77]; P-named size 1.83 coverage 0.906 loss 0.26 dB, ratio 1.03 [0.88,1.19]; P-skip1 size 13.42 coverage 0.901 loss 0.24 dB, ratio 7.66 [6.49,8.88]
+  scenario 5: N-APS  size 1.95 coverage 0.905 loss 0.22 dB, ratio 1.65 [1.52,1.84]; P-named size 1.66 coverage 0.915 loss 0.31 dB, ratio 1.38 [1.26,1.55]; P-skip1 size 10.41 coverage 0.902 loss 0.33 dB, ratio 8.86 [7.58,10.41]
+  scenario 8: N-APS  size 1.76 coverage 0.890 loss 0.19 dB, ratio 1.32 [1.26,1.38]; P-named size 1.40 coverage 0.888 loss 0.34 dB, ratio 1.05 [1.01,1.10]; P-skip1 size 9.79 coverage 0.885 loss 0.30 dB, ratio 7.40 [6.96,7.81]
+  scenario 9: N-APS  size 1.84 coverage 0.884 loss 0.25 dB, ratio 1.29 [1.25,1.34]; P-named size 1.52 coverage 0.886 loss 0.44 dB, ratio 1.07 [1.03,1.11]; P-skip1 size 14.45 coverage 0.893 loss 0.35 dB, ratio 9.96 [9.57,10.32]
+  scenario 32: N-APS  size 1.35 coverage 0.890 loss 0.02 dB, ratio 1.23 [1.17,1.29]; P-named size 1.00 coverage 0.994 loss 0.05 dB, ratio 0.73 [0.69,0.79]  BELOW; P-skip1 size 1.00 coverage 0.993 loss 0.06 dB, ratio 0.73 [0.69,0.79]  BELOW
+  scenario 33: N-APS  size 1.23 coverage 0.901 loss 0.03 dB, ratio 1.18 [1.10,1.26]; P-named size 1.00 coverage 0.988 loss 0.06 dB, ratio 0.80 [0.73,0.86]  BELOW; P-skip1 size 1.00 coverage 0.986 loss 0.06 dB, ratio 0.80 [0.73,0.87]  BELOW
+  scenario 34: N-APS  size 1.28 coverage 0.909 loss 0.03 dB, ratio 1.23 [1.20,1.28]; P-named size 1.00 coverage 0.987 loss 0.06 dB, ratio 0.81 [0.79,0.85]  BELOW; P-skip1 size 1.00 coverage 0.986 loss 0.07 dB, ratio 0.81 [0.79,0.85]  BELOW
+G2 SIMULATED labels: true smallest size | pair floor | entropy floor (true entropy), for flat, medium, sharp labels
+  scenario 1: 5.50 | 4.63 | 3.40   3.64 | 3.07 | 2.12   2.56 | 2.10 | 1.40
+  scenario 2: 6.04 | 5.02 | 3.73   4.15 | 3.37 | 2.39   2.93 | 2.26 | 1.58
+  scenario 3: 10.30 | 7.56 | 6.25   6.81 | 4.73 | 3.87   4.07 | 2.83 | 2.23
+  scenario 4: 11.01 | 8.41 | 6.87   7.48 | 5.21 | 4.28   4.49 | 3.02 | 2.44
+  scenario 7: 9.69 | 7.37 | 5.93   6.34 | 4.75 | 3.72   3.98 | 3.00 | 2.25
+  scenario 5: 6.59 | 5.34 | 4.03   4.29 | 3.47 | 2.50   2.91 | 2.29 | 1.59
+  scenario 8: 7.86 | 5.86 | 4.68   4.89 | 3.72 | 2.84   3.19 | 2.37 | 1.72
+  scenario 9: 8.28 | 6.39 | 5.01   5.52 | 4.13 | 3.18   3.57 | 2.62 | 1.96
+  scenario 32: 6.41 | 4.91 | 3.85   3.76 | 3.11 | 2.23   2.53 | 2.10 | 1.40
+  scenario 33: 6.26 | 4.94 | 3.80   3.83 | 3.17 | 2.26   2.61 | 2.13 | 1.44
+  scenario 34: 5.92 | 4.90 | 3.67   3.86 | 3.23 | 2.26   2.67 | 2.21 | 1.48
+pair floor is the tighter one in 33/33; share of the true size reached: pair 0.77, entropy 0.58 (medians)

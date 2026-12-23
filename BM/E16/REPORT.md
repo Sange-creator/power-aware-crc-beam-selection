@@ -49,3 +49,9 @@ Post hoc and exploratory (attack B1). The floor is set at the coverage each powe
 3. The B1 comparison was designed after seeing the frozen run. No scenario is unseen.
 4. The floor holds for position-only models, includes GPS error and assumes the best beam depends little on position within 0.25 m.
 5. Ten percent misses is a loose target. A fixed 13-reading search without any model misses under 2% (E8). These lists are short, not better than search for reliability.
+
+## E16b: two gaps closed (rules in `PROTOCOL_GAPS.md`, output in `gaps.txt`)
+
+**G1, 16 beams (MEASURED, post hoc): fails.** P-named is below the fair floor in 4 of 11 scenarios for both starting beams (6 needed): scenarios 1, 32, 33, 34. Named-beam lists are then only 1.1 to 1.5 times longer than P-named. So the message holds for closely spaced beams only. The P-skip1 numbers at 16 beams are not meaningful: the code padded the 16 kept beams with 48 dummy ones, and the skipping rule lists dummies before near neighbours. They are left in the output and not used.
+
+**G2, floors compared (SIMULATED labels, known truth): the pair floor wins.** It is tighter than the entropy floor in 33 of 33 cases, reaching a median 77% of the true smallest size against 58%. The entropy floor was given the true entropy, which cannot be known in practice; the pair floor needs only two passes per place. The entropy floor used here is a standard Fano form that we derived, not the exact bound of arXiv 2405.02140, which may be tighter.

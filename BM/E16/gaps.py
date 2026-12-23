@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-import checks
+import attacks
 from e16 import A, HERE, s2
 from stage1d import probs
 
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     sc, L = s2.DEV + s2.FROZEN, ["E16b. G1 MEASURED, 16 beams, post hoc."]
     with ProcessPoolExecutor(4) as ex:
         for st in (0, 2):
-            out = list(ex.map(checks.one, sc, [st] * len(sc)))
+            out = list(ex.map(attacks.one, sc, [st] * len(sc)))
             L.append(f"start {st}: list / fair floor below 1: " + ", ".join(f"{k} {sum(f[k][0] for _, f in out)}/11" for k in ("P-named", "P-skip1")))
             for s, (l, f) in zip(sc, out):
                 L.append(f"  scenario {s}: " + "; ".join(x.strip().split(" dB  ")[0].replace("  ", " ") + " dB, ratio " + x.split("lists ")[1] for x in l[1:4]))

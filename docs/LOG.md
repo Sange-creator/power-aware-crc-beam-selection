@@ -8,6 +8,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - New covering method (P-cover) **failed** its frozen test (F3: 1 of 6, 4 needed; 17.4 beams at scenario 5) and is dropped.
 - Simple power-aware lists are 2.0–4.7 times shorter than named-beam lists with the same model and rule, and shorter than any named-beam list could be in 9 of 11 scenarios (P-skip1; post hoc). Price 0.10–0.45 dB.
 - Near-optimal conformal beam sets are prior work (SCAN-BEST, Shafiei; AL-Fadhli et al. on DeepSense in preparation). The floor was not found elsewhere so far. Ceiling credited to Cover–Hart 1967 (E25).
+- E16b: with 16 beams power-aware lists are below the floor in only 4 of 11 (needed 6), so the message is limited to closely spaced beams. The pair floor is tighter than a Fano entropy floor in 33 of 33 simulated cases (77% against 58% of the true size).
 - Letter outline rewritten around the floor.
 
 ### 2026-12-23 E14 kill test and E15 check of a published result above our ceiling (MEASURED, exploratory) — BM/E14, BM/E15

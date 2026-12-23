@@ -1,4 +1,4 @@
-"""E16 attacks B1-B4 (CHECKS.md). MEASURED, exploratory. Run: python3 BM/E16/checks.py"""
+"""E16 attacks B1-B4 (CHECKS.md). MEASURED, exploratory. Run: python3 BM/E16/attacks.py"""
 import json
 from concurrent.futures import ProcessPoolExecutor
 
