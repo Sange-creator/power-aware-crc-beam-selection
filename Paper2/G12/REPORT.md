@@ -1,5 +1,7 @@
 # G12 report: the kernel method on real recordings (MEASURED, development sites, 2026-12-24)
 
+> **Corrected 2026-12-24 ([G13](../G13/REPORT.md)).** The win at site A came from a badly tuned rival: with a first grid of every 4th beam, Point also needs 6.3 readings there. Site A is not evidence for the kernel. The tables below are the original ones.
+
 ## Outcome: win at 2 of 3 sites. "It depends on the site", no general claim
 25 local sweeps and 19 calibration sweeps, one per drive; target at most 10% misses; 64 beams.
 

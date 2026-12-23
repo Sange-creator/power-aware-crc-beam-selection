@@ -18,6 +18,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-24, G13 (MEASURED, frozen repeat on used sites 5, 8/9, College Ave; D73, E29).** Kernel wins at 5 (5.5 against 7.1) and 8/9 (6.5 against 7.3), loses at College Ave (9.0 against 6.6 for Lookup); 0 of 3 wins at the development sites with the same design. No dependable edge of the kernel over simple calibrated rivals. Kernel and Lookup need 17 to 63% fewer readings than the calibrated model-free search at 6 of 6 sites, misses below 9%; a borrowed fixed search misses 23% at 8/9. [Report](../Paper2/G13/REPORT.md).
+
 - **2026-12-24, G12 (MEASURED, development sites, D72).** Kernel method with safe calibrated search, 25 local + 19 calibration sweeps, 10% target. Readings kernel / best rival (Point): A 6.3 / 9.2, B 10.8 / 11.6, E 6.3 / 7.5; misses 5.3, 7.6, 7.1%. Win (10% fewer) at 2 of 3 sites: "it depends". With 6 sweeps 1 of 3. [Report](../Paper2/G12/REPORT.md).
 
 - **2026-12-24, G11 (SIMULATED, D71): the network is not needed.** Kernel and GP rivals tuned on the 12 training cities, safe nested search for all. Pokhara, 25 sweeps: kernel 27.5, Ray2 27.7, GP 30.6, Hybrid 35.2, model-free 52.1 readings. Biratnagar: 36.9, 35.2, 41.1, 39.9, 61.1. E28 confirmed by recount; G9 fails its savings marks after the repair, G10 still passes. [Report](../Paper2/G11/REPORT.md). Week 19 report checked against its files: numbers match.

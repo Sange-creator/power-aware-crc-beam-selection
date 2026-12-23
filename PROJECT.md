@@ -47,7 +47,9 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
-**2026-12-24, G12 (current, MEASURED development sites): the kernel method [wins at 2 of 3 real sites](Paper2/G12/REPORT.md)** (6.3 / 10.8 / 6.3 readings against 9.2 / 11.6 / 7.5 for the best rival, misses 5 to 8%). "It depends on the site." Next proposal: freeze the settings and repeat on sites 5, 8/9 and College Ave, which are used but were never seen by this method.
+**2026-12-24, G13 (current, MEASURED, used sites): [frozen repeat](Paper2/G13/REPORT.md).** The kernel wins at 2 of 3 further sites but has no dependable edge over simple calibrated rivals (G12's win at site A was an artefact, E29). What holds at all six real sites: position plus local sweeps plus safe calibration needs 17 to 63% fewer readings than the calibrated model-free search, with misses below 9%. A fixed search borrowed from other sites missed 23% at one site. Next proposal: outline the journal paper around this claim.
+
+**2026-12-24, G12 (MEASURED development sites): the kernel method [wins at 2 of 3 real sites](Paper2/G12/REPORT.md)** (6.3 / 10.8 / 6.3 readings against 9.2 / 11.6 / 7.5 for the best rival, misses 5 to 8%). "It depends on the site." Next proposal: freeze the settings and repeat on sites 5, 8/9 and College Ave, which are used but were never seen by this method.
 
 **2026-12-24, G11 (current, SIMULATED): [a tuned kernel method matches the network](Paper2/G11/REPORT.md)** in Pokhara (27.5 against 27.7 readings), so the claim that a network helps is withdrawn (D71). Learning widths and beam patterns from 12 cities still beats the simple rules. The G9 and G10 entries below carry the E28 flaw: corrected savings against Hybrid are 8.4% (marks not met) and 18.4% (met).
 

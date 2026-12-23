@@ -63,3 +63,5 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 **E28 follow-up, 2026-12-23.** [Week15](../Week15/REPORT.md) supersedes fixed.py efficiency and validity wording for GPS3 Pokhara and audited G8/G9 scenes. Archived code retains historical behavior; use [safe search](../Week16/search.py) for new work. Week17 addresses E17 fixed-fit intervals via a separate refit sensitivity and does not replace the historical estimand.
 
 **E28 confirmed, 2026-12-24.** An independent recount in `Paper2/G11` gives the same extra cost (20.78 readings in Biratnagar, 5.88 in Pokhara). Verdicts: G9 savings marks no longer met (8.4% and 29.1%), G10 marks still met (18.4% and 41.4%). The G9 and G10 reports had been written without noticing E28; both now carry a correction.
+
+**E29 (2026-12-24), G12:** the win of the kernel at site A rested on a rival with a poor search grid, picked by tuning on two sites. With a better grid the rival needs the same 6.3 readings. Outcome by protocol unchanged, meaning withdrawn for site A. See `Paper2/G13/REPORT.md`.

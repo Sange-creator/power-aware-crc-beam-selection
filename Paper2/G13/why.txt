@@ -1,0 +1,16 @@
+A, 25 drives: kernel G12 6.3, kernel G13 6.1; Point/1 7.7 Point/2 6.8 Point/4 6.3 Point/8 9.2 Lookup/1 10.5 Lookup/2 8.8 Lookup/4 7.9 Lookup/8 10.3; G12 used Point/8
+B, 25 drives: kernel G12 10.8, kernel G13 10.9; Point/1 29.5 Point/2 17.4 Point/4 11.6 Point/8 11.4 Lookup/1 25.3 Lookup/2 16.1 Lookup/4 11.8 Lookup/8 12.1; G12 used Point/4
+E, 25 drives: kernel G12 6.3, kernel G13 6.4; Point/1 13.6 Point/2 9.5 Point/4 7.5 Point/8 7.2 Lookup/1 13.3 Lookup/2 9.7 Lookup/4 8.0 Lookup/8 8.2; G12 used Point/4
+Six sites, G13 design (exploratory summary)
+site kernel Free Point Lookup simple hindsight
+A 6.6 13.8 6.2 8.1 11.0 12.0
+B 12.0 14.6 11.8 12.2 12.0 11.0
+E 7.1 11.8 7.8 8.5 12.0 10.0
+F 5.5 14.8 7.1 7.5 12.0 11.0
+H 6.5 16.6 8.4 7.3 12.0 12.0
+C 9.0 10.9 15.2 6.6 12.0 9.0
+mean 7.77 13.74 9.40 8.36 11.83 10.83
+kernel against model-free: +52% +18% +40% +63% +61% +17%, fewer at 6 of 6
+Point against model-free: +55% +20% +34% +52% +49% -40%, fewer at 5 of 6
+Lookup against model-free: +41% +17% +28% +50% +56% +39%, fewer at 6 of 6
+kernel against Lookup: +19% +1% +17% +26% +11% -36% | against Point: -7% -2% +9% +22% +23% +41%
