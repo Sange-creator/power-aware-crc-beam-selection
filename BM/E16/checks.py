@@ -9,8 +9,10 @@ from e16 import A, HERE, REP, TINY, cover, near, ordered, rt, s2, skip
 C = {k: tuple(v) for k, v in json.loads((HERE / "frozen.json").read_text()).items()}
 
 
-def one(s):
+def one(s, start=None):
     xy, P, seq = s2.load(s)
+    if start is not None:  # 16 beams: kept ones first, the rest made negligible
+        P = np.c_[P[:, start::4], np.full((len(P), 48), P.min() * 1e-9)]
     db = 10 * np.log10(P / P.max(1, keepdims=True))
     y, good = P.argmax(1), db >= -1
     ids = np.unique(seq)

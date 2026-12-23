@@ -1,0 +1,4 @@
+# E16b protocol: two gaps in the letter (written before the code)
+
+- **G1, 16 beams.** Keep every 4th beam (start 0 and 2). Same methods, settings and fair-floor check as B1. Post hoc settings from 64 beams are kept. Message survives for 16 beams if P-named or P-skip1 is below the fair floor (upper end under 1) in at least 6 of 11 for both starts. Otherwise the letter is limited to closely spaced beams.
+- **G2, which floor is tighter?** SIMULATED labels with known probabilities (as in E11 A2, plus sharper and flatter versions). Compare with the true smallest average size at 90%: the pair floor (1-a)^2/R2 from two draws per place, and the Fano-type floor from the TRUE conditional entropy H(Y|X), solved for log-size: log E|C| >= (H - h(a) - a log M)/(1-a) + log(1-a) (natural logs; Jensen, and E[|C| given a hit] <= E|C|/(1-a)). The entropy version is given an advantage, since true entropy is unknown in practice.
