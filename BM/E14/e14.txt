@@ -1,0 +1,22 @@
+E14. MEASURED, descriptive.
+scenario 2: 163 starts in 6 runs
+  m=1: gain over one sweep +0.000 dB [+0.000,+0.000]; loss to judged best 0.007 dB; within 1 dB 1.0000
+  m=2: gain over one sweep +0.003 dB [+0.002,+0.008]; loss to judged best 0.004 dB; within 1 dB 1.0000
+  m=3: gain over one sweep +0.004 dB [+0.002,+0.008]; loss to judged best 0.004 dB; within 1 dB 1.0000
+  m=5: gain over one sweep +0.004 dB [+0.002,+0.008]; loss to judged best 0.004 dB; within 1 dB 1.0000
+scenario 32: 558 starts in 10 runs
+  m=1: gain over one sweep +0.000 dB [+0.000,+0.000]; loss to judged best 0.032 dB; within 1 dB 1.0000
+  m=2: gain over one sweep +0.011 dB [+0.004,+0.017]; loss to judged best 0.022 dB; within 1 dB 1.0000
+  m=3: gain over one sweep +0.014 dB [+0.008,+0.021]; loss to judged best 0.018 dB; within 1 dB 1.0000
+  m=5: gain over one sweep +0.014 dB [+0.003,+0.022]; loss to judged best 0.019 dB; within 1 dB 0.9982
+scenario 33: 518 starts in 11 runs
+  m=1: gain over one sweep +0.000 dB [+0.000,+0.000]; loss to judged best 0.045 dB; within 1 dB 0.9942
+  m=2: gain over one sweep +0.024 dB [+0.013,+0.054]; loss to judged best 0.021 dB; within 1 dB 1.0000
+  m=3: gain over one sweep +0.030 dB [+0.018,+0.071]; loss to judged best 0.015 dB; within 1 dB 1.0000
+  m=5: gain over one sweep +0.030 dB [+0.015,+0.073]; loss to judged best 0.015 dB; within 1 dB 1.0000
+scenario 34: 183 starts in 4 runs
+  m=1: gain over one sweep +0.000 dB [+0.000,+0.000]; loss to judged best 0.047 dB; within 1 dB 0.9945
+  m=2: gain over one sweep +0.008 dB [+0.004,+0.010]; loss to judged best 0.040 dB; within 1 dB 1.0000
+  m=3: gain over one sweep +0.010 dB [+0.006,+0.015]; loss to judged best 0.038 dB; within 1 dB 1.0000
+  m=5: gain over one sweep +0.008 dB [+0.005,+0.012]; loss to judged best 0.039 dB; within 1 dB 1.0000
+kill rule: m=5 gains under 0.1 dB in 4/4 (3 needed) -> KILL
