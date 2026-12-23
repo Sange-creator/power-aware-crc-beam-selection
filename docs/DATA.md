@@ -114,3 +114,7 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 ## OpenStreetMap snapshot, Queens, New York (MAP, 2026-12-23)
 
 `Sim/osm/newyork_queens.json` (4.7 MB, map time 2026-12-23T11:32:06Z), 6,304 buildings, 6,284 with height; (c) OpenStreetMap contributors, ODbL. Covers the DeepMIMO tile `city_0_newyork_28`; shift in `Paper2/G7/osm_shift.json`. Sionna results: `Sim/out/g7/` (gitignored, rebuilt by `Paper2/G7/g7.py`).
+
+## OpenStreetMap tiles for G9 (MAP, 2026-12-23)
+
+15 tiles in `Sim/osm/g9/` (gitignored; sizes, map times and hashes in `Paper2/G9/downloads.txt`), (c) OpenStreetMap contributors, ODbL. Incomplete and not usable: Varanasi, Darjeeling (7% of the centre each). Traced powers: `Sim/out/deepmimo/g9_*` (SIMULATED, gitignored, rebuilt by `Paper2/G9/build9.py`).

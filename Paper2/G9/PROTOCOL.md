@@ -32,3 +32,8 @@ Simulated by one program that disagrees with another on blocked users (G7). Heig
 
 ## Amendment 1 (2026-12-23, before any training; seen: maps of Kathmandu, Lalitpur, Bhaktapur, Varanasi)
 "Too few buildings" (`README.md`) is made exact: a city is dropped if mapped buildings cover less than 15% of the 400 m around the tile centre. Varanasi has 7% (87 buildings in a dense old town: the map is incomplete) and is dropped; the other three have 32 to 39%. The rule also holds for the gate cities; a dropped gate city makes the gate inconclusive.
+
+## Amendment 2 (2026-12-23, after the freeze, before any signal was traced in a gate city)
+Darjeeling is dropped by amendment 1: mapped buildings cover 7% of the centre. With Biratnagar alone the gate is inconclusive by the rule above. Seen of Biratnagar: building count, three tower places and the share of visible positions (11 to 20%). No powers, no model output. **Biratnagar is therefore not traced yet.**
+
+Proposed, needs the user's approval for the download: one replacement for Darjeeling, the first city in this fixed order whose map passes the 15% rule and yields three towers: **1. Thimphu** (27.4720, 89.6390), **2. Gangtok** (27.3270, 88.6130), **3. Dharan** (26.8120, 87.2840). Order by likeness to Darjeeling (Himalayan hill town), not by results. None is in the city registry; they are added by this amendment. Models, code, settings and marks stay as frozen. This change is made after one gate city failed the map rule and must be disclosed.
