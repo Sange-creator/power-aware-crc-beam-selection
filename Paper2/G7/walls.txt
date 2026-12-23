@@ -1,0 +1,5 @@
+bounce points (31719, 25, 3, 3)
+scattering: 77484 points, above ground 0.40; within 0.3 m of a stored wall 0.904, 1 m 0.931; on the edge of a zero-height object instead 0.000; height 50/99%: [ 5.4 15.9]
+   strictly inside a stored outline: 0.224
+reflection: 8612 points, above ground 0.75; within 0.3 m of a stored wall 0.959, 1 m 0.960; on the edge of a zero-height object instead 0.000; height 50/99%: [4.4 5.5]
+   strictly inside a stored outline: 0.285

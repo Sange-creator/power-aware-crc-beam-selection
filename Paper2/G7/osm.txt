@@ -1,0 +1,8 @@
+coarse shift [126  55] peak against typical spread 16.6
+matched 93 of 93 buildings within 12 m; median gap 0.20 m; scale 0.9992, turn -0.05 deg
+matched 93 of 93 buildings within 6 m; median gap 0.20 m; scale 0.9997, turn -0.09 deg
+matched 88 of 93 buildings within 3 m; median gap 0.22 m; scale 1.0007, turn -0.05 deg
+matched 84 of 93 buildings within 2 m; median gap 0.11 m; scale 1.0005, turn -0.01 deg
+matched 84 of 93 buildings within 2 m; median gap 0.08 m; scale 1.0005, turn -0.01 deg
+height difference, DeepMIMO minus OSM: 10/50/90% [-0.  0.  0.]
+building area: in both / in either 0.8546919049536851

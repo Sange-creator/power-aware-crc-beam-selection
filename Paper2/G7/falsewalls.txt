@@ -1,0 +1,3 @@
+blocked users 200: mirror path in DeepMIMO 0.09, in Sionna 0.32
+both: 7 users; farthest wall bounce from any DeepMIMO bounce point: median 0.05 m, more than 1 m 0.29
+only Sionna: 56 users; farthest wall bounce from any DeepMIMO bounce point: median 9.24 m, more than 1 m 0.91

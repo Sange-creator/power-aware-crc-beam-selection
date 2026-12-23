@@ -33,3 +33,12 @@ In each part, 4 must also beat both simple rules. The 50% and 40% are judgement 
 - **A passes, B fails:** the map chain is the problem; repair it before any city is built.
 - **A fails:** Sionna and Wireless InSite differ; no Sionna city is mixed with DeepMIMO training cities. Next would be cities made only with Sionna, a new decision.
 - B is not run if the tile cannot be located; then the step is reported as incomplete.
+
+## Repairs of errors (before any full run)
+1. 2026-12-23, after a 100-user sample of tower 0 (blocked 0.26) and a check of DeepMIMO's bounce points (`diagnose.py`, `walls.py`, `ground.py`): the file has 48 flat concrete slabs (roads, pavements, 0.3 m high) that scatter; the code had dropped them. They are added. The ground is concrete without scattering, not asphalt as written above.
+2. 2026-12-23, same stage: the code allowed 4 mirror reflections; corrected to the 3 written above (a diffraction now counts towards the 3).
+
+## Note before part B is run (2026-12-23)
+- `falsewalls.py`: of the blocked users for whom only Sionna finds a mirror reflection, 91% bounce off wall spots that DeepMIMO never used. The outlines in the scene file are not the walls that DeepMIMO traced. **Part A therefore cannot judge the ray tracer.** It is still run and reported with its marks. Part B, with true footprints, now tests tracer and map together; its marks are unchanged.
+- `osm.py`: 84 of 93 buildings match within 2 m (median 0.08 m) with equal heights, so DeepMIMO used the same map.
+- Extra, descriptive only: **B2** = part B plus the 0.3 m road and pavement slabs of the DeepMIMO file.

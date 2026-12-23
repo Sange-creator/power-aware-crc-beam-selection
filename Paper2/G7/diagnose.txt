@@ -1,0 +1,9 @@
+interaction codes: 0 LoS, 1 reflection, 2 diffraction, 3 scattering (read as a chain of digits)
+DeepMIMO strongest path, blocked: [('3', 87), ('13', 10), ('1', 6), ('113', 6), ('11', 5), ('111', 3)]
+visible  reflection   users with it 0.91 / 0.97; strongest path dB  -108.5 /  -101.5; summed power  -106.7 /   -98.3   (DeepMIMO / Sionna)
+visible  diffraction  users with it 0.00 / 0.97; strongest path dB     nan /  -116.2; summed power     nan /  -113.6   (DeepMIMO / Sionna)
+visible  scattering   users with it 1.00 / 0.97; strongest path dB  -120.0 /  -134.2; summed power  -112.4 /  -116.5   (DeepMIMO / Sionna)
+blocked  reflection   users with it 0.12 / 0.31; strongest path dB  -108.5 /  -116.8; summed power  -108.5 /  -116.8   (DeepMIMO / Sionna)
+blocked  diffraction  users with it 0.00 / 0.85; strongest path dB     nan /  -150.5; summed power     nan /  -146.6   (DeepMIMO / Sionna)
+blocked  scattering   users with it 1.00 / 0.91; strongest path dB  -143.0 /  -160.0; summed power  -137.8 /  -139.6   (DeepMIMO / Sionna)
+visible: DeepMIMO direct path minus free space at 28 GHz: [-0. -0. -0.] dB
