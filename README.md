@@ -1,5 +1,7 @@
 # Power-Aware Conformal Risk Control Under Deployment Shift
 
+**New here? Read [the full story in plain words](docs/FULL_STORY.pdf) first.**
+
 Research code and records for a paper in progress on **mmWave beam selection at a new
 base-station site when only a few full beam sweeps are allowed**.
 

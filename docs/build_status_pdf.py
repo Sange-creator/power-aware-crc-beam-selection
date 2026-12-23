@@ -3,7 +3,8 @@
 No extra packages: a small markdown subset (headings, paragraphs, lists, tables, bold,
 italics, code, links) is converted to HTML, then printed to PDF with headless Google Chrome.
 
-Usage (from the project root):  python3 docs/build_status_pdf.py
+Usage (from the project root):  python3 docs/build_status_pdf.py [NAME]
+NAME is a file in docs/ without extension (default STATUS_REPORT; FULL_STORY is the long plain version).
 """
 import html
 import re
@@ -13,8 +14,9 @@ import tempfile
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent
-SRC = DOCS / "STATUS_REPORT.md"
-OUT = DOCS / "STATUS_REPORT.pdf"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "STATUS_REPORT"
+SRC = DOCS / f"{NAME}.md"
+OUT = DOCS / f"{NAME}.pdf"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 CSS = """
@@ -34,6 +36,8 @@ th { background: #eef1f5; }
 code { font-family: Menlo, monospace; font-size: 9pt; background: #f2f2f2; padding: 0 2px; }
 a { color: #1a4f8b; text-decoration: none; }
 h2, h3 { page-break-after: avoid; }
+img { display: block; max-width: 100%; margin: 6pt auto; page-break-inside: avoid; }
+blockquote { margin: 6pt 0; padding: 2pt 10pt; border-left: 3px solid #1a4f8b; background: #f4f7fb; }
 """
 
 
@@ -60,6 +64,18 @@ def convert(md):
         s = line.strip()
         if not s:
             flush(); i += 1; continue
+        m = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", s)
+        if m:
+            flush()
+            out.append(f'<img alt="{html.escape(m.group(1))}" src="{(DOCS / m.group(2)).as_uri()}">')
+            i += 1; continue
+        if s.startswith(">"):
+            flush()
+            quote = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quote.append(lines[i].strip()[1:].strip()); i += 1
+            out.append("<blockquote>" + convert("\n".join(quote)) + "</blockquote>")
+            continue
         m = re.match(r"^(#{1,3}) (.*)", s)
         if m:
             flush()

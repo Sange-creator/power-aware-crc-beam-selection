@@ -22,3 +22,7 @@ BM/E9/scores/
 
 # E10 per-job scores (regenerable with BM/E10/e10.py)
 BM/E10/scores/
+
+# G4 regenerable maps, inputs and model weights (Paper2/G4)
+Sim/out/deepmimo/*/g4_bs*
+Sim/out/g4_models/

@@ -4,6 +4,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-23, plain-language report and first G4 result (SIMULATED).** `docs/FULL_STORY.md` and PDF explain the whole project for a non-specialist. G4 stage S1 is partly done: RayNet (first version, 11 training cities) needs 38.8 readings on the four dev cities with 25 local sweeps, against 28.4 for the untrained rule "point if visible, else lookup", 32.0 for lookup and 46.6 for the model-free search (`Paper2/G4/s1_partial.txt`). It gains little from local sweeps (41.4 to 38.8), cause unknown. MapNet, U-Net and the no-map version are still training. No conclusion about S1 yet.
+
 ### 2026-12-23 Letter drafted; E17 robustness (MEASURED, post hoc) — paper/label, BM/E17
 - Full 4-page draft: [paper/label/main.pdf](../paper/label/main.pdf), framed as a study of limits, as the user asked. Every quoted number is recomputed by `check_numbers.py`.
 - Lead comparison is now P-named (8 of 11 below the floor), not the better of two variants (P-skip1, 9 of 11).

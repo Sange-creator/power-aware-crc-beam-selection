@@ -1,4 +1,5 @@
 """SIMULATED. S1: train one candidate on 11 cities and save it. python3 s1.py train <name> [steps]; python3 s1.py eval"""
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")  # before torch is imported
 H = Path(__file__).resolve().parent
 sys.path.insert(0, str(H.parent / "G0"))
 import d4_check as d4  # noqa: E402
