@@ -1,0 +1,58 @@
+E16 attacks. MEASURED, exploratory.
+scenario 1
+  N-APS    size  3.41  coverage 0.903  loss 0.03 dB  size / floor for named-beam lists 1.71 [1.57,1.83]
+  P-named  size  1.03  coverage 0.915  loss 0.31 dB  size / floor for named-beam lists 0.50 [0.46,0.55]  BELOW
+  P-skip1  size  1.15  coverage 0.906  loss 0.35 dB  size / floor for named-beam lists 0.57 [0.52,0.62]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.521; B4 first good beam after all neighbours covered 0.015
+scenario 2
+  N-APS    size  4.45  coverage 0.932  loss 0.02 dB  size / floor for named-beam lists 1.82 [1.57,2.15]
+  P-named  size  1.53  coverage 0.941  loss 0.21 dB  size / floor for named-beam lists 0.61 [0.53,0.73]  BELOW
+  P-skip1  size  1.58  coverage 0.940  loss 0.23 dB  size / floor for named-beam lists 0.64 [0.55,0.76]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.609; B4 first good beam after all neighbours covered 0.023
+scenario 3
+  N-APS    size 12.20  coverage 0.940  loss 0.03 dB  size / floor for named-beam lists 2.96 [2.28,3.57]
+  P-named  size  3.91  coverage 0.919  loss 0.29 dB  size / floor for named-beam lists 0.99 [0.77,1.20]
+  P-skip1  size  3.45  coverage 0.923  loss 0.30 dB  size / floor for named-beam lists 0.87 [0.68,1.05]
+  B3 named-beam list cut to P-named's length contains the named beam 0.635; B4 first good beam after all neighbours covered 0.030
+scenario 4
+  N-APS    size 12.26  coverage 0.889  loss 0.11 dB  size / floor for named-beam lists 2.74 [2.09,3.36]
+  P-named  size  4.02  coverage 0.880  loss 0.42 dB  size / floor for named-beam lists 0.92 [0.70,1.13]
+  P-skip1  size  3.33  coverage 0.879  loss 0.44 dB  size / floor for named-beam lists 0.76 [0.58,0.95]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.553; B4 first good beam after all neighbours covered 0.037
+scenario 7
+  N-APS    size 11.48  coverage 0.913  loss 0.04 dB  size / floor for named-beam lists 2.75 [2.01,3.49]
+  P-named  size  2.57  coverage 0.906  loss 0.32 dB  size / floor for named-beam lists 0.62 [0.45,0.80]  BELOW
+  P-skip1  size  2.28  coverage 0.906  loss 0.32 dB  size / floor for named-beam lists 0.56 [0.40,0.71]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.470; B4 first good beam after all neighbours covered 0.028
+scenario 5
+  N-APS    size  6.34  coverage 0.905  loss 0.13 dB  size / floor for named-beam lists 2.80 [2.46,3.20]
+  P-named  size  3.10  coverage 0.909  loss 0.38 dB  size / floor for named-beam lists 1.36 [1.17,1.60]
+  P-skip1  size  2.81  coverage 0.902  loss 0.42 dB  size / floor for named-beam lists 1.25 [1.02,1.55]
+  B3 named-beam list cut to P-named's length contains the named beam 0.692; B4 first good beam after all neighbours covered 0.042
+scenario 8
+  N-APS    size  5.46  coverage 0.893  loss 0.11 dB  size / floor for named-beam lists 2.13 [1.97,2.30]
+  P-named  size  2.05  coverage 0.889  loss 0.38 dB  size / floor for named-beam lists 0.81 [0.75,0.88]  BELOW
+  P-skip1  size  1.95  coverage 0.892  loss 0.38 dB  size / floor for named-beam lists 0.76 [0.71,0.83]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.592; B4 first good beam after all neighbours covered 0.042
+scenario 9
+  N-APS    size  6.26  coverage 0.885  loss 0.09 dB  size / floor for named-beam lists 2.06 [1.95,2.18]
+  P-named  size  2.56  coverage 0.890  loss 0.42 dB  size / floor for named-beam lists 0.84 [0.79,0.88]  BELOW
+  P-skip1  size  2.17  coverage 0.890  loss 0.45 dB  size / floor for named-beam lists 0.71 [0.67,0.75]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.623; B4 first good beam after all neighbours covered 0.030
+scenario 32
+  N-APS    size  4.31  coverage 0.900  loss 0.02 dB  size / floor for named-beam lists 1.95 [1.76,2.12]
+  P-named  size  1.00  coverage 0.993  loss 0.10 dB  size / floor for named-beam lists 0.37 [0.32,0.41]  BELOW
+  P-skip1  size  1.00  coverage 0.991  loss 0.11 dB  size / floor for named-beam lists 0.37 [0.33,0.41]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.446; B4 first good beam after all neighbours covered 0.010
+scenario 33
+  N-APS    size  4.68  coverage 0.902  loss 0.02 dB  size / floor for named-beam lists 2.08 [1.80,2.44]
+  P-named  size  1.00  coverage 0.984  loss 0.12 dB  size / floor for named-beam lists 0.37 [0.32,0.44]  BELOW
+  P-skip1  size  1.00  coverage 0.982  loss 0.12 dB  size / floor for named-beam lists 0.38 [0.32,0.45]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.473; B4 first good beam after all neighbours covered 0.009
+scenario 34
+  N-APS    size  4.65  coverage 0.906  loss 0.02 dB  size / floor for named-beam lists 1.96 [1.80,2.16]
+  P-named  size  1.00  coverage 0.982  loss 0.12 dB  size / floor for named-beam lists 0.36 [0.32,0.40]  BELOW
+  P-skip1  size  1.00  coverage 0.980  loss 0.13 dB  size / floor for named-beam lists 0.36 [0.33,0.40]  BELOW
+  B3 named-beam list cut to P-named's length contains the named beam 0.415; B4 first good beam after all neighbours covered 0.012
+P-named: below the fair floor in 8/11; N-APS is 2.0 to 4.7 times longer (median 3.1)
+P-skip1: below the fair floor in 9/11; N-APS is 2.3 to 5.0 times longer (median 3.5)

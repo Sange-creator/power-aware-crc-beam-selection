@@ -1,47 +1,39 @@
-# Letter outline: how predictable is the best beam?
+# Letter outline, version 2 (2026-12-23, after E12-E16)
 
-Status 2026-12-23: outline, not a draft. Candidate venue: IEEE Wireless Communications Letters (format and page limit to be checked).
+Status: outline, not a draft. Candidate venue: IEEE WCL (format to be checked). Project title stays with the wider work; the owner decides.
 
-**Working title:** How Predictable Is the Best Beam? A Measured, Model-Free Ceiling for Beam Prediction. (The project title stays with the wider conformal work; the owner decides.)
+**Working title:** Do Not Ask for the Best Beam: A Measured Floor on Beam-List Size
 
-**One-sentence message:** With narrow, closely spaced beams, repeated measurements disagree on which beam is best, so top-1 accuracy has a low ceiling that can be measured without any model, while the power lost is small when nothing moved.
+**Message:** With narrow, closely spaced beams, repeated passes disagree on the best beam. So any list that must contain it has a minimum average length, whatever the model. Lists that accept a beam within 1 dB go below that minimum in most measured scenarios, at 0.1-0.5 dB cost.
 
-## Contributions (each must survive review)
+## What we claim
+1. A floor on the average size of any position-based list that contains the named beam with probability 1-a, (1-a)^2/R2, estimated from pairs of passes, without a model.
+2. Its measurement on 11 scenarios, frozen repeat on 6, and its dependence on beam spacing.
+3. Power-aware lists fall below the floor in 9 of 11 (post hoc).
 
-1. A ceiling on top-1, sqrt(R2), and a floor on the average size of any set that must contain the named beam, (1-a)^2/R2, both from agreement between repeated passes. The ceiling is the Cover-Hart (1967) nearest-neighbour bound applied across drives and must be credited as such; only the set-size floor and the measurement can be claimed.
-2. The measurement: 11 scenarios, 64 to 8 beams, with a frozen repeat on 6.
-3. The cause and cost: runner-up gaps, stopped-car sweeps, commercial 5G contrast.
-4. A reporting recipe: give the ceiling and the power loss next to top-1.
+## What we credit to others
+- Ceiling on top-1 from two samples at one place: Cover and Hart, 1967.
+- Entropy bounds on conformal set size: arXiv 2405.02140.
+- Beam sets with a near-optimal guarantee: SCAN-BEST 2503.13801; Shafiei et al. 2612.30613; AL-Fadhli et al. (in preparation, public code).
+- Power-based metrics: Vuckovic et al., MILCOM 2024.
 
-## Sections, evidence and figures
+## Figures
+1. Main: list length per scenario. Floor with interval, N-LAC, N-APS, P-named, P-skip1.
+2. Floor and ceiling against number of beams (E12).
+3. Table: stopped cars, agreement against dB lost (E11, E14).
 
-| Section | Content | Evidence |
-|---|---|---|
-| I Introduction | Papers compare top-1 differences without knowing the ceiling | arXiv 2205.09054; MILCOM 2024 metrics paper |
-| II Ceiling and floor | Two bounds, assumptions, what "same place" means | E11 protocol sections 2 and 6 |
-| III Data and protocol | Scenarios, drives, 0.25 m, bootstrap, frozen predictions | E11 |
-| IV Results | Fig. 1: ceiling, our model per scenario. Fig. 2: ceiling against number of beams. Table: stopped cars, agreement against dB lost | E11, E12, E14 |
-| V Where it applies | Commercial wide beams: 11-23% of reports within 1 dB | E13 |
-| VI Recipe and limits | | all |
+## Must be said
+- Overlap drives much of it: ceiling 0.42-0.64 with 64 beams, 0.65-0.89 with 16; the floor falls to 1.0-1.9. Commercial wide beams: two beams within 1 dB in only 11-23% of reports (E13).
+- Position-only, GPS error included, one dataset, scenarios used before.
+- Our own covering method failed its frozen test (E16).
+- Hashir et al. (IEEE Access 2025) report higher scores with beam powers as input (E15).
 
-## Must be said in the paper
-
-- Overlap drives much of it: 0.42-0.64 with 64 beams, 0.65-0.89 with 16.
-- The ceiling covers position-only models and includes GPS and clock error.
-- Between drives the named beam is within 1 dB only 55-97% of the time; the small loss is for stopped cars.
-- One main dataset, one area. Scenarios had been used before. P5 held in 2 of 3.
-- Power-based metrics were proposed before us.
-
-## Gaps before drafting
-
-1. Second dataset with repeated sweeps (email to Sacramento waiting for the owner).
-2. Citation search on papers citing 2205.09054 and on Bayes error in beam prediction; read 2308.06868 in full.
-3. ~~Published split for 2205.09054~~ Checked: random samples, so its scores are a side note only (stop rule applied).
-3b. IEEE Access 2025 (Hashir et al.) reports 82-90% with an input that includes beam powers ([E15](../../BM/E15/REPORT.md)). Must be discussed; ask the authors about input and split first.
-4. Weak-signal behaviour is untested.
+## Gaps
+1. Second dataset with repeated sweeps (email waiting for the owner).
+2. Read SCAN-BEST in full; citation search on 2205.09054; check for any earlier size floor.
+3. Compare the pair-based floor with entropy bounds (2405.02140) on simulated labels with known truth: which is tighter?
+4. Repeat the floor comparison at 16 beams. If power-aware lists are no longer below it, the message is limited to 64 beams.
 
 ## Stop rules
-
-- A paper that already measures this ceiling is found: stop, or change the message to what it lacks.
-- The published network was scored on samples split within drives: keep it only as a labelled side note.
-- Second dataset with 60 GHz narrow beams shows agreement above 0.9: limit the claim to DeepSense.
+- An earlier paper has this floor for beams: stop, or change the message to what it lacks.
+- Gap 4 fails: narrow the title and message.

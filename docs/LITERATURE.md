@@ -83,3 +83,6 @@ Working notes for the related-work section. "Read" says how deeply each item was
 - arXiv 2601.01033 (read in full by a helper agent): scenario 33 top-1 is 0.23-0.31 for camera, lidar, radar and GPS and 0.60 when mmWave power is used; one sweep's argmax is the truth and label noise is not discussed.
 - Hashir, Memoona, Kim, IEEE Access 2025 (10.1109/ACCESS.2025.3626953): 82.6-90.3% top-1 with 64 beams on scenarios 1-9; stated input is GPS plus all beam powers. See BM/E15.
 - Stopping rules and best-beam identification under noise: arXiv 2209.02896, 1812.07722, 1807.05660, 2301.03456 (search summaries only). Reason the method in E14 was not pursued.
+- **AL-Fadhli, AL-Fadhli, Jurn, manuscript in preparation; code github.com/ROBIN-SENPAI/mmwave-conformal-beam-sets (2026-12-15):** 64-beam DeepSense sets with miss = no beam within 1 dB, LAC/APS/RAPS/top-K, plus closed-loop tracking, scenarios 8, 9, 23, 31-34. **Closest work to this project's original question.** README read only.
+- Cover and Hart, IEEE Trans. Inf. Theory 1967: nearest-neighbour bound; the source of the top-1 ceiling.
+- Shafiei et al. 2612.30613 (first 40% read, rest summarised): within-epsilon guarantee, greedy cover, simulated data; no size floor for named-beam sets found.

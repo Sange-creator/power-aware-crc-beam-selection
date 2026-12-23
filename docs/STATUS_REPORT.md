@@ -10,6 +10,8 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Update 2026-12-23 (E11, newest lead):** the "best beam" label is itself unreliable. Two cars at the same spot get the same best beam only 18–41% of the time, so no position-only model can name it more than 42–64% of the time. Overlapping beams cause much of this: keeping 16 of the 64 beams raises the cap to 65–89% ([E12](../BM/E12/REPORT.md)). Today's commercial networks use wide beams, where the problem is much smaller ([E13](../BM/E13/REPORT.md)). This held in a frozen repeat on six more scenarios. Earlier method claims were withdrawn after E8–E10. See [E11](../BM/E11/REPORT.md).
 
+> **Update 2026-12-23 (E16):** a list that must contain the exact best beam has a minimum length that no position-only model can beat. Accepting a beam within 1 dB gives lists below that minimum in 9 of 11 scenarios, for 0.1–0.45 dB. Our own new method failed its frozen test and was dropped. See [E16](../BM/E16/REPORT.md) and the [letter outline](../paper/label/OUTLINE.md).
+
 ## 1. The problem in plain words
 
 A 5G/6G millimetre-wave (mmWave) base station sends its signal as a narrow beam. Our real
