@@ -1,0 +1,31 @@
+# G9 protocol: train on Sionna cities, test in unseen Biratnagar and Darjeeling (SIMULATED)
+
+Written 2026-12-23, before any signal was traced or model trained for these cities. Seen so far: building counts and height tags of Kathmandu only. Purpose: a fresh test of the claim that G4 missed and G8 passed only after a repair: a learned model needs fewer readings than the best untrained rule in an unseen city.
+
+## Cities
+`tiles.csv`: 13 training cities, 2 gate cities (Biratnagar, Darjeeling). Pokhara and the other test cities stay locked. G7 rule kept: Sionna and DeepMIMO cities are not mixed in training.
+
+## Scene, the same rule for every city
+- True footprints from OpenStreetMap. **Heights:** tag, or floors x 3.2 m. Buildings without either get a height drawn at random from the known heights of the same tile (pool of all training tiles if fewer than 30 are known). **The model is not told the drawn height:** its map shows 9 m there, as a user of the real map would assume.
+- Flat ground, concrete, no scattering from it. 28 GHz and all other ray settings as in G7 part B (scattering coefficient 0.2, up to 3 reflections, one diffraction). Darjeeling and Shimla are hilly in reality; here only their layout is used.
+- **Towers:** three per tile, 6 m high, 4 m from the middle of a main road, within 350 m of the tile centre, at least 120 m apart, drawn in random order (seed from the city name). A place is skipped if fewer than 60 outdoor 10 m tiles within 200 m are visible in its 120-degree sector. The sector faces the centre of the visible ground.
+- **Users:** 2 m high, outdoors, within 200 m and the sector, at most 3 per 10 m tile. Floor and thinning as in G4.
+
+## Model and rivals
+- **Main model:** Ray2, recipe of G5 unchanged (position errors 0, 2, 5 m in training, 2000 steps, three seeds averaged), trained on the 13 Sionna cities. No design choice is made on these cities.
+- Rivals: Point, Lookup, Hybrid, model-free search. All with the corrected one-knob calibration of G8 (`fixed.py`), 19 calibration sweeps.
+- Descriptive only: the G8 model (16 DeepMIMO cities) run directly on the gate cities; a Ray2 without map input; exact positions.
+
+## Gate, run once, after the models are frozen and committed
+Position error 3 m for every method, 25 local sweeps, 100 splits per tower. The same marks as G4:
+- **P1:** at least 30% fewer readings than the model-free search in both cities.
+- **P2:** at least 10% fewer than the best of Point, Lookup and Hybrid in both cities, and fewer at 5 of 6 towers.
+- **P3:** miss at most 10% + 2 SE in both.
+- **P4:** P2 also at 6 sweeps.
+
+P1 to P3 pass: a protocol for the locked cities, Pokhara first, goes to the user for approval. P2 fails: Hybrid is the method and no learning claim is made. A gate city with fewer than two usable towers (60 tiles with reachable users) makes the gate inconclusive.
+
+Order: build and trace the training cities, check them, train, freeze, commit; only then build and trace the gate cities with the same code. Code may change after that only to repair crashes, and this is reported.
+
+## Limits known now
+Simulated by one program that disagrees with another on blocked users (G7). Heights are mostly guesses in South Asia. Flat ground. Two gate cities, both South Asian. No claim about reality.
