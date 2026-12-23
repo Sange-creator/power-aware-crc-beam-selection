@@ -4,6 +4,12 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 E14 kill test and E15 check of a published result above our ceiling (MEASURED, exploratory) — BM/E14, BM/E15
+- E14: averaging 5 sweeps gains at most 0.03 dB over one (stopped cars). Method "sweep again or accept" killed by the pre-set rule; prior work is crowded too. Trusting one sweep costs under 0.05 dB.
+- E15: an IEEE Access 2025 paper reports 82–90% top-1 against our 42–64% ceiling. Its stated input includes all beam powers, so the ceiling does not cover it. GPS-only sequences stayed below the ceiling in 5 of 5 dev scenarios. Published numbers not reproduced.
+- Released code of arXiv 2205.09054 splits by random sample; its scores become a side note.
+- Letter outline written: paper/label/OUTLINE.md.
+
 ### 2026-12-23 E13 beam gaps in commercial 5G (MEASURED, descriptive) — BM/E13
 - Northeastern dataset downloaded (owner approved). Best and second-best SSB beam are within 1 dB in 11–23% of reports, median gap 2.8–4.0 dB; DeepSense with 64 beams: 95–100% and 0.05–0.21 dB.
 - Outcome "mixed" by the pre-set rule. The label problem is mainly one of narrow, closely spaced beams. No repeated sweeps in this data, so it is not the second dataset we need.

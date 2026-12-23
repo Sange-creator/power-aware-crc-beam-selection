@@ -20,7 +20,7 @@ Status 2026-12-23: outline, not a draft. Candidate venue: IEEE Wireless Communic
 | I Introduction | Papers compare top-1 differences without knowing the ceiling | arXiv 2205.09054; MILCOM 2024 metrics paper |
 | II Ceiling and floor | Two bounds, assumptions, what "same place" means | E11 protocol sections 2 and 6 |
 | III Data and protocol | Scenarios, drives, 0.25 m, bootstrap, frozen predictions | E11 |
-| IV Results | Fig. 1: ceiling, our model and published network per scenario. Fig. 2: ceiling against number of beams. Table: stopped cars, agreement against dB lost | E11, E12, E14 |
+| IV Results | Fig. 1: ceiling, our model per scenario. Fig. 2: ceiling against number of beams. Table: stopped cars, agreement against dB lost | E11, E12, E14 |
 | V Where it applies | Commercial wide beams: 11-23% of reports within 1 dB | E13 |
 | VI Recipe and limits | | all |
 
@@ -36,7 +36,8 @@ Status 2026-12-23: outline, not a draft. Candidate venue: IEEE Wireless Communic
 
 1. Second dataset with repeated sweeps (email to Sacramento waiting for the owner).
 2. Citation search on papers citing 2205.09054 and on Bayes error in beam prediction; read 2308.06868 in full.
-3. Published split for 2205.09054: check the released code, so the comparison is fair.
+3. ~~Published split for 2205.09054~~ Checked: random samples, so its scores are a side note only (stop rule applied).
+3b. IEEE Access 2025 (Hashir et al.) reports 82-90% with an input that includes beam powers ([E15](../../BM/E15/REPORT.md)). Must be discussed; ask the authors about input and split first.
 4. Weak-signal behaviour is untested.
 
 ## Stop rules

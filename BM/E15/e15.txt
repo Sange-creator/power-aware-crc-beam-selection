@@ -1,0 +1,10 @@
+scenario 1 random G 0.417  PAST 0.575  NOW 0.663
+scenario 1 drives G 0.344  PAST 0.566  NOW 0.669
+scenario 2 random G 0.492  PAST 0.637  NOW 0.735
+scenario 2 drives G 0.376  PAST 0.547  NOW 0.676
+scenario 3 random G 0.348  PAST 0.483  NOW 0.655
+scenario 3 drives G 0.305  PAST 0.532  NOW 0.645
+scenario 4 random G 0.260  PAST 0.464  NOW 0.635
+scenario 4 drives G 0.205  PAST 0.428  NOW 0.638
+scenario 7 random G 0.190  PAST 0.190  NOW 0.427
+scenario 7 drives G 0.183  PAST 0.236  NOW 0.502

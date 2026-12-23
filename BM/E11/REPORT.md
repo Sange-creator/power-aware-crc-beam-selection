@@ -27,7 +27,7 @@ R2 = chance that two different drives at the same place name the same beam. No p
 | 33 | frozen | 0.362 | 0.602 (0.556-0.657) | 0.472 | - | 2.24 |
 | 34 | frozen | 0.346 | 0.588 (0.559-0.619) | 0.423 | - | 2.34 |
 
-Published: Morais et al., arXiv 2205.09054, Table II. Their page does not say whether the split was by sample or by drive, so this is a comparison of levels, not a like-for-like test. Set sizes are average sizes, for any method with 90% coverage, conformal or not.
+Published: Morais et al., arXiv 2205.09054, Table II. Their released code splits by random sample, not by drive (checked in [E15](../E15/REPORT.md)), so this is a comparison of levels, not a like-for-like test. A 2025 paper with higher scores uses beam powers as input; see E15. Set sizes are average sizes, for any method with 90% coverage, conformal or not.
 
 ## Frozen predictions
 

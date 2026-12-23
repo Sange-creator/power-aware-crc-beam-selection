@@ -81,3 +81,5 @@ Working notes for the related-work section. "Read" says how deeply each item was
 - arXiv 2308.06868: wrong top-1 guesses usually land on neighbouring beams.
 - Vuckovic, Hosseini, Rahnavard, MILCOM 2024 (text searched for limit, noise, label and similar-beam terms): **already argues that several beams perform alike and proposes power-based metrics.** So "judge by power" is not our idea. We found no measured ceiling or repeated-sweep test in it.
 - arXiv 2601.01033 (read in full by a helper agent): scenario 33 top-1 is 0.23-0.31 for camera, lidar, radar and GPS and 0.60 when mmWave power is used; one sweep's argmax is the truth and label noise is not discussed.
+- Hashir, Memoona, Kim, IEEE Access 2025 (10.1109/ACCESS.2025.3626953): 82.6-90.3% top-1 with 64 beams on scenarios 1-9; stated input is GPS plus all beam powers. See BM/E15.
+- Stopping rules and best-beam identification under noise: arXiv 2209.02896, 1812.07722, 1807.05660, 2301.03456 (search summaries only). Reason the method in E14 was not pursued.
