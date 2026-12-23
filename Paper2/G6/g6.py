@@ -17,7 +17,7 @@ import feats  # noqa: E402
 NEW = "rome_22 cairo_24 instanbul_25 mumbai_28 singapore_30 prague_40 kyoto_41 cape_town_43 new_delhi_49 marrakesh_52 madrid_55 nairobi_89 rangoon_93 jakarta_101".split()
 NEW = {c.rsplit("_", 1)[0]: f"city_{c.rsplit('_', 1)[1]}_{c.rsplit('_', 1)[0]}_3p5" for c in NEW}
 feats.CITIES.update(NEW)  # also in the worker processes, which import this file again
-MIN_USERS, KEEP = 200, 600
+MIN_USERS, KEEP, MAP_OK = 200, 600, .85
 
 
 def usable():
@@ -25,8 +25,10 @@ def usable():
     for c in NEW:
         for i in range(3):
             f = feats.OUT / NEW[c] / f"g4_bs{i}.npz"
-            if f.exists() and len(np.load(f)["r"]) >= MIN_USERS:
-                o.append((c, i))
+            if f.exists():
+                z = np.load(f)
+                if len(z["r"]) >= MIN_USERS and ((z["vis"] == 0) == z["los"]).mean() >= MAP_OK:
+                    o.append((c, i))
     return o
 
 

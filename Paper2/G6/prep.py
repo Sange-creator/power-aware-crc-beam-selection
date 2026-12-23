@@ -2,8 +2,10 @@
 import os
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
+import shapely
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "G1"))
 import build  # noqa: E402
@@ -14,6 +16,18 @@ import deepmimo as dm  # noqa: E402
 
 build.PATCH = 256
 BEAM = np.sin(np.deg2rad(np.linspace(*build.SPAN, build.K)))
+
+
+def cleaned(scene, tx):
+    """Amendment 1: no outlines that are huge or contain the tower."""
+    o = []
+    for b in scene.objects:
+        if b.label == "buildings":
+            h = shapely.convex_hull(shapely.multipoints(np.asarray(b.vertices)[:, :2]))
+            if h.area > 20000 or shapely.contains_xy(h, *tx[:2]):
+                continue
+        o.append(b)
+    return SimpleNamespace(objects=o)
 
 
 def sector(d, yaw, out, i):
@@ -30,7 +44,7 @@ def sector(d, yaw, out, i):
     amp = np.where(np.abs(a) <= np.pi / 2, amp, 0)
     u = np.sin(a) * np.sin(el)
     P = np.stack([np.abs((amp * build.array_gain(b - u, build.N_ANT)).sum(1)) ** 2 for b in BEAM], 1).astype(np.float32)
-    g, nb = build.map_patch(d.scene, tx[:2], yaw)
+    g, nb = build.map_patch(cleaned(d.scene, tx), tx[:2], yaw)
     np.savez(out / f"g1_bs{i}_beams.npz", power=P, xy=((rx[keep, :2] - tx[:2]) @ build.rot(yaw)).astype(np.float32), los=np.asarray(d["los"])[keep], tx_height=float(tx[2]))
     np.save(out / f"g4_bs{i}_map.npy", g.astype(np.float32))
     print(out.name, i, "users", keep.sum(), "buildings", nb, flush=True)
