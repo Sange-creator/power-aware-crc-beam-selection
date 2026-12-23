@@ -1,3 +1,5 @@
+> **2026-12-23 review:** Read [Week17](../../Week17/REPORT.md) before submission. The original letter is preserved. Its fixed-fit intervals and retrospective 8/11 finding require explicit qualification. The alternative drive-level sensitivity has wide split ranges.
+
 # Letter draft: a study of limits
 
 `main.tex`, `refs.bib`; PDF: `main.pdf` (4 pages). Candidate venue: IEEE Wireless Communications Letters. A search summary of its pages gave a 5-page limit and no page charges up to 4 pages; confirm on the site before submitting.

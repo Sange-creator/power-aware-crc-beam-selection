@@ -1,0 +1,8 @@
+# Measured letter | DeepSense development sensitivity
+**Directional check failed.** P-named lists were shorter on average in all five scenarios, but the power miss fraction in scenario 4 was 10.67%. N-APS missed its own exact-beam target in 10.30% of scenario 7 requests. These empirical rates are descriptive and do not independently refute a marginal guarantee. The two methods have different success events.
+
+This exercise repeats training, calibration and evaluation on disjoint whole drives. The paired 95% split ranges for N-APS size minus P-named size include zero in all five scenarios. The matched test-only ratio of power-list size to the estimated exact-beam floor also crosses one in all five. From 31% to 56% of test positions have another test drive within 25 cm on average. GPS proximity is an imperfect proxy for identical conditions. Ratios are computed separately per split with jointly estimated coverage and agreement. The 200 overlapping refits quantify partition sensitivity, not population confidence. These modified estimands cannot replace or disprove the 8/11 retrospective result.
+
+Letter recommendation: retain the exact-label versus power objective distinction; describe the 8/11 as exploratory and report these split sensitivities alongside it. No universal or unseen-site statement. Three development groups do not establish external transportability. New drive collections and site-level sampling remain necessary.
+
+Commands: python3 Week17/refit.py and python3 Week17/summary.py in a scratch checkout. Seed, role counts and endpoints are in PROTOCOL.md. run.log lists hashes of xy, powers and drive IDs per scenario in that order. No protected sites.

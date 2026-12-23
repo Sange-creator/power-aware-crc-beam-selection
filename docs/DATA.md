@@ -118,3 +118,15 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 ## OpenStreetMap tiles for G9 (MAP, 2026-12-23)
 
 15 tiles in `Sim/osm/g9/` (gitignored; sizes, map times and hashes in `Paper2/G9/downloads.txt`), (c) OpenStreetMap contributors, ODbL. Incomplete and not usable: Varanasi, Darjeeling (7% of the centre each). Biratnagar is used up as a check city (G9, 2026-12-23). Traced powers: `Sim/out/deepmimo/g9_*` (SIMULATED, gitignored, rebuilt by `Paper2/G9/build9.py`).
+
+2026-12-23 — Week14/results.csv.gz contains derived SIMULATED Biratnagar split adjustments from G9 GPS3, seed 5. Input digests in Week14/summary.txt. Existing OSM provenance and release checks apply. No new external data.
+
+2026-12-23 — figures/geography/scene.json derived from cached G9 Kathmandu and G10 Pokhara area 4 OSM snapshots, © OpenStreetMap contributors, ODbL. Simulated placements, no new observations.
+
+2026-12-23 — Week15/original preserves G10 approval, script, protocol, map receipt, trace, areas and GPS3 summary. Cached simulated Sionna features, maps © OpenStreetMap contributors ODbL. Week15/inputs.txt and Week16/run.log record original hashes. Week17/run.log lists DeepSense development decoded arrays. BeamReview.zip includes reduced simulated data, derived statistics and new model weights only; DeepSense raw data excluded. Review rights before redistribution. New confirmation data still locked.
+
+2026-12-23 — Week18, SIMULATED, Bharatpur and Butwal now spent. © OpenStreetMap contributors, ODbL. Snapshot records [Bharatpur](../Week18/bharatpur.json), [Butwal](../Week18/butwal.json). Scenes Sim/out/g18 and cached arrays Sim/out/deepmimo/g18_*; configuration and hashes in Week18. No field data.
+
+## Pokhara (MAP and SIMULATED, 2026-12-23)
+
+`Sim/osm/g9/pokhara.json` (13.9 MB, hash in `Paper2/G10/download.txt`), (c) OpenStreetMap contributors, ODbL; traced powers `Sim/out/deepmimo/g10_pokhara_*`; all gitignored. Opened once with approval (D67) and used up. The other nine test cities stay locked.

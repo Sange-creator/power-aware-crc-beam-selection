@@ -1,0 +1,12 @@
+Pokhara, positions exact. SIMULATED. 9 towers
+ 0 sweeps: Free 50.2 Point 39.6 Lookup 39.6 Hybrid 39.6 Ray2 37.0 no map 39.0 US 40.0
+   mark 1 False: +26.2% vs free | mark 2 False: +6.6% vs Point [-1.5%, +14.0%], fewer at 6/9 | mark 3 True: miss 0.088 (limit 0.104), towers at most 13%: 100%; Point misses 0.083
+   Ray2 43.0 52.6 35.6 44.3 43.1 41.4 32.5 32.6 7.8 | Point 50.8 51.5 46.3 47.0 41.3 35.5 36.6 38.6 9.1
+ 6 sweeps: Free 50.2 Point 39.6 Lookup 46.9 Hybrid 40.9 Ray2 32.0 no map 34.6 US 33.4
+   mark 1 True: +36.3% vs free | mark 2 True: +19.3% vs Point [+11.7%, +28.0%], fewer at 9/9 | mark 3 True: miss 0.085 (limit 0.104), towers at most 13%: 100%; Point misses 0.083
+   6 sweeps are paid back after 84 requests
+   Ray2 38.9 43.4 25.3 39.3 39.5 33.2 31.8 28.6 7.6 | Point 50.8 51.5 46.3 47.0 41.3 35.5 36.6 38.6 9.1
+25 sweeps: Free 50.2 Point 39.6 Lookup 42.1 Hybrid 33.7 Ray2 25.9 no map 27.0 US 26.7
+   mark 1 True: +48.3% vs free | mark 2 True: +23.0% vs Hybrid [+16.0%, +31.3%], fewer at 9/9 | mark 3 True: miss 0.086 (limit 0.104), towers at most 13%: 100%; Hybrid misses 0.086
+   25 sweeps are paid back after 264 requests
+   Ray2 31.8 33.3 24.3 30.3 31.4 27.0 25.3 22.4 7.6 | Hybrid 41.3 41.1 45.2 33.8 35.2 34.0 34.4 29.0 8.9

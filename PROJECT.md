@@ -1,3 +1,9 @@
+> **2026-12-23 [Week18 confirmation](Week18/REPORT.md) completed, SIMULATED.** Joint gate failed. Bharatpur saved 5.62% with 8.48% misses, Butwal saved 12.97% with 9.21% misses. Both sites are spent. No neural comparison. Next investigate fallback frequency on development data only.
+
+> **2026-12-23 current status, after E28.** [Week15](Week15/REPORT.md) preserves Pokhara's original GPS3 result. Its percentage marks survive an exhaustive fallback correction, unlike Biratnagar. Both cities are spent. [Week16](Week16/REPORT.md) tests a safe nested search on simulated development cities. Hybrid saves 27.7% over its safe coarse version; the new neural scorer failed its comparison. [Week17](Week17/REPORT.md) finds shorter lists but instability across measured drive partitions. Next proposed test is [Week18](Week18/PROTOCOL.md), frozen and locked pending approval. Historical instructions below are superseded by the city registry and CLAUDE.md.
+
+> **2026-12-23 review supersedes older status below.** [E28](docs/ERRATA.md) and [Week14](Week14/REPORT.md) identify a G8–G10 fallback flaw. In the G9 simulation, charging a full fallback removes both percentage wins at the planned thresholds. Next decision proposed: validate a nested search with a safe terminal action on development data before retraining. Follow CLAUDE.md on spent sites. [Review](review/REPORT.md).
+
 > **2026-12-22 audit:** read [docs/ERRATA.md](docs/ERRATA.md) and [Paper2/AUDIT/SYNTHESIS.md](Paper2/AUDIT/SYNTHESIS.md) first; several claims below are corrected.
 
 # Power-Aware Conformal Risk Control Under Deployment Shift
@@ -38,6 +44,8 @@ We give each approach the same measurement budget. On separate vehicle sequences
 - [Gate 0](Sim/gate0/REPORT.md) (pre-registered): Sionna twins of DeepSense development sites failed the realism bar; simulation is used only as a labelled stress test. The fairer [Gate 0b](Sim/gate0b/REPORT.md) (ceiling-relative) also failed: these line-of-sight routes cannot certify a ray tracer, so realism is not claimed.
 
 ## Next research decision
+
+**2026-12-23, G10 (main result so far, SIMULATED): the locked Pokhara test [passed](Paper2/G10/REPORT.md).** 21.5% fewer readings than the best untrained rule, 9 of 9 towers, 9.1% misses, with 25 local sweeps. The map adds only 3%. Next: a tuned classical rival that also uses the local sweeps, then the journal paper.
 
 **2026-12-23, G9 (current lead, SIMULATED):** a model trained on 12 Sionna cities, frozen, then tested once in [unseen Biratnagar](Paper2/G9/REPORT.md): 13% fewer readings than the best simple rule at 25 local sweeps, 9.3% misses. One city only; the planned two-city gate is inconclusive. Gain needs local sweeps, and the map adds little. [Pokhara protocol](Paper2/G10/PROTOCOL.md) written; decision needed: approve it and its one map download.
 

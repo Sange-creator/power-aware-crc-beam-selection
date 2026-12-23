@@ -1,0 +1,4 @@
+# Audit replay
+1. From the repository root run `python3 review/verify.py` for the lightweight integrity and arithmetic check. It requires only the standard library. The baseline values come from Paper2/G9/gate_gps3.txt.
+2. With the repository's Python dependencies and git history run `python3 review/check.py` and `python3 paper/label/check_numbers.py`. The first test deliberately asserts the historical bug occurs before checking the proposed fix. MISSING means local inputs could not be verified. The historical baseline is 8e0a32f.
+3. For a full recalculation use a scratch checkout and the three simulated G9 feature files whose hashes appear in Week14/summary.txt. Run `python3 Week14/audit.py` there, compare printed hashes and numeric rows. Do not invoke G10. Cached tensors and model weights are not bundled with these notes.

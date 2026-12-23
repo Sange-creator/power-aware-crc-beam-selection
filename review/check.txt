@@ -1,0 +1,28 @@
+compiled 131 Python files from snapshot path list 3.14.7 2.4.4
+verified Sim/out/g4_models/g9_Ray2-nomap_0.pt
+verified Sim/out/g4_models/g9_Ray2-nomap_1.pt
+verified Sim/out/g4_models/g9_Ray2-nomap_2.pt
+verified Sim/out/g4_models/g9_Ray2_0.pt
+verified Sim/out/g4_models/g9_Ray2_1.pt
+verified Sim/out/g4_models/g9_Ray2_2.pt
+verified Sim/out/g4_models/g8_0.pt
+verified Sim/out/g4_models/g8_1.pt
+verified Sim/out/g4_models/g8_2.pt
+verified Paper2/G9/build9.py
+verified Paper2/G9/city.py
+verified Paper2/G9/fetch.py
+verified Paper2/G9/g9.py
+verified Paper2/G9/run_train_cities.py
+verified Paper2/G8/fixed.py
+verified Paper2/G7/g7.py
+verified Paper2/G4/s1.py
+verified Paper2/G4/feats.py
+verified Paper2/G4/models.py
+verified Paper2/G4/ray2.py
+verified Paper2/G4/r3.py
+verified Paper2/G10/PROTOCOL.md
+verified Paper2/G10/g10.py
+tile partitions and suffix checks passed
+isolated peak, infinite threshold: True miss: [True] readings: [66]
+flat control passed. Regression REPRODUCED: infinite cutoff fails to ensure success.
+Reference fix passed 0, 1, 2 and 19 unreachable calibration cases.

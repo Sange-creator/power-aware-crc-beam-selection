@@ -1,0 +1,7 @@
+{
+  "city": "bharatpur",
+  "osm": "\u00a9 OpenStreetMap contributors, ODbL",
+  "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A120%5D%3B%28way%5Bbuilding%5D%2827.677%2C+84.425%2C+27.689%2C+84.441%29%3Brelation%5Bbuilding%5D%2827.677%2C+84.425%2C+27.689%2C+84.441%29%3Bway%5Bhighway%5D%2827.677%2C+84.425%2C+27.689%2C+84.441%29%3B%29%3Bout+body%3B%3E%3Bout+skel+qt%3B",
+  "timestamp": "2026-12-23T17:59:36Z",
+  "sha256": "1031b4252d389c5cfa83879ab42dca783879ebafeb8d0b6176262bd8d816b3d1"
+}

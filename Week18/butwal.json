@@ -1,0 +1,7 @@
+{
+  "city": "butwal",
+  "osm": "\u00a9 OpenStreetMap contributors, ODbL",
+  "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A120%5D%3B%28way%5Bbuilding%5D%2827.694%2C+83.457%2C+27.706%2C+83.473%29%3Brelation%5Bbuilding%5D%2827.694%2C+83.457%2C+27.706%2C+83.473%29%3Bway%5Bhighway%5D%2827.694%2C+83.457%2C+27.706%2C+83.473%29%3B%29%3Bout+body%3B%3E%3Bout+skel+qt%3B",
+  "timestamp": "2026-12-23T18:00:35Z",
+  "sha256": "ed0e64b378b97e032190bc4560f9a676b5038253bd1c23aff64175ac38b2603f"
+}

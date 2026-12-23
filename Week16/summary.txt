@@ -1,0 +1,42 @@
+                 reads     miss  fallback
+rule   width                             
+CE     64     43.71417  0.09446   0.06667
+       256    31.77554  0.09458   0.00000
+Cost   64     44.08058  0.09371   0.06667
+       256    32.14242  0.09354   0.00000
+Free   64     68.08321  0.07933   0.06667
+       256    58.30254  0.07954   0.00000
+Hybrid 64     43.70725  0.09617   0.06667
+       256    31.59204  0.09638   0.00000
+Lookup 64     51.40704  0.09550   0.06667
+       256    39.37212  0.09571   0.00000
+Point  64     62.39800  0.08392   0.06667
+       256    51.02762  0.08333   0.00000
+rule          CE   Cost   Free  Hybrid  Lookup  Point
+city                                                 
+nairobi    27.93  28.26  51.76   27.61   35.53  50.22
+singapore  29.55  29.95  62.22   29.93   38.20  52.45
+tempe      37.67  38.44  62.95   38.41   46.69  51.20
+tokyo      31.95  31.92  56.28   30.42   37.07  50.24
+Leave-one-city-out nested savings vs Hybrid
+city
+nairobi     -0.0157
+singapore   -0.0226
+tempe       -0.0246
+tokyo       -0.0074
+dtype: float64
+setup plus requests 10 {'CE': 11582, 'Cost': 11585, 'Free': 5447, 'Hybrid': 11580, 'Lookup': 11658, 'Point': 5374}
+setup plus requests 100 {'CE': 14442, 'Cost': 14478, 'Free': 10694, 'Hybrid': 14423, 'Lookup': 15201, 'Point': 9967}
+setup plus requests 1000 {'CE': 43040, 'Cost': 43406, 'Free': 63167, 'Hybrid': 42856, 'Lookup': 50636, 'Point': 55892}
+Hybrid read costs by original fallback status
+width      64                256           
+         count        mean count       mean
+fallback                                   
+False      224   28.543482   224  28.847812
+True        16  256.000000    16  70.011250
+width            64         256
+city                           
+nairobi    33.727333  27.611833
+singapore  42.394667  29.925167
+tempe      66.145333  38.408667
+tokyo      32.561667  30.422500

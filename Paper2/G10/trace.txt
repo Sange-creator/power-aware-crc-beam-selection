@@ -1,0 +1,29 @@
+pokhara_1 covered 14%, 3 towers [1349, 1331, 1366]
+pokhara_2 covered 11%, 3 towers [1351, 1355, 1367]
+pokhara_3 covered 14%, 3 towers [1264, 1310, 1359]
+pokhara_4 covered 17%, 3 towers [1351, 1350, 1368]
+  pokhara_4 0: 1351 users, reachable 1297, line of sight 0.46, 95 s
+  pokhara_4 1: 1350 users, reachable 1283, line of sight 0.13, 76 s
+  pokhara_4 2: 1368 users, reachable 1212, line of sight 0.78, 63 s
+  pokhara_4_low 0: 1351 users, reachable 1242, line of sight 0.17, 71 s
+  pokhara_4_low 1: 1350 users, reachable 1085, line of sight 0.09, 58 s
+  pokhara_4_low 2: 1368 users, reachable 1249, line of sight 0.71, 58 s
+pokhara_6 covered 2%, 3 towers [1353, 1360, 1333]
+pokhara_7 covered 6%, 3 towers [1361, 1354, 1369]
+pokhara_0 covered 0%, 0 towers []
+pokhara_5 covered 30%, 3 towers [1311, 1301, 1279]
+  pokhara_5 0: 1311 users, reachable 1215, line of sight 0.19, 60 s
+  pokhara_5 1: 1301 users, reachable 1230, line of sight 0.14, 61 s
+AGX: exceeded compiled variants footprint limit
+  pokhara_5 2: 1279 users, reachable 1108, line of sight 0.16, 78 s
+  pokhara_5_low 0: 1311 users, reachable 874, line of sight 0.15, 49 s
+  pokhara_5_low 1: 1301 users, reachable 794, line of sight 0.10, 55 s
+  pokhara_5_low 2: 1279 users, reachable 713, line of sight 0.07, 64 s
+pokhara_8 covered 23%, 3 towers [1310, 1332, 1355]
+  pokhara_8 0: 1310 users, reachable 1193, line of sight 0.30, 75 s
+  pokhara_8 1: 1332 users, reachable 1222, line of sight 0.20, 77 s
+  pokhara_8 2: 1355 users, reachable 1283, line of sight 0.91, 71 s
+  pokhara_8_low 0: 1310 users, reachable 978, line of sight 0.30, 63 s
+  pokhara_8_low 1: 1332 users, reachable 901, line of sight 0.14, 70 s
+  pokhara_8_low 2: 1355 users, reachable 1327, line of sight 0.91, 63 s
+areas: ['pokhara_4', 'pokhara_5', 'pokhara_8'] 

@@ -1,0 +1,5 @@
+# E28 repair, 2026-12-23. All radio scenes SIMULATED.
+Original G10 GPS3 summary known. Do not run G10, change its code, or fit on it. Reconstruct only the terminal action cost for the same 100 tile partitions, 19 calibration and 25 context sweeps, seed 10, three areas, 9 towers. Use Week14 tie/flag checks. Apply common adjustment to all reported means, propagate rounding, report deletion of each area and paired tower bootstrap descriptively. Original gates 30% vs Free, 10% vs best simple rule with 7/9 wins and lower interval positive, overall misses <=10% plus tolerance and 85% towers <=13%. Do not call post-hoc analysis confirmation. No fresh test until separate protocol.
+
+## Additional historical audit fixed after Pokhara sensitivity, before G8 recalculation
+For all existing G8 fixed New York and two gate city results plus G9, use the historical seeds, 100 draws, terminal-cost identity, report area mean increment only when the unique-max check passes. Compare the G8 GPS3 6/25 means to the original 5% saving criterion. No new inference. GPS corruption changes neither simulated power nor sampling tiles; verify this on available files.

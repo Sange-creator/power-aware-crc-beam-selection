@@ -1,0 +1,9 @@
+                        infinite      extra      drop
+scene                                                
+city_13_columbus_28     0.000000   0.000000  0.000000
+city_9_sanfrancisco_28  0.040000   7.557542  0.000480
+g8_newyork_D            0.143333  27.083654  0.004758
+g8_newyork_DO           0.143333  27.083654  0.004758
+g8_newyork_S            0.090000  17.017290  0.002876
+g9_biratnagar           0.110000  20.776789  0.003433
+seconds 0.4885530471801758

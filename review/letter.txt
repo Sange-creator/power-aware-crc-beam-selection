@@ -1,0 +1,12 @@
+R2 0.18-0.41 (n=11) ceiling 0.42-0.64 (n=11) floor 2.0-4.6 (n=11)
+mean R2 0.30563636363636365 median 0.346
+stopped [('0.767', '0.876', '1.000'), ('0.877', '0.936', '1.000'), ('0.565', '0.752', '0.995'), ('0.634', '0.796', '0.988'), ('0.396', '0.630', '0.995')]
+N-APS size 3.4-12.3 (n=11) loss 0.02-0.13 (n=11) coverage 0.885-0.940 (n=11) below 0
+P-named size 1.0-4.0 (n=11) loss 0.10-0.42 (n=11) coverage 0.880-0.993 (n=11) below 8
+P-skip1 size 1.0-3.4 (n=11) loss 0.11-0.45 (n=11) coverage 0.879-0.991 (n=11) below 9
+ratio 2.0-4.7 (n=11) smallest ratio in any setting 1.5202727294785627
+runner-up gap 64 0.05-0.21 (n=11) between drives within 1 dB 0.55-0.97 (n=11)
+16 beams ceiling 0.65-0.89 (n=11) floor 1.0-1.9 (n=11)
+['start 0: list / fair floor below 1: P-named 4/11, P-skip1 4/11', 'start 2: list / fair floor below 1: P-named 4/11, P-skip1 3/11'] ['pair floor is the tighter one in 33/33; share of the true size reached: pair 0.77, entropy 0.58 (medians)']
+named-beam methods at or above floor (coverage any): True 66 min size/floor 1.6717171717171717
+P-cover scenario 5 17.42

@@ -1,0 +1,110 @@
+[
+  {
+    "city": "g18_bharatpur",
+    "tower": 0,
+    "kind": "SIMULATED",
+    "tx": [
+      -296.2772690545797,
+      -78.64713698221314,
+      6.0
+    ],
+    "yaw": 2.984988637977898,
+    "rx_height": 2,
+    "positions": "f2e988abe34dc9fc30eea271babfd2304b872698490111d53448f3ab7c373b8d",
+    "files": {
+      "buildings.ply": "949e039a41f88db9ecbd9b97a770ff3e413d33e5054333473461a0cfa99dd939",
+      "ground.ply": "8dcd3179ebedc94696ddd50d5dcf92625b89f2de354063369464aadaa84b1a11",
+      "scene.xml": "db1c5010cafc443956f8756162865d4f152d00b29bd8444d97ea6bcd5abba425"
+    }
+  },
+  {
+    "city": "g18_bharatpur",
+    "tower": 1,
+    "kind": "SIMULATED",
+    "tx": [
+      -308.6868855060271,
+      66.21493547011961,
+      6.0
+    ],
+    "yaw": -2.774781157487719,
+    "rx_height": 2,
+    "positions": "464af06151e96c978ac2a09705c625433087fe87b54305636b717353780d63e6",
+    "files": {
+      "buildings.ply": "fede1c95866126d31bfddeca114b765820bf461588efc87bb892fb202d81c089",
+      "ground.ply": "8dcd3179ebedc94696ddd50d5dcf92625b89f2de354063369464aadaa84b1a11",
+      "scene.xml": "db1c5010cafc443956f8756162865d4f152d00b29bd8444d97ea6bcd5abba425"
+    }
+  },
+  {
+    "city": "g18_bharatpur",
+    "tower": 2,
+    "kind": "SIMULATED",
+    "tx": [
+      31.218363614077013,
+      311.4635706171218,
+      6.0
+    ],
+    "yaw": 2.730418605677975,
+    "rx_height": 2,
+    "positions": "efdff1ec43778097c5d9c1cdd11594b032d7b31a4226d911eb3e0dbffecc6de7",
+    "files": {
+      "buildings.ply": "d94e8d6c6a29502e2a894f9bb5038277efa3d406e470d281233a975abe9552bb",
+      "ground.ply": "8dcd3179ebedc94696ddd50d5dcf92625b89f2de354063369464aadaa84b1a11",
+      "scene.xml": "db1c5010cafc443956f8756162865d4f152d00b29bd8444d97ea6bcd5abba425"
+    }
+  },
+  {
+    "city": "g18_butwal",
+    "tower": 0,
+    "kind": "SIMULATED",
+    "tx": [
+      71.27923074597204,
+      -39.49773907249255,
+      6.0
+    ],
+    "yaw": 0.4843910625653855,
+    "rx_height": 2,
+    "positions": "13927dd5a2130c626d54bbe8a530cc9fb38288608f83a9d62e5abf80f672f230",
+    "files": {
+      "buildings.ply": "2529c86fb08cb46f66e1f2af622429278b979199db5c7ecf61f9d9f4871c55d8",
+      "ground.ply": "8dcd3179ebedc94696ddd50d5dcf92625b89f2de354063369464aadaa84b1a11",
+      "scene.xml": "db1c5010cafc443956f8756162865d4f152d00b29bd8444d97ea6bcd5abba425"
+    }
+  },
+  {
+    "city": "g18_butwal",
+    "tower": 1,
+    "kind": "SIMULATED",
+    "tx": [
+      -129.5087858828814,
+      -154.59113572777426,
+      6.0
+    ],
+    "yaw": 1.1764264791161076,
+    "rx_height": 2,
+    "positions": "c2ca5b89bb7661d0be5a5645853935bed6f35c2d5c4ba9a0c623d328ca4e42f3",
+    "files": {
+      "buildings.ply": "78e18791a94a91de343b04b8e5f9cb88250240a06136fa6807a4a370f7cb1071",
+      "ground.ply": "8dcd3179ebedc94696ddd50d5dcf92625b89f2de354063369464aadaa84b1a11",
+      "scene.xml": "db1c5010cafc443956f8756162865d4f152d00b29bd8444d97ea6bcd5abba425"
+    }
+  },
+  {
+    "city": "g18_butwal",
+    "tower": 2,
+    "kind": "SIMULATED",
+    "tx": [
+      -110.53239120886552,
+      198.14366607391068,
+      6.0
+    ],
+    "yaw": 0.8370634049803929,
+    "rx_height": 2,
+    "positions": "45b54bb4e2bb84879169c1aa60cd61e52b228788aabf27e3a51bbf9d593cb49d",
+    "files": {
+      "buildings.ply": "6380d61ed989d0a7f8e11a32e36639826055d0faab762b5dcdf0042d1853395e",
+      "ground.ply": "8dcd3179ebedc94696ddd50d5dcf92625b89f2de354063369464aadaa84b1a11",
+      "scene.xml": "db1c5010cafc443956f8756162865d4f152d00b29bd8444d97ea6bcd5abba425"
+    }
+  }
+]

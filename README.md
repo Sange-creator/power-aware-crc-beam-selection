@@ -1,5 +1,7 @@
 # Power-Aware Conformal Risk Control Under Deployment Shift
 
+**2026-12-23 review:** [review/](review/REPORT.md) contains the referee report, checks and candidate fix. [Week14/](Week14/REPORT.md) quantifies the simulated fallback cost. [Replay](review/README.md).
+
 **New here? Read [the full story in plain words](docs/FULL_STORY.pdf) first.**
 
 Research code and records for a paper in progress on **mmWave beam selection at a new
@@ -24,6 +26,8 @@ base-station site when only a few full beam sweeps are allowed**.
    Sionna) gives breadth and is always labelled as simulated.
 
 > **2026-12-22 audit:** several earlier claims are corrected or withdrawn; read [docs/ERRATA.md](docs/ERRATA.md) first.
+
+> **2026-12-23 (simulated):** the frozen unseen-city model passed the locked [Pokhara test](Paper2/G10/REPORT.md): 21.5% fewer beam readings than the best untrained rule at nine of nine towers, 9.1% misses, given 25 local sweeps.
 
 ## Status (2026-12-22)
 
@@ -137,3 +141,15 @@ cd Week5 && python3 budget.py
 ```
 
 The exact command, runtime and seed are in each folder's `REPORT.md`.
+
+- [Nepal geographic project figure](figures/geography/README.md) — real streets with simulated towers.
+
+## E28 follow-up and reviewer kit
+
+- [Week15](Week15/REPORT.md) preserves the original Pokhara GPS3 evaluation and audits affected simulations.
+- [Week16](Week16/REPORT.md) contains the corrected search implementation and comparison, with six small development checkpoints.
+- [Week17](Week17/REPORT.md) evaluates the measured letter using full drive-level refits.
+- [Week18](Week18/PROTOCOL.md) contains the frozen, approval-gated external test.
+- [Reviewer replay](reviewer/README.md) and [archive](BeamReview.zip). Rebuild locally with bash reviewer/check.sh using the existing feature caches and Week1 data. Run replay.py inside the extracted folder.
+
+[Week18 result](Week18/REPORT.md) supersedes pending status. [Nepal confirmation replay](NepalConfirmation.zip) reproduces the simulated comparison from cached inputs.

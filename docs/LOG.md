@@ -1,8 +1,21 @@
+## 2026-12-23 | Week18 SIMULATED external test
+Approved and verified frozen sources. One OSM snapshot per city. Six towers passed eligibility. [Result](../Week18/REPORT.md) failed joint savings gate. Extracted NepalConfirmation.zip replay matched cached input hashes, all 1,200 split-method rows and accounting. Archive SHA256 d30413452329936b0e70546a4e6458ca8f4a9d6faee75dba62c4f02c747e1f7d.
+
+## 2026-12-23 | E28 follow-up
+- [Week15](../Week15/REPORT.md) post-hoc SIMULATED adjustment. 28/900 infinite Pokhara GPS3 splits. Cost rises 5.8824 for each rule. Corrected savings against Hybrid about 18.4%. G8 and G9 historical checks in history.txt.
+- [Week16](../Week16/REPORT.md) SIMULATED dev. Nested Hybrid 31.59 vs safe coarse 43.71. New neural cost scorer fails. Sequential checks 336/336.
+- [Week17](../Week17/REPORT.md) MEASURED development refits, five scenarios. P-named shorter on average but 10.67% misses in scenario 4. No external confirmation.
+- Built a replay bundle and checked 5,780 rows in a separate extraction. Week18 protocol and code hashes frozen; no new city accessed.
+
 # Research log
+
+- **2026-12-23, independent review, E28.** [Checks](../review/check.txt) reproduce an infinite-cutoff failure. [Week14](../Week14/REPORT.md), SIMULATED G9 post-hoc, adds 20.776789 reads with exhaustive fallback. Both savings thresholds fail. Letter arithmetic checked from archived tables. No new locked tests or changes to frozen code.
 
 Newest first. One entry per run, result, data change or decision. Each entry: what was done, result in one or two lines, where the files are, what it changed.
 
 ## 2026-12-19
+
+- **2026-12-23, G10 PASSED (SIMULATED, D67): the locked Pokhara test.** Frozen model of 12 cities, nine towers, 3 m error, 25 sweeps: 27.0 readings against Hybrid 34.4 (21.5% fewer [13.7, 30.4], 9/9 towers) and model-free 50.2 (46.2% fewer), miss 9.1%. Holds with 6 sweeps (18.0%) and with other height guesses (17.4%). Without sweeps no clear gain. The map adds only 3%, and US-trained weights do nearly as well. Three of nine grid points qualified, the minimum. [Report](../Paper2/G10/REPORT.md).
 
 - **2026-12-23, G10 protocol written (D66), Pokhara still locked.** Frozen G9 model, one map file, up to four grid-chosen areas and 12 towers, marks fixed ([protocol](../Paper2/G10/PROTOCOL.md)). The code refuses to fetch or build without `APPROVED`. Checked on Biratnagar: G9 numbers repeat exactly. Break-even of the 25 local sweeps there: 297 requests per tower. A leftover shell of the first G8 run (idle for 4 h, no effect on results) was stopped.
 
@@ -442,3 +455,5 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## Before 2026-12-18
 - Discovery05, Discovery07 (D07), selector study: synthetic, see `archive/`. Week 1 measured pilot-placement study. Discovery01–04 are missing and must not be cited.
+
+2026-12-23 — Geography figure in figures/geography, derived from existing G9/G10 OSM inputs and deterministic planning only. No evaluation or change to frozen runs.

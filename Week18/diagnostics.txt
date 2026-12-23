@@ -1,0 +1,6 @@
+bharatpur 0 fraction in sector 1.0 LOS absolute angle errors, median and p90 degrees [0.20964739 0.63844514]
+bharatpur 1 fraction in sector 1.0 LOS absolute angle errors, median and p90 degrees [0.15708242 0.43302981]
+bharatpur 2 fraction in sector 1.0 LOS absolute angle errors, median and p90 degrees [0.18848041 1.21374941]
+butwal 0 fraction in sector 1.0 LOS absolute angle errors, median and p90 degrees [0.15488714 0.35864553]
+butwal 1 fraction in sector 1.0 LOS absolute angle errors, median and p90 degrees [0.15935628 0.48691332]
+butwal 2 fraction in sector 1.0 LOS absolute angle errors, median and p90 degrees [0.21267413 0.70536586]
