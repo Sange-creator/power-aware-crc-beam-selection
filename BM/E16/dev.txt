@@ -1,0 +1,17 @@
+E16 dev. MEASURED. Mean list size (coverage), 90% target. Config {'N-topK': (120, 0.5), 'N-LAC': (120, 0.5), 'N-APS': (120, 0.5), 'P-topK': (30, 1.5), 'P-named': (60, 1.5), 'P-marg': (15, 1.5), 'P-skip1': (120, 1.5), 'P-skip2': (120, 1.5), 'P-skip3': (120, 1.5), 'P-cover': (60, 1.5)}
+scenario 1: floor for named-beam lists 1.98 [1.82,2.19]
+   N-topK 3.95 (0.926)  N-LAC 3.31 (0.901)  N-APS 3.40 (0.900)  P-topK 1.00 (0.934)  P-named 1.03 (0.913)  P-marg 1.00 (0.948)  P-skip1 1.14 (0.904)  P-skip2 1.16 (0.904)  P-skip3 1.27 (0.903)  P-cover 1.00 (0.936)  N-topK/net 4.15 (0.930)  N-LAC/net 3.45 (0.905)  N-APS/net 3.49 (0.906)  P-marg/net 1.09 (0.935)
+   P-cover against P-topK: -0.3% shorter [-0.5%,-0.1%]; below the floor: True
+scenario 2: floor for named-beam lists 2.28 [1.91,2.68]
+   N-topK 5.23 (0.891)  N-LAC 4.62 (0.885)  N-APS 4.74 (0.886)  P-topK 2.09 (0.908)  P-named 1.59 (0.883)  P-marg 2.14 (0.891)  P-skip1 1.63 (0.888)  P-skip2 1.79 (0.888)  P-skip3 2.53 (0.883)  P-cover 1.26 (0.892)  N-topK/net 6.87 (0.898)  N-LAC/net 5.70 (0.890)  N-APS/net 5.83 (0.890)  P-marg/net 3.38 (0.881)
+   P-cover against P-named: +20.3% shorter [+18.4%,+22.3%]; below the floor: True
+scenario 3: floor for named-beam lists 3.77 [3.08,5.09]
+   N-topK 14.72 (0.925)  N-LAC 12.52 (0.925)  N-APS 12.65 (0.924)  P-topK 5.97 (0.921)  P-named 4.02 (0.908)  P-marg 10.73 (0.910)  P-skip1 3.53 (0.912)  P-skip2 3.84 (0.912)  P-skip3 5.15 (0.914)  P-cover 2.81 (0.910)  N-topK/net 19.76 (0.925)  N-LAC/net 18.34 (0.924)  N-APS/net 18.71 (0.923)  P-marg/net 12.25 (0.907)
+   P-cover against P-skip1: +20.3% shorter [+17.5%,+22.8%]; below the floor: True
+scenario 4: floor for named-beam lists 4.58 [3.70,6.18]
+   N-topK 12.67 (0.890)  N-LAC 11.62 (0.879)  N-APS 11.92 (0.883)  P-topK 4.75 (0.896)  P-named 3.91 (0.882)  P-marg 10.76 (0.885)  P-skip1 3.23 (0.882)  P-skip2 3.13 (0.881)  P-skip3 4.04 (0.884)  P-cover 3.15 (0.881)  N-topK/net 14.51 (0.894)  N-LAC/net 12.98 (0.885)  N-APS/net 13.49 (0.887)  P-marg/net 11.64 (0.884)
+   P-cover against P-skip2: -0.9% shorter [-5.1%,+3.1%]; below the floor: True
+scenario 7: floor for named-beam lists 4.06 [3.18,5.64]
+   N-topK 12.58 (0.919)  N-LAC 13.58 (0.908)  N-APS 11.52 (0.912)  P-topK 3.61 (0.930)  P-named 2.54 (0.910)  P-marg 19.42 (0.912)  P-skip1 2.26 (0.908)  P-skip2 2.51 (0.909)  P-skip3 3.69 (0.909)  P-cover 2.16 (0.905)  N-topK/net 21.91 (0.913)  N-LAC/net 20.98 (0.910)  N-APS/net 21.16 (0.909)  P-marg/net 21.46 (0.914)
+   P-cover against P-skip1: +4.1% shorter [-0.0%,+8.0%]; below the floor: True
+F1 floor respected 5/5; F2 below floor 5; F3 at least 5% shorter 2, interval above zero 2; F4 coverage 5

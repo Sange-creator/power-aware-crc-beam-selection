@@ -34,3 +34,8 @@ All thresholds use the same split-conformal rule, with calibration samples from 
 - F4: P-cover covers at least 87% in every scenario.
 
 F3 fails: the greedy step is not a contribution and is dropped; the simplest goal-P method is used. F2 fails: we may not say "shorter than any named-beam list could be".
+
+## Amendment after the first dev run, before the freeze (first run kept in `dev_first.txt`)
+- The chosen settings lay at the edge of the grid. The grid is widened for **all** methods: 15, 30, 60, 120 neighbours; distance scale 0.5, 1.5, 5 m.
+- A simple rival is added, **P-skip1/2/3**: beams by probability of being best, leaving out those within 1, 2 or 3 positions of a beam already listed. If it matches P-cover, the greedy step is not needed. It counts as an "other goal-P method" in F3.
+- In F3 the rival is the goal-P method with the smallest mean size *on the test data of that scenario*, which favours the rival.
