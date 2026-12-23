@@ -1,0 +1,147 @@
+{
+ "final 6": {
+  "kernel": {
+   "lr": 2.9136535817123734,
+   "lt": 8.630605418238092,
+   "tail": 2.0,
+   "n0": 0.28036277361955864,
+   "gam": 0.5,
+   "sm": 1,
+   "turn": 0.5,
+   "stride": 4,
+   "up": true
+  },
+  "readings": 8.023049185549185,
+  "Free": [
+   "Free",
+   1,
+   true
+  ],
+  "Point": [
+   "Point",
+   4,
+   true
+  ],
+  "Lookup": [
+   "Lookup",
+   4,
+   true
+  ]
+ },
+ "final 25": {
+  "kernel": {
+   "lr": 2.9136535817123734,
+   "lt": 8.630605418238092,
+   "tail": 2.0,
+   "n0": 0.28036277361955864,
+   "gam": 0.5,
+   "sm": 1,
+   "turn": 0.5,
+   "stride": 4,
+   "up": true
+  },
+  "readings": 7.798377057613167,
+  "Free": [
+   "Free",
+   1,
+   true
+  ],
+  "Point": [
+   "Point",
+   4,
+   true
+  ],
+  "Lookup": [
+   "Lookup",
+   4,
+   true
+  ]
+ },
+ "A": {
+  "kernel": {
+   "lr": 2.9136535817123734,
+   "lt": 8.630605418238092,
+   "tail": 2.0,
+   "n0": 0.28036277361955864,
+   "gam": 0.5,
+   "sm": 1,
+   "turn": 0.5,
+   "stride": 4,
+   "up": true
+  },
+  "readings": 8.914825791700792,
+  "Free": [
+   "Free",
+   1,
+   true
+  ],
+  "Point": [
+   "Point",
+   4,
+   true
+  ],
+  "Lookup": [
+   "Lookup",
+   4,
+   true
+  ]
+ },
+ "B": {
+  "kernel": {
+   "lr": 2.9136535817123734,
+   "lt": 8.630605418238092,
+   "tail": 2.0,
+   "n0": 0.28036277361955864,
+   "gam": 0.5,
+   "sm": 1,
+   "turn": 0.5,
+   "stride": 4,
+   "up": true
+  },
+  "readings": 6.278348348348349,
+  "Free": [
+   "Free",
+   1,
+   true
+  ],
+  "Point": [
+   "Point",
+   4,
+   true
+  ],
+  "Lookup": [
+   "Lookup",
+   4,
+   true
+  ]
+ },
+ "E": {
+  "kernel": {
+   "lr": 2.9136535817123734,
+   "lt": 8.630605418238092,
+   "tail": 2.0,
+   "n0": 0.28036277361955864,
+   "gam": 0.5,
+   "sm": 1,
+   "turn": 0.5,
+   "stride": 4,
+   "up": true
+  },
+  "readings": 8.644684002184002,
+  "Free": [
+   "Free",
+   1,
+   true
+  ],
+  "Point": [
+   "Point",
+   4,
+   true
+  ],
+  "Lookup": [
+   "Lookup",
+   4,
+   true
+  ]
+ }
+}
