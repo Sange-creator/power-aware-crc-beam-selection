@@ -1,6 +1,6 @@
 # Letter outline, version 2 (2026-12-23, after E12-E16)
 
-Status: outline, not a draft. Candidate venue: IEEE WCL (format to be checked). Project title stays with the wider work; the owner decides.
+Status: **drafted** in `main.tex` (2026-12-23); this outline is kept as history. Candidate venue: IEEE WCL (format to be checked). Project title stays with the wider work; the owner decides.
 
 **Working title:** Do Not Ask for the Best Beam: A Measured Floor on Beam-List Size for Oversampled Codebooks
 

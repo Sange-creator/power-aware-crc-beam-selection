@@ -4,9 +4,15 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+### 2026-12-23 Letter drafted; E17 robustness (MEASURED, post hoc) — paper/label, BM/E17
+- Full 4-page draft: [paper/label/main.pdf](../paper/label/main.pdf), framed as a study of limits, as the user asked. Every quoted number is recomputed by `check_numbers.py`.
+- Lead comparison is now P-named (8 of 11 below the floor), not the better of two variants (P-skip1, 9 of 11).
+- E17: 8 of 11 at matching radius 0.1, 0.25 and 0.5 m. But 4 of 11 at a 5% miss target or 0.5 dB tolerance. Plain-loop recomputation matched for scenario 7.
+- Reading: SCAN-BEST (v1) and the entropy-bound paper have no floor of this kind. A Rényi bound by Sason and Verdú implies ours for fixed list length, so the mathematics is credited to them.
+
 ### 2026-12-23 E16 beam lists against the named-beam floor (MEASURED; dev, frozen run, post hoc checks) — BM/E16
 - New covering method (P-cover) **failed** its frozen test (F3: 1 of 6, 4 needed; 17.4 beams at scenario 5) and is dropped.
-- Simple power-aware lists are 2.0–4.7 times shorter than named-beam lists with the same model and rule, and shorter than any named-beam list could be in 9 of 11 scenarios (P-skip1; post hoc). Price 0.10–0.45 dB.
+- Simple power-aware lists are 2.0–4.7 times shorter than named-beam lists with the same type of model and rule, and shorter than any named-beam list could be in 9 of 11 scenarios (P-skip1; post hoc). Price 0.10–0.45 dB.
 - Near-optimal conformal beam sets are prior work (SCAN-BEST, Shafiei; AL-Fadhli et al. on DeepSense in preparation). The floor was not found elsewhere so far. Ceiling credited to Cover–Hart 1967 (E25).
 - E16b: with 16 beams power-aware lists are below the floor in only 4 of 11 (needed 6), so the message is limited to closely spaced beams. The pair floor is tighter than a Fano entropy floor in 33 of 33 simulated cases (77% against 58% of the true size).
 - Letter outline rewritten around the floor.

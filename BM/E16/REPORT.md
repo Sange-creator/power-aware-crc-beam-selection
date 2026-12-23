@@ -31,7 +31,7 @@ Post hoc and exploratory (attack B1). The floor is set at the coverage each powe
 | 33 | 4.68 | 1.00 | 1.00 | 0.38 (0.32-0.45) |
 | 34 | 4.65 | 1.00 | 1.00 | 0.36 (0.33-0.40) |
 
-- Same data, same model, same conformal rule: asking for "within 1 dB" instead of "the named beam" makes lists **2.0 to 4.7 times shorter** (P-named, median 3.1).
+- Same data, same type of model and same conformal rule, with neighbour settings tuned separately for each goal (corrected, E26): asking for "within 1 dB" instead of "the named beam" makes lists **2.0 to 4.7 times shorter** (P-named, median 3.1).
 - P-skip1 is shorter than **any** position-only list that contains the named beam as often could be, in **9 of 11** scenarios (P-named: 8 of 11). Scenario 3 is unclear and scenario 5 is not below.
 - **Price:** the best listed beam is on average 0.10-0.45 dB below the strongest, against 0.02-0.13 dB for named-beam lists.
 - Cut to the same length, the named-beam list contains the named beam only 42-69% of the time.

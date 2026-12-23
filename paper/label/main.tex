@@ -1,0 +1,146 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,url,xcolor,cite}
+\newtheorem{proposition}{Proposition}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% Letter draft, 2026-12-23. Numbers come from BM/E11-E17. Figures and tables: python3 paper/label/figures.py. Compile: tectonic paper/label/main.tex
+\begin{document}
+\title{Do Not Ask for the Best Beam: A Measured Floor on Beam-List Length for Oversampled Codebooks}
+\author{\todo{Authors, affiliations, funding}}
+\maketitle
+
+\begin{abstract}
+Position-aided beam prediction is usually scored by whether a model names the strongest beam, or by whether a short list contains it. We ask how well any position-based model could do. When two vehicles pass the same spot, their beam sweeps often name different best beams. From the rate at which they agree, and without training a model, we obtain a ceiling on top-1 accuracy and a floor on the average length of any list that contains the named beam with a given probability. On 11 scenarios of measured 60~GHz data with 64 beams, the ceiling is 0.42--0.64 and the floor at 90\% coverage is 2.0--4.6 beams. Lists that instead accept any beam within 1~dB of the strongest fall below this floor in 8 of 11 scenarios, at a mean loss of 0.10--0.42~dB. The effect depends on beam overlap: with 16 of the 64 beams, it remains in 4 of 11 scenarios. It also shrinks at stricter miss targets. This is a study of limits, not a new predictor.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Beam prediction, beam selection, conformal prediction, millimeter wave, performance limits.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A millimeter-wave base station can avoid a full beam sweep if a model predicts good beams from the user's position. Such models are commonly scored by top-$k$ accuracy: does the list contain the beam that measured strongest~\cite{morais}? On real data these scores are modest. Is the model weak, or is the target itself unpredictable?
+
+The authors of the first large measured study already noted that the best beam can change at a fixed position, through fading, noise, and overlapping beam patterns~\cite{morais}, and later work proposed power-based scores because several beams can perform alike~\cite{vuckovic}. Neither says how large the effect is. This letter measures it.
+
+Our tool is simple. If two independent passes at one position name the same best beam only 35\% of the time, the median in our data, no function of position can name it reliably. The agreement rate gives limits that hold for every position-based model, of any size.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item A floor on the average length of any position-based beam list that contains the named beam with a given probability, estimated from pairs of passes without a model (Section~\ref{sec:floor}).
+\item Its measurement, with the matching top-1 ceiling, on 11 scenarios of measured 60~GHz data (Section~\ref{sec:measured}).
+\item Evidence that lists which accept a beam within 1~dB fall below this floor in 8 of 11 scenarios, and the conditions under which they do not (Sections~\ref{sec:lists} and~\ref{sec:when}).
+\end{itemize}
+
+\textbf{What is not new.} Beam sets guaranteed to contain a \emph{near-optimal} beam exist, built with conformal methods on ray-traced data~\cite{scanbest,shafiei}, and a concurrent project builds 1~dB sets on the same measured dataset~\cite{fadhli}. We do not propose another. We found no comparison of either kind of set with a limit that holds for all models. The ceiling follows from Cover and Hart~\cite{coverhart}. Entropy-based bounds on set size are known~\cite{correia}, and a R\'enyi-entropy bound of Sason and Verd\'u~\cite{sasonverdu} implies our floor when the list length is fixed.
+
+\section{Limits From Pairs of Passes}\label{sec:floor}
+Let $X$ be the user position and $Y\in\{1,\dots,M\}$ the beam that measures strongest in one sweep, with $p_y(x)=\Pr(Y=y\mid X=x)$. Consider a second pass at the same position whose label $Y'$ has the same distribution and is independent of $Y$ given $X$. The \emph{agreement rate} is
+\begin{equation}
+R_2=\Pr(Y=Y')=\mathbb{E}\Big[\sum\nolimits_y p_y(X)^2\Big].
+\end{equation}
+A position-based list $\mathcal{C}(X)$ may depend on $X$, on training data from other passes, and on its own randomness, but not on the sweep being predicted.
+
+\begin{proposition}\label{prop}
+If $\Pr(Y\in\mathcal{C}(X))\ge c$, then $\mathbb{E}|\mathcal{C}(X)|\ge c^2/R_2$. In addition, any position-based prediction $\hat y(X)$ satisfies $\Pr(\hat y(X)=Y)\le\sqrt{R_2}$.
+\end{proposition}
+\begin{IEEEproof}
+For any fixed training data and randomness, the Cauchy--Schwarz inequality gives $\sum_{y\in\mathcal{C}(x)}p_y(x)\le\sqrt{|\mathcal{C}(x)|}\,\sqrt{\sum_y p_y(x)^2}$. Taking expectations over $X$, the training data, and the randomness, and applying the inequality again, gives $c\le\sqrt{\mathbb{E}|\mathcal{C}(X)|}\sqrt{R_2}$. The second claim is the case $|\mathcal{C}|=1$.
+\end{IEEEproof}
+
+The floor covers lists whose length varies with position, whether or not they are conformal. Cover and Hart give a slightly tighter ceiling~\cite{coverhart}; we use $\sqrt{R_2}$ because it is simpler and, being looser, does not overstate our case.
+
+\textbf{Estimation.} We treat two samples from \emph{different drives} within $r=0.25$~m as two passes at one position. For each sample we average agreement over the other drives nearby, each drive counting equally, and then average over samples that have at least one such drive. Intervals are 95\% bootstrap intervals that resample whole drives on both sides of the pairs. If $p_y(x)$ changes within $r$, agreement is underestimated and the floor is too high; Section~\ref{sec:when} varies $r$.
+
+\textbf{Tightness.} On simulated labels with known probabilities (33 cases built from the measured positions), the floor reached a median 77\% of the smallest possible average length. The entropy bound of~\cite{correia}, in its form for expected set size and given the \emph{true} conditional entropy, reached 58\% and was lower in all 33 cases. The conditional entropy is hard to estimate in practice, whereas $R_2$ needs only pairs.
+
+\section{Measured Ceiling and Floor}\label{sec:measured}
+We use DeepSense~6G~\cite{deepsense}: a 16-element receive array at 60~GHz sweeps 64 beams while a vehicle carrying the transmitter drives past, with GPS position. We use scenarios 1--5, 7--9, and 32--34. Scenarios 1 and 2, 3 and 4, and 8 and 9 share a base station, as do 32--34, so the 11 scenarios cover six sites.
+
+Table~\ref{tab:main} gives the results. Passes agree in 18--41\% of cases, so the ceiling is 0.42--0.64 and the floor at 90\% coverage is 2.0--4.6 beams. A nearest-neighbor model tested on held-out drives stays below the ceiling everywhere, as do the best published position-only scores for scenarios 1--9~\cite{morais}, 0.28--0.56 on those we use, although the released code for the latter splits by sample and not by drive. Some of these gaps are wide: we do not claim that current models are at the limit.
+
+\begin{table}[t]
+\caption{Measured Limits and List Lengths, 64 Beams. Ratios Are List Length Over the Floor at the Same Coverage; Bold: Whole 95\% Interval Below 1. The First Five Scenarios Were Used for Tuning}
+\label{tab:main}\centering\footnotesize\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}rrccccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Top-1} & \multicolumn{2}{c}{Length / floor} & Loss\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Sc. & Drives & $R_2$ & Model & Ceiling & Named & Within 1 dB & (dB)\\
+\midrule
+\input{tab_main}
+\end{tabular}
+\end{table}
+
+\textbf{The name is unstable; the power, less so.} The runner-up beam is typically only 0.05--0.21~dB weaker than the best (scenario medians). Some vehicles were stopped in five scenarios. Sweeps taken about 0.1~s apart then name the same beam in 77\% and 88\% of pairs in scenarios 1 and 2, but in only 57\%, 63\%, and 40\% in scenarios 32--34. In those three, at those moments, \emph{any} sensor that does not read the beams, such as a camera, is capped at 0.75, 0.80, and 0.63. Yet the first sweep's beam is still within 1~dB on the next sweep in at least 98.8\% of pairs in all five. Between different drives this is weaker: the named beam of one drive is within 1~dB for the other in 55--97\% of cases. Part of the disagreement between drives is therefore real change, or position error, and not only near-ties.
+
+\section{Lists That Accept a Near-Best Beam}\label{sec:lists}
+We compare two goals. A \emph{named-beam} list must contain the strongest beam. A \emph{power-aware} list must contain a beam within 1~dB of it. Both start from distance-weighted nearest neighbors in position, which give each beam a probability of being best. Beams are added in decreasing order until their total probability passes a threshold, as in adaptive prediction sets~\cite{aps}. The threshold is set by the usual conformal rule~\cite{crc} for a 10\% miss rate. Only the definition of a miss, and the neighbor settings tuned for it, differ.
+
+We average over 20 random splits by whole drives: 50\% training, 25\% calibration, 25\% test. Neighbor settings were chosen on scenarios 1, 2, 3, 4, and 7 and frozen for the other six. Samples within a drive are dependent, so the 10\% target is checked by measurement and not guaranteed; coverage was 0.88--0.99.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_lists.pdf}
+\caption{Average list length at a 90\% target, 64 beams, on samples with another drive within 0.25~m. The black line is the measured floor at 90\% coverage: no position-based list that contains the named beam with that probability can be shorter on average.}
+\label{fig:lists}
+\end{figure*}
+
+Fig.~\ref{fig:lists} and Table~\ref{tab:main} show the outcome. Named-beam lists need 3.4--12.3 beams, and power-aware lists 1.0--4.0, which is 2.0 to 4.7 times shorter. The two goals differ, so this alone could be expected: accepting more beams can only help. The comparison with the floor says more. In 8 of 11 scenarios, with the whole interval below 1, it is shorter than \emph{any} position-based list that contains the named beam as often as the power-aware list contains a beam within 1~dB. No better position-based model or calibration can close that gap; changing the goal can. In scenarios 3 and 4 the interval includes 1, and in scenario 5 the list is longer than the floor.
+
+The price is a small power loss. The best listed beam is on average 0.10--0.42~dB below the strongest, against 0.02--0.13~dB for named-beam lists.
+
+\textbf{Other baselines.} Table~\ref{tab:methods} compares ten methods. Fixed-length lists, threshold sets~\cite{lac}, and a small neural network do not change the picture: no named-beam list was below the 90\% floor in any scenario. A variant that skips direct neighbors of beams already listed falls below the floor in 9 of 11 scenarios. We also tried a greedy list that covers as many neighbors' near-best beams as possible. It looked better on four of the five tuning scenarios in our first comparison, but failed a test fixed in advance on the other six, needing 17 beams in scenario 5, so we do not recommend it.
+
+\begin{table}[t]
+\caption{Average List Length of All Methods at a 90\% Target: Median (Range) Over 11 Scenarios, All Test Samples}
+\label{tab:methods}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Goal & Method & Length & Coverage\\
+\midrule
+\input{tab_methods}
+\end{tabular}
+\end{table}
+
+\section{When the Result Holds}\label{sec:when}
+\begin{table}[t]
+\caption{Scenarios (of 11) Whose Lists Are Below the Floor When One Setting Changes. Base: 10\% Miss, 1~dB, $r=0.25$~m}
+\label{tab:robust}\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Within & Skip & Named & Length ratio, named\\
+Setting & tol. & variant & beam & to within tol. (range)\\
+\midrule
+\input{tab_robust}
+\end{tabular}
+\end{table}
+
+\textbf{Matching radius.} Table~\ref{tab:robust} shows the same count, 8 of 11, for $r=0.1$, 0.25, and 0.5~m. The conclusion does not hinge on the radius.
+
+\textbf{Miss target and tolerance.} These matter. At a 5\% target, or a 0.5~dB tolerance, only 4 of 11 scenarios remain below the floor. At 20\%, or 2~dB, it is 11 and 10. Named-beam lists are at least 1.5 times longer in every setting tested.
+
+\textbf{Beam spacing.} The array has 16 elements, so 64 beams overlap strongly. Keeping every fourth beam raises the ceiling to 0.65--0.89 and lowers the floor to 1.0--1.9 beams (Fig.~\ref{fig:beams}). Power-aware lists are then below the floor in 4 of 11 scenarios, for both starting beams tested. The main result is thus a property of oversampled codebooks. As a further check, in 7286 public beam reports from commercial 5G networks~\cite{neu}, which use wide beams, the top two beams were within 1~dB in only 11--23\% of reports per deployment.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_beams.pdf}
+\caption{Ceiling and 90\% floor against codebook size, obtained by keeping every second, fourth, or eighth beam. Gray: scenarios. Blue: median. A floor below one beam is drawn as one.}
+\label{fig:beams}
+\end{figure}
+
+\section{Limitations}
+\textbf{One dataset.} All repeated passes come from one dataset, one band, and one metropolitan area. A second dataset with repeated sweeps is the most useful next test.
+
+\textbf{Previously used data.} The scenarios had served earlier experiments of ours. The ceiling, and the finding that named-beam lists are at least 1.5 times longer, were predicted in advance and repeated on six scenarios. One of our five predictions, about stopped vehicles, missed its mark narrowly (98.8\% against 99\%). The comparison with the floor in Table~\ref{tab:main} was designed after seeing list lengths, and is exploratory.
+
+\textbf{Position only.} The limits include GPS and clock error, so better positioning could raise the ceiling. They do not apply to models that read beam powers, current or past, and such models can score higher.
+
+\textbf{Reliability.} A 10\% miss rate is loose for a control link, and Table~\ref{tab:robust} shows that the advantage shrinks at 5\%. For high reliability a short sweep may be better: in our tests at three of the base stations, a fixed 13-beam search with no model missed at most 1\%, although it was tuned on those stations.
+
+\section{Conclusion}
+With closely spaced beams, repeated passes disagree on which beam is best. That disagreement sets a minimum average length for any position-based list that must contain the named beam. In most measured scenarios, lists that accept a beam within 1~dB are shorter than this minimum, at a loss under half a decibel. For such codebooks we suggest reporting the agreement rate next to top-$k$ accuracy, so that readers can tell a weak model from an unpredictable label.
+
+\section*{Acknowledgment}
+\todo{Code and data availability statement: DeepSense data may not be redistributed; decide whether to release our code.} \todo{Funding. IEEE asks authors to disclose AI-generated content: state which AI system was used and for which parts (analysis code and draft text).}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
