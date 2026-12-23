@@ -263,6 +263,7 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 
 ## 7. What to do next
 
+0. **Newest (2026-12-23, simulated):** the unseen-city model was trained on 12 cities and tested once in Biratnagar. It needs 13% fewer beam readings than the best simple rule, with 9.3% misses ([report](../Paper2/G9/REPORT.md)). One city is not enough for a general claim. Next: rules for the locked Pokhara test. The older points below remain for the letter and the records.
 1. **Owner decision:** the status of scenario 6.
 2. **Owner decision (newest):** Review 4 advises stopping the evaluation paper and returning to the original question: is a list length borrowed from other sites safe? See [BM/REVIEW4/REVIEW.md](../BM/REVIEW4/REVIEW.md). E9 has been run: networks save 3 / 2 / 0 readings at A / B / E. The user chose to return to the original question; that noise test has been run ([BM/E10/REPORT.md](../BM/E10/REPORT.md)). Local calibration is safe, borrowing fails at one of three towers, and a simple search still does better. The data supports no main claim any more. Choice now: a technical report, or new measured sites. The next lines describe the stopped plan.
    Evaluation paper: outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper. That test is E9 ([report](../BM/E9/REPORT.md)), and it did stop the paper.

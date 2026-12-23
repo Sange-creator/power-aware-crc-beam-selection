@@ -117,4 +117,4 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 
 ## OpenStreetMap tiles for G9 (MAP, 2026-12-23)
 
-15 tiles in `Sim/osm/g9/` (gitignored; sizes, map times and hashes in `Paper2/G9/downloads.txt`), (c) OpenStreetMap contributors, ODbL. Incomplete and not usable: Varanasi, Darjeeling (7% of the centre each). Traced powers: `Sim/out/deepmimo/g9_*` (SIMULATED, gitignored, rebuilt by `Paper2/G9/build9.py`).
+15 tiles in `Sim/osm/g9/` (gitignored; sizes, map times and hashes in `Paper2/G9/downloads.txt`), (c) OpenStreetMap contributors, ODbL. Incomplete and not usable: Varanasi, Darjeeling (7% of the centre each). Biratnagar is used up as a check city (G9, 2026-12-23). Traced powers: `Sim/out/deepmimo/g9_*` (SIMULATED, gitignored, rebuilt by `Paper2/G9/build9.py`).

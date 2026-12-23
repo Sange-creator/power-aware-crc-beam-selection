@@ -1,0 +1,4 @@
+g9_biratnagar 0: 1159 users, 386 tiles; map line of sight right 0.940; blocked 0.78
+g9_biratnagar 1: 1230 users, 412 tiles; map line of sight right 0.989; blocked 0.80
+g9_biratnagar 2: 1043 users, 349 tiles; map line of sight right 0.938; blocked 0.87
+3 usable towers

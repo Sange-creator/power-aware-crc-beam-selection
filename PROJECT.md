@@ -39,6 +39,8 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
+**2026-12-23, G9 (current lead, SIMULATED):** a model trained on 12 Sionna cities, frozen, then tested once in [unseen Biratnagar](Paper2/G9/REPORT.md): 13% fewer readings than the best simple rule at 25 local sweeps, 9.3% misses. One city only; the planned two-city gate is inconclusive. Gain needs local sweeps, and the map adds little. Decision needed: write the protocol for the locked Pokhara test.
+
 **2026-12-23, G5/G6 (SIMULATED):** training with GPS errors [works on the dev cities](Paper2/G5/REPORT.md). 20 more city scenes are on disk, five of them [closed for a new gate](Paper2/G6/README.md). **G6 result:** the extra cities [did not help enough](Paper2/G6/REPORT.md) (0.8%, 2% needed); closed cities stay closed. Advice: build own 28 GHz cities. **G7:** [Sionna and DeepMIMO disagree](Paper2/G7/REPORT.md) on the beam for about three of four blocked users on the same streets; Kathmandu not built yet. **G8:** [the order of the methods is the same in both simulators](Paper2/G8/REPORT.md) after a repair of our calibration (E27); a Sionna-only city set is proposed.
 
 **2026-12-23, G4 (main line again, SIMULATED):** [the unseen-city model](Paper2/G4/REPORT.md) beats every rival but missed its gate (9.6% against the untrained Hybrid rule in San Francisco; 10% needed). Hybrid is the method for now. Next: train with GPS errors and many more cities, then a new gate on unused cities.

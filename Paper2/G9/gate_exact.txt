@@ -1,0 +1,24 @@
+G9 gate, positions exact. SIMULATED. ('g9_biratnagar',)
+ 0 sweeps g9_biratnagar: Free 53.4 Point 49.2 Lookup 49.2 Hybrid 49.2 Ray2 49.9 no map 48.1 US 53.2 | vs free +6.6%, vs Point -1.3%, towers [49.7 47.9 52. ] against [42.9 55.9 48.8]; miss Ray2 0.092 (limit 0.107) Point 0.088
+ 6 sweeps g9_biratnagar: Free 53.4 Point 49.2 Lookup 46.1 Hybrid 44.6 Ray2 39.7 no map 40.8 US 43.5 | vs free +25.7%, vs Hybrid +11.1%, towers [37.1 41.4 40.5] against [43.6 50.7 39.5]; miss Ray2 0.100 (limit 0.108) Hybrid 0.097
+25 sweeps g9_biratnagar: Free 53.4 Point 49.2 Lookup 39.5 Hybrid 36.2 Ray2 31.2 no map 33.7 US 33.0 | vs free +41.6%, vs Hybrid +13.9%, towers [28.9 36.3 28.3] against [33.6 43.5 31.5]; miss Ray2 0.095 (limit 0.107) Hybrid 0.095
+P1 True  P2 False (3/6 towers)  P3 True  P4 False (2/6)
+  sweeps  0 Free search      readings  53.4 [ 53.4] miss 0.088 fallback 0.00 rank90   0.0 top-1 LoS 0.00 NLoS 0.00
+  sweeps  0 Point            readings  49.2 [ 49.2] miss 0.088 fallback 0.11 rank90 151.4 top-1 LoS 0.01 NLoS 0.10
+  sweeps  0 Lookup           readings  49.2 [ 49.2] miss 0.088 fallback 0.11 rank90 151.4 top-1 LoS 0.01 NLoS 0.10
+  sweeps  0 Hybrid           readings  49.2 [ 49.2] miss 0.088 fallback 0.11 rank90 151.4 top-1 LoS 0.01 NLoS 0.10
+  sweeps  0 Ray2             readings  49.9 [ 49.9] miss 0.092 fallback 0.11 rank90 166.8 top-1 LoS 0.02 NLoS 0.11
+  sweeps  0 Ray2 no map      readings  48.1 [ 48.1] miss 0.089 fallback 0.11 rank90 148.9 top-1 LoS 0.01 NLoS 0.10
+  sweeps  0 Ray2 US          readings  53.2 [ 53.2] miss 0.089 fallback 0.11 rank90 178.7 top-1 LoS 0.02 NLoS 0.10
+  sweeps  6 Point            readings  49.2 [ 49.2] miss 0.088 fallback 0.11 rank90 151.4 top-1 LoS 0.01 NLoS 0.10
+  sweeps  6 Lookup           readings  46.1 [ 46.1] miss 0.099 fallback 0.11 rank90 145.8 top-1 LoS 0.12 NLoS 0.10
+  sweeps  6 Hybrid           readings  44.6 [ 44.6] miss 0.097 fallback 0.11 rank90 136.4 top-1 LoS 0.05 NLoS 0.11
+  sweeps  6 Ray2             readings  39.7 [ 39.7] miss 0.100 fallback 0.11 rank90 112.7 top-1 LoS 0.02 NLoS 0.12
+  sweeps  6 Ray2 no map      readings  40.8 [ 40.8] miss 0.098 fallback 0.11 rank90 117.4 top-1 LoS 0.02 NLoS 0.11
+  sweeps  6 Ray2 US          readings  43.5 [ 43.5] miss 0.097 fallback 0.11 rank90 131.1 top-1 LoS 0.02 NLoS 0.11
+  sweeps 25 Point            readings  49.2 [ 49.2] miss 0.088 fallback 0.11 rank90 151.4 top-1 LoS 0.01 NLoS 0.10
+  sweeps 25 Lookup           readings  39.5 [ 39.5] miss 0.094 fallback 0.11 rank90 106.2 top-1 LoS 0.15 NLoS 0.08
+  sweeps 25 Hybrid           readings  36.2 [ 36.2] miss 0.094 fallback 0.11 rank90  89.6 top-1 LoS 0.07 NLoS 0.10
+  sweeps 25 Ray2             readings  31.2 [ 31.2] miss 0.095 fallback 0.11 rank90  64.7 top-1 LoS 0.03 NLoS 0.11
+  sweeps 25 Ray2 no map      readings  33.7 [ 33.7] miss 0.092 fallback 0.11 rank90  78.6 top-1 LoS 0.02 NLoS 0.11
+  sweeps 25 Ray2 US          readings  33.0 [ 33.0] miss 0.096 fallback 0.11 rank90  75.5 top-1 LoS 0.04 NLoS 0.11

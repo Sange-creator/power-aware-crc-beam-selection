@@ -4,6 +4,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-23, G9 result (SIMULATED, D65).** Frozen Ray2 (12 Sionna cities) tested once in unseen Biratnagar, 3 m position error, 25 sweeps: 31.8 readings against Hybrid 36.6 (13.1% fewer, 3/3 towers) and model-free 53.4 (40.4% fewer), miss 9.3%. One-city marks met; two-city gate inconclusive. 6 sweeps: 9.6% fewer, 2/3 towers. No sweeps: no gain. The map itself adds only 5.9% at 25 sweeps. User declined further downloads; amendment 2 withdrawn. [Report](../Paper2/G9/REPORT.md).
+
 - **2026-12-23, G9 on hold (SIMULATED, D64).** Sionna-only set: 12 training cities traced (36 towers, most users blocked at 27 of them; Varanasi dropped, map incomplete), Ray2 with and without map trained (three seeds each) and frozen (`Paper2/G9/FROZEN`). Gate city Darjeeling fails the map rule (7% of the centre mapped, 15% needed), so the gate would be inconclusive. Biratnagar was not traced. Amendment 2 proposes a replacement in a fixed order (Thimphu, Gangtok, Dharan), waiting for approval.
 
 - **2026-12-23, G8 (SIMULATED, D63).** Model trained on 16 DeepMIMO cities without New York, tested on New York in Sionna and in DeepMIMO. First run: readings order held in Sionna, misses over the limit (12.3 / 11.5%, limit 10.7%), so not passed. Cause: flaw in our calibration since G4 (E27). Corrected, post hoc: Ray2 35.8 readings against Hybrid 43.6 in Sionna (17.9% fewer), 33.2 against 39.4 in DeepMIMO (15.7%), 3 of 3 towers, misses 9 to 10%. G4 gate towers corrected: 10.3% and 23.0% saving; the G4 verdict (failed) stays. Report: `Paper2/G8/REPORT.md`.

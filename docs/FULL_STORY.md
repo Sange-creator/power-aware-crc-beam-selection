@@ -332,7 +332,7 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | A1 to A5 | Compare models, improve the best, final check, test with fewer cities | **Done.** Narrowly failed |
 | A6 | Test with damaged maps and wrong positions | **Done.** GPS errors hurt, bad maps hardly |
 | A7 | Train with GPS errors included | **Done.** With a 3 m error the model now needs 12% fewer beams than the simple method, in the four choosing cities |
-| A8 | Get many more, more varied cities, including Nepal. Then repeat the check on cities never used before. After that, write the rules for the locked test | 20 more cities downloaded. 13 could be used for training, but saved only 0.8% (we asked for 2%). So the 5 closed cities stay closed. We then checked our own simulation program (Sionna) against DeepMIMO on the same streets in New York. Visible cars agree (91%), blocked cars do not (23%, we asked for 40%). So we asked: is our model still better in Sionna? Yes, in New York, a city it never saw: 18% fewer beams than the simple method. This came after we repaired a flaw in how we set the list length, so it still needs a fresh test. Next: own cities, made only with Sionna |
+| A8 | Get many more, more varied cities, including Nepal. Then repeat the check on cities never used before. After that, write the rules for the locked test | 20 more cities downloaded. 13 could be used for training, but saved only 0.8% (we asked for 2%). So the 5 closed cities stay closed. We then checked our own simulation program (Sionna) against DeepMIMO on the same streets in New York. Visible cars agree (91%), blocked cars do not (23%, we asked for 40%). So we asked: is our model still better in Sionna? Yes, in New York, a city it never saw: 18% fewer beams than the simple method. This came after we repaired a flaw in how we set the list length, so it still needs a fresh test. We then built 12 own cities with Sionna, trained and froze the model, and tested it once in Biratnagar: 13% fewer beams than the simple method, 9.3% misses. Darjeeling had to be dropped because its map was almost empty, so this is a good result in one city, not a full pass |
 | A9 | Run the locked cities once, including Pokhara | After your approval |
 | A10 | Look for real measurements that include buildings blocking the path | Open. This is the hardest gap |
 | A11 | Write the main journal paper | After A9 |
@@ -434,6 +434,7 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | E16 | Our new list method | Failed. A simple version works well |
 | E17 | Is the letter's result stable? | Stable to matching distance, not to stricter targets |
 | G4 | Second city model | Better than every rival, but narrowly failed its pass mark |
+| G9 | Model from 12 own cities, tested in Biratnagar | Met all marks in this one city; the map itself helped little |
 
 ## 17. Where each number comes from
 

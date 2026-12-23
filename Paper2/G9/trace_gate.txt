@@ -1,0 +1,4 @@
+biratnagar 4839 buildings, ['tower 0: 1281 users, visible 19%', 'tower 1: 1257 users, visible 20%', 'tower 2: 1156 users, visible 11%'] 6 s
+  biratnagar 0: 1281 users, with path 1.00, line of sight 0.20 (planned 0.19, same 0.98), 557 buildings, 79 s
+  biratnagar 1: 1257 users, with path 1.00, line of sight 0.19 (planned 0.20, same 0.99), 747 buildings, 74 s
+  biratnagar 2: 1156 users, with path 0.99, line of sight 0.12 (planned 0.11, same 0.98), 642 buildings, 82 s
