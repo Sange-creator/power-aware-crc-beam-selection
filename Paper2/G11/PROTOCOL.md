@@ -23,3 +23,12 @@ Same towers, splits, calibration and seeds as G9 (seed 5) and G10 (seed 10), 3 m
 Also reported: 0 and 6 sweeps, Biratnagar, both families, misses. If a rival misses more than 10% + 2 SE it is said next to its readings.
 
 G10's verdict stays as it is, whatever comes out.
+
+## Amendment 1 (2026-12-24, before any rival was run in Biratnagar or Pokhara)
+**Reason: erratum E28 is right.** `Paper2/G8/fixed.py` reads 64 beams when the calibration finds no safe length (at least 2 of 19 calibration users cannot be served by the search on every 4th beam). The 10% guarantee then needs a full scan of 256. An independent recount gives the same extra cost as Week 14 and Week 15: 20.78 readings per request in Biratnagar, 5.88 in Pokhara, for every method alike.
+
+Changes:
+- All methods use the safe search of `Week16/search.py`: infinite cutoff means all 256 beams.
+- **Main search: nested** (every 4th beam in the method's order, then the beams between, 256 in all). Also reported: the safe version of the old search (every 4th beam only), which gives the corrected G9 and G10 numbers.
+- The rivals are tuned again from the start, on the nested search. The first tuning (25 sweeps only, training cities only) is kept in `before_e28/` and not used.
+- Ray2 is not retrained. The network without a map is reported too. Marks and conclusions stay as written, now read from the nested search.

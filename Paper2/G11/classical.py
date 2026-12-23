@@ -12,10 +12,12 @@ H = Path(__file__).resolve().parent
 sys.path[:0] = [str(H.parent / d) for d in ("G10", "G9", "G8", "G4")]
 os.environ["G4_DAMAGE"] = "gps3"
 import feats  # noqa: E402
-import fixed  # noqa: E402
 import g10  # noqa: E402,F401  names of the Pokhara areas
 import g9  # noqa: E402
 import s1  # noqa: E402
+
+sys.path.insert(0, str(H.parents[1] / "Week16"))
+import search  # noqa: E402  safe search: an infinite cutoff reads all beams
 
 K = 256
 STEP = np.deg2rad(120 / (K - 1))
@@ -121,11 +123,18 @@ def one(a):
     for s, (cx, ca, te) in enumerate(s1.splits(t, seed, n)):
         q = np.r_[ca, te]
         P = t["P"][q].astype(float)
-        E = s1.climb_ends(P)
+        E = search.climb(P)
         for j, h in enumerate(hs):
-            m, r, _ = fixed.knob(P, score(h, M, t, cx[:nc], q).astype(np.float32), E)
+            m, r, _ = safe(P, score(h, M, t, cx[:nc], q), E)
             o[j, s] = r.mean(), m.mean()
     return o
+
+
+def safe(P, pred, E, w=256):
+    """Misses, readings and whether the cutoff was infinite, for the 19 + test users in P. w = 64: every 4th beam only."""
+    rk = search.order(pred)
+    q, n, loss = search.evaluate(P, rk, search.outcomes(P, rk, E), w)
+    return loss > 1, n, np.isinf(q)
 
 
 def tune(fam, nc):
@@ -143,35 +152,58 @@ def tune(fam, nc):
     print(json.dumps(r), round(time.time() - t0), "s", flush=True)
 
 
+FREE = -np.array([int(f"{b:08b}"[::-1], 2) for b in range(K)], float)
+
+
+def judge(a):
+    """One tower and split: methods x two searches x (miss, readings, infinite)."""
+    P, S = a
+    E = search.climb(P)
+    return [[[f(v) for f, v in zip((np.mean, np.mean, float), safe(P, z, E, w))] for w in (256, 64)] for z in S]
+
+
 def test(where):
-    import torch
     import models as M_
+    import torch
     from r3 import Mean
     C, seed = ((("g9_biratnagar",), 5) if where == "biratnagar" else (tuple(f"g10_{a}" for a in g10.areas()), 10))
     M, F = np.load(H / "prior.npy"), {(f, nc): json.load(open(H / f"tuned_{f}_{nc}.json")) for f in ("kernel", "gp") for nc in s1.CTX}
-    old = s1.simple
 
-    def simple(t, c, q):
-        return old(t, c, q) | {f: score(F[f, len(c)]["setting"], M, t, c, q) for f in ("kernel", "gp")}
-    s1.simple = simple
-    o = []
-    for s in range(3):
-        o.append(s1.make("Ray2"))
-        o[-1].load_state_dict(torch.load(s1.CK / f"g9_Ray2_{s}.pt", weights_only=True))
-    r, _ = s1.evaluate(C, {"Ray2": Mean(o).to(M_.DEV).eval()}, n=100, cap=64, seed=seed)
-    T = [(c, i) for c in C for i in range(3)]
+    def net(nm):
+        o = []
+        for s in range(3):
+            o.append(s1.make(nm))
+            o[-1].load_state_dict(torch.load(s1.CK / f"g9_{nm}_{s}.pt", weights_only=True))
+        return Mean(o).to(M_.DEV).eval()
+    nets = {"Ray2": net("Ray2"), "Ray2 no map": net("Ray2-nomap")}
+    names = ["Free", "Point", "Lookup", "Hybrid", "kernel", "gp", *nets]
+    T, J = [(c, i) for c in C for i in range(3)], []
+    with ProcessPoolExecutor(4) as ex:
+        for c, i in T:
+            t = M_.load(c, i)
+            for cx, ca, te in s1.splits(t, seed, 100):
+                q = np.r_[ca, te]
+                for nc in s1.CTX:
+                    S = [np.repeat(FREE[None], len(q), 0), *s1.simple(t, cx[:nc], q).values()]
+                    S += [score(F[f, nc]["setting"], M, t, cx[:nc], q) for f in ("kernel", "gp")]
+                    S += [M_.predict(m, t, q, cx[:nc]) for m in nets.values()]
+                    J.append(ex.submit(judge, (t["P"][q].astype(float), [s.astype(np.float32) for s in S])))
+        R = np.array([j.result() for j in J]).reshape(len(T), 100, len(s1.CTX), len(names), 2, 3)
+    np.savez_compressed(H / f"result_{where}.npz", R=R.astype(np.float32), names=names, towers=[f"{c}_{i}" for c, i in T], sweeps=s1.CTX)
     n = len(T)
     ix = np.random.default_rng(0).integers(0, n, (10000, n))
-    L = [f"{where}, 3 m error. SIMULATED. {n} towers"]
-    for nc in s1.CTX:
-        A = {m: np.stack([r[t, m, nc][:, :2] for t in T]) for m in ("Point", "Lookup", "Hybrid", "kernel", "gp", "Ray2")}
-        best = min(("kernel", "gp"), key=lambda f: F[f, nc]["readings"])
-        L.append(f"{nc:2d} sweeps: " + " ".join(f"{m} {a[..., 1].mean():.1f} (miss {a[..., 0].mean():.3f})" for m, a in A.items()) + f"; classical rival: {best}")
-        X = A["Ray2"][..., 1].mean(1)
-        for f in ("kernel", "gp"):
-            Y = A[f][..., 1].mean(1)
-            lo, hi = np.percentile(1 - X[ix].mean(1) / Y[ix].mean(1), [2.5, 97.5])
-            L.append(f"   Ray2 against {f}{' (rival)' * (f == best)}: {1 - X.mean() / Y.mean():+.1%} [{lo:+.1%}, {hi:+.1%}], fewer at {(X < Y).sum()}/{n} | Ray2 " + " ".join(f"{v:.1f}" for v in X) + f" | {f} " + " ".join(f"{v:.1f}" for v in Y))
+    L = [f"{where}, 3 m error. SIMULATED. {n} towers, safe search (infinite cutoff reads all 256)"]
+    for w, title in enumerate(("NESTED search (main)", "EVERY 4TH BEAM only (corrected G9/G10)")):
+        L.append(title)
+        for k, nc in enumerate(s1.CTX):
+            A = {m: R[:, :, k, z, w] for z, m in enumerate(names)}
+            best = min(("kernel", "gp"), key=lambda f: F[f, nc]["readings"])
+            L.append(f"{nc:2d} sweeps: " + " ".join(f"{m} {a[..., 1].mean():.1f} (miss {a[..., 0].mean():.3f})" for m, a in A.items()) + f"; infinite {A['Ray2'][..., 2].mean():.3f}; classical rival: {best}")
+            X = A["Ray2"][..., 1].mean(1)
+            for f in ("Free", "Point", "Hybrid", "kernel", "gp"):
+                Y = A[f][..., 1].mean(1)
+                lo, hi = np.percentile(1 - X[ix].mean(1) / Y[ix].mean(1), [2.5, 97.5])
+                L.append(f"   Ray2 against {f}{' (rival)' * (f == best)}: {1 - X.mean() / Y.mean():+.1%} [{lo:+.1%}, {hi:+.1%}], fewer at {(X < Y).sum()}/{n} | Ray2 " + " ".join(f"{v:.1f}" for v in X) + f" | {f} " + " ".join(f"{v:.1f}" for v in Y))
     (H / f"result_{where}.txt").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
