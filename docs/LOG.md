@@ -4,6 +4,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-23, G8 (SIMULATED, D63).** Model trained on 16 DeepMIMO cities without New York, tested on New York in Sionna and in DeepMIMO. First run: readings order held in Sionna, misses over the limit (12.3 / 11.5%, limit 10.7%), so not passed. Cause: flaw in our calibration since G4 (E27). Corrected, post hoc: Ray2 35.8 readings against Hybrid 43.6 in Sionna (17.9% fewer), 33.2 against 39.4 in DeepMIMO (15.7%), 3 of 3 towers, misses 9 to 10%. G4 gate towers corrected: 10.3% and 23.0% saving; the G4 verdict (failed) stays. Report: `Paper2/G8/REPORT.md`.
+
 - **2026-12-23, G7 failed (SIMULATED against SIMULATED, D62).** Sionna against DeepMIMO on the same New York tile: line of sight 99.7% equal, visible users 90.6% within 1 dB, **blocked users 23.1%** (40% needed; Lookup 42%). OSM footprints match DeepMIMO's buildings to 0.08 m (median). Not chance: Sionna agrees with itself for 96.5%. DeepMIMO's scene files hold simplified outlines, not the traced walls. Setup errors found and repaired before the full runs: missing pavements, ground material, one reflection too many. Kathmandu not built. Report: `Paper2/G7/REPORT.md`.
 
 - **2026-12-23, G6 stage A failed (SIMULATED, D61).** Adding 13 DeepMIMO 3.5 GHz cities (30 sectors) to the 11 US training cities saves 0.8% readings on the dev cities (28.9 against 29.2; 2% needed). The five closed gate cities were not opened. Found on the way: DeepMIMO stores buildings as convex outlines, which broke the maps of Rome and parts of other European scenes; repaired by amendment 1 before training. Report: `Paper2/G6/REPORT.md`.

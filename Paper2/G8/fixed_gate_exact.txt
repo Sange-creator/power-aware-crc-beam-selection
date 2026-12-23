@@ -1,0 +1,22 @@
+Corrected calibration, gate, positions exact. SIMULATED. Last two columns: miss of visible and blocked users.
+sweeps (6, 25) sanfrancisco: Free 52.7 Point 51.5 Lookup 39.1 Hybrid 30.9 Ray2 28.7 | Hybrid vs free +41.4%; Ray2 vs Hybrid +7.1%, fewer at 2/3 | miss Free search 0.080 Hybrid 0.087 Ray2 0.090 (limit 0.106)
+sweeps (6, 25) columbus: Free 44.9 Point 38.2 Lookup 19.7 Hybrid 11.6 Ray2 9.1 | Hybrid vs free +74.1%; Ray2 vs Hybrid +21.5%, fewer at 3/3 | miss Free search 0.047 Hybrid 0.073 Ray2 0.071 (limit 0.106)
+sweeps (25,) sanfrancisco: Free 52.7 Point 51.5 Lookup 34.8 Hybrid 23.9 Ray2 21.4 | Hybrid vs free +54.7%; Ray2 vs Hybrid +10.3%, fewer at 2/3 | miss Free search 0.080 Hybrid 0.086 Ray2 0.086 (limit 0.106)
+sweeps (25,) columbus: Free 44.9 Point 38.2 Lookup 19.3 Hybrid 10.4 Ray2 8.0 | Hybrid vs free +76.9%; Ray2 vs Hybrid +23.0%, fewer at 3/3 | miss Free search 0.047 Hybrid 0.070 Ray2 0.071 (limit 0.107)
+sweeps (6,) sanfrancisco: Free 52.7 Point 51.5 Lookup 43.5 Hybrid 38.0 Ray2 36.0 | Hybrid vs free +28.0%; Ray2 vs Hybrid +5.1%, fewer at 2/3 | miss Free search 0.080 Hybrid 0.088 Ray2 0.094 (limit 0.108)
+sweeps (6,) columbus: Free 44.9 Point 38.2 Lookup 20.0 Hybrid 12.9 Ray2 10.3 | Hybrid vs free +71.3%; Ray2 vs Hybrid +20.3%, fewer at 3/3 | miss Free search 0.047 Hybrid 0.076 Ray2 0.071 (limit 0.107)
+sweeps (0,) sanfrancisco: Free 52.7 Point 51.5 Lookup 51.5 Hybrid 51.5 Ray2 50.4 | Hybrid vs free +2.4%; Ray2 vs Point +2.1%, fewer at 1/3 | miss Free search 0.080 Hybrid 0.084 Ray2 0.098 (limit 0.108)
+sweeps (0,) columbus: Free 44.9 Point 38.2 Lookup 38.2 Hybrid 38.2 Ray2 14.4 | Hybrid vs free +14.9%; Ray2 vs Point +62.3%, fewer at 2/3 | miss Free search 0.047 Hybrid 0.075 Ray2 0.081 (limit 0.108)
+  sweeps  0 Free search      readings  48.8 [ 52.7  44.9] miss 0.064 fallback 0.00 rank90   0.0 top-1 LoS 0.00 NLoS 0.00
+  sweeps  0 Point            readings  44.9 [ 51.5  38.2] miss 0.080 fallback 0.02 rank90 152.6 top-1 LoS 0.01 NLoS 0.18
+  sweeps  0 Lookup           readings  44.9 [ 51.5  38.2] miss 0.080 fallback 0.02 rank90 152.6 top-1 LoS 0.01 NLoS 0.18
+  sweeps  0 Hybrid           readings  44.9 [ 51.5  38.2] miss 0.080 fallback 0.02 rank90 152.6 top-1 LoS 0.01 NLoS 0.18
+  sweeps  0 Ray2             readings  32.4 [ 50.4  14.4] miss 0.089 fallback 0.02 rank90 103.6 top-1 LoS 0.02 NLoS 0.17
+  sweeps  6 Point            readings  44.9 [ 51.5  38.2] miss 0.080 fallback 0.02 rank90 152.6 top-1 LoS 0.01 NLoS 0.18
+  sweeps  6 Lookup           readings  31.8 [ 43.5  20.0] miss 0.088 fallback 0.02 rank90  92.1 top-1 LoS 0.20 NLoS 0.07
+  sweeps  6 Hybrid           readings  25.4 [ 38.0  12.9] miss 0.082 fallback 0.02 rank90  66.7 top-1 LoS 0.06 NLoS 0.14
+  sweeps  6 Ray2             readings  23.1 [ 36.0  10.3] miss 0.083 fallback 0.02 rank90  56.6 top-1 LoS 0.02 NLoS 0.16
+  sweeps 25 Point            readings  44.9 [ 51.5  38.2] miss 0.080 fallback 0.02 rank90 152.6 top-1 LoS 0.01 NLoS 0.18
+  sweeps 25 Lookup           readings  27.1 [ 34.8  19.3] miss 0.088 fallback 0.02 rank90  69.9 top-1 LoS 0.25 NLoS 0.04
+  sweeps 25 Hybrid           readings  17.1 [ 23.9  10.4] miss 0.078 fallback 0.02 rank90  31.1 top-1 LoS 0.07 NLoS 0.11
+  sweeps 25 Ray2             readings  14.7 [ 21.4   8.0] miss 0.078 fallback 0.02 rank90  24.6 top-1 LoS 0.03 NLoS 0.14

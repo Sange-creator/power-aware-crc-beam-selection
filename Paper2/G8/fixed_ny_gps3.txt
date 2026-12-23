@@ -1,0 +1,26 @@
+Corrected calibration, ny, positions gps3. SIMULATED. Last two columns: miss of visible and blocked users.
+sweeps (6, 25) S: Free 55.5 Point 49.8 Lookup 47.2 Hybrid 43.6 Ray2 35.8 | Hybrid vs free +21.4%; Ray2 vs Hybrid +17.9%, fewer at 3/3 | miss Free search 0.082 Hybrid 0.099 Ray2 0.100 (limit 0.107)
+sweeps (6, 25) D: Free 54.1 Point 50.1 Lookup 42.1 Hybrid 39.4 Ray2 33.2 | Hybrid vs free +27.2%; Ray2 vs Hybrid +15.7%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.091 Ray2 0.093 (limit 0.107)
+sweeps (6, 25) DO: Free 54.1 Point 50.1 Lookup 42.1 Hybrid 39.3 Ray2 33.2 | Hybrid vs free +27.4%; Ray2 vs Hybrid +15.5%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.091 Ray2 0.091 (limit 0.107)
+sweeps (25,) S: Free 55.5 Point 49.8 Lookup 43.9 Hybrid 39.3 Ray2 33.0 | Hybrid vs free +29.2%; Ray2 vs Hybrid +15.9%, fewer at 3/3 | miss Free search 0.082 Hybrid 0.099 Ray2 0.101 (limit 0.108)
+sweeps (25,) D: Free 54.1 Point 50.1 Lookup 38.1 Hybrid 34.7 Ray2 31.1 | Hybrid vs free +35.9%; Ray2 vs Hybrid +10.4%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.093 Ray2 0.093 (limit 0.108)
+sweeps (25,) DO: Free 54.1 Point 50.1 Lookup 38.1 Hybrid 34.6 Ray2 31.3 | Hybrid vs free +36.2%; Ray2 vs Hybrid +9.5%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.093 Ray2 0.091 (limit 0.108)
+sweeps (6,) S: Free 55.5 Point 49.8 Lookup 50.4 Hybrid 48.0 Ray2 38.6 | Hybrid vs free +13.5%; Ray2 vs Hybrid +19.5%, fewer at 3/3 | miss Free search 0.082 Hybrid 0.098 Ray2 0.100 (limit 0.108)
+sweeps (6,) D: Free 54.1 Point 50.1 Lookup 46.1 Hybrid 44.1 Ray2 35.3 | Hybrid vs free +18.6%; Ray2 vs Hybrid +19.9%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.089 Ray2 0.092 (limit 0.108)
+sweeps (6,) DO: Free 54.1 Point 50.1 Lookup 46.1 Hybrid 44.1 Ray2 35.2 | Hybrid vs free +18.6%; Ray2 vs Hybrid +20.2%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.089 Ray2 0.092 (limit 0.107)
+sweeps (0,) S: Free 55.5 Point 49.8 Lookup 49.8 Hybrid 49.8 Ray2 39.0 | Hybrid vs free +10.3%; Ray2 vs Point +21.6%, fewer at 3/3 | miss Free search 0.082 Hybrid 0.095 Ray2 0.102 (limit 0.108)
+sweeps (0,) D: Free 54.1 Point 50.1 Lookup 50.1 Hybrid 50.1 Ray2 34.2 | Hybrid vs free +7.4%; Ray2 vs Point +31.8%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.094 Ray2 0.093 (limit 0.108)
+sweeps (0,) DO: Free 54.1 Point 50.1 Lookup 50.1 Hybrid 50.1 Ray2 34.4 | Hybrid vs free +7.4%; Ray2 vs Point +31.5%, fewer at 3/3 | miss Free search 0.084 Hybrid 0.094 Ray2 0.092 (limit 0.108)
+  sweeps  0 Free search      readings  54.6 [ 55.5  54.1  54.1] miss 0.083 fallback 0.00 rank90   0.0 top-1 LoS 0.00 NLoS 0.00
+  sweeps  0 Point            readings  50.0 [ 49.8  50.1  50.1] miss 0.094 fallback 0.13 rank90 160.9 top-1 LoS 0.01 NLoS 0.12
+  sweeps  0 Lookup           readings  50.0 [ 49.8  50.1  50.1] miss 0.094 fallback 0.13 rank90 160.9 top-1 LoS 0.01 NLoS 0.12
+  sweeps  0 Hybrid           readings  50.0 [ 49.8  50.1  50.1] miss 0.094 fallback 0.13 rank90 160.9 top-1 LoS 0.01 NLoS 0.12
+  sweeps  0 Ray2             readings  35.9 [ 39.0  34.2  34.4] miss 0.096 fallback 0.13 rank90  93.2 top-1 LoS 0.02 NLoS 0.12
+  sweeps  6 Point            readings  50.0 [ 49.8  50.1  50.1] miss 0.094 fallback 0.13 rank90 160.9 top-1 LoS 0.01 NLoS 0.12
+  sweeps  6 Lookup           readings  47.5 [ 50.4  46.1  46.1] miss 0.089 fallback 0.13 rank90 134.7 top-1 LoS 0.06 NLoS 0.10
+  sweeps  6 Hybrid           readings  45.4 [ 48.0  44.1  44.1] miss 0.092 fallback 0.13 rank90 124.4 top-1 LoS 0.03 NLoS 0.11
+  sweeps  6 Ray2             readings  36.4 [ 38.6  35.3  35.2] miss 0.095 fallback 0.13 rank90  84.9 top-1 LoS 0.02 NLoS 0.12
+  sweeps 25 Point            readings  50.0 [ 49.8  50.1  50.1] miss 0.094 fallback 0.13 rank90 160.9 top-1 LoS 0.01 NLoS 0.12
+  sweeps 25 Lookup           readings  40.0 [ 43.9  38.1  38.1] miss 0.095 fallback 0.13 rank90 104.1 top-1 LoS 0.10 NLoS 0.09
+  sweeps 25 Hybrid           readings  36.2 [ 39.3  34.7  34.6] miss 0.095 fallback 0.13 rank90  82.4 top-1 LoS 0.05 NLoS 0.11
+  sweeps 25 Ray2             readings  31.8 [ 33.0  31.1  31.3] miss 0.095 fallback 0.13 rank90  62.0 top-1 LoS 0.04 NLoS 0.11
