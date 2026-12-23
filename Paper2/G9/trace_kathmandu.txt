@@ -1,0 +1,4 @@
+kathmandu 11039 buildings, ['tower 0: 1339 users, visible 91%', 'tower 1: 1246 users, visible 18%', 'tower 2: 1324 users, visible 17%'] 1 s
+  kathmandu 0: 1339 users, with path 1.00, line of sight 0.91 (planned 0.91, same 0.99), 1054 buildings, 65 s
+  kathmandu 1: 1246 users, with path 0.89, line of sight 0.18 (planned 0.18, same 0.99), 1060 buildings, 71 s
+  kathmandu 2: 1324 users, with path 1.00, line of sight 0.17 (planned 0.17, same 1.00), 1438 buildings, 85 s
