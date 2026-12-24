@@ -1,0 +1,54 @@
+   A: Lookup 13.2 (0.082), Kernel 8.3 (0.057), Chosen fixed search 12.5 (0.043), Free 15.3 (0.062) | Lookup against Chosen fixed search -5.8%, repaid after never requests
+   B: Lookup 14.0 (0.076), Kernel 12.9 (0.086), Chosen fixed search 11.8 (0.051), Free 15.5 (0.070) | Lookup against Chosen fixed search -18.9%, repaid after never requests
+   E: Lookup 11.6 (0.084), Kernel 8.1 (0.070), Chosen fixed search 10.5 (0.056), Free 11.8 (0.050) | Lookup against Chosen fixed search -9.9%, repaid after never requests
+   F: Lookup 13.0 (0.064), Kernel 7.0 (0.067), Chosen fixed search 12.3 (0.051), Free 15.1 (0.073) | Lookup against Chosen fixed search -5.5%, repaid after never requests
+   H: Lookup 13.5 (0.088), Kernel 10.0 (0.079), Chosen fixed search 13.4 (0.052), Free 17.8 (0.067) | Lookup against Chosen fixed search -0.6%, repaid after never requests
+   C: Lookup 10.4 (0.069), Kernel 12.6 (0.083), Chosen fixed search 10.8 (0.057), Free 11.5 (0.048) | Lookup against Chosen fixed search +3.7%, repaid after 2416 requests
+sweeps 6 + 9: Lookup safe at 6 of 6, shorter at 0 of 6; mean readings Lookup 12.60, Kernel 9.80, Chosen fixed search 11.87, Free 14.54
+   A: Lookup 12.3 (0.077), Kernel 7.0 (0.063), Chosen fixed search 12.1 (0.047), Free 13.8 (0.068) | Lookup against Chosen fixed search -1.8%, repaid after never requests
+   B: Lookup 13.4 (0.080), Kernel 12.3 (0.087), Chosen fixed search 11.6 (0.047), Free 14.6 (0.071) | Lookup against Chosen fixed search -15.4%, repaid after never requests
+   E: Lookup 11.7 (0.075), Kernel 7.9 (0.063), Chosen fixed search 10.4 (0.055), Free 11.8 (0.045) | Lookup against Chosen fixed search -12.0%, repaid after never requests
+   F: Lookup 12.3 (0.065), Kernel 6.5 (0.076), Chosen fixed search 12.0 (0.055), Free 14.8 (0.062) | Lookup against Chosen fixed search -3.0%, repaid after never requests
+   H: Lookup 12.5 (0.075), Kernel 8.4 (0.077), Chosen fixed search 12.5 (0.049), Free 16.6 (0.068) | Lookup against Chosen fixed search +0.3%, repaid after 40805 requests
+   C: Lookup 9.6 (0.071), Kernel 12.4 (0.073), Chosen fixed search 10.0 (0.058), Free 10.9 (0.053) | Lookup against Chosen fixed search +4.9%, repaid after 3239 requests
+sweeps 6 + 19: Lookup safe at 6 of 6, shorter at 0 of 6; mean readings Lookup 11.97, Kernel 9.09, Chosen fixed search 11.46, Free 13.74
+   A: Lookup 11.5 (0.060), Kernel 8.0 (0.052), Chosen fixed search 12.4 (0.046), Free 15.3 (0.062) | Lookup against Chosen fixed search +7.3%, repaid after 1483 requests
+   B: Lookup 13.0 (0.081), Kernel 12.3 (0.090), Chosen fixed search 11.7 (0.056), Free 15.5 (0.070) | Lookup against Chosen fixed search -11.3%, repaid after never requests
+   E: Lookup 10.9 (0.078), Kernel 7.5 (0.075), Chosen fixed search 10.5 (0.055), Free 11.8 (0.050) | Lookup against Chosen fixed search -3.4%, repaid after never requests
+   F: Lookup 10.6 (0.073), Kernel 6.6 (0.062), Chosen fixed search 12.3 (0.050), Free 15.1 (0.073) | Lookup against Chosen fixed search +13.6%, repaid after 803 requests
+   H: Lookup 11.1 (0.074), Kernel 8.5 (0.072), Chosen fixed search 13.5 (0.049), Free 17.8 (0.067) | Lookup against Chosen fixed search +18.2%, repaid after 545 requests
+   C: Lookup 8.5 (0.061), Kernel 11.2 (0.084), Chosen fixed search 10.8 (0.058), Free 11.5 (0.048) | Lookup against Chosen fixed search +21.1%, repaid after 592 requests
+sweeps 12 + 9: Lookup safe at 6 of 6, shorter at 3 of 6; mean readings Lookup 10.94, Kernel 9.03, Chosen fixed search 11.88, Free 14.54
+   A: Lookup 10.3 (0.068), Kernel 6.8 (0.059), Chosen fixed search 12.1 (0.052), Free 13.8 (0.068) | Lookup against Chosen fixed search +14.8%, repaid after 1111 requests
+   B: Lookup 12.8 (0.078), Kernel 12.1 (0.079), Chosen fixed search 11.7 (0.049), Free 14.6 (0.071) | Lookup against Chosen fixed search -9.9%, repaid after never requests
+   E: Lookup 10.5 (0.075), Kernel 7.3 (0.069), Chosen fixed search 10.4 (0.051), Free 11.8 (0.045) | Lookup against Chosen fixed search -1.1%, repaid after never requests
+   F: Lookup 9.8 (0.065), Kernel 6.0 (0.072), Chosen fixed search 12.0 (0.057), Free 14.8 (0.062) | Lookup against Chosen fixed search +18.6%, repaid after 890 requests
+   H: Lookup 9.8 (0.078), Kernel 7.3 (0.067), Chosen fixed search 12.5 (0.050), Free 16.6 (0.068) | Lookup against Chosen fixed search +22.1%, repaid after 715 requests
+   C: Lookup 7.7 (0.074), Kernel 10.7 (0.081), Chosen fixed search 10.1 (0.056), Free 10.9 (0.053) | Lookup against Chosen fixed search +23.9%, repaid after 823 requests
+sweeps 12 + 19: Lookup safe at 6 of 6, shorter at 4 of 6; mean readings Lookup 10.14, Kernel 8.38, Chosen fixed search 11.46, Free 13.74
+   A: Lookup 9.3 (0.070), Kernel 7.6 (0.050), Chosen fixed search 12.5 (0.046), Free 15.3 (0.062) | Lookup against Chosen fixed search +25.7%, repaid after 677 requests
+   B: Lookup 12.6 (0.085), Kernel 12.3 (0.090), Chosen fixed search 11.6 (0.058), Free 15.5 (0.070) | Lookup against Chosen fixed search -8.5%, repaid after never requests
+   E: Lookup 9.1 (0.077), Kernel 7.4 (0.067), Chosen fixed search 10.4 (0.059), Free 11.8 (0.050) | Lookup against Chosen fixed search +12.5%, repaid after 1680 requests
+   F: Lookup 8.3 (0.066), Kernel 6.2 (0.060), Chosen fixed search 12.4 (0.049), Free 15.1 (0.073) | Lookup against Chosen fixed search +32.9%, repaid after 534 requests
+   H: Lookup 8.6 (0.062), Kernel 8.1 (0.051), Chosen fixed search 13.5 (0.054), Free 17.8 (0.067) | Lookup against Chosen fixed search +36.2%, repaid after 446 requests
+   C: Lookup 7.1 (0.055), Kernel 9.6 (0.079), Chosen fixed search 10.6 (0.060), Free 11.5 (0.048) | Lookup against Chosen fixed search +33.5%, repaid after 612 requests
+sweeps 25 + 9: Lookup safe at 6 of 6, shorter at 5 of 6; mean readings Lookup 9.15, Kernel 8.53, Chosen fixed search 11.83, Free 14.54
+   A: Lookup 8.1 (0.069), Kernel 6.6 (0.056), Chosen fixed search 12.0 (0.053), Free 13.8 (0.068) | Lookup against Chosen fixed search +32.5%, repaid after 720 requests
+   B: Lookup 12.2 (0.085), Kernel 12.0 (0.077), Chosen fixed search 11.4 (0.059), Free 14.6 (0.071) | Lookup against Chosen fixed search -6.2%, repaid after never requests
+   E: Lookup 8.5 (0.079), Kernel 7.1 (0.068), Chosen fixed search 10.2 (0.055), Free 11.8 (0.045) | Lookup against Chosen fixed search +16.7%, repaid after 1648 requests
+   F: Lookup 7.5 (0.073), Kernel 5.5 (0.076), Chosen fixed search 11.9 (0.060), Free 14.8 (0.062) | Lookup against Chosen fixed search +37.4%, repaid after 630 requests
+   H: Lookup 7.3 (0.063), Kernel 6.5 (0.056), Chosen fixed search 12.4 (0.054), Free 16.6 (0.068) | Lookup against Chosen fixed search +41.4%, repaid after 546 requests
+   C: Lookup 6.6 (0.059), Kernel 9.0 (0.080), Chosen fixed search 9.9 (0.059), Free 10.9 (0.053) | Lookup against Chosen fixed search +33.4%, repaid after 851 requests
+sweeps 25 + 19: Lookup safe at 6 of 6, shorter at 5 of 6; mean readings Lookup 8.36, Kernel 7.77, Chosen fixed search 11.33, Free 13.74
+   A: Lookup 7.6 (0.073), Kernel 6.3 (0.059), Chosen fixed search 12.0 (0.051), Free 13.8 (0.067) | Lookup against Chosen fixed search +36.2%, repaid after 943 requests
+   B: Lookup 12.0 (0.079), Kernel 11.4 (0.086), Chosen fixed search 11.4 (0.060), Free 13.8 (0.072) | Lookup against Chosen fixed search -5.9%, repaid after never requests
+   E: Lookup 8.1 (0.084), Kernel 6.8 (0.071), Chosen fixed search 10.1 (0.056), Free 11.9 (0.027) | Lookup against Chosen fixed search +19.5%, repaid after 2083 requests
+   H: Lookup 6.8 (0.064), Kernel 6.1 (0.055), Chosen fixed search 12.4 (0.051), Free 16.1 (0.070) | Lookup against Chosen fixed search +45.3%, repaid after 730 requests
+sweeps 25 + 39: Lookup safe at 4 of 4, shorter at 3 of 4; mean readings Lookup 8.64, Kernel 7.64, Chosen fixed search 11.45, Free 13.90
+   A: Lookup 7.5 (0.133 OVER), Kernel 5.7 (0.199 OVER), Chosen fixed search 12.4 (0.035), Free 14.6 (0.067) | Lookup against Chosen fixed search +39.8%, repaid after 571 requests
+   B: Lookup 9.6 (0.228 OVER), Kernel 7.3 (0.380 OVER), Chosen fixed search 11.6 (0.047), Free 15.5 (0.049) | Lookup against Chosen fixed search +17.2%, repaid after 1413 requests
+   E: Lookup 8.0 (0.069), Kernel 6.3 (0.084), Chosen fixed search 10.2 (0.045), Free 11.6 (0.055) | Lookup against Chosen fixed search +21.1%, repaid after 1312 requests
+   F: Lookup 7.3 (0.166 OVER), Kernel 5.4 (0.364 OVER), Chosen fixed search 11.8 (0.079), Free 14.7 (0.054) | Lookup against Chosen fixed search +38.2%, repaid after 622 requests
+   H: Lookup 8.8 (0.078), Kernel 7.7 (0.079), Chosen fixed search 11.6 (0.102), Free 16.2 (0.070) | Lookup against Chosen fixed search +24.5%, repaid after 990 requests
+   C: Lookup 6.9 (0.064), Kernel 9.6 (0.065), Chosen fixed search 9.9 (0.057), Free 10.8 (0.060) | Lookup against Chosen fixed search +30.1%, repaid after 948 requests
+drive order 25 + 19: Lookup safe at 3 of 6, shorter at 6 of 6; mean readings Lookup 8.02, Kernel 7.01, Chosen fixed search 11.25, Free 13.90

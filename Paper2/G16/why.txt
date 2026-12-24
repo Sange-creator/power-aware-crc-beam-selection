@@ -1,0 +1,14 @@
+A scenarios (1, 2) drives 62 | beam offset from early fit, median per quarter of the drives: [0.5, -0.2, 5.1, 3.9] | spread within quarter: [0.7, 3.4, 4.3, 3.2] | range m: [21.0, 21.0, 18.0, 20.0]
+   Lookup misses over later drives, in fifths: [0.149, 0.171, 0.098, 0.132, 0.104] worst drive 0.46
+B scenarios (3, 4) drives 124 | beam offset from early fit, median per quarter of the drives: [7.6, -2.6, -2.2, -2.9] | spread within quarter: [11.5, 8.9, 3.0, 9.6] | range m: [22.0, 22.0, 23.0, 24.0]
+   Lookup misses over later drives, in fifths: [0.101, 0.167, 0.248, 0.285, 0.344] worst drive 0.55
+E scenarios (7,) drives 62 | beam offset from early fit, median per quarter of the drives: [-0.2, -1.5, 0.3, 1.4] | spread within quarter: [4.4, 3.9, 5.0, 4.4] | range m: [18.0, 20.0, 19.0, 19.0]
+   Lookup misses over later drives, in fifths: [0.067, 0.06, 0.08, 0.071, 0.071] worst drive 0.18
+F scenarios (5,) drives 29 | beam offset from early fit, median per quarter of the drives: [-0.4, 3.4, 3.3, -3.2] | spread within quarter: [3.6, 3.7, 3.9, 5.6] | range m: [22.0, 22.0, 22.0, 23.0]
+   Lookup misses over later drives, in fifths: [0.056, 0.208, 0.186, 0.214] worst drive 0.21
+H scenarios (8, 9) drives 219 | beam offset from early fit, median per quarter of the drives: [-1.0, -2.8, -1.9, -2.6] | spread within quarter: [2.1, 8.5, 1.9, 2.3] | range m: [11.0, 11.0, 11.0, 11.0]
+   Lookup misses over later drives, in fifths: [0.06, 0.084, 0.085, 0.07, 0.094] worst drive 0.52
+C1 scenarios (32, 33) drives 33 | beam offset from early fit, median per quarter of the drives: [-3.2, -3.4, 2.9, 3.0] | spread within quarter: [0.7, 2.7, 0.2, 0.2] | range m: [37.0, 40.0, 39.0, 38.0]
+   Lookup misses over later drives, in fifths: [0.093, 0.071, 0.046, 0.11, 0.042] worst drive 0.14
+C2 scenarios (34,) drives 31 | beam offset from early fit, median per quarter of the drives: [0.4, 0.3, 0.3, -0.0] | spread within quarter: [0.5, 0.3, 0.9, 1.0] | range m: [31.0, 30.0, 29.0, 28.0]
+   Lookup misses over later drives, in fifths: [0.081, 0.074, 0.032, 0.026, 0.051] worst drive 0.1

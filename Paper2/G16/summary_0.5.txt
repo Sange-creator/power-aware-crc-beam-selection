@@ -1,0 +1,8 @@
+MEASURED, six used sites, exploratory. The line under each block sums it up
+   A: Lookup 11.2 (0.084), Kernel 9.3 (0.072), Chosen fixed search 13.8 (0.047), Free 17.9 (0.089) | Lookup against Chosen fixed search +19.0%, repaid after 1074 requests
+   B: Lookup 17.0 (0.090), Kernel 15.6 (0.093), Chosen fixed search 14.8 (0.058), Free 20.0 (0.095) | Lookup against Chosen fixed search -14.9%, repaid after never requests
+   E: Lookup 12.9 (0.101), Kernel 9.8 (0.082), Chosen fixed search 15.7 (0.072), Free 17.4 (0.108) | Lookup against Chosen fixed search +17.7%, repaid after 1016 requests
+   F: Lookup 9.7 (0.092), Kernel 6.9 (0.096), Chosen fixed search 13.8 (0.046), Free 17.7 (0.089) | Lookup against Chosen fixed search +29.6%, repaid after 691 requests
+   H: Lookup 12.5 (0.091), Kernel 12.0 (0.086), Chosen fixed search 15.2 (0.054), Free 19.6 (0.108) | Lookup against Chosen fixed search +17.4%, repaid after 1068 requests
+   C: Lookup 11.0 (0.066), Kernel 12.6 (0.086), Chosen fixed search 15.3 (0.054), Free 15.5 (0.076) | Lookup against Chosen fixed search +28.1%, repaid after 655 requests
+noise 0.5 dB 25 + 19: Lookup safe at 6 of 6, shorter at 5 of 6; mean readings Lookup 12.39, Kernel 11.05, Chosen fixed search 14.76, Free 18.03
