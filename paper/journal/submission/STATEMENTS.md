@@ -1,6 +1,6 @@
 # Statements for the paper (DRAFTS, the owner must confirm each)
 
-**Data.** The measurements are from the public DeepSense 6G dataset, scenarios 1 to 5, 7 to 9 and 32 to 34, available from its authors under non-commercial licences (CC BY-NC-SA and CC BY-NC-ND). We do not redistribute them. The lag correction is one number and is given in the paper.
+**Data.** The measurements are from the public DeepSense 6G dataset, scenarios 1 to 9 and 32 to 34, available from its authors under non-commercial licences (CC BY-NC-SA and CC BY-NC-ND). We do not redistribute them. The lag correction is one number and is given in the paper.
 
 **Code.** [Choose: public repository at submission / on acceptance / on request.]
 

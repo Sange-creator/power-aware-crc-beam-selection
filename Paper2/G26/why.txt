@@ -1,0 +1,9 @@
+MEASURED, exploratory, after the opening. Pairs of samples from different drives at most 3 m apart
+   Site fresh: 598 pairs, best beam differs by 1.6 on average (median 1); neighbour's best beam misses 1 dB in 20%
+   Site 1: 1179 pairs, best beam differs by 2.7 on average (median 3); neighbour's best beam misses 1 dB in 51%
+   Site 2: 1196 pairs, best beam differs by 4.9 on average (median 3); neighbour's best beam misses 1 dB in 54%
+   Site 3: 600 pairs, best beam differs by 3.9 on average (median 3); neighbour's best beam misses 1 dB in 39%
+   Site 4: 600 pairs, best beam differs by 3.1 on average (median 3); neighbour's best beam misses 1 dB in 52%
+   Site 5: 1200 pairs, best beam differs by 5.8 on average (median 5); neighbour's best beam misses 1 dB in 70%
+   Site 6: 1200 pairs, best beam differs by 2.8 on average (median 1); neighbour's best beam misses 1 dB in 11%
+   Site 6b: 597 pairs, best beam differs by 2.4 on average (median 2); neighbour's best beam misses 1 dB in 18%

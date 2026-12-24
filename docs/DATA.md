@@ -90,7 +90,7 @@ Scenario 3 (calibrated GPS) is misaligned with its beam data by about 6 samples 
 
 **Update 2026-12-24 (G21, G22):** all 11 used scenarios were audited. Only scenario 3 has a lag of more than 2.4 m. `Paper2/G22/lag.py` removes it; use this loader for new work with scenario 3 (E30).
 
-**Scenario 6:** 915 rows from 12 drives (only the drive numbers were read, 2026-12-24). Beam powers still unread; too few drives for a calibrated test (`Paper2/G20/REPORT.md`).
+**Scenario 6:** 915 rows from 12 drives . Opened once on 2026-12-24 for G26 (`Paper2/G26/REPORT.md`), **no longer unseen, never tune on it**. Positions `unit2_loc` (no calibrated file); lag +3 samples, 2.1 m, not corrected. Tower at least 539 m from all other used towers.
 
 ## Data-quality note: best-beam label (E11, 2026-12-23)
 

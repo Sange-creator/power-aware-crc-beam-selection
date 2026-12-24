@@ -72,7 +72,7 @@ say(r"fall from {:.1f}\% to {:.1f}\%, and five sites", 100 * N[1, 0, 0], 100 * R
 q = 100 * (1 - R[ok, 0, 1] / r[ok])
 say(r"Lookup needs {:.0f} to {:.0f}\% fewer readings than the best rival", q.min(), q.max())
 u = 64 / (r[ok] - R[ok, 0, 1])
-say(r"at least {:.0f} to {:.0f} requests. One site", u.min(), u.max())
+say(r"at least {:.0f} to {:.0f} requests. \end{{abstract}}", u.min(), u.max())
 say(r"only if at least {:.0f} to {:.0f} requests", u.min(), u.max())
 say(r"Site~4 stays at {:.1f}\%", 100 * R[3, 0, 0])
 a, b = (100 * F.g17raw[f"B_{k}"].mean((0, 1))[0, 0] for k in (0, 1))
@@ -102,6 +102,19 @@ for v in F.SITE.values():
     B.append(100 * np.percentile(1 - num / den, [2.5, 97.5]))
 say(r"savings of {:.0f} to {:.0f}\% at Site~2", *B[1])
 say(r"at least {:.0f}\% at Sites 1, 3, 5, and 6", min(B[i][0] for i in (0, 2, 4, 5)))
+z = np.load(P / "G26/results.npz")["raw"]
+q = [int(v) for v in re.findall(r"groups; saving (\d+)%", (P / "G26/rehearsal.txt").read_text())]
+say(r"medians of {} to {}\%", min(q), max(q))
+m, sv = z.mean(0), 100 * (1 - z[:, 0, 1].mean() / z[:, 1, 1].mean())
+i = np.random.default_rng(26).integers(0, 12, (10000, 12))
+q = np.percentile(100 * (1 - z[i, 0, 1].mean(1) / z[i, 1, 1].mean(1)), [2.5, 97.5])
+say(r"the lookup needed {:.0f}\% fewer readings, with {:.1f}\% misses", sv, 100 * m[0, 0])
+say(r"position saved {:.0f}\%", sv)
+say(r"needed {:.1f} readings against {:.1f}, a saving of {:.0f}\% ({:.0f} to {:.0f}\% in a bootstrap over drives), with {:.1f}\% misses", m[0, 1], m[1, 1], sv, *q, 100 * m[0, 0])
+say(r"needed {:.1f} readings, with {:.1f}\% misses", m[3, 1], 100 * m[3, 0])
+say(r"by {:.0f}\% in one test at a fresh site", sv)
+q = [float(v) for v in re.findall(r"differs by (\S+) on average", (P / "G26/why.txt").read_text())]
+say(r"moves by {:.1f} beams on average, against {:.1f} to {:.1f}", q[0], min(q[1:]), max(q[1:]))
 g11 = (P / "G11/REPORT.md").read_text()
 for x in ("27.5", "52.1", "36.9", "61.1", "27.7", "35.2"):
     assert x in g11 and x in T

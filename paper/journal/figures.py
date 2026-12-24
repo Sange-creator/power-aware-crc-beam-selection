@@ -134,10 +134,15 @@ def tables():
     for n, i in (("Window: 25 / newest 19", 0), ("All older / newest 19", 1), ("All, in turn / all, in turn", 2), ("Window, ACI", 3), ("Never renewed, ACI", 5)):
         L.append(f"{n} & {Z[:, i, 1].mean():.1f} & {100 * Z[:, i, 0].mean():.1f} & {100 * Z[1, i, 0]:.1f} & {ok[i]} \\\\")
     L += [f"Newest 44, leave-one-out & {loo[:, 0].mean():.1f} & {100 * loo[:, 1].mean():.1f} & {100 * loo[1, 1]:.1f} & {k} \\\\", r"\bottomrule\end{tabular}"]
+    Z = np.load(P / "G26/results.npz")["raw"]  # drive x arm x (miss, readings)
+    K = [r"\begin{tabular}{lccc}\toprule", r"Method & Readings & Misses (\%) & Guarantee \\ \midrule"]
+    for i, n, y in ((0, "Lookup, leave-one-out (primary)", "no"), (3, "Lookup, 24 map + 9 calibration", "yes"), (4, "Kernel, leave-one-out", "no"), (1, "Chosen fixed search", "no"), (2, "Fixed order", "yes")):
+        K.append(f"{n} & {Z[:, i, 1].mean():.1f} & {100 * Z[:, i, 0].mean():.1f} & {y} \\\\")
+    (H / "tab_fresh.tex").write_text("\n".join(K + [r"\bottomrule\end{tabular}"]) + "\n")
     (H / "tab_upkeep.tex").write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
     fig_main(), fig_drift(), tables()
-    for t in ("main", "parts", "drift", "upkeep"):
+    for t in ("main", "parts", "drift", "upkeep", "fresh"):
         print((H / f"tab_{t}.tex").read_text())

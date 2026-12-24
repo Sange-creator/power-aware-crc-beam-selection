@@ -4,14 +4,14 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-% Draft 2, 2026-12-24. Numbers: Paper2/G11, G16, G17, G21-G25. Figures and tables: python3 paper/journal/figures.py. Compile: tectonic main.tex
+% Draft 2, 2026-12-24. Numbers: Paper2/G11, G16, G17, G21-G26. Figures and tables: python3 paper/journal/figures.py. Compile: tectonic main.tex
 \begin{document}
-\title{Position-Aided Beam Search With a Calibrated Miss Rate: A Measured Six-Site Study of Savings, Failures, and Upkeep}
+\title{Position-Aided Beam Search With a Calibrated Miss Rate: Measured Savings, Failures, and Upkeep}
 \author{\todo{Authors, affiliations, funding}}
 \maketitle
 
 \begin{abstract}
-A millimeter-wave base station at a new site can use vehicle positions and a few local beam sweeps to try fewer beams. We measure how much this saves when the rate of missed beams must stay at a target, and how long the local sweeps stay useful. The search length is set by conformal calibration on 19 local sweeps, with a full scan if no length is safe. On six 60~GHz sites of the DeepSense data with 64 beams and a 10\% target, a position lookup built from 25 more sweeps needs 6.9 to 10.1 readings per request, 11 to 37\% fewer than the best search without position. This holds after we remove a 6.5~m misalignment between positions and beams in one recording; without the repair, position saves nothing at that site. A calibrated position list alone needs more readings than a fixed search; it needs a first grid and a final climb. When vehicles are taken in recorded order and sweeps are never replaced, misses exceed the target at two sites, and the misalignment pushes them to 29\%. One new sweep per vehicle brings this to 10.5\% without knowledge of the fault. The target is then kept at five sites, and position pays off if each sweep serves at least 16 to 33 requests. One site with four test drives stays above its target. All sites had been used in earlier work, so the results are exploratory.
+A millimeter-wave base station at a new site can use vehicle positions and a few local beam sweeps to try fewer beams. We measure how much this saves when the rate of missed beams must stay at a target, and how long the sweeps stay useful. The search length is set by conformal calibration on local sweeps, with a full scan if no length is safe. On six 60~GHz sites of the DeepSense data with 64 beams and a 10\% target, a position lookup with 44 sweeps needs 6.9 to 10.1 readings per request, 11 to 37\% fewer than the best search without position. This holds after we repair a 6.5~m position error in one recording; without the repair, position saves nothing at that site. These sites had been used in earlier work. We then opened one unread site once, with rules fixed in advance: with leave-one-out calibration the lookup needed 47\% fewer readings, with 3.1\% misses. That site has only 12 drives. A calibrated position list alone needs more readings than a fixed search; it needs a first grid and a final climb. In recorded order and without new sweeps, misses exceed the target at two of the six sites, and the position error pushes them to 29\%. One new sweep per vehicle brings this to 10.5\% without knowledge of the error. The target is then kept at five of the six, and position pays off if each sweep serves at least 16 to 33 requests.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -21,11 +21,12 @@ Beam management, conformal risk control, distribution shift, millimeter wave, po
 \section{Introduction}
 Narrow beams give millimeter-wave links their range, and finding the right one costs time~\cite{giordani}. A base station with 64 beams can read all of them for each request, or read a few and risk missing the good ones. Vehicle position helps to choose which to read: a database of past sweeps shows which beams worked nearby~\cite{va,morais}. A new site has no such database. It must be built from local sweeps, and each sweep costs as many readings as there are beams.
 
-Three questions decide whether this is worth doing. How many readings does position save when the miss rate is held at a target, and against which alternative? Which part of the method brings the saving? How long do the local sweeps stay valid? We answer them on measured data from six sites.
+Three questions decide whether this is worth doing. How many readings does position save when the miss rate is held at a target, and against which alternative? Which part of the method brings the saving? How long do the local sweeps stay valid? We answer them on measured data from six sites, and test the first answer at a seventh.
 
 \textbf{What we find.}
 \begin{itemize}
 \item \emph{Savings.} With 44 local sweeps and a 10\% miss target, position saves 11 to 37\% of the readings at six sites, against a search without position that uses the same 44 sweeps. A recording fault of 6.5~m is enough to remove the saving (Section~\ref{sec:save}).
+\item \emph{A fresh site.} At one site that no earlier work had read, with rules fixed before it was opened, position saved 47\% (Section~\ref{sec:fresh}). It has 12 drives, so this supports the saving but says nothing about upkeep.
 \item \emph{Source.} A calibrated position list alone is \emph{worse} than a fixed search. It needs an even first grid and a final climb to the stronger neighbor (Section~\ref{sec:parts}).
 \item \emph{Upkeep.} In recorded order, sweeps taken only from the first vehicles can miss the target, at two or three of six sites depending on how they are used. One new sweep per vehicle keeps it at five of six and also contains most of the damage of the recording fault (Section~\ref{sec:drift}).
 \end{itemize}
@@ -108,6 +109,13 @@ Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result. Every method 
 
 \textbf{Borrowed lengths.} A length taken from the other five sites instead of 19 local sweeps keeps Lookup within the target at five sites and gives 15.2\% misses at Site~2 (26.8\% as recorded). Borrowing is often fine, and the length itself does not show when it is not.
 
+\section{One Fresh Site}\label{sec:fresh}
+\begin{table}[t]\centering\caption{The fresh site, opened once. Guarantee: Theorem~\ref{th} applies to the calibration used. MEASURED.}\label{tab:fresh}\footnotesize\setlength{\tabcolsep}{4pt}\input{tab_fresh}\end{table}
+
+Everything above was found on sites we had used before. One scenario of the dataset (scenario~6, not part of our Site~6) had never been used, and its beam powers had not been read. Its base station is at least 539~m from all others used here. It holds only 12 drives, too few for 25 + 19 sweeps from separate drives and for any test in time order. After counting the drives, and before reading any beam power, we fixed a smaller design. Each drive is the test drive once, the other 11 give 4 sweeps each, and Lookup uses leave-one-out calibration. The chosen fixed search gets the same 44 sweeps. The marks were misses of at most 10\% plus two standard errors, and at least 10\% fewer readings with a 95\% interval above zero. On random groups of 12 drives from the six used sites, both marks were met in 95 to 100\% of cases at five sites and in 57\% at Site~2, so the test could tell something. Rules and code were stored with their hashes, and the test was run once with positions as recorded.
+
+Both marks were met (Table~\ref{tab:fresh}). Lookup needed 5.6 readings against 10.6, a saving of 47\% (46 to 48\% in a bootstrap over drives), with 3.1\% misses. The version with separate map and calibration drives, which has the guarantee, needed 6.7 readings, with 5.2\% misses. The saving is larger than at the used sites, where the same design gives medians of 13 to 36\%. The fixed search needs about as many readings as there, so the difference lies in the position lookup. A likely reason, looked at only after the test: vehicles are farther away (mostly 34 to 63~m), and between samples of different drives within 3~m the best beam moves by 1.6 beams on average, against 2.4 to 5.8 at the other base stations. The narrow interval describes 12 similar drives, not a population of sites.
+
 \section{Which Part Brings the Saving}\label{sec:parts}
 \begin{table}[t]\centering\caption{Mean readings over six sites for three beam orders, with and without the first grid and the climb. All calibrated to 10\% misses. MEASURED.}\label{tab:parts}\footnotesize\setlength{\tabcolsep}{4pt}\input{tab_parts}\end{table}
 
@@ -144,7 +152,7 @@ To see whether the picture holds with narrower beams and blocked users, we ray-t
 
 \section{Limits}
 \begin{itemize}
-\item No site was fresh. One further scenario on our disk is unread, but it holds only 12 drives, too few for 25 local, 19 calibration, and any test sweeps from separate drives. We left it unread. A one-shot test at a new site is the missing step.
+\item Only one site was fresh. It has 12 drives, and it tests the saving with leave-one-out calibration, not the split calibration of the main tables and not the upkeep. All other results are exploratory.
 \item The main results use a repaired recording at Site~2, and the saving there is just above 10\%.
 \item All sites come from one dataset family with one codebook of overlapping beams, mostly in clear view.
 \item Six sites are few. Splits overlap, so we give no confidence intervals for savings. In 5 to 33\% of single splits, depending on the site, Lookup needs more readings than the chosen fixed search.
@@ -154,7 +162,7 @@ To see whether the picture holds with narrower beams and blocked users, we ray-t
 \end{itemize}
 
 \section{Conclusion}
-On six measured sites and with a 1~dB tolerance, position and 44 local sweeps shorten a calibrated beam search by 11 to 37\%, provided that the position order is combined with a first grid and a climb and that positions and beams are aligned. The miss rate holds on average as long as calibration and use look alike. In recorded order they may not, whether the site or the positioning changes, and renewing the sweeps repairs most of it. Whether position is worth it then depends on how many requests each new sweep serves. Studies of position-aided beam selection should compare with a tuned search that needs no position, and should test in time order.
+On six measured sites and with a 1~dB tolerance, position and 44 local sweeps shorten a calibrated beam search by 11 to 37\%, and by 47\% in one test at a fresh site, provided that the position order is combined with a first grid and a climb and that positions and beams are aligned. The miss rate holds on average as long as calibration and use look alike. In recorded order they may not, whether the site or the positioning changes, and renewing the sweeps repairs most of it. Whether position is worth it then depends on how many requests each new sweep serves. Studies of position-aided beam selection should compare with a tuned search that needs no position, and should test in time order.
 
 \todo{Data and code statement; AI-use disclosure; acknowledgments.}
 

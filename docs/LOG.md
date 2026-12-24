@@ -18,6 +18,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-24, G26: scenario 6 opened once (MEASURED, fresh site; D81).** The owner repeated the approval. New design for 12 drives (each drive tested once, 44 sweeps from the other 11, leave-one-out), rehearsed on used sites, locked, then run. **Lookup 5.6 readings against 10.6 for the chosen fixed search (47% fewer), 3.1% misses. Both marks met.** The version with a proved guarantee: 6.7 readings, 5.2% misses. One site with 12 similar drives; time order not tested. [Report](../Paper2/G26/REPORT.md). Added to the paper as Section VI. No unread measured site is left on disk.
+
 - **2026-12-24, G20 to G25 and journal draft 2 (MEASURED, six used sites, exploratory; D77 to D80, E30).** User approved opening scenario 6 and asked for the work to go on until the usage limit.
   - [G20](../Paper2/G20/REPORT.md): scenario 6 has only 12 drives, the frozen test needs 45. **Powers not read, test not run.**
   - [G21](../Paper2/G21/REPORT.md): most of the "drift" at B is the 6.5 m lag of scenario 3, known since P0 and overlooked in G12 to G19. Never-refreshed misses 29.2% as recorded, 15.5% without the lag.

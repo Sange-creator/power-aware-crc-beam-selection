@@ -12,14 +12,14 @@ This document explains everything we have done, what came out, what we still hav
 
 | Part | State |
 |---|---|
-| Real data for testing | Done: 12 real recordings on disk, 11 used, 1 kept unopened |
+| Real data for testing | Done: 12 real recordings on disk, all used. The last one was opened once on 24 December and the test passed |
 | Simulated cities for training | 17 cities and 51 towers ready |
 | First city model | Trained and tested. It failed its test |
 | Why it failed | Several causes found and fixed. So far that has not been enough |
 | Second city model | Trained and checked. Better than every other method, but it narrowly failed its pass mark |
 | Test on locked cities | **Pokhara: passed** on 23 December, in simulation. Bharatpur and Butwal were used for another test, which failed as a pair. Seven are still closed |
 | Short paper (a letter) on the limits of beam prediction | Draft complete, 4 pages. Needs your details and your reading |
-| Main journal paper | Second draft complete, 5 pages, about real recordings with the classical method. Needs your details, your reading and a journal |
+| Main journal paper | Second draft complete, 6 pages, about real recordings with the classical method. Needs your details, your reading and a journal |
 
 **The three most useful things we learned**
 
@@ -446,12 +446,13 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | G17 | One new measurement per passing car | Repairs it at 5 of 6 sites |
 | G18 | Which part of the method helps | Position list, even first grid and climb are needed together |
 | G19 | Other targets | Holds for 5% and 0.5 dB, fails for 3 dB |
-| G20 | A test at the last unread real site | Not run. The site has 12 drives, the test needs 45 |
+| G20 | A test at the last unread real site, first design | Not run. The site has 12 drives, this design needs 45. See G26 |
 | G21 | Why does the method fail over time at site B? | Mostly a fault in one recording: positions 6.5 m out of step |
 | G22 | Everything repeated without that fault | Position helps at 6 of 6 sites, 11 to 37% fewer readings |
 | G23 | Use every local measurement twice | 7 to 18% shorter, but no proven safety |
 | G24 | Other ways to renew the measurements | Keeping all old ones for the map is 9% shorter and as safe |
 | G25 | Main result rebuilt with new code | Same results on the same data; more repeats lowered the top saving from 41 to 37% |
+| G26 | The last unread real site, opened once with a smaller design | **Passed.** 47% fewer readings, 3.1% misses, 12 drives |
 
 ## 17. Where each number comes from
 
