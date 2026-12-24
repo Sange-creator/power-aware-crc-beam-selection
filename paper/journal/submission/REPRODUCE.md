@@ -1,0 +1,17 @@
+# Reproducing the paper
+
+System `python3` with numpy, pandas, scipy, torch, matplotlib (`requirements.txt`). DeepSense files as listed in `docs/DATA.md`. Apple M1, 8 GB. All seeds are in the code.
+
+| Paper | Command | Time |
+|---|---|---|
+| Lag audit; Tables I and III; Fig. 1 and 2 | `python3 Paper2/G22/lag.py audit`, then `run` | 1 min |
+| "As recorded" rows | `Paper2/G15/rivals.py`, `Paper2/G17/rolling.py run` | see reports |
+| Table II, borrowed lengths, noise, fewer sweeps, targets | `python3 Paper2/G22/rerun.py parts` (also `borrowed`, `noise`, `sweeps`, `targets`) | under 10 min together |
+| Refresh every 2 or 4 vehicles, one role only | `python3 Paper2/G22/partc.py` | 1 min |
+| Cause of the drift, single sessions | `python3 Paper2/G21/cause.py` | 30 s |
+| Leave-one-out | `python3 Paper2/G23/loo.py` | 15 s |
+| Table IV | `python3 Paper2/G24/upkeep.py` | 40 s |
+| Simulated cities | `Paper2/G11/REPORT.md` | see report |
+| Figures and tables | `python3 paper/journal/figures.py` | |
+| Check of quoted numbers, theorem | `python3 paper/journal/check_numbers.py`, `check_theorem.py` | |
+| PDF | `cd paper/journal && tectonic main.tex` | |

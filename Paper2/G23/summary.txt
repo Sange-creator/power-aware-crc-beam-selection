@@ -1,0 +1,15 @@
+MEASURED, exploratory, lag removed. Leave-one-drive-out Lookup against split Lookup, same sweeps
+   A: leave-one-out 7.2 (0.060), split 8.1 (0.069), +11.4%
+   B: leave-one-out 10.1 (0.062), split 10.1 (0.080), +0.2%
+   E: leave-one-out 8.0 (0.052), split 8.5 (0.079), +5.6%
+   F: leave-one-out 6.5 (0.059), split 7.5 (0.073), +12.6%
+   H: leave-one-out 7.0 (0.051), split 7.3 (0.063), +3.9%
+   C: leave-one-out 5.8 (0.043), split 6.6 (0.059), +11.7%
+split: mean readings 7.44 against 8.01 (+7.1%), misses 0.054 against 0.071, within the limit at 6 against 6 of 6
+   A: leave-one-out 6.6 (0.087), split 8.1 (0.072), +19.1%
+   B: leave-one-out 7.9 (0.097), split 9.5 (0.097), +16.9%
+   E: leave-one-out 6.9 (0.070), split 7.9 (0.074), +13.3%
+   F: leave-one-out 5.7 (0.262 OVER), split 6.9 (0.195 OVER), +17.4%
+   H: leave-one-out 6.1 (0.060), split 7.7 (0.067), +21.2%
+   C: leave-one-out 5.5 (0.069), split 7.1 (0.068), +22.0%
+roll: mean readings 6.45 against 7.89 (+18.2%), misses 0.107 against 0.096, within the limit at 5 against 5 of 6

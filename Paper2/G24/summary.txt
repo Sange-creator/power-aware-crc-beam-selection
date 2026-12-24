@@ -1,0 +1,13 @@
+MEASURED, exploratory, lag removed. Lookup, one sweep per drive, target 10%
+   A: window 8.1 (0.072), growing map 7.3 (0.071), growing both 7.6 (0.061), ACI 0.05 9.7 (0.068), ACI 0.02 8.6 (0.061), ACI 0.05, sets not renewed 12.9 (0.084)
+   B: window 9.5 (0.097), growing map 8.3 (0.102), growing both 7.8 (0.116), ACI 0.05 12.3 (0.095), ACI 0.02 10.5 (0.088), ACI 0.05, sets not renewed 18.6 (0.102)
+   E: window 7.9 (0.074), growing map 6.8 (0.071), growing both 7.4 (0.067), ACI 0.05 8.8 (0.077), ACI 0.02 8.3 (0.068), ACI 0.05, sets not renewed 9.7 (0.075)
+   F: window 6.9 (0.195 OVER), growing map 6.7 (0.209 OVER), growing both 6.7 (0.199 OVER), ACI 0.05 7.6 (0.168), ACI 0.02 7.3 (0.169), ACI 0.05, sets not renewed 8.0 (0.173)
+   H: window 7.7 (0.067), growing map 6.6 (0.062), growing both 6.2 (0.070), ACI 0.05 7.2 (0.093), ACI 0.02 7.4 (0.080), ACI 0.05, sets not renewed 11.4 (0.097)
+   C: window 7.1 (0.068), growing map 7.1 (0.069), growing both 7.0 (0.079), ACI 0.05 8.6 (0.062), ACI 0.02 7.6 (0.062), ACI 0.05, sets not renewed 8.5 (0.060)
+window: within the limit at 5 of 6, mean readings 7.89 (+0.0% against the window), mean misses 0.096
+growing map: within the limit at 5 of 6, mean readings 7.14 (+9.4% against the window), mean misses 0.097
+growing both: within the limit at 5 of 6, mean readings 7.12 (+9.7% against the window), mean misses 0.099
+ACI 0.05: within the limit at 6 of 6, mean readings 9.04 (-14.6% against the window), mean misses 0.094
+ACI 0.02: within the limit at 6 of 6, mean readings 8.30 (-5.2% against the window), mean misses 0.088
+ACI 0.05, sets not renewed: within the limit at 6 of 6, mean readings 11.49 (-45.7% against the window), mean misses 0.098

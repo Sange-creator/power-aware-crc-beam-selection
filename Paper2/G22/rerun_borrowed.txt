@@ -1,0 +1,29 @@
+MEASURED, six used sites, exploratory, lag removed. Rerun: borrowed
+   Lookup A: local: 0.069, 8.1 | copied: 0.076, 7.3 | copied, 44 in map: 0.042, 7.2 | copied, cautious: 0.022, 10.2
+   Lookup B: local: 0.080, 10.1 | copied: 0.152 FAILS, 7.3 | copied, 44 in map: 0.111 FAILS, 7.3 | copied, cautious: 0.115 FAILS, 8.3
+   Lookup E: local: 0.079, 8.5 | copied: 0.103, 7.2 | copied, 44 in map: 0.057, 7.1 | copied, cautious: 0.043, 10.1
+   Lookup F: local: 0.073, 7.5 | copied: 0.061, 7.2 | copied, 44 in map: 0.031, 7.2 | copied, cautious: 0.024, 10.1
+   Lookup H: local: 0.063, 7.3 | copied: 0.048, 7.3 | copied, 44 in map: 0.035, 7.3 | copied, cautious: 0.027, 10.2
+   Lookup C: local: 0.059, 6.6 | copied: 0.040, 7.1 | copied, 44 in map: 0.018, 7.0 | copied, cautious: 0.016, 10.0
+Lookup fails at: local 0, copied 1, copied, 44 in map 1, copied, cautious 1
+   Point A: local: 0.058, 6.1 | copied: 0.006, 10.1 | copied, 44 in map: 0.006, 10.1 | copied, cautious: 0.001, 16.1
+   Point B: local: 0.074, 8.3 | copied: 0.043, 9.1 | copied, 44 in map: 0.043, 9.1 | copied, cautious: 0.008, 16.1
+   Point E: local: 0.079, 8.0 | copied: 0.029, 9.0 | copied, 44 in map: 0.029, 9.0 | copied, cautious: 0.000, 15.9
+   Point F: local: 0.070, 7.1 | copied: 0.002, 10.0 | copied, 44 in map: 0.001, 10.0 | copied, cautious: 0.001, 16.0
+   Point H: local: 0.066, 7.8 | copied: 0.020, 9.2 | copied, 44 in map: 0.020, 9.2 | copied, cautious: 0.016, 16.2
+   Point C: local: 0.075, 15.3 | copied: 0.506 FAILS, 6.9 | copied, 44 in map: 0.494 FAILS, 6.9 | copied, cautious: 0.454 FAILS, 7.9
+Point fails at: local 0, copied 1, copied, 44 in map 1, copied, cautious 1
+   Kernel A: local: 0.054, 6.5 | copied: 0.028, 7.2 | copied, 44 in map: 0.018, 7.1 | copied, cautious: 0.008, 9.1
+   Kernel B: local: 0.072, 8.2 | copied: 0.111 FAILS, 6.2 | copied, 44 in map: 0.093, 6.2 | copied, cautious: 0.040, 9.1
+   Kernel E: local: 0.072, 7.0 | copied: 0.093, 6.2 | copied, 44 in map: 0.063, 6.1 | copied, cautious: 0.010, 10.0
+   Kernel F: local: 0.073, 5.6 | copied: 0.040, 6.2 | copied, 44 in map: 0.019, 6.1 | copied, cautious: 0.006, 9.1
+   Kernel H: local: 0.051, 6.4 | copied: 0.043, 6.3 | copied, 44 in map: 0.035, 6.3 | copied, cautious: 0.019, 9.2
+   Kernel C: local: 0.082, 9.0 | copied: 0.153 FAILS, 6.2 | copied, 44 in map: 0.084, 6.2 | copied, cautious: 0.116 FAILS, 7.1
+Kernel fails at: local 0, copied 2, copied, 44 in map 0, copied, cautious 1
+   Free A: local: 0.068, 13.8 | copied: 0.076, 11.9 | copied, 44 in map: 0.076, 11.9 | copied, cautious: 0.066, 14.6
+   Free B: local: 0.077, 13.5 | copied: 0.086, 11.8 | copied, 44 in map: 0.086, 11.8 | copied, cautious: 0.058, 14.4
+   Free E: local: 0.045, 11.8 | copied: 0.001, 12.9 | copied, 44 in map: 0.001, 12.9 | copied, cautious: 0.002, 14.7
+   Free F: local: 0.062, 14.8 | copied: 0.081, 11.8 | copied, 44 in map: 0.081, 11.8 | copied, cautious: 0.068, 14.5
+   Free H: local: 0.068, 16.6 | copied: 0.196 FAILS, 11.8 | copied, 44 in map: 0.196 FAILS, 11.8 | copied, cautious: 0.092, 14.5
+   Free C: local: 0.053, 10.9 | copied: 0.024, 11.6 | copied, 44 in map: 0.024, 11.6 | copied, cautious: 0.009, 14.2
+Free fails at: local 0, copied 1, copied, 44 in map 1, copied, cautious 0

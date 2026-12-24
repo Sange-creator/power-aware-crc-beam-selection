@@ -1,0 +1,25 @@
+MEASURED, exploratory, lag removed: {3: -6}
+Which sweeps are renewed, Lookup, one sweep per drive, 30 draws
+   A: neither 7.2 (0.122), calibration only 7.5 (0.081), map only 8.0 (0.070), both 8.1 (0.076)
+   B: neither 8.0 (0.155 OVER), calibration only 9.1 (0.096), map only 9.2 (0.093), both 9.5 (0.099)
+   E: neither 7.5 (0.077), calibration only 7.6 (0.079), map only 8.5 (0.077), both 8.0 (0.079)
+   F: neither 6.4 (0.220 OVER), calibration only 6.6 (0.204 OVER), map only 6.3 (0.211 OVER), both 6.7 (0.201 OVER)
+   H: neither 8.0 (0.093), calibration only 8.8 (0.073), map only 7.1 (0.067), both 7.7 (0.067)
+   C: neither 6.8 (0.083), calibration only 7.0 (0.075), map only 6.5 (0.079), both 6.9 (0.074)
+   within the limit: neither 4, calibration only 5, map only 5, both 5 of 6
+One sweep every 2 drives
+   A: Lookup 7.5 (0.111), Kernel 5.8 (0.166), Chosen fixed search 12.1 (0.046), Free 14.7 (0.066)
+   B: Lookup 9.4 (0.102), Kernel 7.2 (0.102), Chosen fixed search 11.6 (0.049), Free 14.0 (0.077)
+   E: Lookup 7.5 (0.081), Kernel 6.2 (0.074), Chosen fixed search 10.0 (0.055), Free 11.7 (0.053)
+   F: Lookup 6.9 (0.194 OVER), Kernel 5.3 (0.375 OVER), Chosen fixed search 12.0 (0.065), Free 14.5 (0.061)
+   H: Lookup 7.3 (0.075), Kernel 6.0 (0.066), Chosen fixed search 12.3 (0.058), Free 16.3 (0.067)
+   C: Lookup 7.2 (0.066), Kernel 9.5 (0.063), Chosen fixed search 10.0 (0.046), Free 10.8 (0.052)
+   within the limit: Lookup 5, Kernel 5, Chosen fixed search 6, Free 6 of 6
+One sweep every 4 drives
+   A: Lookup 7.4 (0.110), Kernel 5.7 (0.156), Chosen fixed search 12.3 (0.039), Free 14.6 (0.070)
+   B: Lookup 8.8 (0.114), Kernel 6.7 (0.111), Chosen fixed search 11.5 (0.052), Free 13.9 (0.078)
+   E: Lookup 7.8 (0.069), Kernel 6.2 (0.067), Chosen fixed search 10.2 (0.046), Free 11.7 (0.052)
+   F: Lookup 6.8 (0.197 OVER), Kernel 5.3 (0.376 OVER), Chosen fixed search 12.0 (0.064), Free 14.4 (0.063)
+   H: Lookup 7.6 (0.076), Kernel 6.4 (0.069), Chosen fixed search 12.1 (0.068), Free 16.1 (0.069)
+   C: Lookup 7.1 (0.067), Kernel 9.5 (0.065), Chosen fixed search 10.1 (0.045), Free 10.8 (0.053)
+   within the limit: Lookup 5, Kernel 5, Chosen fixed search 6, Free 6 of 6

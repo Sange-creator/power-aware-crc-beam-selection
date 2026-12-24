@@ -19,3 +19,17 @@ The lag itself teaches something: a timing fault present in one session and not 
 
 ## Limits
 The correction was found from the beams of the scenario. B's saving of 11.1% is just above the 10% mark. Nothing was retuned.
+
+## Parts b and c: all other quoted tests, lag removed
+| Test | As recorded | Lag removed |
+|---|---|---|
+| Borrowed length, Lookup at B | 26.8% misses | 15.2%, still over the limit; 1 of 6 sites fails as before |
+| 12 + 19 sweeps: sites with 10% saving | 4 | 4 |
+| 6 local sweeps | 0 | 0 |
+| 0.5 dB reading noise: sites with 10% saving | 5 | 5 (11.9 against 14.7 readings) |
+| 5% target / 0.5 dB / 3 dB tolerance | 4 / 5 / 3 | 4 / **6** / 3 |
+| Plain position list / with grid and climb | 17 to 19 / 8.3 | 16 to 18 / 7.8 to 8.0 |
+| One sweep every 2 / 4 vehicles: sites within the limit | 5 / 4 (B fails at 4) | 5 / 5 |
+| Only map / only calibration renewed | 5 / 5 | 5 / 5 |
+
+By the plan of part b the borrowing statement stays, with the smaller number. Files: `rerun_*.txt`, `partc.py`.

@@ -1,0 +1,25 @@
+MEASURED, six used sites, exploratory, lag removed. Rerun: targets
+target 5%, tolerance 1 dB
+   A: Lookup 10.8 (0.034), Kernel 8.4 (0.029), Chosen fixed search 13.8 (0.023), Free 18.4 (0.027) | Lookup against Chosen fixed search +21.5%
+   B: Lookup 12.8 (0.039), Kernel 11.7 (0.034), Chosen fixed search 12.2 (0.031), Free 16.9 (0.038) | Lookup against Chosen fixed search -4.6%
+   E: Lookup 10.7 (0.037), Kernel 8.3 (0.034), Chosen fixed search 11.2 (0.025), Free 12.4 (0.014) | Lookup against Chosen fixed search +5.2%
+   F: Lookup 10.1 (0.033), Kernel 7.5 (0.041), Chosen fixed search 13.1 (0.027), Free 17.8 (0.029) | Lookup against Chosen fixed search +22.7%
+   H: Lookup 11.5 (0.035), Kernel 9.9 (0.030), Chosen fixed search 14.7 (0.027), Free 20.6 (0.032) | Lookup against Chosen fixed search +21.6%
+   C: Lookup 8.5 (0.030), Kernel 11.8 (0.043), Chosen fixed search 12.2 (0.026), Free 12.7 (0.029) | Lookup against Chosen fixed search +30.1%
+   Lookup safe at 6, safe and at least 10% shorter at 4 of 6; mean readings Lookup 10.74, Kernel 9.61, Chosen fixed search 12.87, Free 16.48
+target 10%, tolerance 0.5 dB
+   A: Lookup 9.0 (0.068), Kernel 7.2 (0.057), Chosen fixed search 13.3 (0.047), Free 15.6 (0.066) | Lookup against Chosen fixed search +32.3%
+   B: Lookup 10.6 (0.081), Kernel 8.7 (0.073), Chosen fixed search 12.9 (0.057), Free 14.8 (0.083) | Lookup against Chosen fixed search +17.8%
+   E: Lookup 8.8 (0.080), Kernel 7.1 (0.070), Chosen fixed search 11.9 (0.053), Free 12.1 (0.017) | Lookup against Chosen fixed search +26.5%
+   F: Lookup 7.9 (0.078), Kernel 5.9 (0.079), Chosen fixed search 13.3 (0.050), Free 15.6 (0.071) | Lookup against Chosen fixed search +40.9%
+   H: Lookup 9.3 (0.068), Kernel 8.2 (0.054), Chosen fixed search 14.1 (0.042), Free 18.5 (0.068) | Lookup against Chosen fixed search +34.2%
+   C: Lookup 7.7 (0.061), Kernel 10.7 (0.079), Chosen fixed search 12.0 (0.061), Free 12.0 (0.069) | Lookup against Free +35.6%
+   Lookup safe at 6, safe and at least 10% shorter at 6 of 6; mean readings Lookup 8.87, Kernel 7.97, Chosen fixed search 12.93, Free 14.76
+target 10%, tolerance 3 dB
+   A: Lookup 7.6 (0.067), Kernel 6.3 (0.056), Chosen fixed search 9.0 (0.056), Free 11.9 (0.061) | Lookup against Chosen fixed search +15.4%
+   B: Lookup 8.4 (0.072), Kernel 7.1 (0.068), Chosen fixed search 8.1 (0.054), Free 10.5 (0.077) | Lookup against Chosen fixed search -4.6%
+   E: Lookup 6.6 (0.075), Kernel 5.9 (0.065), Chosen fixed search 6.3 (0.054), Free 9.0 (0.063) | Lookup against Chosen fixed search -5.2%
+   F: Lookup 6.7 (0.064), Kernel 5.3 (0.053), Chosen fixed search 8.7 (0.060), Free 12.0 (0.048) | Lookup against Chosen fixed search +22.8%
+   H: Lookup 6.4 (0.053), Kernel 5.7 (0.043), Chosen fixed search 9.2 (0.055), Free 12.5 (0.073) | Lookup against Chosen fixed search +30.2%
+   C: Lookup 5.2 (0.016), Kernel 5.8 (0.044), Chosen fixed search 5.7 (0.046), Free 6.8 (0.062) | Lookup against Chosen fixed search +9.2%
+   Lookup safe at 6, safe and at least 10% shorter at 3 of 6; mean readings Lookup 6.84, Kernel 6.03, Chosen fixed search 7.84, Free 10.46

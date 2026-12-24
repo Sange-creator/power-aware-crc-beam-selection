@@ -1,5 +1,7 @@
 # Journal paper outline, version 2 (2026-12-24)
 
+> **Note 2026-12-24 (E30):** Site B here includes the 6.5 m recording lag of scenario 3. Repeated without it in G22 (`Paper2/G22/REPORT.md`).
+
 > **Now a draft: [main.tex](main.tex), see [README](README.md).** Gap results: 2 rivals with local sweeps, C1 stands at 5 of 6 (G15). 3 fewer sweeps, 12 + 19 is enough at 4 of 6 (G16). 4 drive order, **target missed at 3 of 6**, repaired by rolling sweeps at 5 of 6 (G16, G17). 5 neural network on measured sites, dropped: two or three training sites would make it a straw man. 6 fresh site, open (G20 draft). 7 proof done. 8 reading, partly done. New: at 3 dB tolerance C1 fails (3 of 6, G19), and the position order is Va et al.'s in substance (G18). Numbers below are from before these results.
 
 > **Changed after [G14](../../Paper2/G14/REPORT.md).** The stop rule for gap 1 was met: a copied length failed at 1 of 6 sites for Lookup. C3 is no longer a main claim. The title and introduction must not promise that calibration breaks under deployment shift.

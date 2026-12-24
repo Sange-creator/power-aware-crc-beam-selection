@@ -1,0 +1,22 @@
+# Before submission
+
+**Only the owner can do**
+- [ ] Title, authors, affiliations, funding
+- [ ] Read the paper in full; the authors answer for every sentence
+- [ ] AI-use disclosure and code decision (`STATEMENTS.md`)
+- [ ] Choose the journal. The evidence is six used sites and no fresh one. That fits a journal that takes careful measurement studies (for example IEEE Open Journal of the Communications Society or IEEE Access) better than TWC or TCCN, where a referee is likely to ask for a fresh site
+- [ ] Overlap: `paper/label` and `paper/wcl` use the same data. Do not submit them in parallel without telling both editors
+
+**Done**
+- [x] All quoted results recomputed by script from result files
+- [x] Theorem proved and simulated; the bound of Barber et al. checked against the text
+- [x] New references checked in Crossref or OpenAlex
+- [x] Results with and without the lag repair shown
+- [x] Failures in abstract and limits
+
+**Known weak points a referee will raise**
+1. No fresh site (scenario 6 has 12 drives, too few)
+2. The repair of Site 2 favors our method; the saving there is 11%
+3. The networks of SCAN-BEST and Deng et al. were not run
+4. Site 4 has four test drives
+5. No new method or theory is claimed

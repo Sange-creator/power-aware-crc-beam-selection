@@ -1,5 +1,7 @@
 # G17 report: keeping the local sweeps fresh (MEASURED, exploratory method development, 2026-12-24)
 
+> **Note 2026-12-24 (E30):** Site B here includes the 6.5 m recording lag of scenario 3. Repeated without it in G22 (`Paper2/G22/REPORT.md`).
+
 ## Outcome: both marks met with one fresh sweep per vehicle
 Drives in order, 10% target, latest 25 sweeps in the map and latest 19 for calibration. SE over test drives.
 

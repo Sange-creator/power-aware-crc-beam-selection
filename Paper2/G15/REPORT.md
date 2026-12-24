@@ -1,5 +1,7 @@
 # G15 report: rivals without position that use the same local sweeps (MEASURED, 2026-12-24)
 
+> **Note 2026-12-24 (E30):** Site B here includes the 6.5 m recording lag of scenario 3. Repeated without it in G22 (`Paper2/G22/REPORT.md`).
+
 ## Outcome: Lookup wins at 5 of 6 sites. By the rule, claim C1 stands
 Mean readings with 25 + 19 local sweeps and a 10% target. The rival is the best at each site, picked with hindsight; it was the chosen fixed search everywhere.
 

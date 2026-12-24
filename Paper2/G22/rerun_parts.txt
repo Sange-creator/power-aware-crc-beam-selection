@@ -1,0 +1,25 @@
+MEASURED, six used sites, exploratory, lag removed. Rerun: parts
+    7.78 (0.071) bin, power, grid, climb
+    7.79 (0.072) bin, best, grid, climb
+    7.79 (0.071) bin, near, grid, climb
+    8.01 (0.071) soft, power, grid, climb
+    9.96 (0.068) soft, near, grid, climb
+   10.04 (0.065) soft, best, grid, climb
+   10.92 (0.079) bin, best, no grid, climb
+   11.13 (0.070) soft, best, no grid, climb
+   11.17 (0.081) bin, power, no grid, climb
+   11.20 (0.080) bin, near, no grid, climb
+   12.13 (0.082) soft, power, no grid, climb
+   12.33 (0.079) soft, power, grid, no climb
+   12.60 (0.083) bin, best, grid, no climb
+   12.62 (0.083) bin, power, grid, no climb
+   12.62 (0.083) bin, near, grid, no climb
+   13.69 (0.078) soft, best, grid, no climb
+   14.06 (0.079) soft, near, no grid, climb
+   14.17 (0.075) soft, near, grid, no climb
+   15.73 (0.090) bin, best, no grid, no climb
+   15.95 (0.091) bin, power, no grid, no climb
+   15.96 (0.091) bin, near, no grid, no climb
+   17.72 (0.091) soft, power, no grid, no climb
+   20.73 (0.090) soft, best, no grid, no climb
+   24.77 (0.086) soft, near, no grid, no climb

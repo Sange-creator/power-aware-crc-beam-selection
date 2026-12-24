@@ -1,5 +1,7 @@
 # G16 report: fewer sweeps, drive order, reading noise (MEASURED, 2026-12-24)
 
+> **Note 2026-12-24 (E30):** Site B here includes the 6.5 m recording lag of scenario 3. Repeated without it in G22 (`Paper2/G22/REPORT.md`).
+
 ## Outcome
 | Arm | Lookup safe at | Lookup at least 10% shorter at | Verdict |
 |---|---|---|---|

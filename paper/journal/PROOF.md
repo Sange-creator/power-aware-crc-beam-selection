@@ -20,7 +20,7 @@ With independent identically distributed requests, the miss rate given the calib
 **Proof.** Let F be the distribution of S. The miss rate is at most 1 - F(k*). With U_i uniform and S_i = F^{-1}(U_i), F(k*) >= U_(r), which is Beta(r, n + 1 - r). QED
 
 ## Remark 3: drift
-If the requests are independent but not identically distributed, the bound becomes a + (2/(n + 1)) x sum over i of d_TV(Z_i, Z_{n+1}), given D fixed before the calibration sweeps (from Barber et al., arXiv 2202.13415, eq. (3) with equal weights and Lemma 1; the substitution is ours, their Theorem 2 was not read word for word). Sweeps close in time have smaller distances if the drift is slow. This motivates the rolling window of G17 and **is not a guarantee we can evaluate**: the distances are unknown.
+If the requests are independent but not identically distributed, the bound becomes a + (2/(n + 1)) x sum over i of d_TV(Z_i, Z_{n+1}), given D fixed before the calibration sweeps (from Barber et al., arXiv 2202.13415, eq. (3) with equal weights and Lemma 1; Theorem 2 and Lemma 1 were read on 2026-12-24; the authors state the same chain with weights and say that it also holds for split conformal; inserting equal weights and our loss is ours). Sweeps close in time have smaller distances if the drift is slow. This motivates the rolling window of G17 and **is not a guarantee we can evaluate**: the distances are unknown.
 
 ## What the experiments match
 A calibration sweep is one random sample of one drive; the test weighs drives equally. So the exchangeable unit is a random sample of a random drive. Requests within one drive are not independent, which the theorem does not need for one request, but which makes misses come in groups.

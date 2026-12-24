@@ -1,4 +1,5 @@
 """Figures and tables of the journal draft, read from the result files. python3 paper/journal/figures.py"""
+import re
 from pathlib import Path
 
 import matplotlib
@@ -13,28 +14,30 @@ LAB = dict(zip(SITE, ("1", "2", "3", "4", "5", "6")))  # numbering used in the p
 OR, BL, GR, INK = "#f47230", "#257de0", "#8a8a8a", "#191919"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .6,
                      "axes.edgecolor": "#666666", "xtick.color": INK, "ytick.color": INK, "pdf.fonttype": 42})
-g14, g15, g17, g18 = (np.load(P / f"{k}/results.npz") for k in ("G14", "G15", "G17", "G18"))
+g22, g18, g17raw, g15raw = (np.load(P / f) for f in ("G22/results.npz", "G22/parts.npz", "G17/results.npz", "G15/results.npz"))
+LOO = {k: [(float(a), float(b)) for a, b in re.findall(r"leave-one-out (\S+) \((\d\.\d+)", t)] for k, t in zip(("split", "roll"), (P / "G23/summary.txt").read_text().split("split: mean"))}
 
 
-def m15():
+def m15(g15=None):
     """site x method x (miss, readings): 3 chosen fixed, 4 free, 6 lookup, 0 local average, 7 kernel"""
-    return np.array([np.mean([g15[t].mean(0) for t in v], 0) for v in SITE.values()])
+    get = (lambda t: g22[f"split_{t}"]) if g15 is None else (lambda t: g15[t])  # noqa: E731
+    return np.array([np.mean([get(t).mean(0) for t in v], 0) for v in SITE.values()])
 
 
 def m17(k):
     """site x method x 2 and SE of the miss over drives; 0 lookup, 1 kernel, 2 chosen fixed, 3 free"""
     M, E = [], []
     for v in SITE.values():
-        D = [g17[f"{t}_{k}"].mean(0) for t in v]
+        D = [g22[f"roll{k}_{t}"].mean(0) for t in v]
         M.append(np.mean([d.mean(0) for d in D], 0))
         E.append(np.sqrt(np.sum([d[..., 0].var(0, ddof=1) / len(d) for d in D], 0)) / len(v))
     return np.array(M), np.array(E)
 
 
 def rival17():
-    """Best search without position over all refresh rates, within 10% + 2 SE."""
+    """Best search without position, refreshed or not, within 10% + 2 SE."""
     out = []
-    R = {k: m17(k) for k in (1, 2, 4, 0)}
+    R = {k: m17(k) for k in (1, 0)}
     for i in range(6):
         out.append(min(M[i, j, 1] for M, E in R.values() for j in (2, 3) if M[i, j, 0] <= .1 + 2 * E[i, j]))
     return np.array(out)
@@ -72,15 +75,15 @@ def fig_drift():
     a.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(.55, 1), ncol=2, handletextpad=.2, columnspacing=1)
     a = ax[1]
     w = 11
-    for k, c, n in ((0, GR, "never refreshed"), (1, OR, "one sweep per vehicle")):
-        v = 100 * g17[f"B_{k}"].mean(0)[:, 0, 0]
+    for v, c, st, n in ((g17raw["B_0"], GR, ":", "never refreshed, as recorded"), (g22["roll0_B"], GR, "-", "never refreshed"), (g22["roll1_B"], OR, "-", "one sweep per vehicle")):
+        v = 100 * v.mean(0)[:, 0, 0]
         i = np.arange(26, 26 + len(v))
-        a.plot(i[w // 2:-(w // 2)], np.convolve(v, np.ones(w) / w, "valid"), color=c, lw=1.8, label=n)
+        a.plot(i[w // 2:-(w // 2)], np.convolve(v, np.ones(w) / w, "valid"), color=c, ls=st, lw=1.8, label=n)
     a.axhline(10, color=INK, lw=.8, ls=(0, (4, 2)))
-    a.set(xlabel="Vehicle pass at Site 2, in order", ylabel="Misses (%)", ylim=(0, 55), xlim=(26, 124))
-    a.axvline(52.5, color=INK, lw=.6, ls=":")
+    a.set(xlabel="Vehicle pass at Site 2, in order", ylabel="Misses (%)", ylim=(0, 62), xlim=(26, 124))
+    a.axvline(52.5, ymax=.6, color=INK, lw=.6)
     a.text(53.5, 1.5, "second session starts", fontsize=7)
-    a.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(.55, 1), ncol=2, columnspacing=1)
+    a.legend(frameon=False, fontsize=7, loc="upper left")
     for q, s in zip(ax, "ab"):
         q.set_title(f"({s})", loc="left", fontsize=8)
     f.tight_layout(w_pad=2)
@@ -90,12 +93,20 @@ def fig_drift():
 
 def tables():
     M = m15()
-    L = [r"\begin{tabular}{lcccccc}\toprule", r"Site & Lookup & Kernel & Chosen & Fixed & No-position & Saving \\", r" & & & fixed & order & Lookup & \\ \midrule"]
+    L = [r"\begin{tabular}{lccccccc}\toprule", r"Site & Lookup & Lookup, & Kernel & Chosen & Fixed & No-position & Saving of \\", r" & & leave-one-out & & fixed & order & Lookup & Lookup \\ \midrule"]
     for i, s in enumerate(SITE):
         c = [f"{M[i, j, 1]:.1f} ({100 * M[i, j, 0]:.1f})" for j in (6, 7, 3, 4, 0)]
-        L.append(f"{LAB[s]} & " + " & ".join(c) + f" & {100 * (1 - M[i, 6, 1] / M[i, 3, 1]):.0f}\\% \\\\".replace("-", "$-$"))
+        c.insert(1, f"{LOO['split'][i][0]:.1f} ({100 * LOO['split'][i][1]:.1f})")
+        L.append(f"{LAB[s]} & " + " & ".join(c) + f" & {100 * (1 - M[i, 6, 1] / M[i, 3, 1]):.0f}\\% \\\\")
+        if s == "B":
+            R = m15(g15raw)[i]
+            c = [f"{R[j, 1]:.1f} ({100 * R[j, 0]:.1f})" for j in (6, 7, 3, 4, 0)]
+            c.insert(1, "--")
+            L.append(r"\quad as recorded & " + " & ".join(c) + f" & $-${-100 * (1 - R[6, 1] / R[3, 1]):.0f}\\% \\\\")
     m = M.mean(0)
-    L += [r"\midrule", "Mean & " + " & ".join(f"{m[j, 1]:.1f} ({100 * m[j, 0]:.1f})" for j in (6, 7, 3, 4, 0)) + r" & \\ \bottomrule\end{tabular}"]
+    c = [f"{m[j, 1]:.1f} ({100 * m[j, 0]:.1f})" for j in (6, 7, 3, 4, 0)]
+    c.insert(1, "{:.1f} ({:.1f})".format(np.mean([v[0] for v in LOO["split"]]), 100 * np.mean([v[1] for v in LOO["split"]])))
+    L += [r"\midrule", "Mean & " + " & ".join(c) + r" & \\ \bottomrule\end{tabular}"]
     (H / "tab_main.tex").write_text("\n".join(L) + "\n")
     Z = np.array([np.mean([g18[f"random_{t}"].mean(0) for t in v], 0) for v in SITE.values()])[..., 1].mean(0).reshape(2, 3, 2, 2)  # weights, order, grid, climb
     L = [r"\begin{tabular}{lcccc}\toprule", r"Order of the beams & List only & + climb & + grid & + both \\ \midrule"]
@@ -104,15 +115,26 @@ def tables():
     L += [r"\midrule", rf"Chosen fixed search, no position & \multicolumn{{4}}{{c}}{{{m[3, 1]:.1f}}} \\ \bottomrule\end{{tabular}}"]
     (H / "tab_parts.tex").write_text("\n".join(L) + "\n")
     (N, En), (R, Er), r = m17(0), m17(1), rival17()
-    L = [r"\begin{tabular}{lccccc}\toprule", r"Site & \multicolumn{2}{c}{Lookup misses (\%)} & Lookup & Rival & Requests \\", r" & never & refreshed & readings & readings & per sweep \\ \midrule"]
+    L = [r"\begin{tabular}{lccccc}\toprule", r"Site & \multicolumn{2}{c}{Lookup misses (\%)} & Lookup & Rival & Requests \\", r" & never & rolling & readings & readings & per sweep \\ \midrule"]
     for i, s in enumerate(SITE):
         bad = R[i, 0, 0] > .1 + 2 * Er[i, 0]
-        L.append(f"{LAB[s]} & {100 * N[i, 0, 0]:.1f} & {100 * R[i, 0, 0]:.1f}{'$^*$' if bad else ''} & {R[i, 0, 1]:.1f} & {r[i]:.1f} & " + ("--" if bad else f"{64 / (r[i] - R[i, 0, 1]):.0f}") + r" \\")
+        L.append(f"{LAB[s]} & {100 * N[i, 0, 0]:.1f}{'$^*$' if N[i, 0, 0] > .1 + 2 * En[i, 0] else ''} & {100 * R[i, 0, 0]:.1f}{'$^*$' if bad else ''} & {R[i, 0, 1]:.1f} & {r[i]:.1f} & " + ("--" if bad else f"{64 / (r[i] - R[i, 0, 1]):.0f}") + r" \\")
     L.append(r"\bottomrule\end{tabular}")
     (H / "tab_drift.tex").write_text("\n".join(L) + "\n")
+
+    g24, loo = np.load(P / "G24/results.npz"), np.array(LOO["roll"])
+    Z = np.array([np.mean([g24[t].mean((0, 1)) for t in v], 0) for v in SITE.values()])  # site x arm x (miss, readings)
+    ok = [int(x) for x in re.findall(r"within the limit at (\d) of 6", (P / "G24/summary.txt").read_text())]
+    k = int(re.search(r"roll: .*within the limit at (\d) against", (P / "G23/summary.txt").read_text())[1])
+    L = [r"\begin{tabular}{lcccc}\toprule", r"Database / calibration & Readings & Misses & Site 2 & Sites \\ \midrule",
+         f"Never renewed & {N[:, 0, 1].mean():.1f} & {100 * N[:, 0, 0].mean():.1f} & {100 * N[1, 0, 0]:.1f} & {(N[:, 0, 0] <= .1 + 2 * En[:, 0]).sum()} \\\\"]
+    for n, i in (("Window: 25 / newest 19", 0), ("All older / newest 19", 1), ("All, in turn / all, in turn", 2), ("Window, ACI", 3), ("Never renewed, ACI", 5)):
+        L.append(f"{n} & {Z[:, i, 1].mean():.1f} & {100 * Z[:, i, 0].mean():.1f} & {100 * Z[1, i, 0]:.1f} & {ok[i]} \\\\")
+    L += [f"Newest 44, leave-one-out & {loo[:, 0].mean():.1f} & {100 * loo[:, 1].mean():.1f} & {100 * loo[1, 1]:.1f} & {k} \\\\", r"\bottomrule\end{tabular}"]
+    (H / "tab_upkeep.tex").write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
     fig_main(), fig_drift(), tables()
-    for t in ("main", "parts", "drift"):
+    for t in ("main", "parts", "drift", "upkeep"):
         print((H / f"tab_{t}.tex").read_text())
