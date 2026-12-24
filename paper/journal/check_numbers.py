@@ -113,7 +113,7 @@ say(r"position saved {:.0f}\%", sv)
 say(r"needed {:.1f} readings against {:.1f}, a saving of {:.0f}\% ({:.0f} to {:.0f}\% in a bootstrap over drives), with {:.1f}\% misses", m[0, 1], m[1, 1], sv, *q, 100 * m[0, 0])
 say(r"needed {:.1f} readings, with {:.1f}\% misses", m[3, 1], 100 * m[3, 0])
 say(r"by {:.0f}\% in one test at a fresh site", sv)
-say(r"still needed {} readings", re.search(r"at most 10.0% misses: (\S+) readings", (P / "G26/audit.txt").read_text())[1])
+say(r"still needed {:.1f} readings", float(re.search(r"at most 10.0% misses: (\S+) readings", (P / "G26/audit.txt").read_text())[1]))
 q = [float(v) for v in re.findall(r"differs by (\S+) on average", (P / "G26/why.txt").read_text())]
 say(r"moves by {:.1f} beams on average, against {:.1f} to {:.1f}", q[0], min(q[1:]), max(q[1:]))
 g11 = (P / "G11/REPORT.md").read_text()
