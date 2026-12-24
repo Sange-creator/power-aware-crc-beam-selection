@@ -1,0 +1,12 @@
+MEASURED. Lag between beams and positions, as in P0
+   scenario  1: best lag  +0 samples =  +0.0 m, correlation 0.990 -> 0.990
+   scenario  2: best lag  -4 samples =  -1.7 m, correlation 0.975 -> 0.988
+   scenario  3: best lag  -6 samples =  -6.5 m, correlation 0.800 -> 0.956  CORRECTED
+   scenario  4: best lag  +1 samples =  +1.3 m, correlation 0.951 -> 0.964
+   scenario  7: best lag  -1 samples =  -2.2 m, correlation 0.958 -> 0.959
+   scenario  5: best lag  -5 samples =  -2.4 m, correlation 0.969 -> 0.992
+   scenario  8: best lag  -4 samples =  -1.5 m, correlation 0.973 -> 0.978
+   scenario  9: best lag  -2 samples =  -0.8 m, correlation 0.984 -> 0.987
+   scenario 32: best lag  +1 samples =  +0.3 m, correlation 0.896 -> 0.899
+   scenario 33: best lag  +0 samples =  +0.0 m, correlation 0.927 -> 0.927
+   scenario 34: best lag  +3 samples =  +1.2 m, correlation 0.966 -> 0.970

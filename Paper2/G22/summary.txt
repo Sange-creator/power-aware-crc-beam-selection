@@ -1,0 +1,29 @@
+MEASURED, six used sites, exploratory, lags removed: {3: -6}
+   A: Local average, grid 14.9 (0.065), Local average 36.7 (0.072), Local cover 25.3 (0.092), Chosen fixed search 12.0 (0.053), Free 13.8 (0.068), Position cover 23.0 (0.098), Lookup 8.1 (0.069), Kernel 6.5 (0.054) | Lookup against Chosen fixed search +32.5%
+   B: Local average, grid 14.8 (0.067), Local average 36.6 (0.074), Local cover 25.1 (0.087), Chosen fixed search 11.3 (0.063), Free 13.5 (0.077), Position cover 23.8 (0.089), Lookup 10.1 (0.080), Kernel 8.2 (0.072) | Lookup against Chosen fixed search +11.1%
+   E: Local average, grid 13.3 (0.065), Local average 30.7 (0.073), Local cover 20.4 (0.077), Chosen fixed search 10.2 (0.055), Free 11.8 (0.045), Position cover 18.7 (0.081), Lookup 8.5 (0.079), Kernel 7.0 (0.072) | Lookup against Chosen fixed search +16.7%
+   F: Local average, grid 14.7 (0.062), Local average 36.3 (0.064), Local cover 27.0 (0.069), Chosen fixed search 11.9 (0.060), Free 14.8 (0.062), Position cover 23.5 (0.077), Lookup 7.5 (0.073), Kernel 5.6 (0.073) | Lookup against Chosen fixed search +37.4%
+   H: Local average, grid 14.8 (0.072), Local average 37.0 (0.076), Local cover 27.8 (0.075), Chosen fixed search 12.4 (0.054), Free 16.6 (0.068), Position cover 23.8 (0.077), Lookup 7.3 (0.063), Kernel 6.4 (0.051) | Lookup against Chosen fixed search +41.4%
+   C: Local average, grid 11.8 (0.076), Local average 28.4 (0.081), Local cover 19.3 (0.081), Chosen fixed search 9.9 (0.059), Free 10.9 (0.053), Position cover 17.2 (0.084), Lookup 6.6 (0.059), Kernel 9.0 (0.082) | Lookup against Chosen fixed search +33.4%
+split: Lookup within the limit at 6 of 6, and at least 10% shorter at 6 of 6
+   A: Lookup 7.5 (0.133 OVER), Kernel 5.7 (0.192 OVER), Chosen fixed search 12.4 (0.035), Free 14.6 (0.067) | Lookup against Chosen fixed search +39.8%
+   B: Lookup 8.5 (0.151 OVER), Kernel 5.0 (0.209 OVER), Chosen fixed search 11.3 (0.061), Free 13.5 (0.077) | Lookup against Chosen fixed search +24.4%
+   E: Lookup 8.0 (0.069), Kernel 6.3 (0.086), Chosen fixed search 10.2 (0.042), Free 11.6 (0.055) | Lookup against Chosen fixed search +21.4%
+   F: Lookup 7.3 (0.166 OVER), Kernel 5.4 (0.367 OVER), Chosen fixed search 11.8 (0.079), Free 14.7 (0.054) | Lookup against Chosen fixed search +38.2%
+   H: Lookup 8.8 (0.078), Kernel 7.6 (0.077), Chosen fixed search 11.6 (0.102), Free 16.2 (0.070) | Lookup against Chosen fixed search +24.5%
+   C: Lookup 6.9 (0.064), Kernel 9.6 (0.064), Chosen fixed search 9.9 (0.057), Free 10.8 (0.060) | Lookup against Chosen fixed search +30.1%
+order: Lookup within the limit at 3 of 6, and at least 10% shorter at 3 of 6
+   A: Lookup 8.1 (0.072), Kernel 6.9 (0.082), Chosen fixed search 12.1 (0.052), Free 14.7 (0.063) | Lookup against Chosen fixed search +32.6%
+   B: Lookup 9.5 (0.097), Kernel 7.4 (0.104), Chosen fixed search 11.5 (0.055), Free 13.9 (0.072) | Lookup against Chosen fixed search +16.8%
+   E: Lookup 7.9 (0.074), Kernel 6.5 (0.070), Chosen fixed search 10.1 (0.053), Free 11.9 (0.029) | Lookup against Chosen fixed search +21.6%
+   F: Lookup 6.9 (0.195 OVER), Kernel 5.3 (0.363 OVER), Chosen fixed search 12.0 (0.065), Free 14.6 (0.058) | Lookup against Chosen fixed search +42.7%
+   H: Lookup 7.7 (0.067), Kernel 6.5 (0.053), Chosen fixed search 12.4 (0.056), Free 16.5 (0.065) | Lookup against Chosen fixed search +37.4%
+   C: Lookup 7.1 (0.068), Kernel 9.4 (0.063), Chosen fixed search 10.0 (0.047), Free 10.8 (0.052) | Lookup against Chosen fixed search +28.8%
+roll1: Lookup within the limit at 5 of 6, and at least 10% shorter at 5 of 6
+   A: Lookup 7.4 (0.117), Kernel 5.7 (0.157), Chosen fixed search 12.4 (0.034), Free 14.7 (0.066) | Lookup against Chosen fixed search +40.0%
+   B: Lookup 7.9 (0.155 OVER), Kernel 5.1 (0.206 OVER), Chosen fixed search 11.5 (0.050), Free 13.7 (0.076) | Lookup against Chosen fixed search +31.1%
+   E: Lookup 7.6 (0.075), Kernel 5.6 (0.093), Chosen fixed search 10.2 (0.041), Free 11.7 (0.057) | Lookup against Chosen fixed search +26.0%
+   F: Lookup 6.8 (0.211 OVER), Kernel 5.3 (0.367 OVER), Chosen fixed search 12.0 (0.066), Free 14.4 (0.065) | Lookup against Chosen fixed search +43.5%
+   H: Lookup 8.0 (0.093), Kernel 7.0 (0.084), Chosen fixed search 11.8 (0.086), Free 16.0 (0.064) | Lookup against Chosen fixed search +32.3%
+   C: Lookup 7.2 (0.074), Kernel 9.5 (0.069), Chosen fixed search 10.0 (0.046), Free 10.7 (0.055) | Lookup against Chosen fixed search +28.0%
+roll0: Lookup within the limit at 4 of 6, and at least 10% shorter at 4 of 6
