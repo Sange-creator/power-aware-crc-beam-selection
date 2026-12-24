@@ -15,3 +15,6 @@ For consistency every other test quoted in the paper is repeated with the lag re
 
 ## Part c, added 2026-12-24 before its run
 The refresh tests quoted in the paper (one sweep every 2 or 4 vehicles, G17; renewing only the map or only the calibration sweeps, G19) are repeated with the lag removed, unchanged otherwise. The paper quotes only these numbers from then on.
+
+## Part d, added 2026-12-24 before its run: is the repair selective?
+A referee can say that only the lag that hurts us was repaired. Sensitivity test: the best lag of the audit is removed in **all** scenarios, however small (2: -4, 3: -6, 4: +1, 7: -1, 5: -5, 8: -4, 9: -2, 32: +1, 34: +3 samples). Random splits and one sweep per vehicle, as in part a. Reported in the paper in one sentence whatever it shows; the main results stay with the rule of part a. If Lookup is then at least 10% shorter at fewer than 5 sites, the paper says that the result depends on the repair rule.
