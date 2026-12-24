@@ -1,0 +1,11 @@
+# G22 protocol: main results with position lags removed (MEASURED)
+
+Written 2026-12-24 after G21, before any rerun. P0 checked lags only in scenarios 1 to 4 and 7. Six used sites, exploratory.
+
+1. **Audit** all 11 scenarios with P0's measure: the lag L within 20 samples (beam at t with position at t + L of the same drive) that gives the largest rank correlation between bearing and best beam.
+2. **Correction rule, fixed now:** a scenario is corrected if the correlation gains more than 0.01 (P0's rule) **and** the lag is at least 3 m of driving. Smaller lags are left alone, being within GPS error. Samples without a partner are dropped.
+3. **Rerun** with corrected positions, nothing retuned: G15 (random splits, all rivals), arm T of G16 (drive order, random roles) and G17 (rolling, k = 1 and never).
+
+**What the paper shows.** Both versions. The corrected one becomes the main table, because the lag is a fault of the recordings and not of the method, and the recorded one is printed next to it at every site that changes. The correction uses the beam data of the scenario, so it is a repair of a dataset and not a step a base station could take on day one. That is said in the paper.
+
+Marks as before: Lookup at least 10% fewer readings than the best rival at 4 or more sites (C1); within 10% + 2 SE at 5 or more sites with one sweep per drive; and, for the claim that sweeps go stale, **over the limit at 2 or more of 6 sites when never refreshed (G17 windows). If not, that claim is dropped to a remark.** Before correction it was 2 of 6 (B, F).

@@ -1,0 +1,22 @@
+MEASURED, diagnosis. Lookup, drives in order, target 10%
+1. lag of scenario 3
+   3+4     99 later drives: never refreshed 0.292 (se 0.016, OVER), 8.3 readings | one sweep per drive 0.105 (se 0.010), 10.0 readings
+   3L+4    99 later drives: never refreshed 0.155 (se 0.014, OVER), 7.9 readings | one sweep per drive 0.097 (se 0.011), 9.5 readings
+2. one session only
+   1        4 later drives: never refreshed 0.049 (se 0.016), 7.2 readings | one sweep per drive 0.046 (se 0.015), 7.2 readings
+   2        8 later drives: never refreshed 0.074 (se 0.014), 7.8 readings | one sweep per drive 0.073 (se 0.016), 8.0 readings
+   3       27 later drives: never refreshed 0.119 (se 0.023), 8.3 readings | one sweep per drive 0.095 (se 0.022), 9.6 readings
+   3L      27 later drives: never refreshed 0.147 (se 0.031), 7.9 readings | one sweep per drive 0.108 (se 0.028), 9.0 readings
+   4       47 later drives: never refreshed 0.142 (se 0.022), 8.3 readings | one sweep per drive 0.106 (se 0.017), 9.0 readings
+   8       58 later drives: never refreshed 0.084 (se 0.010), 8.3 readings | one sweep per drive 0.067 (se 0.010), 8.1 readings
+   9      111 later drives: never refreshed 0.068 (se 0.004), 6.5 readings | one sweep per drive 0.064 (se 0.004), 7.4 readings
+3. constant offset of the second session undone (oracle)
+   1+2: best shift (3, -2) m (north, east), power of the mapped beam 0.555 -> 0.714
+   3L+4: best shift (0, 0) m (north, east), power of the mapped beam 0.750 -> 0.750
+   8+9: best shift (0, 0) m (north, east), power of the mapped beam 0.772 -> 0.772
+   3+4: best shift (-8, 2) m (north, east), power of the mapped beam 0.560 -> 0.697
+   1+2     37 later drives: never refreshed 0.117 (se 0.015), 7.4 readings | one sweep per drive 0.072 (se 0.013), 8.1 readings
+   1+2S    37 later drives: never refreshed 0.122 (se 0.013), 7.3 readings | one sweep per drive 0.076 (se 0.007), 7.8 readings
+   3L+4S   99 later drives: never refreshed 0.155 (se 0.014, OVER), 7.9 readings | one sweep per drive 0.097 (se 0.011), 9.5 readings
+   8+9    194 later drives: never refreshed 0.093 (se 0.004), 8.3 readings | one sweep per drive 0.065 (se 0.004), 7.8 readings
+   8+9S   194 later drives: never refreshed 0.093 (se 0.004), 8.3 readings | one sweep per drive 0.065 (se 0.004), 7.8 readings
