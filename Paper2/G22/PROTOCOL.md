@@ -9,3 +9,6 @@ Written 2026-12-24 after G21, before any rerun. P0 checked lags only in scenario
 **What the paper shows.** Both versions. The corrected one becomes the main table, because the lag is a fault of the recordings and not of the method, and the recorded one is printed next to it at every site that changes. The correction uses the beam data of the scenario, so it is a repair of a dataset and not a step a base station could take on day one. That is said in the paper.
 
 Marks as before: Lookup at least 10% fewer readings than the best rival at 4 or more sites (C1); within 10% + 2 SE at 5 or more sites with one sweep per drive; and, for the claim that sweeps go stale, **over the limit at 2 or more of 6 sites when never refreshed (G17 windows). If not, that claim is dropped to a remark.** Before correction it was 2 of 6 (B, F).
+
+## Part b, added 2026-12-24 after part a and before these reruns
+For consistency every other test quoted in the paper is repeated with the lag removed, nothing else changed: borrowed lengths (G14), numbers of sweeps and noise (G16), parts of the method (G18, random splits), other targets (G19). The marks are those of the original protocols. In particular: **if the borrowed length for Lookup no longer fails at B, the paper drops the statement that borrowing can miss 27% at a site**, and says that the failure was due to the recording fault.
