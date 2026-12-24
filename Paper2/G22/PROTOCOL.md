@@ -12,3 +12,6 @@ Marks as before: Lookup at least 10% fewer readings than the best rival at 4 or 
 
 ## Part b, added 2026-12-24 after part a and before these reruns
 For consistency every other test quoted in the paper is repeated with the lag removed, nothing else changed: borrowed lengths (G14), numbers of sweeps and noise (G16), parts of the method (G18, random splits), other targets (G19). The marks are those of the original protocols. In particular: **if the borrowed length for Lookup no longer fails at B, the paper drops the statement that borrowing can miss 27% at a site**, and says that the failure was due to the recording fault.
+
+## Part c, added 2026-12-24 before its run
+The refresh tests quoted in the paper (one sweep every 2 or 4 vehicles, G17; renewing only the map or only the calibration sweeps, G19) are repeated with the lag removed, unchanged otherwise. The paper quotes only these numbers from then on.
