@@ -33,3 +33,6 @@ The correction was found from the beams of the scenario. B's saving of 11.1% is 
 | Only map / only calibration renewed | 5 / 5 | 5 / 5 |
 
 By the plan of part b the borrowing statement stays, with the smaller number. Files: `rerun_*.txt`, `partc.py`.
+
+## Part d: is the repair selective?
+With the best lag removed in all scenarios, however small, Lookup saves 12 to 40% at 6 of 6 sites (A 32, B 13, E 12, F 40, H 32, C 30%). In drive order it stays within the limit at 4 sites when never refreshed and at 5 with one sweep per vehicle, as before. **The result does not depend on repairing only scenario 3.** `alllags.py`, `rerun_alllags.txt`.

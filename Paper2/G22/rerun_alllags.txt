@@ -1,0 +1,22 @@
+MEASURED, sensitivity: best lag removed in all scenarios
+   A: Lookup 8.2 (0.069), Chosen fixed search 12.1, saving +32.3%
+   B: Lookup 9.9 (0.088), Chosen fixed search 11.5, saving +13.3%
+   E: Lookup 9.0 (0.075), Chosen fixed search 10.2, saving +11.8%
+   F: Lookup 7.2 (0.064), Chosen fixed search 12.1, saving +40.3%
+   H: Lookup 8.1 (0.062), Chosen fixed search 11.9, saving +31.8%
+   C: Lookup 6.9 (0.067), Chosen fixed search 9.9, saving +29.5%
+split: Lookup within the limit at 6 of 6, and at least 10% shorter at 6 of 6
+   A: Lookup 7.9 (0.072), Chosen fixed search 12.0, saving +34.3%
+   B: Lookup 9.6 (0.097), Chosen fixed search 11.4, saving +15.8%
+   E: Lookup 8.9 (0.083), Chosen fixed search 10.3, saving +13.7%
+   F: Lookup 6.6 (0.179 OVER), Chosen fixed search 12.0, saving +45.0%
+   H: Lookup 7.5 (0.068), Chosen fixed search 12.1, saving +37.6%
+   C: Lookup 7.2 (0.073), Chosen fixed search 9.9, saving +27.4%
+roll1: Lookup within the limit at 5 of 6, and at least 10% shorter at 5 of 6
+   A: Lookup 7.4 (0.093), Chosen fixed search 12.4, saving +40.4%
+   B: Lookup 7.9 (0.144 OVER), Chosen fixed search 11.5, saving +30.8%
+   E: Lookup 8.0 (0.096), Chosen fixed search 10.4, saving +23.0%
+   F: Lookup 6.6 (0.180 OVER), Chosen fixed search 12.0, saving +44.7%
+   H: Lookup 9.3 (0.061), Chosen fixed search 11.7, saving +20.4%
+   C: Lookup 7.0 (0.087), Chosen fixed search 9.8, saving +29.2%
+roll0: Lookup within the limit at 4 of 6, and at least 10% shorter at 4 of 6

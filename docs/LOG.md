@@ -24,6 +24,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
   - [G22](../Paper2/G22/REPORT.md): everything quoted in the paper repeated with the lag removed. Lookup now saves 11 to 41% at 6 of 6 sites (B 11%); target missed without refresh at 2 of 6 (B, F); one sweep per vehicle keeps 5 of 6.
   - [G23](../Paper2/G23/REPORT.md): leave-one-drive-out calibration is 7% shorter in random splits, 18% when rolling, but has no proven guarantee.
   - [G24](../Paper2/G24/REPORT.md): keeping all old sweeps in the map is 9.4% shorter than the window and as safe; adaptive conformal inference needs more readings.
+  - Sensitivity (G22 part d): with the best lag removed in every scenario the savings are 12 to 40% and the site counts do not change.
   - [Draft 2](../paper/journal/README.md) with [submission files](../paper/journal/submission/CHECKLIST.md).
 
 - **2026-12-24, G15 to G19 and journal draft 1 (MEASURED, six used sites, exploratory; D76).** User asked for continued work without questions.
