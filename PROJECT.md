@@ -1,3 +1,5 @@
+> **2026-12-24 · MEASURED letter.** [WCL revision](paper/wcl/README.md) supersedes the previous letter for review. Median paired savings were 4–16 probes with 64 beams and zero with one decimated subset. Exploratory only.
+
 > **2026-12-24 [Week19](Week19/REPORT.md), SIMULATED development.** The neural pre-calibration switch cost 5.18% more than always using nested Hybrid. Even a hindsight switch could save only 2.55% on these paired splits. Keep nested as the reference and investigate ordinary search costs before changing the model.
 
 > **2026-12-23 [Week18 confirmation](Week18/REPORT.md) completed, SIMULATED.** Joint gate failed. Bharatpur saved 5.62% with 8.48% misses, Butwal saved 12.97% with 9.21% misses. Both sites are spent. No neural comparison. Next investigate fallback frequency on development data only.
@@ -47,7 +49,9 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
-**2026-12-24, G14 (current, MEASURED, used sites): [copied against local calibration](Paper2/G14/REPORT.md).** For Lookup a length copied from other sites fails at 1 of 6 sites (26.8% misses at B) and works at five. By the stop rule this is no longer a main claim, and the title changes (D75). Local calibration failed at none. Next proposal: gap 2, rivals that also use the 44 local sweeps, which decides whether claim C1 and the journal paper survive.
+**2026-12-24, journal draft 1 (current): [paper/journal](paper/journal/README.md)** (D76, MEASURED, six used sites, exploratory). Position plus local sweeps saves 17 to 41% of the readings at 5 of 6 sites against the best search without position (G15), only with a first grid and a climb (G18), at 1 dB but not at 3 dB tolerance (G19). Local sweeps go stale: in drive order the target is missed at 3 of 6 sites (G16), and a rolling window repairs it at 5 of 6 (G17). **Decision for the owner: open scenario 6 for one frozen test ([G20 draft](Paper2/G20/PROTOCOL.md)), yes or no.** It has not been opened.
+
+**2026-12-24, G14 (MEASURED, used sites): [copied against local calibration](Paper2/G14/REPORT.md).** For Lookup a length copied from other sites fails at 1 of 6 sites (26.8% misses at B) and works at five. By the stop rule this is no longer a main claim, and the title changes (D75). Local calibration failed at none. Next proposal: gap 2, rivals that also use the 44 local sweeps, which decides whether claim C1 and the journal paper survive.
 
 **2026-12-24, G13 (MEASURED, used sites): [frozen repeat](Paper2/G13/REPORT.md).** The kernel wins at 2 of 3 further sites but has no dependable edge over simple calibrated rivals (G12's win at site A was an artefact, E29). What holds at all six real sites: position plus local sweeps plus safe calibration needs 17 to 63% fewer readings than the calibrated model-free search, with misses below 9%. A fixed search borrowed from other sites missed 23% at one site. The [journal paper is outlined](paper/journal/OUTLINE.md) (D74), with Lookup as lead method. Next proposal: gap 1, copied against local calibration on the six used sites.
 

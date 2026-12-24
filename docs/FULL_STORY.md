@@ -441,6 +441,11 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | G12 | The classical method on real recordings | First reported as better at 2 of 3 sites. Site A was later corrected: a well-tuned rival is equal there |
 | G13 | Same method, fixed settings, three more real sites | Better at 2 of 3, worse at College Ave. No reliable edge over simpler position methods. All of them beat searching without position at 6 of 6 sites, except pointing at one site |
 | G14 | Is it enough to copy the search length from other sites? | Usually yes (5 of 6 sites), but 27% misses at the sixth. Dropped as a main claim |
+| G15 | Rivals that also use local measurements | Position still wins at 5 of 6 real sites |
+| G16 | Fewer measurements, noise, time order | Noise is fine. In time order the miss target breaks at 3 of 6 sites |
+| G17 | One new measurement per passing car | Repairs it at 5 of 6 sites |
+| G18 | Which part of the method helps | Position list, even first grid and climb are needed together |
+| G19 | Other targets | Holds for 5% and 0.5 dB, fails for 3 dB |
 
 ## 17. Where each number comes from
 

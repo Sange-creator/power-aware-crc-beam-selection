@@ -132,3 +132,8 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 `Sim/osm/g9/pokhara.json` (13.9 MB, hash in `Paper2/G10/download.txt`), (c) OpenStreetMap contributors, ODbL; traced powers `Sim/out/deepmimo/g10_pokhara_*`; all gitignored. Opened once with approval (D67) and used up. Bharatpur and Butwal were opened in Week 18 with approval. The other seven test cities stay locked.
 
 2026-12-24 — Week19 SIMULATED uses G9 GPS2 features only from 12 development cities. Container digests in Week19/INPUTS. indices.npy identifies context, calibration and test assignments; original OpenStreetMap attribution and ODbL apply. FallbackReview.zip contains reduced simulation features, not measured records.
+
+
+## 2026-12-24 · Measured letter
+
+paper/wcl/INPUTS identifies the exact processed files from entry 1 by SHA-256. Development scenarios 1, 2, 3, 4 and 7 only. No new measurements.

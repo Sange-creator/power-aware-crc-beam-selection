@@ -1,0 +1,16 @@
+MEASURED, exploratory. Lookup, drives in order, one sweep per drive, target 10%
+neither and both equal G17
+   A: neither 7.2 (0.122), calibration only 7.5 (0.081), map only 8.0 (0.070), both 8.1 (0.076)
+   B: neither 9.2 (0.247 OVER), calibration only 11.4 (0.103), map only 11.9 (0.053), both 9.9 (0.105)
+   E: neither 7.5 (0.077), calibration only 7.6 (0.079), map only 8.5 (0.077), both 8.0 (0.079)
+   F: neither 6.4 (0.220 OVER), calibration only 6.6 (0.204 OVER), map only 6.3 (0.211 OVER), both 6.7 (0.201 OVER)
+   H: neither 8.0 (0.093), calibration only 8.8 (0.073), map only 7.1 (0.067), both 7.7 (0.067)
+   C: neither 6.8 (0.083), calibration only 7.0 (0.075), map only 6.5 (0.079), both 6.9 (0.074)
+within the limit: neither 4 of 6, calibration only 5 of 6, map only 5 of 6, both 5 of 6; mean readings 7.51, 8.15, 8.08, 7.91; mean misses 0.140, 0.103, 0.093, 0.100
+Saving of Lookup against the chosen fixed search, both with one sweep per drive; block bootstrap over later drives
+   A: +32.6% [+29.4%, +36.1%]
+   B: +12.8% [+8.5%, +17.2%]
+   E: +21.6% [+19.3%, +24.0%]
+   F: +42.7% [+42.7%, +42.7%]
+   H: +37.4% [+34.7%, +40.1%]
+   C: +28.8% [+28.2%, +29.5%]

@@ -9,7 +9,7 @@ Drives in order, 10% target, latest 25 sweeps in the map and latest 19 for calib
 | **B** | **29.2% (1.6)** | **10.5% (1.0)** | 10.0 | 11.5 | 13% | 44 |
 | E | 7.5% | 7.4% | 7.9 | 10.0 | 21% | 31 |
 | **F** | **21.1% (5.0)** | **19.5% (4.5), over** | 6.9 | 12.0 | – | – |
-| H | 9.3% | 6.7% | 7.7 | 11.8 | 35% | 16 |
+| H | 9.3% | 6.7% | 7.7 | 11.8 | 34% | 16 |
 | C | 7.4% | 6.8% | 7.1 | 10.0 | 29% | 22 |
 
 Within the limit at 5 of 6 sites, and at least 10% shorter at the same five. With a sweep every 2nd drive: 5 and 4 sites. Every 4th drive: 4 and 4. Never: 4 and 4.

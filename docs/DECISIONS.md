@@ -82,5 +82,11 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 | D73 | 2026-12-24 | No claim that the kernel beats simple calibrated position methods on real data. Candidate main claim: position and a few local sweeps, with a safe local calibration, shorten the search and keep the miss target at each site, while a borrowed fixed search can fail | Paper2/G13/REPORT.md | **User** (run) / Protocol (outcome) / Claude (candidate claim, exploratory) | A fresh site contradicts it |
 | D74 | 2026-12-24 | Journal paper outlined around calibrated position-aided search at new sites. Lookup is the lead method, not the kernel or a network. Next: copied against local calibration on six used sites, with a stop rule | paper/journal/OUTLINE.md | **User** (outline) / Claude (content) | Stop rules in section 5 of the outline |
 | D75 | 2026-12-24 | "Copied calibration fails" dropped as a main claim (1 of 6 sites for the lead method, 2 needed). Outline v2 with a new working title, which the owner still has to accept. The paper now rests on C1 (shorter search) and C2 (miss rate held on average); next is gap 2, stronger rivals | Paper2/G14/REPORT.md | **User** (run) / Protocol (outcome) | Gap 2 meets its stop rule: then no journal paper in this form |
+| D76 | 2026-12-24 | Journal draft 1 built on three measured findings: savings at 5 of 6 sites, the need for grid and climb, and stale sweeps repaired by a rolling window. Credit for the position map to Va et al. No neural network test on two or three training sites. No more method search on the used sites; next is one fresh site or none | paper/journal/README.md, Paper2/G15 to G19 | **User** (continue without questions) / Claude (content) | Scenario 6 test fails |
 
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
+
+
+## 2026-12-24 · Measured letter
+
+WCL1. Use descriptive paired whole-drive refits and deletion sensitivity. Withdraw the earlier bootstrap success count from the revised letter. No inferred guarantee under deployment shift or priority claim.

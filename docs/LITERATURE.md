@@ -103,3 +103,8 @@ Working notes for the related-work section. "Read" says how deeply each item was
 ## For the journal outline (2026-12-24, search summaries only, to be read in full)
 - **Va, Choi, Shimizu, Bansal, Heath, IEEE Trans. Veh. Technol. 67(5), 2018 (arXiv 1705.05942):** position-indexed fingerprint database gives candidate beam pairs, chosen with a power-loss probability; ray-traced channels. **Close to our Lookup; must be credited and used as a rival.**
 - arXiv 2504.09310: review of conformal calibration in wireless systems before, during and after deployment, with a beam-set example.
+
+
+## 2026-12-24 · Measured letter
+
+See [WCL novelty review](../paper/wcl/NOVELTY.md) for source links and overlap, especially existing 1 dB conformal beam sets.

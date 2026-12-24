@@ -9,7 +9,7 @@ H = Path(__file__).resolve().parent
 ALPHA, TOL = float(os.environ.get("ALPHA", .1)), float(os.environ.get("TOL", 1))
 _f = H.parent / "G16/robust.py"
 _t = _f.read_text()
-assert _t.count("10 ** -.1") == 5
+assert _t.count("10 ** -.1") == 3
 X = {"__name__": "robust_tol", "__file__": str(_f)}
 exec(compile(_t.replace("10 ** -.1", repr(10 ** (-TOL / 10))), str(_f), "exec"), X)
 X["A"] = ALPHA

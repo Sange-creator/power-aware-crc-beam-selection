@@ -1,0 +1,8 @@
+MEASURED, six used sites, exploratory. Target 5%, tolerance 1.0 dB, 25 + 19 sweeps, random splits
+   A: Lookup 10.8 (0.034), Kernel 8.5 (0.030), Chosen fixed search 13.8 (0.023), Free 18.4 (0.027) | Lookup against Chosen fixed search +21.5%
+   B: Lookup 14.3 (0.046), Kernel 14.4 (0.036), Chosen fixed search 12.3 (0.027), Free 17.8 (0.036) | Lookup against Chosen fixed search -16.1%
+   E: Lookup 10.7 (0.037), Kernel 8.4 (0.031), Chosen fixed search 11.2 (0.025), Free 12.4 (0.014) | Lookup against Chosen fixed search +5.2%
+   F: Lookup 10.1 (0.033), Kernel 7.4 (0.045), Chosen fixed search 13.1 (0.027), Free 17.8 (0.029) | Lookup against Chosen fixed search +22.7%
+   H: Lookup 11.5 (0.035), Kernel 10.1 (0.030), Chosen fixed search 14.7 (0.027), Free 20.6 (0.032) | Lookup against Chosen fixed search +21.6%
+   C: Lookup 8.5 (0.030), Kernel 11.8 (0.042), Chosen fixed search 12.2 (0.027), Free 12.7 (0.029) | Lookup against Chosen fixed search +30.1%
+Lookup safe and at least 10% shorter at 4 of 6

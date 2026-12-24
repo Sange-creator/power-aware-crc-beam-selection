@@ -66,10 +66,10 @@ def fig_drift():
     for d, M, E, c, mk, n in ((-.13, N, En, GR, "D", "never refreshed"), (.13, R, Er, OR, "o", "one sweep per vehicle")):
         a.errorbar(x + d, 100 * M[:, 0, 0], 200 * E[:, 0], fmt=mk, ms=5, color=c, mec="white", mew=.6, elinewidth=1, label=n)
     a.axhline(10, color=INK, lw=.8, ls=(0, (4, 2)))
-    a.text(5.45, 10.6, "target", ha="right", fontsize=7)
+    a.text(4.45, 10.8, "target", ha="left", fontsize=7)
     a.set_xticks(x, [LAB[s] for s in SITE])
     a.set(xlabel="Site", ylabel="Misses of Lookup (%)", ylim=(0, 34))
-    a.legend(frameon=False, fontsize=7, loc="upper right")
+    a.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(.55, 1), ncol=2, handletextpad=.2, columnspacing=1)
     a = ax[1]
     w = 11
     for k, c, n in ((0, GR, "never refreshed"), (1, OR, "one sweep per vehicle")):
@@ -77,8 +77,10 @@ def fig_drift():
         i = np.arange(26, 26 + len(v))
         a.plot(i[w // 2:-(w // 2)], np.convolve(v, np.ones(w) / w, "valid"), color=c, lw=1.8, label=n)
     a.axhline(10, color=INK, lw=.8, ls=(0, (4, 2)))
-    a.set(xlabel="Vehicle pass at Site 2, in order", ylabel=f"Misses (%), mean of {w} passes", ylim=(0, 55), xlim=(26, 124))
-    a.legend(frameon=False, fontsize=7, loc="upper left")
+    a.set(xlabel="Vehicle pass at Site 2, in order", ylabel="Misses (%)", ylim=(0, 55), xlim=(26, 124))
+    a.axvline(52.5, color=INK, lw=.6, ls=":")
+    a.text(53.5, 1.5, "second session starts", fontsize=7)
+    a.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(.55, 1), ncol=2, columnspacing=1)
     for q, s in zip(ax, "ab"):
         q.set_title(f"({s})", loc="left", fontsize=8)
     f.tight_layout(w_pad=2)

@@ -18,6 +18,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+- **2026-12-24, G15 to G19 and journal draft 1 (MEASURED, six used sites, exploratory; D76).** User asked for continued work without questions.
+  - [G15](../Paper2/G15/REPORT.md): Lookup beats the best search without position that uses the same 44 sweeps at 5 of 6 sites (17 to 41% fewer readings, none at B). C1 stands.
+  - [G16](../Paper2/G16/REPORT.md): 12 + 19 sweeps are enough at 4 sites; 0.5 dB reading noise is tolerated; **in drive order Lookup misses its 10% target at A (13%), B (23%) and F (17%)**.
+  - [G17](../Paper2/G17/REPORT.md): rolling window with one sweep per drive keeps 5 of 6 sites within the limit (B 29% to 10.5%); F (4 later drives) fails.
+  - [G18](../Paper2/G18/REPORT.md): position order of Va et al. is as good as Lookup; a calibrated position list without grid and climb (17 to 19 readings) loses to a fixed search (11.3).
+  - [G19](../Paper2/G19/REPORT.md): refreshing map or calibration alone also repairs B; claim holds at 5% target and 0.5 dB, **fails at 3 dB (3 of 6)**.
+  - [Draft](../paper/journal/README.md) with proof and number check. [G20](../Paper2/G20/PROTOCOL.md): protocol for scenario 6 drafted, not run, scenario not opened.
+
 - **2026-12-24, G14 (MEASURED, six used sites, exploratory; D75).** Search length copied from five other sites against 19 local calibration sweeps. Lookup: copied fails at 1 of 6 sites (B, 26.8% misses at a 10% target), so by the stop rule the claim that copied settings fail is dropped as a main claim. Local fails at 0 of 6 for all four methods; copied at 1, 2, 2 and 1. [Report](../Paper2/G14/REPORT.md).
 
 - **2026-12-24, journal outline (D74).** [Outline v1](../paper/journal/OUTLINE.md): lead method Lookup, five claims with evidence and weakest point, eight gaps, stop rules. New related work noted: Va et al. 2018 is close to our Lookup. No experiment was run.
@@ -470,3 +478,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - Discovery05, Discovery07 (D07), selector study: synthetic, see `archive/`. Week 1 measured pilot-placement study. Discovery01–04 are missing and must not be cited.
 
 2026-12-23 — Geography figure in figures/geography, derived from existing G9/G10 OSM inputs and deterministic planning only. No evaluation or change to frozen runs.
+
+
+## 2026-12-24 · Measured letter
+
+Replaced the earlier measured-letter inference in a separate paper/wcl draft. Replayed 500 paired refits per scenario, 248 drive deletions and ranking sensitivity. Both tables matched. No locked data or external submission.
