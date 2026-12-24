@@ -86,6 +86,7 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 | D77 | 2026-12-24 | Scenario 6 stays unread although the owner approved the test: 12 drives cannot supply local, calibration and test sweeps, so the frozen protocol can only return "undecided" ([G20](../Paper2/G20/REPORT.md)). The paper says that no fresh confirmation exists. |
 | D78 | 2026-12-24 | The lag of scenario 3 is removed in the main results of the journal paper, with the recorded results printed beside them (E30, [G22](../Paper2/G22/REPORT.md)). The claim that sweeps go stale is stated as "can", not "do". |
 | D79 | 2026-12-24 | Recommended upkeep in the paper: keep all old sweeps in the map, newest 19 for calibration ([G24](../Paper2/G24/REPORT.md)). Leave-one-out is reported as shorter but without guarantee ([G23](../Paper2/G23/REPORT.md)). Draft 2 replaces draft 1. |
+| D80 | 2026-12-24 | Main tables of the journal paper use 500 random splits, after an independent rebuild showed that means over 100 splits move by up to 8% ([G25](../Paper2/G25/REPORT.md)). Largest saving 37% instead of 41%. No more method search on the six used sites. |
 
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
 

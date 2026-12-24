@@ -1,0 +1,8 @@
+MEASURED. Rebuilt search on the splits of the paper (first 25) against the stored results; spread over splits
+   A: largest difference in one split: misses 0.0027, readings 0.0027 | all 100 splits: standard error of the mean, Lookup 0.20, fixed order 0.28
+   B: largest difference in one split: misses 0.0010, readings 0.0040 | all 100 splits: standard error of the mean, Lookup 0.25, fixed order 0.27
+   E: largest difference in one split: misses 0.0027, readings 0.0135 | all 100 splits: standard error of the mean, Lookup 0.23, fixed order 0.08
+   F: largest difference in one split: misses 0.0000, readings 0.0000 | all 100 splits: standard error of the mean, Lookup 0.24, fixed order 0.32
+   H: largest difference in one split: misses 0.0000, readings 0.0000 | all 100 splits: standard error of the mean, Lookup 0.27, fixed order 0.36
+   C1: largest difference in one split: misses 0.0000, readings 0.0000 | all 100 splits: standard error of the mean, Lookup 0.11, fixed order 0.11
+   C2: largest difference in one split: misses 0.0000, readings 0.0000 | all 100 splits: standard error of the mean, Lookup 0.27, fixed order 0.17

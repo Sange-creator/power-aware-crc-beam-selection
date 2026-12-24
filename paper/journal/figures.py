@@ -14,13 +14,16 @@ LAB = dict(zip(SITE, ("1", "2", "3", "4", "5", "6")))  # numbering used in the p
 OR, BL, GR, INK = "#f47230", "#257de0", "#8a8a8a", "#191919"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .6,
                      "axes.edgecolor": "#666666", "xtick.color": INK, "ytick.color": INK, "pdf.fonttype": 42})
-g22, g18, g17raw, g15raw = (np.load(P / f) for f in ("G22/results.npz", "G22/parts.npz", "G17/results.npz", "G15/results.npz"))
-LOO = {k: [(float(a), float(b)) for a, b in re.findall(r"leave-one-out (\S+) \((\d\.\d+)", t)] for k, t in zip(("split", "roll"), (P / "G23/summary.txt").read_text().split("split: mean"))}
+g22, g25, g17raw = (np.load(P / f) for f in ("G22/results.npz", "G25/more.npz", "G17/results.npz"))
+g15raw = {"B": np.load(P / "G25/recorded.npz")["split_B"]}
+LOO = {"roll": [(float(a), float(b)) for a, b in re.findall(r"leave-one-out (\S+) \((\d\.\d+)", (P / "G23/summary.txt").read_text().split("split: mean")[1])]}
+
+LOO["split"] = [tuple(np.mean([g25[f"loo_{t}"].mean(0) for t in v], 0)[::-1]) for v in SITE.values()]
 
 
 def m15(g15=None):
     """site x method x (miss, readings): 3 chosen fixed, 4 free, 6 lookup, 0 local average, 7 kernel"""
-    get = (lambda t: g22[f"split_{t}"]) if g15 is None else (lambda t: g15[t])  # noqa: E731
+    get = (lambda t: g25[f"split_{t}"]) if g15 is None else (lambda t: g15.get(t, np.full((1, 8, 2), np.nan)))  # noqa: E731
     return np.array([np.mean([get(t).mean(0) for t in v], 0) for v in SITE.values()])
 
 
@@ -108,7 +111,7 @@ def tables():
     c.insert(1, "{:.1f} ({:.1f})".format(np.mean([v[0] for v in LOO["split"]]), 100 * np.mean([v[1] for v in LOO["split"]])))
     L += [r"\midrule", "Mean & " + " & ".join(c) + r" & \\ \bottomrule\end{tabular}"]
     (H / "tab_main.tex").write_text("\n".join(L) + "\n")
-    Z = np.array([np.mean([g18[f"random_{t}"].mean(0) for t in v], 0) for v in SITE.values()])[..., 1].mean(0).reshape(2, 3, 2, 2)  # weights, order, grid, climb
+    Z = np.array([np.mean([g25[f"parts_{t}"].mean(0) for t in v], 0) for v in SITE.values()])[..., 1].mean(0).reshape(2, 3, 2, 2)  # weights, order, grid, climb
     L = [r"\begin{tabular}{lcccc}\toprule", r"Order of the beams & List only & + climb & + grid & + both \\ \midrule"]
     for n, a, b in (("5 m bin, mean power~\\cite{va}", 1, 0), ("5 m bin, how often best~\\cite{va}", 1, 1), ("Soft weights (Lookup)", 0, 0)):
         L.append(f"{n} & {Z[a, b, 1, 1]:.1f} & {Z[a, b, 1, 0]:.1f} & {Z[a, b, 0, 1]:.1f} & {Z[a, b, 0, 0]:.1f} \\\\")

@@ -4,9 +4,11 @@ System `python3` with numpy, pandas, scipy, torch, matplotlib (`requirements.txt
 
 | Paper | Command | Time |
 |---|---|---|
-| Lag audit; Tables I and III; Fig. 1 and 2 | `python3 Paper2/G22/lag.py audit`, then `run` | 1 min |
-| "As recorded" rows | `Paper2/G15/rivals.py`, `Paper2/G17/rolling.py run` | see reports |
-| Table II, borrowed lengths, noise, fewer sweeps, targets | `python3 Paper2/G22/rerun.py parts` (also `borrowed`, `noise`, `sweeps`, `targets`) | under 10 min together |
+| Tables I and II, Fig. 1 (500 splits) | `python3 Paper2/G25/more.py`, then `more.py recorded` | 2 min |
+| Independent rebuild | `python3 Paper2/G25/rebuild.py`, `same.py` | 3 min |
+| Lag audit; Table III; Fig. 2 | `python3 Paper2/G22/lag.py audit`, then `run` | 1 min |
+| "As recorded" curve in Fig. 2 (G15 is also needed as a check) | `Paper2/G17/rolling.py run`, `Paper2/G15/rivals.py` | see reports |
+| Borrowed lengths, parts (100 splits), noise, fewer sweeps, targets | `python3 Paper2/G22/rerun.py parts` (also `borrowed`, `noise`, `sweeps`, `targets`) | under 10 min together |
 | Refresh every 2 or 4 vehicles, one role only | `python3 Paper2/G22/partc.py` | 1 min |
 | Cause of the drift, single sessions | `python3 Paper2/G21/cause.py` | 30 s |
 | Leave-one-out | `python3 Paper2/G23/loo.py` | 15 s |

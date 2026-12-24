@@ -9,6 +9,7 @@
 
 **Done**
 - [x] All quoted results recomputed by script from result files
+- [x] Main method rebuilt from the text alone; same results on the same splits (`Paper2/G25`)
 - [x] Theorem proved and simulated; the bound of Barber et al. checked against the text
 - [x] New references checked in Crossref or OpenAlex
 - [x] Results with and without the lag repair shown

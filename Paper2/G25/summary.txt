@@ -1,0 +1,8 @@
+MEASURED. Independent rebuild from the text of the paper, new splits
+   Site 1 (300 splits): Lookup 8.12 (7.1%), paper 8.1; fixed order 14.81 (5.9%), paper 13.8  OUTSIDE
+   Site 2 (100 splits): Lookup 10.38 (8.3%), paper 10.1; fixed order 14.04 (7.1%), paper 13.5
+   Site 3 (300 splits): Lookup 8.37 (7.7%), paper 8.5; fixed order 11.78 (4.3%), paper 11.8
+   Site 4 (300 splits): Lookup 7.53 (7.9%), paper 7.5; fixed order 14.70 (6.6%), paper 14.8
+   Site 5 (100 splits): Lookup 7.45 (6.8%), paper 7.3; fixed order 16.41 (7.1%), paper 16.6
+   Site 6 (300 splits): Lookup 7.15 (6.4%), paper 6.6; fixed order 10.74 (5.5%), paper 10.9  OUTSIDE
+NOT within 5% at every site

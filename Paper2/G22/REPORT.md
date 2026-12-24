@@ -12,6 +12,8 @@
 | Sites over the limit in the random-role test (G16, arm T) | 3 (A, B, F) | 3 (13.3, 15.1, 16.6%) |
 | Sites within the limit and shorter, one sweep per drive | 5 of 6 | 5 of 6 |
 
+**Later note (G25):** these are means over 100 splits. With 500 splits the savings are 11 to 37%, and the paper uses those.
+
 ## By the marks
 C1 holds at 6 of 6. The rolling window holds at 5 of 6. "Sweeps go stale" keeps its mark with 2 of 6, but one of the two is F with 4 later drives, so it rests mainly on B, and on A in the other test. **It should be stated as "can", with these numbers.**
 

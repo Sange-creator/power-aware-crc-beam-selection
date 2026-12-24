@@ -39,13 +39,13 @@ say(r"lower mean ({:.1f})", rd.mean(0)[7])
 z = np.array(F.LOO["split"]).mean(0)
 say(r"This needs {:.1f} readings instead of {:.1f}, with {:.1f}\% misses", z[0], rd.mean(0)[6], 100 * z[1])
 be = 2816 / (best - rd[:, 6])
-assert 540 < be.min() < 555 and 2230 < be.max() < 2245
+assert 610 < be.min() < 625 and 2300 < be.max() < 2315
 x = (P / "G22/rerun_alllags.txt").read_text()
 q = [float(v) for v in re.findall(r"saving \+(\S+)%", x.split("split: ")[0])]
-say(r"the savings are {:.0f} to {:.0f}\%, and the numbers of sites", min(q), max(q))
+say(r"the savings are {:.0f} to {:.0f}\% (100 splits), and the numbers of sites", min(q), max(q))
 assert len(q) == 6 and "roll1: Lookup within the limit at 5" in x and "roll0: Lookup within the limit at 4" in x
 # parts
-Z = np.array([np.mean([F.g18[f"random_{t}"].mean(0) for t in v], 0) for v in F.SITE.values()])[..., 1].mean(0).reshape(2, 3, 2, 2)
+Z = np.array([np.mean([F.g25[f"parts_{t}"].mean(0) for t in v], 0) for v in F.SITE.values()])[..., 1].mean(0).reshape(2, 3, 2, 2)
 Z = np.array([Z[1, 0], Z[1, 1], Z[0, 0]])
 say(r"needs {:.0f} to {:.0f} readings: \emph{{more}} than the {:.1f}", Z[:, 1, 1].min(), Z[:, 1, 1].max(), rd.mean(0)[3])
 one = np.r_[Z[:, 1, 0], Z[:, 0, 1]]

@@ -18,13 +18,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
-- **2026-12-24, G20 to G24 and journal draft 2 (MEASURED, six used sites, exploratory; D77 to D79, E30).** User approved opening scenario 6 and asked for the work to go on until the usage limit.
+- **2026-12-24, G20 to G25 and journal draft 2 (MEASURED, six used sites, exploratory; D77 to D80, E30).** User approved opening scenario 6 and asked for the work to go on until the usage limit.
   - [G20](../Paper2/G20/REPORT.md): scenario 6 has only 12 drives, the frozen test needs 45. **Powers not read, test not run.**
   - [G21](../Paper2/G21/REPORT.md): most of the "drift" at B is the 6.5 m lag of scenario 3, known since P0 and overlooked in G12 to G19. Never-refreshed misses 29.2% as recorded, 15.5% without the lag.
   - [G22](../Paper2/G22/REPORT.md): everything quoted in the paper repeated with the lag removed. Lookup now saves 11 to 41% at 6 of 6 sites (B 11%); target missed without refresh at 2 of 6 (B, F); one sweep per vehicle keeps 5 of 6.
   - [G23](../Paper2/G23/REPORT.md): leave-one-drive-out calibration is 7% shorter in random splits, 18% when rolling, but has no proven guarantee.
   - [G24](../Paper2/G24/REPORT.md): keeping all old sweeps in the map is 9.4% shorter than the window and as safe; adaptive conformal inference needs more readings.
   - Sensitivity (G22 part d): with the best lag removed in every scenario the savings are 12 to 40% and the site counts do not change.
+  - [G25](../Paper2/G25/REPORT.md): independent rebuild agrees on identical splits, but 100 splits were too few (means moved by up to 8%). **Tables I and II of the paper now use 500 splits; savings 11 to 37% instead of 11 to 41%.**
   - [Draft 2](../paper/journal/README.md) with [submission files](../paper/journal/submission/CHECKLIST.md).
 
 - **2026-12-24, G15 to G19 and journal draft 1 (MEASURED, six used sites, exploratory; D76).** User asked for continued work without questions.
