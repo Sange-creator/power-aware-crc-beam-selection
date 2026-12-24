@@ -23,3 +23,7 @@ Scenario 6 was opened once, after rules, code and hashes were committed (`e58f80
 5. Same dataset family, same city area and same kind of antenna as five of the used sites.
 
 Scenario 6 is now used up. **No measured site on disk is unread any more.**
+
+## Audit after the run (`audit.py`, `audit.txt`)
+- Independent code (G25) with new draws: Lookup 5.6 readings, 2.6% misses; fixed order 11.7 readings, 3.7%. The result is not a coding error.
+- The best of all 925 fixed searches, picked with full hindsight on this site, needs 10.0 readings for at most 10% misses. With 5.64 readings or fewer, every fixed search misses at least 43%. So the result does not depend on a weak rival.

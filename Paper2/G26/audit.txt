@@ -1,0 +1,6 @@
+MEASURED, audit after the run
+independent code, new draws: Lookup 5.61 readings, 2.6% misses (run: 5.64, 3.1%); fixed order 11.66, 3.7% (run: 11.62, 4.9%)
+best of 925 fixed searches in hindsight with at most 10.0% misses: 10.00 readings, 5.9% misses
+best of 925 fixed searches in hindsight with at most 5.8% misses: 11.00 readings, 5.6% misses
+best of 925 fixed searches in hindsight with at most 3.1% misses: 11.00 readings, 2.0% misses
+least misses of any fixed search with at most 5.64 readings: 42.7%
