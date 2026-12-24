@@ -5,7 +5,7 @@ Mean readings with 25 + 19 local sweeps and a 10% target. The rival is the best 
 
 | Site | Lookup | Kernel | Best rival: chosen fixed search | Free | Lookup without position (local average) | Lookup against the rival |
 |---|---|---|---|---|---|---|
-| A | 8.1 | 6.6 | 12.0 | 13.8 | 14.9 | 32% fewer |
+| A | 8.1 | 6.6 | 12.0 | 13.8 | 14.9 | 33% fewer |
 | **B** | 12.2 | 12.0 | **11.4** | 14.6 | 14.9 | **6% more, no win** |
 | E | 8.5 | 7.1 | 10.2 | 11.8 | 13.3 | 17% fewer |
 | F | 7.5 | 5.5 | 11.9 | 14.8 | 14.7 | 37% fewer |

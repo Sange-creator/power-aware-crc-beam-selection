@@ -27,6 +27,8 @@ def rows(g, m, c, te):
     for a, b, s, u in V:
         S = w[a] / w[a].sum(1, keepdims=True)
         f = S @ Y[b] + (1e-3 * (S @ Y["power"]) if b != "power" else 0)
+        if (a, b) == ("soft", "power"):
+            f = G.other("Lookup", X.C.dev(g), t, m, q)  # the exact lead method, with its own rule for ties
         o.append(np.stack(G.safe(t["P"][q], t["E"][q], G.ranking(f, s), u), 1))
     return np.array(o)  # variant x row x (miss, readings)
 

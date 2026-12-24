@@ -1,0 +1,129 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,url,xcolor,cite}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% Draft 1, 2026-12-24. Numbers: Paper2/G11-G18. Figures and tables: python3 paper/journal/figures.py. Compile: tectonic main.tex
+\begin{document}
+\title{Position-Aided Beam Search With a Calibrated Miss Rate: A Measured Six-Site Study of Savings, Failures, and Upkeep}
+\author{\todo{Authors, affiliations, funding}}
+\maketitle
+
+\begin{abstract}
+A millimeter-wave base station at a new site can use vehicle positions and a few local beam sweeps to try fewer beams. We ask how much this saves on measured data when the rate of missed beams must stay at a chosen target, and how long the local sweeps stay useful. The search length is set by conformal calibration on 19 local sweeps, with a full scan if no length is safe. On six 60~GHz sites of the DeepSense data with 64 beams and a 10\% target, a position lookup built from 25 more sweeps needs 6.6 to 12.2 readings per request. This is 17 to 41\% fewer than the best search without position at five sites, and 6\% more at one. The gain needs three parts together: a calibrated position list alone needs more readings than a fixed search. When vehicles arrive in recorded order, the relation between position and beam drifts. With sweeps that are never replaced, misses reach 29\% at one site. One new sweep per passing vehicle brings them to 10.5\%, and the search stays shorter at five sites if each sweep serves at least 16 to 44 requests. One site with four test drives remains above its target. All sites had been used in earlier work, so the results are exploratory.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Beam management, conformal risk control, distribution shift, millimeter wave, position-aided communication.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Narrow beams give millimeter-wave links their range, and finding the right one costs time. A base station with 64 beams can read all of them for each request, or read a few and risk missing the good ones. Vehicle position helps to choose which to read: a database of past sweeps shows which beams worked nearby~\cite{va,morais}. A new site has no such database. It must be built from local sweeps, and each sweep costs as many readings as there are beams.
+
+Three questions decide whether this is worth doing. How many readings does position save when the miss rate is held at a target, and against which alternative? Which part of the method brings the saving? How long do the local sweeps stay valid? We answer them on measured data from six sites.
+
+\textbf{What we find.}
+\begin{itemize}
+\item \emph{Savings.} With 44 local sweeps and a 10\% miss target, position saves 17 to 41\% of the readings at five of six sites, against a search without position that uses the same 44 sweeps. At one site it saves nothing (Section~\ref{sec:save}).
+\item \emph{Cause.} A calibrated position list alone is \emph{worse} than a fixed search. It needs an even first grid and a final climb to the stronger neighbor (Section~\ref{sec:parts}).
+\item \emph{Upkeep.} In recorded order the target is missed at three of six sites if the sweeps come only from the first vehicles. A rolling window with one sweep per vehicle keeps it at five of six (Section~\ref{sec:drift}).
+\end{itemize}
+
+\textbf{What is not new.} Choosing beams from a position database is due to Va \emph{et al.}~\cite{va}, whose ordering rules perform as well as ours. Setting the size of a beam set by conformal methods is known~\cite{scanbest,fewshot,conformalcal,fadhli}, as is the calibration rule we use~\cite{crc}. We offer no new predictor and no new theory. The contribution is the measured answer to the three questions, with searches that need no position as rivals, and with the failures shown.
+
+\section{Related Work}
+\textbf{Position databases.} Va \emph{et al.}~\cite{va} store sweeps by 5~m bins and rank beam pairs by mean power or by how often a pair is strongest. They use ray-traced channels, find about 250 sweeps per bin sufficient, choose the list length by hand, and do not study a new site. Morais \emph{et al.}~\cite{morais} predict beams from measured positions on the data family used here and score top-$k$ accuracy.
+
+\textbf{Conformal beam sets.} SCAN-BEST~\cite{scanbest} controls the risk that a set misses a near-optimal beam, using sub-6~GHz channels and ray tracing; it treats shift by weighting~\cite{covshift}. Deng \emph{et al.}~\cite{fewshot} build sets for the exact best beam from 19 samples in a new environment, with a transformer trained on 120 simulated tasks. Online calibration with feedback is reviewed in~\cite{conformalcal}. A concurrent project builds near-optimal sets on DeepSense data~\cite{fadhli}. We differ in what we measure: total readings against tuned searches without position, across sites, and over time. We did not run~\cite{scanbest} or~\cite{fewshot}, since their inputs or training tasks are not available for these data.
+
+\section{Search and Calibration}\label{sec:method}
+\subsection{Problem}
+A request comes from a vehicle at position $x$. Reading beam $b$ returns its power $Z_b$, $b=1,\dots,B$. The base station reads some beams and serves the strongest one read. The request is a \emph{miss} if the served beam is more than 1~dB below $\max_b Z_b$. We want few readings and a miss rate of at most $\alpha$.
+
+\subsection{Search of length $k$}
+\emph{Order.} Let $(x_i,Z^{(i)})$, $i=1,\dots,m$, be local full sweeps. Lookup scores beam $b$ by $\sum_i w_i Z^{(i)}_b/\max_{b'}Z^{(i)}_{b'}$ with $w_i=1/(1+\|x-x_i\|^2)$ and distances in meters. \emph{Grid.} Every fourth beam is placed first, in order of score. The other beams follow, with the gaps halved each time. \emph{Climb.} After the first $k$ beams, the search moves to a stronger neighbor until there is none. Neighbors that were not yet read count as readings. At $k=B$ all beams are read.
+
+\subsection{Calibration}
+Let $L_k(Z)\in\{0,1\}$ be the miss at length $k$. It need not fall as $k$ grows, but $L_B=0$. Define the safe length $S(Z)=1+\max\{k:L_k(Z)=1\}$, or 1 if there is no miss. From $n$ further local sweeps take $r=\lceil(1-\alpha)(n+1)\rceil$ and let $\hat k$ be the $r$th smallest safe length, or $\hat k=B$ if $r>n$.
+
+\begin{theorem}[after~\cite{crc}]\label{th}
+If, given the data used for the order, the $n$ calibration sweeps and the new request are exchangeable, the new request is a miss with probability at most $\alpha$.
+\end{theorem}
+\begin{proof}
+If $r>n$, all beams are read and there is no miss. Otherwise, a miss at length $\hat k$ implies $S(Z_{n+1})>\hat k$. By exchangeability, the safe length of the new request exceeds the $r$th smallest of the other $n$ with probability at most $1-r/(n+1)\le\alpha$.
+\end{proof}
+
+This is the monotone version of conformal risk control~\cite{crc} for a 0--1 loss. The full scan at $k=B$ matters: without it the bound can fail. For $\alpha=0.1$ at least $n=9$ sweeps are needed for a length below $B$. We use $n=19$.
+
+\textbf{What it does not say.} The probability is over calibration sets as well. For independent requests, the miss rate \emph{given} one calibration set is at most a $\mathrm{Beta}(n+1-r,r)$ variable. With $n=19$ this bound has mean 0.10, exceeds 0.10 with probability 0.42 and 0.20 with probability 0.08. The theorem also needs exchangeability, which drift breaks. For independent requests with changing distributions, substituting equal weights into the bound of~\cite{beyond} adds $\frac{2}{n+1}\sum_i d_{\mathrm{TV}}(Z_i,Z_{n+1})$ to $\alpha$. These distances are unknown, so this explains why recent sweeps should help but gives no usable guarantee.
+
+\section{Measured Data and Rivals}\label{sec:setup}
+\textbf{Data.} We use 11 scenarios of DeepSense 6G~\cite{deepsense}: 60~GHz, 64 beams, one full sweep per sample, with GPS position. Scenarios that share a base station form one site: Site~1 (scenarios 1, 2), 2 (3, 4), 3 (7), 4 (5), 5 (8, 9), and 6 (32--34, two towers less than 100~m apart, averaged). They hold 62, 124, 62, 29, 219, and 33~+~31 drives. \textbf{All six had been used in our earlier experiments.} Settings were tuned on Sites 1 to 3 only, but the questions were shaped by results on all of them. We therefore call the results exploratory. Each test had written rules before it was run.
+
+\textbf{Protocol.} The unit is a drive. In each of 100 random splits, 25 local sweeps come from 6 drives and 19 calibration sweeps from 19 others. The remaining drives are the test, equally weighted, with up to 10 samples each. Site~4 leaves 4 test drives, and the towers of Site~6 leave 8 and 6. A recorded sweep serves both as the reading and as the truth, so reading noise is tested separately.
+
+\textbf{Searches without position.} All use the same calibration and full scan. \emph{Chosen fixed search}: from 925 grid, interpolation, and halving searches, the most promising one for each number of readings is picked with the 25 local sweeps and the data of the other sites, and the 19 sweeps set the number. \emph{Fixed order}: beams in bit-reversed order, then the climb. \emph{No-position Lookup}: Lookup with equal weights. As a second position method we include a \emph{kernel} regression whose widths and typical beam pattern are learned on Sites 1 to 3.
+
+\section{Savings}\label{sec:save}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_main}
+\caption{Mean readings per request with 25 + 19 local sweeps and a 10\% miss target. Site~2 is the one site where position does not help. MEASURED.}\label{fig:main}\end{figure}
+
+\begin{table*}[t]\centering\caption{Mean readings per request, with misses in percent in brackets (target 10\%). Saving: Lookup against the best search without position, which was the chosen fixed search at every site. MEASURED, random splits.}\label{tab:main}\input{tab_main}\end{table*}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result. Every method stays below 10\% misses at every site, as Theorem~\ref{th} predicts for random splits. Lookup needs 17 to 41\% fewer readings than the best rival at five sites and 6\% more at Site~2.
+
+\textbf{Position, not local data, makes the difference.} With equal weights, Lookup needs 14.1 readings on average, against 8.4 with position and 13.7 for the fixed order that uses no local sweeps.
+
+\textbf{Which position method} is best changes with the site. The kernel has the lowest mean (7.8), but it loses to Lookup at Site~6. We keep Lookup as the main method because it has nothing to tune but the search.
+
+\textbf{Price of the sweeps.} The 44 sweeps cost 2,816 readings. Against the chosen fixed search they are repaid after 550 to 1,650 requests at the five sites, and never at Site~2. With 12 + 19 sweeps Lookup still saves at least 10\% at four sites; with 6 local sweeps it does so at none.
+
+\textbf{Reading noise.} With independent 0.5~dB noise on every reading, misses judged on the recorded power stay within 10\% plus two standard errors at all sites. The lists grow: Lookup needs 12.4 readings and the chosen fixed search 14.8. Lookup keeps its 10\% advantage at five sites.
+
+\textbf{Borrowed lengths.} A length taken from the other five sites instead of 19 local sweeps keeps Lookup within the target at five sites, but gives 26.8\% misses at Site~2. We had expected more failures. Borrowing is often fine, and the length itself does not show when it is not.
+
+\section{Which Part Brings the Saving}\label{sec:parts}
+\begin{table}[t]\centering\caption{Mean readings over six sites for three beam orders, with and without the first grid and the climb. All calibrated to 10\% misses. MEASURED.}\label{tab:parts}\input{tab_parts}\end{table}
+
+Table~\ref{tab:parts} separates the parts. A list ordered by position alone, with a calibrated length, needs 17 to 19 readings: \emph{more} than the 11.3 of a fixed search that ignores position. The grid or the climb alone brings it to about 13. Together they reach 8.3. The likely reasons are simple. The grid limits the damage when the database points the wrong way, and the climb turns a beam near the peak into the peak.
+
+The ordering rule matters little. The two rules of~\cite{va} and our soft weights are within 0.1 readings of each other once grid and climb are present. A study that compares position lists only with each other, or only with a full scan, would miss that the plain list loses to a simple search.
+
+\section{Local Sweeps Go Stale}\label{sec:drift}
+\begin{figure*}[t]\centering\includegraphics[width=.95\textwidth]{fig_drift}
+\caption{Drives in recorded order, 10\% target. (a) Misses of Lookup at later drives; bars are two standard errors over drives. Site~4 has four later drives. (b) Site~2 over time. MEASURED.}\label{fig:drift}\end{figure*}
+
+\begin{table}[t]\centering\caption{Rolling sweeps in recorded order. Rival: best search without position within the limit, any refresh rate, its own refresh not charged. Last column: requests between two sweeps from which Lookup is cheaper. $^*$Above 10\% plus two standard errors. MEASURED.}\label{tab:drift}\input{tab_drift}\end{table}
+
+Random splits mix early and late vehicles. A real base station sees them in order. We therefore take all 44 sweeps from the first 25 drives and test on every later one. In a first test with random roles among these 25 drives, Lookup missed 13.3\%, 22.8\%, and 16.6\% at Sites 1, 2, and 4, and the kernel up to 38\%. The searches without position stayed within 10.2\% everywhere. The guarantee did not fail; its assumption did.
+
+The recordings show why. At Site~1, the offset between the best beam and a line fitted to the first 25 drives moves by about 5 beams between the first and second half of the drives, which are separate recording sessions. At Site~2, misses grow with time (Fig.~\ref{fig:drift}b). We did not test whether GPS error, a moved antenna, or the scene is the cause.
+
+\textbf{Rolling sweeps.} Let one full sweep be taken from each passing vehicle. The newest 19 sweeps form the calibration set and the 25 before them the database, and the length is set again for each vehicle. This sliding window is a known idea, and it carries no guarantee under drift. It was designed after we saw the failure, on the same data. The database and calibration roles are now fixed by time, so the never-refreshed numbers differ slightly from those above.
+
+Table~\ref{tab:drift} and Fig.~\ref{fig:drift} show the effect. Misses at Site~2 fall from 29.2\% to 10.5\%, and five sites are within 10\% plus two standard errors. At those sites Lookup needs 13 to 35\% fewer readings than the best rival. Site~4 stays at 19.5\%. It has four later drives, too few to benefit from new sweeps or to conclude anything, and we count it as a failure. With a sweep only every fourth vehicle, Site~2 fails as well.
+
+\textbf{Upkeep decides.} A sweep costs 64 readings. Lookup is cheaper overall only if at least 16 to 44 requests are served between two sweeps. The chosen fixed search needs almost no upkeep: its misses stay between 3 and 9\% at every site and refresh rate. A site with little traffic should use it.
+
+\section{Simulated Cities}\label{sec:sim}
+To see whether the picture holds with narrower beams and blocked users, we ray-traced two cities that gave no training data, Pokhara (9 towers) and Biratnagar (3), with Sionna RT~\cite{sionna}: 28~GHz, 256 beams, 3~m position error, 25 + 19 sweeps. \textbf{These results are SIMULATED} and are not combined with the measured ones. The kernel method, tuned on 12 other cities, needs 27.5 readings against 52.1 for the fixed order in Pokhara, and 36.9 against 61.1 in Biratnagar, with 8 to 9\% misses. A neural network trained on the same 12 cities needs 27.7 and 35.2, so it brings no clear gain over the kernel. Both cities were opened more than once, and time was not simulated.
+
+\section{Limits}
+\begin{itemize}
+\item No site was fresh. A one-shot test at a new site is the missing step.
+\item All sites come from one dataset family with one codebook of overlapping beams, mostly in clear view.
+\item Six sites are few. Splits overlap, so we give no confidence intervals for savings. In single splits Lookup can be worse than the rival at every site.
+\item The rivals were chosen per site with hindsight, which favors them. The conformal sets of~\cite{scanbest,fewshot} were not run.
+\item Recorded order is confirmed by clock times only at Site~6.
+\item Power ratios include the noise floor. The recordings do not say how often a real network would ask for a beam.
+\end{itemize}
+
+\section{Conclusion}
+On six measured sites, position and 44 local sweeps shorten a calibrated beam search at five, provided that the position order is combined with a first grid and a climb. The miss rate holds on average as long as calibration and use look alike. In recorded order they do not, and sweeps must be renewed. Whether position is worth it then depends on how many requests each new sweep serves. Studies of position-aided beam selection should compare with a tuned search that needs no position, and should test in time order.
+
+\todo{Data and code statement; AI-use disclosure; acknowledgments.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
