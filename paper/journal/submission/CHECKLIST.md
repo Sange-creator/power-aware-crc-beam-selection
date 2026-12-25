@@ -2,7 +2,8 @@
 
 **Only the owner can do**
 - [x] Authors, in order: Saange Tamang (main author), Sulav Kandel (given by the owner, 2026-12-25)
-- [ ] Affiliations, e-mail of the corresponding author (assumed: Saange Tamang), funding, final title
+- [ ] Confirm the affiliation: the owner gave "Paschimanchal Campus"; institute, university, city, and its use for both authors were added by the assistant. Check the official spelling and add the department
+- [ ] E-mail of the corresponding author (assumed: Saange Tamang), funding, final title
 - [ ] Sulav Kandel has read the paper and agrees to be an author and to the submission
 - [ ] Read the paper in full; the authors answer for every sentence
 - [ ] AI-use disclosure and code decision (`STATEMENTS.md`)

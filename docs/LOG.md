@@ -18,7 +18,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
-**2026-12-25, authors.** Given by the owner: Saange Tamang (main author), Sulav Kandel (co-author). Affiliations, e-mail and funding still open.
+**2026-12-25, authors.** Given by the owner: Saange Tamang (main author), Sulav Kandel (co-author). Affiliation given: Paschimanchal Campus (institute, university and city added by the assistant, to be confirmed). E-mail and funding still open.
 
 **2026-12-25, OJ-COMS template.** With the owner's approval, the official template (IEEE_OJCOMS-template-LaTex_202401.zip, 1.0 MB, SHA-256 fc7adb1d…f6a) was downloaded from template-selector.ieee.org. `paper/journal/main.tex` now uses `IEEEoj.cls`: 7 pages, no change to results or text.
 
