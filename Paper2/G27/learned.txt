@@ -1,0 +1,8 @@
+MEASURED, 100 splits, lag removed. Rivals after Morais et al., same 25 + 19 sweeps
+   A: KNN, list 16.9 (9.3%), KNN, grid and climb 7.8 (6.3%), Network, list 25.0 (9.0%), Network, grid and climb 14.6 (7.2%)
+   B: KNN, list 24.4 (10.0%), KNN, grid and climb 10.3 (7.8%), Network, list 19.3 (9.8%), Network, grid and climb 14.1 (7.9%)
+   E: KNN, list 23.8 (8.5%), KNN, grid and climb 9.1 (7.2%), Network, list 17.9 (9.5%), Network, grid and climb 12.5 (6.5%)
+   F: KNN, list 16.4 (9.1%), KNN, grid and climb 7.7 (6.1%), Network, list 23.6 (8.4%), Network, grid and climb 14.1 (6.8%)
+   H: KNN, list 13.5 (8.3%), KNN, grid and climb 7.5 (6.9%), Network, list 26.9 (8.2%), Network, grid and climb 15.0 (7.5%)
+   C: KNN, list 8.5 (8.2%), KNN, grid and climb 6.8 (6.5%), Network, list 8.4 (8.0%), Network, grid and climb 10.9 (7.2%)
+mean: KNN, list 17.24 (8.9%), KNN, grid and climb 8.21 (6.8%), Network, list 20.18 (8.8%), Network, grid and climb 13.53 (7.2%); Lookup 8.01, chosen fixed 11.31 (same 100 splits)

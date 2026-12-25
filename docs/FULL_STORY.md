@@ -453,6 +453,7 @@ We do not move the mark, even for 0.4 points. So for now **the simple method is 
 | G24 | Other ways to renew the measurements | Keeping all old ones for the map is 9% shorter and as safe |
 | G25 | Main result rebuilt with new code | Same results on the same data; more repeats lowered the top saving from 41 to 37% |
 | G26 | The last unread real site, opened once with a smaller design | **Passed.** 47% fewer readings, 3.1% misses, 12 drives |
+| G27 | Three checks for the referees: uncertainty, link speed, learned rivals | The saving is real at all six used sites. But against a good fixed search it adds only about 3% link rate at best, and it needs more rounds of feedback (3.3 against 2.0) |
 
 ## 17. Where each number comes from
 

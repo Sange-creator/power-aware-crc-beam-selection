@@ -4,7 +4,10 @@
 - [ ] Title, authors, affiliations, funding
 - [ ] Read the paper in full; the authors answer for every sentence
 - [ ] AI-use disclosure and code decision (`STATEMENTS.md`)
-- [ ] Choose the journal. The evidence is six used sites and one fresh site with 12 drives. That fits a journal that takes careful measurement studies (for example IEEE Open Journal of the Communications Society or IEEE Access) better than TWC or TCCN, where a referee is likely to ask for more fresh sites
+- [x] Journal: IEEE OJ-COMS (chosen by the owner, 2026-12-25). Rules read that day on comsoc.org: PDF in the IEEE Open Journals template; ORCID for all authors; graphical abstract at submission (`graphical_abstract.png`); AI use named in the acknowledgments; fee US$2,160 for 2026 and US$2,245 for articles submitted in 2027; from 1 February 2027 at most 14 pages
+- [ ] Download the IEEE Open Journals LaTeX template from the IEEE Author Center and move the text into it. The paper still uses IEEEtran
+- [ ] ORCID and biographies of all authors, and the publication fee
+- Reason for the journal: The evidence is six used sites and one fresh site with 12 drives. That fits a journal that takes careful measurement studies (for example IEEE Open Journal of the Communications Society or IEEE Access) better than TWC or TCCN, where a referee is likely to ask for more fresh sites
 - [ ] Overlap: `paper/label` and `paper/wcl` use the same data. Do not submit them in parallel without telling both editors
 
 **Done**
@@ -21,3 +24,4 @@
 3. The networks of SCAN-BEST and Deng et al. were not run
 4. Site 4 has four test drives
 5. No new method or theory is claimed
+6. Against the fixed search the modeled rate gain is about 3% at most on average, and Lookup needs 3.3 feedback rounds against 2.0, so its time advantage is gone if a round costs more than about 2.4 readings (`Paper2/G27`)

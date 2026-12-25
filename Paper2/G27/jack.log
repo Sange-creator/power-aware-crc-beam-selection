@@ -1,0 +1,8 @@
+A done
+B done
+E done
+F done
+H done
+C1 done
+C2 done
+python3 -W ignore jack.py  1018.25s user 28.45s system 373% cpu 4:39.96 total

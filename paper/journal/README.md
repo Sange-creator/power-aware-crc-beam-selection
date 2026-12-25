@@ -1,8 +1,10 @@
-# Journal draft 2 (2026-12-24)
+# Journal draft 3 (2026-12-25), for IEEE OJ-COMS
+
+**Changed from draft 2:** 95% intervals, learned rivals, a rate model with feedback rounds, a method figure (`Paper2/G27`).
 
 `main.tex`, `refs.bib`, PDF `main.pdf` (6 pages). Proof with notes: `PROOF.md`. History of the plan: `OUTLINE.md`. Submission files: [submission](submission/CHECKLIST.md).
 
-    python3 paper/journal/figures.py         # figures and tables from Paper2/G17, G22-G26
+    python3 paper/journal/figures.py         # figures and tables from Paper2/G17, G22-G27
     python3 paper/journal/check_numbers.py   # recomputes numbers quoted in the text
     python3 paper/journal/check_theorem.py   # simulation of the theorem on made-up losses
     cd paper/journal && tectonic main.tex

@@ -94,13 +94,38 @@ def fig_drift():
     f.savefig(H / "fig_drift.png", dpi=200, bbox_inches="tight")
 
 
+
+def fig_example(name="fig_example", size=(3.45, 2.7), dpi=200):
+    e = np.load(P / "G27/example.npz")
+    f, ax = plt.subplots(2, 1, figsize=size, sharex=True, height_ratios=(1, 1.9), gridspec_kw={"hspace": .12})
+    b = np.arange(1, 65)
+    ax[0].bar(b, e["score"], width=.8, color="#dddddd")
+    g = np.arange(0, 64, 4)
+    ax[0].bar(b[g], e["score"][g], width=.8, color=GR)
+    ax[0].set_ylabel("Score")
+    ax[0].set_yticks([0, 1])
+    ax[0].set_ylim(0, 1.45)
+    ax[0].text(1, 1.4, "from nearby sweeps; dark: first grid", fontsize=7, va="top")
+    a = ax[1]
+    a.plot(b, e["db"], color="#bbbbbb", lw=1, zorder=1)
+    a.axhspan(-1, 0, color=OR, alpha=.15, lw=0)
+    a.text(64, -1.4, "within 1 dB of the best", ha="right", va="top", fontsize=7)
+    a.scatter(b[e["first"]], e["db"][e["first"]], s=26, c=BL, marker="s", edgecolor="white", lw=.6, zorder=3, label=f"list, {int(e['k'])} readings")
+    a.scatter(b[e["extra"]], e["db"][e["extra"]], s=30, c=OR, marker="o", edgecolor="white", lw=.6, zorder=4, label=f"climb, {len(e['extra'])} readings")
+    a.set(xlabel="Beam", ylabel="Power (dB)", xlim=(0, 65))
+    a.legend(frameon=False, fontsize=7, loc="upper right", bbox_to_anchor=(1.01, .76), ncol=2, columnspacing=1, handletextpad=.2)
+    f.savefig(H / f"{name}.pdf", bbox_inches="tight")
+    f.savefig(H / f"{name}.png", dpi=dpi, bbox_inches="tight")
+
+
 def tables():
     M = m15()
-    L = [r"\begin{tabular}{lccccccc}\toprule", r"Site & Lookup & Lookup, & Kernel & Chosen & Fixed & No-position & Saving of \\", r" & & leave-one-out & & fixed & order & Lookup & Lookup \\ \midrule"]
+    L = [r"\begin{tabular}{lccccccc}\toprule", r"Site & Lookup & Lookup, & Kernel & Chosen & Fixed & No-position & Saving of Lookup \\", r" & & leave-one-out & & fixed & order & Lookup & [95\% interval] \\ \midrule"]
+    CI = re.findall(r"% \[(\S+)%, (\S+)%\]", (P / "G27/intervals.txt").read_text())[:6]
     for i, s in enumerate(SITE):
         c = [f"{M[i, j, 1]:.1f} ({100 * M[i, j, 0]:.1f})" for j in (6, 7, 3, 4, 0)]
         c.insert(1, f"{LOO['split'][i][0]:.1f} ({100 * LOO['split'][i][1]:.1f})")
-        L.append(f"{LAB[s]} & " + " & ".join(c) + f" & {100 * (1 - M[i, 6, 1] / M[i, 3, 1]):.0f}\\% \\\\")
+        L.append(f"{LAB[s]} & " + " & ".join(c) + f" & {100 * (1 - M[i, 6, 1] / M[i, 3, 1]):.0f}\\% [{float(CI[i][0]):.0f}, {float(CI[i][1]):.0f}] \\\\")
         if s == "B":
             R = m15(g15raw)[i]
             c = [f"{R[j, 1]:.1f} ({100 * R[j, 0]:.1f})" for j in (6, 7, 3, 4, 0)]
@@ -135,6 +160,12 @@ def tables():
         L.append(f"{n} & {Z[:, i, 1].mean():.1f} & {100 * Z[:, i, 0].mean():.1f} & {100 * Z[1, i, 0]:.1f} & {ok[i]} \\\\")
     L += [f"Newest 44, leave-one-out & {loo[:, 0].mean():.1f} & {100 * loo[:, 1].mean():.1f} & {100 * loo[1, 1]:.1f} & {k} \\\\", r"\bottomrule\end{tabular}"]
     Z = np.load(P / "G26/results.npz")["raw"]  # drive x arm x (miss, readings)
+    Y = np.load(P / "G27/link.npz")
+    Y = np.mean([np.mean([Y[t].mean(0) for t in v], 0) for v in SITE.values()], 0)
+    K = [r"\begin{tabular}{lcccc}\toprule", r"Share of the interval & \multicolumn{2}{c}{Against full scan} & \multicolumn{2}{c}{Against chosen fixed} \\", r"for 64 readings & 0 dB & 20 dB & 0 dB & 20 dB \\ \midrule"]
+    for j, x in enumerate((5, 20, 50)):
+        K.append(f"{x}\\% & " + " & ".join(f"+{100 * (Y[3 + 3 * i + j] / Y[o + 3 * i + j] - 1):.1f}\\%" for o in (21, 12) for i in (0, 1)) + r" \\")
+    (H / "tab_link.tex").write_text("\n".join(K + [r"\bottomrule\end{tabular}"]) + "\n")
     K = [r"\begin{tabular}{lccc}\toprule", r"Method & Readings & Misses (\%) & Guarantee \\ \midrule"]
     for i, n, y in ((0, "Lookup, leave-one-out (primary)", "no"), (3, "Lookup, 24 map + 9 calibration", "yes"), (4, "Kernel, leave-one-out", "no"), (1, "Chosen fixed search", "no"), (2, "Fixed order", "yes")):
         K.append(f"{n} & {Z[:, i, 1].mean():.1f} & {100 * Z[:, i, 0].mean():.1f} & {y} \\\\")
@@ -143,6 +174,6 @@ def tables():
 
 
 if __name__ == "__main__":
-    fig_main(), fig_drift(), tables()
-    for t in ("main", "parts", "drift", "upkeep", "fresh"):
+    fig_main(), fig_drift(), fig_example(), fig_example("submission/graphical_abstract", (6.6, 3.0), 300), tables()
+    for t in ("main", "parts", "drift", "upkeep", "fresh", "link"):
         print((H / f"tab_{t}.tex").read_text())

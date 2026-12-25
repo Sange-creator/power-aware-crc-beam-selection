@@ -1,0 +1,8 @@
+MEASURED. Saving of Lookup against the chosen fixed search, 95% interval from a grouped jackknife over drives
+   A: 32.8% [27.6%, 37.6%]
+   B: 10.8% [4.5%, 16.6%]
+   E: 17.9% [8.6%, 26.3%]
+   F: 37.0% [29.1%, 44.1%]
+   H: 37.1% [23.7%, 48.1%]
+   C: 31.0% [21.3%, 39.4%]
+interval above zero at 6 of 6; geometric mean saving over the six sites 28.4% [25.2%, 31.5%]; sites as the random unit (t, 5 df): [16.6%, 38.6%]

@@ -16,6 +16,8 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Update 2026-12-23 (G4, main line again, simulated):** a new model for unseen cities needs 20.3 and 8.0 beam readings in San Francisco and Columbus, against 22.5 and 10.4 for the best untrained rule. It narrowly failed its gate (9.6% saving, 10% needed). See [G4](../Paper2/G4/REPORT.md) and the plain-language [full story](FULL_STORY.pdf).
 
+> **Update 2026-12-25 (journal draft 3, newest):** the paper goes to IEEE OJ-COMS. The saving in beam readings is above zero at all six used sites, with 95% intervals, and learned rivals do not beat the simple lookup. The practical gain is smaller than the readings suggest: about 3% more link rate than a good fixed search at best, with more rounds of feedback. See [G27](../Paper2/G27/REPORT.md) and the [paper](../paper/journal/main.pdf).
+
 ## 1. The problem in plain words
 
 A 5G/6G millimetre-wave (mmWave) base station sends its signal as a narrow beam. Our real

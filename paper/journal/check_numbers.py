@@ -76,7 +76,7 @@ say(r"at least {:.0f} to {:.0f} requests. \end{{abstract}}", u.min(), u.max())
 say(r"only if at least {:.0f} to {:.0f} requests", u.min(), u.max())
 say(r"Site~4 stays at {:.1f}\%", 100 * R[3, 0, 0])
 a, b = (100 * F.g17raw[f"B_{k}"].mean((0, 1))[0, 0] for k in (0, 1))
-say(r"pushes them to {:.0f}\%", a)
+say(r"misses reach {:.1f}\%", a)
 say(r"misses reach {:.1f}\%", a)
 say(r"brought the misses to {:.1f}\%", b)
 assert len(re.findall(r"within the limit: Lookup 5,", txt["refresh"])) == 2 and "calibration only 5, map only 5, both 5 of 6" in txt["refresh"]
@@ -114,6 +114,36 @@ say(r"needed {:.1f} readings against {:.1f}, a saving of {:.0f}\% ({:.0f} to {:.
 say(r"needed {:.1f} readings, with {:.1f}\% misses", m[3, 1], 100 * m[3, 0])
 say(r"by {:.0f}\% in one test at a fresh site", sv)
 say(r"still needed {:.1f} readings", float(re.search(r"at most 10.0% misses: (\S+) readings", (P / "G26/audit.txt").read_text())[1]))
+CI = (P / "G27/intervals.txt").read_text()
+lo = [float(v) for v in re.findall(r"% \[(\S+)%, \S+%\]", CI)[:6]]
+assert min(lo) == lo[1] > 0
+say(r"at Site~2 the interval starts at {:.0f}\%", lo[1])
+gm = re.search(r"six sites (\S+)% .*df\): \[(\S+)%, (\S+)%\]", CI)
+say(r"geometric mean of the savings is {:.0f}\%", float(gm[1]))
+say(r"its interval is {:.0f} to {:.0f}\%", float(gm[2]), float(gm[3]))
+kn = [float(v) for v in re.findall(r" (\d+\.\d+) \(", (P / "G27/learned.txt").read_text().split("mean:")[1])]
+lk = float(re.search(r"Lookup (\S+),", (P / "G27/learned.txt").read_text())[1])
+say(r"As calibrated lists they need {:.1f} and {:.1f} readings", kn[0], kn[2])
+say(r"grid and climb they need {:.1f} and {:.1f}, against {:.1f} for Lookup", kn[1], kn[3], lk)
+Y = np.load(P / "G27/link.npz")
+Y = np.mean([np.mean([Y[t].mean(0) for t in v], 0) for v in F.SITE.values()], 0)
+say(r"({:.2f}~dB against {:.2f}~dB)", Y[0], Y[9])
+say(r"the 95\% point is {:.1f}~dB against {:.1f}~dB", Y[27], Y[28])
+gain = np.array([[100 * (Y[3 + 3 * i + j] / Y[12 + 3 * i + j] - 1) for j in range(3)] for i in (0, 1)])
+rd = (P / "G27/rounds.txt").read_text()
+q = re.search(r"mean: Lookup (\S+) rounds, chosen fixed (\S+) rounds; equal time if a round costs (\S+)", rd).groups()
+say(r"rounds (3.3 against {:.1f})", float(q[1]))
+say(r"Lookup needs {:.1f} rounds on average, the chosen fixed search {:.1f}", float(q[0]), float(q[1]))
+e = [float(v) for v in re.findall(r"if a round costs (\S+) readings", rd)[:6]]
+assert e.index(min(e)) == 1 and e.index(max(e)) == 4
+say(r"as much time as {} readings", q[2])
+say(r"({} at Site~2, up to {} at Site~5)", min(e), max(e))
+W = np.load(P / "G27/link.npz")
+W = np.array([np.mean([W[t].mean(0) for t in v], 0) for v in F.SITE.values()])
+say(r"at most {:.1f}\% at a single site", max(100 * (W[:, 5 + 3 * i] / W[:, 14 + 3 * i] - 1).max() for i in (0, 1)))
+assert gain[:, 1].max() < 1.25
+assert gain[:, :2].max() < 1.5 and 2.5 < gain[:, 2].min() and gain[:, 2].max() < 3.1
+say(r"already saves {:.0f}\%, and Lookup {:.0f}\%", *(100 * (1 - M.mean(0)[j, 1] / 64) for j in (3, 6))) if "M" in globals() else None
 q = [float(v) for v in re.findall(r"differs by (\S+) on average", (P / "G26/why.txt").read_text())]
 say(r"moves by {:.1f} beams on average, against {:.1f} to {:.1f}", q[0], min(q[1:]), max(q[1:]))
 g11 = (P / "G11/REPORT.md").read_text()

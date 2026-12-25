@@ -1,0 +1,8 @@
+MEASURED, exploratory, 100 splits. Feedback rounds per request
+   A: Lookup 3.32 rounds, 8.11 readings; chosen fixed 2.00 rounds, 12.02 readings; equal time if a round costs 3.0 readings
+   B: Lookup 3.23 rounds, 10.07 readings; chosen fixed 2.00 rounds, 11.33 readings; equal time if a round costs 1.0 readings
+   E: Lookup 3.19 rounds, 8.50 readings; chosen fixed 1.99 rounds, 10.20 readings; equal time if a round costs 1.4 readings
+   F: Lookup 3.38 rounds, 7.47 readings; chosen fixed 2.00 rounds, 11.94 readings; equal time if a round costs 3.2 readings
+   H: Lookup 3.51 rounds, 7.28 readings; chosen fixed 2.00 rounds, 12.44 readings; equal time if a round costs 3.4 readings
+   C: Lookup 3.37 rounds, 6.61 readings; chosen fixed 1.91 rounds, 9.93 readings; equal time if a round costs 2.3 readings
+mean: Lookup 3.34 rounds, chosen fixed 1.98 rounds; equal time if a round costs 2.4 readings
