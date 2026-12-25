@@ -89,6 +89,7 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 | D80 | 2026-12-24 | Main tables of the journal paper use 500 random splits, after an independent rebuild showed that means over 100 splits move by up to 8% ([G25](../Paper2/G25/REPORT.md)). Largest saving 37% instead of 41%. No more method search on the six used sites. |
 | D81 | 2026-12-24 | Owner decision: open scenario 6 although it has 12 drives. This overrules D77. New design fixed, rehearsed and locked before the powers were read; run once, both marks met ([G26](../Paper2/G26/REPORT.md)). Scenario 6 is used up. |
 | D82 | 2026-12-25 | Owner decision: the journal paper goes to IEEE OJ-COMS. The abstract states the small modeled rate gain against the fixed search (about 3% at a 50% training share, about 1% or less at 20%) and the extra feedback rounds (3.3 against 2.0), because it limits the practical case ([G27](../Paper2/G27/REPORT.md)). |
+| D83 | 2026-12-25 | Owner decision: go back to the unseen-city goal with a new model (G28), then pause all training and do side checks only. On resuming, an antenna-aware search without training is tested first; within 10% of the new model, the network claim is dropped ([review](../Paper2/G28/REVIEW.md)). The OJ-COMS paper stays as it is meanwhile. |
 
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
 

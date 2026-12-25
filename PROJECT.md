@@ -49,6 +49,8 @@ We give each approach the same measurement budget. On separate vehicle sequences
 
 ## Next research decision
 
+**2026-12-25, G28 (paused by the owner, SIMULATED, development only): [review](Paper2/G28/REVIEW.md).** Back to the original goal. A model that learns from each reading and stops per user needs 10.7 readings in unseen development cities against 20.4 for the best rival. Before more training: test an antenna-aware search without training, and compare readings against feedback rounds.
+
 **2026-12-25, journal draft 3 (current): [paper/journal](paper/journal/README.md)**, for IEEE OJ-COMS (D82). Added: 95% intervals (saving above zero at 6 of 6 sites), learned rivals (none beats Lookup), and a rate model: against the fixed search position adds only about 3% rate even when full scans take half the time, and Lookup needs more feedback rounds (3.3 against 2.0) ([G27](Paper2/G27/REPORT.md)). **Next: owner items in the [checklist](paper/journal/submission/CHECKLIST.md).** The paper is in the official OJ-COMS template.
 
 **2026-12-24, journal draft 2: [paper/journal](paper/journal/README.md)** (D77 to D79, MEASURED, six used sites, exploratory). With a known recording lag removed (E30), position plus 44 local sweeps saves 11 to 37% of the readings at 6 of 6 sites against the best search without position (G22). Without new sweeps the target is missed at 2 of 6 sites; one sweep per vehicle keeps 5 of 6, best with all old sweeps kept in the map (G24). **Scenario 6, opened once as a fresh site (12 drives), confirmed the saving: 47% fewer readings, 3.1% misses ([G26](Paper2/G26/REPORT.md), D81).** The missing piece for a top journal is more than one fresh site.

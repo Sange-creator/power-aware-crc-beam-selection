@@ -1,0 +1,5 @@
+G28 dev. SIMULATED. 25 local sweeps + 19, 3 m error, 8 splits, noise 0.0 dB, 1 readings per round. 67 s
+Free                 readings  53.0 [nairobi  51.4 prague  58.4 dhaka  55.6 sanfranci  54.5 columbus  45.3] miss 0.077 worst tower 0.119
+Hybrid               readings  27.5 [nairobi  31.2 prague  35.7 dhaka  30.1 sanfranci  25.0 columbus  15.7] miss 0.088 worst tower 0.146
+Kernel               readings  25.5 [nairobi  30.6 prague  31.5 dhaka  26.2 sanfranci  25.2 columbus  14.0] miss 0.089 worst tower 0.126
+SeqBayes             readings  64.6 [nairobi  63.0 prague  69.5 dhaka  91.3 sanfranci  77.2 columbus  22.0] miss 0.103 worst tower 0.158

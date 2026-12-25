@@ -18,6 +18,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+**2026-12-25, G28 started and paused (SIMULATED, development only).** The owner asked to return to the point where the project left its goal (after G11). New idea: a model that updates its ranking after every reading, with a calibrated stop per user. On five development cities it needs 10.7 readings against 25.5 for the kernel and 20.4 for the best rival, misses 8.9%. No leak found. The owner then paused training; the noise-aware run was stopped and is lost. A strict review names an antenna-aware search without training as the most dangerous untested rival, and feedback rounds as the second problem ([review](../Paper2/G28/REVIEW.md)). Test cities untouched by the model; position files for Bharatpur and Butwal (0 and 3 m error) were generated.
+
 **2026-12-25, authors.** Given by the owner: Saange Tamang (main author), Sulav Kandel (co-author). Affiliation given: Paschimanchal Campus (institute, university and city added by the assistant; the full line was confirmed by the owner for both authors the same day). E-mail and funding still open.
 
 **2026-12-25, OJ-COMS template.** With the owner's approval, the official template (IEEE_OJCOMS-template-LaTex_202401.zip, 1.0 MB, SHA-256 fc7adb1d…f6a) was downloaded from template-selector.ieee.org. `paper/journal/main.tex` now uses `IEEEoj.cls`: 7 pages, no change to results or text.
