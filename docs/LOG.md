@@ -18,6 +18,8 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 
 ## 2026-12-19
 
+**2026-12-25, authors.** Given by the owner: Saange Tamang (main author), Sulav Kandel (co-author). Affiliations, e-mail and funding still open.
+
 **2026-12-25, OJ-COMS template.** With the owner's approval, the official template (IEEE_OJCOMS-template-LaTex_202401.zip, 1.0 MB, SHA-256 fc7adb1d…f6a) was downloaded from template-selector.ieee.org. `paper/journal/main.tex` now uses `IEEEoj.cls`: 7 pages, no change to results or text.
 
 **2026-12-25, G27 and draft 3 (MEASURED, exploratory).** Three checks a referee would ask for, protocol first. (a) Jackknife intervals over drives: the saving of Lookup is above zero at 6 of 6 sites (Site 2: 4.5 to 16.6%); sites as random unit 16.6 to 38.6%. (b) Modeled link rate: against the chosen fixed search only +0.1 to +1.2% up to a 20% training share, about +3% at 50%; Lookup has a longer loss tail (1.84 against 0.99 dB) and 3.3 feedback rounds against 2.0, so its time advantage is gone if a round costs more than about 2.4 readings. (c) Learned rivals of Morais et al. on the same sweeps: 8.2 (vote) and 13.5 (network) with grid and climb, against 8.0. Paper: new link section, intervals, learned rivals, method figure; all quoted numbers checked by script. Journal chosen by the owner: IEEE OJ-COMS (D82). See `Paper2/G27/REPORT.md`.

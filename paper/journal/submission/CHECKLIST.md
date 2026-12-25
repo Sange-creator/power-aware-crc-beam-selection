@@ -1,7 +1,9 @@
 # Before submission
 
 **Only the owner can do**
-- [ ] Title, authors, affiliations, funding
+- [x] Authors, in order: Saange Tamang (main author), Sulav Kandel (given by the owner, 2026-12-25)
+- [ ] Affiliations, e-mail of the corresponding author (assumed: Saange Tamang), funding, final title
+- [ ] Sulav Kandel has read the paper and agrees to be an author and to the submission
 - [ ] Read the paper in full; the authors answer for every sentence
 - [ ] AI-use disclosure and code decision (`STATEMENTS.md`)
 - [x] Journal: IEEE OJ-COMS (chosen by the owner, 2026-12-25). Rules read that day on comsoc.org: PDF in the IEEE Open Journals template; ORCID for all authors; graphical abstract at submission (`graphical_abstract.png`); AI use named in the acknowledgments; fee US$2,160 for 2026 and US$2,245 for articles submitted in 2027; from 1 February 2027 at most 14 pages
