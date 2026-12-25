@@ -5,8 +5,8 @@
 - [ ] Read the paper in full; the authors answer for every sentence
 - [ ] AI-use disclosure and code decision (`STATEMENTS.md`)
 - [x] Journal: IEEE OJ-COMS (chosen by the owner, 2026-12-25). Rules read that day on comsoc.org: PDF in the IEEE Open Journals template; ORCID for all authors; graphical abstract at submission (`graphical_abstract.png`); AI use named in the acknowledgments; fee US$2,160 for 2026 and US$2,245 for articles submitted in 2027; from 1 February 2027 at most 14 pages
-- [ ] Download the IEEE Open Journals LaTeX template from the IEEE Author Center and move the text into it. The paper still uses IEEEtran
-- [ ] ORCID and biographies of all authors, and the publication fee
+- [x] Text moved into the official OJ-COMS template (`IEEEoj.cls`, version 202401, from template-selector.ieee.org, 2026-12-25). Abstract 240 words (limit 150 to 250), 7 pages
+- [ ] ORCID of all authors and the publication fee. Biographies: the template says authors may include them
 - Reason for the journal: The evidence is six used sites and one fresh site with 12 drives. That fits a journal that takes careful measurement studies (for example IEEE Open Journal of the Communications Society or IEEE Access) better than TWC or TCCN, where a referee is likely to ask for more fresh sites
 - [ ] Overlap: `paper/label` and `paper/wcl` use the same data. Do not submit them in parallel without telling both editors
 
