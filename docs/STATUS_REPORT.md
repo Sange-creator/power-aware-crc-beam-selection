@@ -18,6 +18,8 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Update 2026-12-25 (journal draft 3, newest):** the paper goes to IEEE OJ-COMS. The saving in beam readings is above zero at all six used sites, with 95% intervals, and learned rivals do not beat the simple lookup. The practical gain is smaller than the readings suggest: about 3% more link rate than a good fixed search at best, with more rounds of feedback. See [G27](../Paper2/G27/REPORT.md) and the [paper](../paper/journal/main.pdf).
 
+> **Update 2026-12-26 (unseen-city model, newest, simulated):** a network that chooses each next beam from the readings so far, trained with reading noise, needs 32% to 54% fewer readings than the best rival at 1 dB noise (4 readings per round, three training runs) with misses near or below 10%. These are development cities; the one-time test on unseen cities is still to come. See [G30](../Paper2/G30/REPORT.md).
+
 ## 1. The problem in plain words
 
 A 5G/6G millimetre-wave (mmWave) base station sends its signal as a narrow beam. Our real

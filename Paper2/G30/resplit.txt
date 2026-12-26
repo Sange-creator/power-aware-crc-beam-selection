@@ -1,0 +1,36 @@
+Exploratory. Readings (misses) with calibration users redrawn 100 times; [best cut chosen afterwards for that method, 20 redraws]
+
+noise 0.0 dB, 1 per round
+BeamCount    14.4 (0.0998) worst tower 0.105, over 10%  5/15 [best cut 0.05: 14.4 (0.0998)]
+rival        13.7 (0.1006) worst tower 0.107, over 10%  7/15 [best cut 0.05: 13.7 (0.1006)]
+v3_0         10.1 (0.0988) worst tower 0.102, over 10%  7/15 [best cut 0.1: 10.1 (0.0988)] | preset cut against rival at its best cut: 26.2% [17.5%, 34.1%], towers 14/15
+v3_1         10.5 (0.1004) worst tower 0.103, over 10% 10/15 [best cut 0.1: 10.5 (0.1004)] | preset cut against rival at its best cut: 22.9% [14.2%, 32.1%], towers 14/15
+v3_2         10.1 (0.1008) worst tower 0.105, over 10% 10/15 [best cut 0.1: 10.1 (0.1008)] | preset cut against rival at its best cut: 25.8% [17.3%, 33.9%], towers 14/15
+
+noise 0.5 dB, 1 per round
+BeamCount    22.0 (0.0935) worst tower 0.097, over 10%  0/15 [best cut 0.1: 21.9 (0.0949)]
+rival        20.3 (0.0889) worst tower 0.098, over 10%  0/15 [best cut 0.05: 20.3 (0.0889)]
+v3_0         12.2 (0.0934) worst tower 0.097, over 10%  0/15 [best cut 0.1: 12.2 (0.0934)] | preset cut against rival at its best cut: 39.6% [32.5%, 45.4%], towers 14/15
+v3_1         13.1 (0.0929) worst tower 0.100, over 10%  1/15 [best cut 0.1: 13.1 (0.0929)] | preset cut against rival at its best cut: 35.3% [26.2%, 43.3%], towers 14/15
+v3_2         13.0 (0.0931) worst tower 0.100, over 10%  0/15 [best cut 0.1: 13.0 (0.0931)] | preset cut against rival at its best cut: 36.1% [27.4%, 42.9%], towers 14/15
+
+noise 1.0 dB, 1 per round
+BeamCount   250.8 (0.0874) worst tower 0.095, over 10%  0/15 [best cut 0.05: 250.8 (0.0874)]
+rival        93.3 (0.0788) worst tower 0.087, over 10%  0/15 [best cut 0.1: 81.8 (0.0754)]
+v3_0         51.1 (0.0864) worst tower 0.095, over 10%  0/15 [best cut 0.2: 46.2 (0.0874)] | preset cut against rival at its best cut: 37.6% [26.5%, 47.8%], towers 14/15
+v3_1         68.0 (0.0842) worst tower 0.096, over 10%  0/15 [best cut 0.2: 64.4 (0.0839)] | preset cut against rival at its best cut: 16.8% [-6.2%, 38.8%], towers 13/15
+v3_2         56.3 (0.0831) worst tower 0.087, over 10%  0/15 [best cut 0.2: 49.4 (0.0846)] | preset cut against rival at its best cut: 31.1% [18.5%, 44.7%], towers 13/15
+
+noise 0.5 dB, 4 per round
+BeamCount    39.1 (0.0964) worst tower 0.101, over 10%  1/15 [best cut 0.1: 39.0 (0.0972)]
+rival        39.7 (0.0938) worst tower 0.103, over 10%  1/15 [best cut 0.1: 38.6 (0.0933)]
+v3_0         18.7 (0.0969) worst tower 0.103, over 10%  1/15 [best cut 0.1: 18.7 (0.0969)] | preset cut against rival at its best cut: 51.6% [45.1%, 58.6%], towers 15/15
+v3_1         20.2 (0.0955) worst tower 0.100, over 10%  0/15 [best cut 0.1: 20.2 (0.0955)] | preset cut against rival at its best cut: 47.7% [39.2%, 57.3%], towers 15/15
+v3_2         20.4 (0.0947) worst tower 0.101, over 10%  1/15 [best cut 0.1: 20.4 (0.0947)] | preset cut against rival at its best cut: 47.3% [39.3%, 56.6%], towers 15/15
+
+noise 1.0 dB, 4 per round
+BeamCount   304.1 (0.0920) worst tower 0.097, over 10%  0/15 [best cut 0.2: 294.5 (0.0940)]
+rival       196.5 (0.0879) worst tower 0.095, over 10%  0/15 [best cut 0.2: 151.9 (0.0853)]
+v3_0         70.0 (0.0917) worst tower 0.101, over 10%  1/15 [best cut 0.2: 62.6 (0.0920)] | preset cut against rival at its best cut: 54.0% [47.4%, 62.5%], towers 15/15
+v3_1        103.1 (0.0896) worst tower 0.099, over 10%  0/15 [best cut 0.2: 82.6 (0.0889)] | preset cut against rival at its best cut: 32.2% [9.1%, 52.9%], towers 13/15
+v3_2         84.1 (0.0879) worst tower 0.093, over 10%  0/15 [best cut 0.2: 68.6 (0.0887)] | preset cut against rival at its best cut: 44.7% [29.4%, 60.3%], towers 15/15

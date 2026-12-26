@@ -1,1 +1,3 @@
-largest change of the miss chance, five cities: 0.0 | beams read: 12 12
+v3_0: largest change of the miss chance, five cities: 0.0 | beams read: 12 12
+v3_1: largest change of the miss chance, five cities: 0.0 | beams read: 12 12
+v3_2: largest change of the miss chance, five cities: 0.0 | beams read: 12 12

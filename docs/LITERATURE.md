@@ -108,3 +108,9 @@ Working notes for the related-work section. "Read" says how deeply each item was
 ## 2026-12-24 · Measured letter
 
 See [WCL novelty review](../paper/wcl/NOVELTY.md) for source links and overlap, especially existing 1 dB conformal beam sets.
+
+## Noisy beam search with a stopping guarantee (2026-12-26, for G28 to G30; search results and abstracts only, NOT read in full)
+- Two-stage and elimination search over beams under noise is known: Explore and Eliminate (arXiv 1812.00508), Successive Subtree Elimination, UB3 (arXiv 2301.03456). Our shortlist fallback is a tool in this family, not a novelty claim.
+- SCAN-BEST (arXiv 2503.13801) is the closest work with a conformal guarantee for beams.
+- "Look Again Before You Abstain" (arXiv 2606.16667): repeated looks before abstaining; must be read before any claim about calibrated stopping.
+- Not found: calibrated early stopping of a learned beam search with noisy readings at an unseen site. Quick search only; a full reading is needed before the paper says so.

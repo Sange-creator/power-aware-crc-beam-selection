@@ -1,3 +1,5 @@
+> **2026-12-26 · G30, SIMULATED development, newest.** A search network trained with reading noise ([G30](Paper2/G30/REPORT.md)) beats the best rival in all three training runs, also at 1 dB where the old one lost: 32% to 54% fewer readings with 4 per round, even if the rival picks its best setting afterwards. Misses average about 10% or less. **Next decision (owner):** freeze this method and test it once on the simulated Nepal cities. The G29 decision below is settled.
+
 > **2026-12-26 · G29, SIMULATED development, exploratory.** A cheap trusted fallback ([G29](Paper2/G29/REPORT.md)) cuts the cost at 1 dB by 6 to 9 times. With it the network saves 17% to 31% against BeamCount at 0.5 dB, not 67% to 70%, and loses at 1 dB because it was trained without noise. **Next decision (owner):** resume training for a noise-aware model, or stay paused.
 
 > **2026-12-24 · MEASURED letter.** [WCL revision](paper/wcl/README.md) supersedes the previous letter for review. Median paired savings were 4–16 probes with 64 beams and zero with one decimated subset. Exploratory only.

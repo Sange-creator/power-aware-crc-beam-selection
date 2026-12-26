@@ -1,3 +1,7 @@
+## 2026-12-26 | G30, noise-aware search network (SIMULATED development)
+
+The owner lifted the training pause ("Yes, train it"). Three training runs of a network that has seen reading noise, is told its size and chooses the beam it serves; BeamCount got the same help. **Main mark (1 dB, 4 per round) passed by all three runs:** 75.9, 111.8 and 79.5 readings against 191.5, saving 60%, 42% and 59%. At 0.5 dB with 4 per round 42% to 50%. **Mark 1 missed by runs 1 and 2:** 10.2% and 10.1% misses without noise; with calibration users redrawn 100 times the means are 9.9% to 10.1%, so this is chance (exploratory). If the rival may pick its best stopping setting afterwards, the main saving is 32% to 54%; quote that. No leak. Not a fresh test. [Report](../Paper2/G30/REPORT.md).
+
 ## 2026-12-26 | G29 and antenna-aware rival (SIMULATED development, exploratory)
 
 - **Antenna-aware rival finished** (owner approved the side test). BeamBayes, a hand-written antenna model, found beams no faster than the kernel (9.9 against 9.6 readings on training towers) and was not taken further. BeamCount, a belief whose statistics are counted on training cities, first needed 15.5 readings with its tree stop, then 14.1 after better stop features; the network needs 10.7. That is 33% above the network, outside the 10% kill rule, so the network claim stays alive **without noise only**. BeamCount replaces KernelStop (20.4) as the main rival, and the old 48% saving becomes 25%.
