@@ -1,0 +1,41 @@
+G30. SIMULATED development, 15 towers, 8 splits, error budget 0.002. Readings (misses) fallback share, rounds
+
+noise 0.0 dB, 1 per round
+v1                       10.7 (0.089) 0.000 10.7  towers over 10%  4  by city 12.6 11.9 13.3 10.4 5.0
+BeamCount                14.1 (0.103) 0.002 13.7  towers over 10%  7  by city 17.8 15.1 16.6 13.8 7.4
+BeamCount with noise     13.5 (0.099) 0.002 13.2  towers over 10%  6  by city 16.9 14.4 15.4 13.1 7.6
+v3_0                      9.8 (0.099) 0.000  9.8  towers over 10%  8  by city 12.8 11.1 11.1 8.9 5.0 | against best rival (rival): 27.6% [20.8%, 35.2%], cities 5/5, towers 14/15
+no search               256.0 (0.000) 1.000  1.0  towers over 10%  0  by city 256.0 256.0 256.0 256.0 256.0
+   other cuts (0, 0.02, 0.05, 0.1, 0.2): v1 21.7 13.8 11.2 10.7 10.9; BeamCount 15.7 14.6 14.1 14.8 16.5; rival 14.6 13.4 13.5 14.5 16.0; v3_0 12.2 10.2 9.7 9.8 10.1
+
+noise 0.5 dB, 1 per round
+v1                       15.3 (0.090) 0.004 13.8  towers over 10%  5  by city 18.1 16.6 19.2 15.8 6.9
+BeamCount                19.9 (0.104) 0.010 16.9  towers over 10%  7  by city 31.5 18.1 20.8 18.5 10.6
+BeamCount with noise     21.7 (0.092) 0.015 16.8  towers over 10%  6  by city 29.8 30.7 19.3 20.1 8.8
+v3_0                     12.1 (0.094) 0.000 12.0  towers over 10%  7  by city 14.8 13.6 15.3 10.8 6.2 | against best rival (BeamCount): 39.0% [25.6%, 52.5%], cities 5/5, towers 14/15
+no search               272.7 (0.001) 1.000  2.0  towers over 10%  0  by city 271.8 274.5 273.2 274.5 269.5
+   other cuts (0, 0.02, 0.05, 0.1, 0.2): v1 48.0 24.9 16.4 15.3 16.1; BeamCount 24.1 21.1 19.9 19.8 21.6; rival 26.0 22.7 21.7 21.6 24.8; v3_0 33.4 15.5 12.2 12.1 12.9
+
+noise 1.0 dB, 1 per round
+v1                      469.1 (0.082) 0.221 43.8  towers over 10%  2  by city 471.2 493.6 472.7 601.4 306.6
+BeamCount               240.6 (0.092) 0.157 41.8  towers over 10%  4  by city 252.8 209.4 205.6 297.2 237.7
+BeamCount with noise     88.0 (0.083) 0.044 23.3  towers over 10%  3  by city 111.1 106.2 77.0 115.2 30.4
+v3_0                     43.6 (0.092) 0.007 17.5  towers over 10%  4  by city 43.9 52.2 61.8 28.6 31.4 | against best rival (rival): 50.5% [17.3%, 71.5%], cities 4/5, towers 14/15
+no search               577.2 (0.001) 1.000  2.0  towers over 10%  0  by city 480.8 587.6 555.6 804.5 457.7
+   other cuts (0, 0.02, 0.05, 0.1, 0.2): v1 704.9 585.6 483.6 469.1 468.7; BeamCount 256.3 243.7 240.6 239.3 241.9; rival 185.3 121.3 88.0 74.6 76.3; v3_0 453.3 155.8 65.1 43.6 41.1
+
+noise 0.5 dB, 4 per round
+v1                       24.1 (0.085) 0.007  5.3  towers over 10%  4  by city 27.7 22.9 33.4 25.2 11.1
+BeamCount                37.4 (0.091) 0.026  7.1  towers over 10%  7  by city 45.8 34.2 46.3 45.1 15.9
+BeamCount with noise     39.1 (0.085) 0.029  6.9  towers over 10%  3  by city 45.5 42.0 46.1 46.6 15.5
+v3_0                     18.6 (0.094) 0.001  4.5  towers over 10%  7  by city 22.7 19.4 23.7 18.6 8.6 | against best rival (BeamCount): 50.3% [44.6%, 55.9%], cities 5/5, towers 15/15
+no search               272.7 (0.001) 1.000  2.0  towers over 10%  0  by city 271.8 274.5 273.2 274.5 269.5
+   other cuts (0, 0.02, 0.05, 0.1, 0.2): v1 65.4 45.8 29.5 24.1 24.0; BeamCount 43.4 38.8 37.4 37.4 38.6; rival 48.8 43.2 39.1 38.2 40.4; v3_0 52.7 29.3 19.6 18.6 19.4
+
+noise 1.0 dB, 4 per round
+v1                      482.6 (0.087) 0.223 11.9  towers over 10%  3  by city 516.0 488.3 464.0 641.2 303.6
+BeamCount               300.8 (0.094) 0.171 12.1  towers over 10%  5  by city 320.9 266.6 280.6 354.8 281.2
+BeamCount with noise    191.5 (0.081) 0.076  8.5  towers over 10%  2  by city 202.3 164.8 225.7 290.1 74.5
+v3_0                     75.9 (0.084) 0.016  6.0  towers over 10%  3  by city 78.1 62.7 134.1 70.4 34.3 | against best rival (rival): 60.3% [40.3%, 78.1%], cities 5/5, towers 15/15
+no search               577.2 (0.001) 1.000  2.0  towers over 10%  0  by city 480.8 587.6 555.6 804.5 457.7
+   other cuts (0, 0.02, 0.05, 0.1, 0.2): v1 757.4 657.8 555.5 482.6 477.1; BeamCount 330.4 307.5 300.8 296.6 292.1; rival 318.9 250.9 191.5 154.7 127.7; v3_0 521.2 298.5 117.9 75.9 65.0

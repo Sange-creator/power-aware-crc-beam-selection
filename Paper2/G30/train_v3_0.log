@@ -1,0 +1,15 @@
+v3 0 100 rank 5.783 stop 0.329 choice 3.723 found 0.15 reads 7.4 35 s
+v3 0 1000 rank 5.276 stop 0.474 choice 3.455 found 0.36 reads 10.6 221 s
+v3 0 2000 rank 4.953 stop 0.488 choice 0.955 found 0.43 reads 8.8 402 s
+v3 0 3000 rank 4.816 stop 0.448 choice 0.765 found 0.44 reads 8.3 540 s
+v3 0 4000 rank 4.876 stop 0.449 choice 0.765 found 0.42 reads 8.5 735 s
+v3 0 5000 rank 4.790 stop 0.436 choice 0.684 found 0.43 reads 8.4 866 s
+v3 0 6000 rank 4.746 stop 0.451 choice 0.610 found 0.45 reads 8.2 1000 s
+v3 0 7000 rank 4.799 stop 0.449 choice 0.607 found 0.46 reads 8.6 1122 s
+v3 0 8000 rank 4.801 stop 0.469 choice 0.671 found 0.43 reads 9.3 1252 s
+v3 0 9000 rank 4.898 stop 0.457 choice 0.650 found 0.45 reads 9.0 1380 s
+v3 0 10000 rank 4.894 stop 0.428 choice 0.658 found 0.42 reads 8.7 1501 s
+v3 0 11000 rank 4.933 stop 0.447 choice 0.658 found 0.43 reads 9.3 1594 s
+v3 0 12000 rank 4.896 stop 0.464 choice 0.641 found 0.45 reads 9.8 1690 s
+v3 0 13000 rank 4.936 stop 0.438 choice 0.628 found 0.43 reads 9.6 1785 s
+v3 0 14000 rank 4.957 stop 0.434 choice 0.595 found 0.45 reads 10.0 1883 s
