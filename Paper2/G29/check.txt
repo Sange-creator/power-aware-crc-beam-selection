@@ -1,0 +1,17 @@
+Fallback alone: misses against the bound, brute force
+noise 0.5 bound 0.005 traces                 misses 0.0001 (n=19230) readings 311, 95% 389, kept 8.1; full repeats would cost 2304
+noise 0.5 bound 0.005 1 beam at -1.001 dB    misses 0.0024 (n=20000) readings 264, 95% 264, kept 2.0; full repeats would cost 2304
+noise 0.5 bound 0.005 20 beams               misses 0.0017 (n=20000) readings 403, 95% 403, kept 21.0; full repeats would cost 2304
+noise 0.5 bound 0.005 255 beams              misses 0.0010 (n=20000) readings 2807, 95% 2816, kept 255.1; full repeats would cost 2304
+noise 0.5 bound 0.100 traces                 misses 0.0009 (n=19230) readings 275, 95% 304, kept 5.5; full repeats would cost 1536
+noise 0.5 bound 0.100 1 beam at -1.001 dB    misses 0.0212 (n=20000) readings 260, 95% 260, kept 2.0; full repeats would cost 1536
+noise 0.5 bound 0.100 20 beams               misses 0.0312 (n=20000) readings 339, 95% 340, kept 20.6; full repeats would cost 1536
+noise 0.5 bound 0.100 255 beams              misses 0.0118 (n=20000) readings 1987, 95% 2048, kept 247.5; full repeats would cost 1536
+noise 1.0 bound 0.005 traces                 misses 0.0000 (n=19230) readings 1214, 95% 8392, kept 29.0; full repeats would cost 8704
+noise 1.0 bound 0.005 1 beam at -1.001 dB    misses 0.0027 (n=20000) readings 288, 95% 288, kept 2.0; full repeats would cost 8704
+noise 1.0 bound 0.005 20 beams               misses 0.0027 (n=20000) readings 823, 95% 823, kept 21.0; full repeats would cost 8704
+noise 1.0 bound 0.005 255 beams              misses 0.0015 (n=20000) readings 9711, 95% 9728, kept 255.5; full repeats would cost 8704
+noise 1.0 bound 0.100 traces                 misses 0.0006 (n=19230) readings 688, 95% 3928, kept 21.1; full repeats would cost 5888
+noise 1.0 bound 0.100 1 beam at -1.001 dB    misses 0.0407 (n=20000) readings 268, 95% 268, kept 2.0; full repeats would cost 5888
+noise 1.0 bound 0.100 20 beams               misses 0.0301 (n=20000) readings 590, 95% 592, kept 20.9; full repeats would cost 5888
+noise 1.0 bound 0.100 255 beams              misses 0.0182 (n=20000) readings 6721, 95% 6912, kept 250.2; full repeats would cost 5888

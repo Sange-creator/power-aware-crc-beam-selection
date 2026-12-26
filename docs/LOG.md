@@ -1,3 +1,9 @@
+## 2026-12-26 | G29 and antenna-aware rival (SIMULATED development, exploratory)
+
+- **Antenna-aware rival finished** (owner approved the side test). BeamBayes, a hand-written antenna model, found beams no faster than the kernel (9.9 against 9.6 readings on training towers) and was not taken further. BeamCount, a belief whose statistics are counted on training cities, first needed 15.5 readings with its tree stop, then 14.1 after better stop features; the network needs 10.7. That is 33% above the network, outside the 10% kill rule, so the network claim stays alive **without noise only**. BeamCount replaces KernelStop (20.4) as the main rival, and the old 48% saving becomes 25%.
+- **Week20 (other agent) checked independently:** same numbers from new code, proof read, its tests pass.
+- **[G29](../Paper2/G29/REPORT.md), cheap fallback:** one fresh scan, then repeats of the few beams near the top. Same bound, 1 dB cost down 6 to 9 times. With it for both methods the network saves 16.6% [-5.6, 35.3] at 0.5 dB (1 per round) and 31.0% [22.1, 37.9] (4 per round), not the 67% to 70% of Week20's follow-up. At 1 dB the network needs 90% more readings than BeamCount. Training stays paused.
+
 ## 2026-12-24 | Week19, simulated development
 Initial tile check stopped at Paris before training. Amended test size to 94 everywhere. Trained nine MLPs and compared six other policies, 3,600 paired splits. Miss 9.01%, 34.49 reads vs nested 32.79. Hindsight saving bound 2.55% (exploratory). [Report](../Week19/REPORT.md). No external data opened.
 

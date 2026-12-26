@@ -1,0 +1,23 @@
+G29. SIMULATED, exploratory, 5 development cities, 15 towers, 8 splits. Readings / misses / fallback share / rounds: network v1 | BeamCount
+
+noise 0.5 dB, 1 per round
+Week20 primary               196.1 / 0.046 / 0.094 / 27.9 |   132.5 / 0.051 / 0.058 / 28.9 | network saves -48.0% [-133.6%, 10.8%], cities 0/5, towers 6/15, towers over 10% misses 0 | 1
+Week20 random rank            14.4 / 0.091 / 0.000 / 13.3 |    44.1 / 0.106 / 0.008 / 16.4 | network saves 67.4% [29.5%, 83.3%], cities 5/5, towers 11/15, towers over 10% misses 5 | 7
+random rank + shortlist       17.9 / 0.087 / 0.010 / 14.7 |    21.5 / 0.101 / 0.013 / 17.7 | network saves 16.6% [-5.6%, 35.3%], cities 4/5, towers 10/15, towers over 10% misses 5 | 7
+    by city nairobi 21.2|33.4 prague 19.9|20.2 dhaka 23.2|22.9 sanfrancisco 17.3|19.5 columbus 8.1|11.5
+no search, shortlist only    272.8 / 0.001 / 1.000 / 2.0
+
+noise 1.0 dB, 1 per round
+Week20 primary              3555.6 / 0.044 / 0.525 / 61.8 |  2440.8 / 0.054 / 0.358 / 56.3 | network saves -45.7% [-86.0%, -23.8%], cities 0/5, towers 1/15, towers over 10% misses 0 | 0
+Week20 random rank          2815.9 / 0.084 / 0.208 / 42.9 |  2020.7 / 0.093 / 0.149 / 41.1 | network saves -39.4% [-74.4%, -10.7%], cities 0/5, towers 5/15, towers over 10% misses 2 | 4
+random rank + shortlist      434.8 / 0.080 / 0.240 / 45.0 |   229.1 / 0.089 / 0.170 / 42.8 | network saves -89.8% [-122.0%, -52.8%], cities 0/5, towers 1/15, towers over 10% misses 1 | 4
+    by city nairobi 433.9|239.4 prague 460.8|209.7 dhaka 427.7|197.6 sanfrancisco 570.8|281.9 columbus 280.9|216.7
+no search, shortlist only    578.3 / 0.001 / 1.000 / 2.0
+
+noise 0.5 dB, 4 per round
+Week20 primary               232.1 / 0.046 / 0.110 / 8.9 |   216.3 / 0.051 / 0.099 / 9.8 | network saves -7.3% [-48.2%, 38.3%], cities 1/5, towers 6/15, towers over 10% misses 0 | 0
+Week20 random rank            32.0 / 0.087 / 0.003 / 5.1 |   108.7 / 0.092 / 0.023 / 7.0 | network saves 70.5% [54.5%, 80.4%], cities 5/5, towers 15/15, towers over 10% misses 6 | 7
+random rank + shortlist       26.9 / 0.083 / 0.014 / 5.5 |    39.0 / 0.088 / 0.030 / 7.3 | network saves 31.0% [22.1%, 37.9%], cities 5/5, towers 14/15, towers over 10% misses 3 | 5
+    by city nairobi 32.1|47.7 prague 25.7|37.6 dhaka 37.3|47.7 sanfrancisco 27.3|44.6 columbus 12.4|17.4
+no search, shortlist only    272.8 / 0.001 / 1.000 / 2.0
+1 s

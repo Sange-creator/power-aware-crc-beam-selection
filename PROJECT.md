@@ -1,3 +1,5 @@
+> **2026-12-26 · G29, SIMULATED development, exploratory.** A cheap trusted fallback ([G29](Paper2/G29/REPORT.md)) cuts the cost at 1 dB by 6 to 9 times. With it the network saves 17% to 31% against BeamCount at 0.5 dB, not 67% to 70%, and loses at 1 dB because it was trained without noise. **Next decision (owner):** resume training for a noise-aware model, or stay paused.
+
 > **2026-12-24 · MEASURED letter.** [WCL revision](paper/wcl/README.md) supersedes the previous letter for review. Median paired savings were 4–16 probes with 64 beams and zero with one decimated subset. Exploratory only.
 
 > **2026-12-24 [Week19](Week19/REPORT.md), SIMULATED development.** The neural pre-calibration switch cost 5.18% more than always using nested Hybrid. Even a hindsight switch could save only 2.55% on these paired splits. Keep nested as the reference and investigate ordinary search costs before changing the model.
