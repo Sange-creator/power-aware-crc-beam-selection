@@ -1,3 +1,7 @@
+## 2026-12-27 | Search method chosen as the story; G34 and outline version 2
+
+The owner chose the search method over the neural network. [G34](../Paper2/G34/REPORT.md), MEASURED, exploratory, protocol first: stopping per user needs 26% to 33% fewer readings than one length for all; a threshold copied from simulation misses up to 28% at a site, 19 local users bring the worst site to 10.5%; **but the search is cheaper than the best list only if a feedback round costs less than about one reading.** Novelty check: parts of the method exist (wafer inspection 2610.40421, learned refinement 2612.12723), the combination was not found. [Outline version 2](../paper/unseen/OUTLINE.md).
+
 ## 2026-12-27 | G33, search network on measured sites (exploratory), MAIN MARK FAILED
 
 Owner approved ("Yes, train and try"). Three networks for 64 beams, trained in simulated cities only, were locked and run on the six used DeepSense sites. **Readings: network 4.47, 4.30, 4.30; BeamCount-64 (no neural network) 4.48; best list 7.77.** The saving over the best rival is 0.1% to 4.0%, 10% was needed. Misses stay near 10% at every site. Both searches read about 42% fewer beams than the best list, but use about 4.5 rounds instead of one. With 4 beams per round the network (8.3) beats BeamCount-64 (14.9) but not clearly the list (7.8 in one round). One repair before the lock (run without local sweeps). [Report](../Paper2/G33/REPORT.md).

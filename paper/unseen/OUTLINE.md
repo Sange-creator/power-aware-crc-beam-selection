@@ -1,72 +1,74 @@
-# Outline: the unseen-city paper (version 1, 2026-12-27)
+# Outline: the unseen-city paper (version 2, 2026-12-27)
 
-Status words: **have** = committed result; **gap** = must be run, proved or read first. Everything marked have is SIMULATED unless it says measured.
+The owner chose the **search method** as the story, not the neural network. Version 1 (network story) is in git history (commit 7a0c51c). Status words: **have** = committed result; **gap** = must be run, proved or read first. Every result is marked SIMULATED or MEASURED.
 
 ## 1. Message
-> A network trained in many cities can search for a beam in a city it has never seen, choosing each reading from the ones before it. The network carries over; its stopping threshold does not. Nineteen local calibration users repair the threshold, so that misses stay at or below 10% on average, also with noisy readings. In four unseen simulated cities this took 37% fewer readings than the best rival without a network.
+> A beam search can be trained in simulated cities only and then used at a new site. How it searches carries over; when it stops does not. A threshold copied from simulation misses up to 28% at a measured site. Nineteen local users set the threshold again, so that misses average about 10%, and each user stops as soon as enough is known.
 
-**Title:** *Power-Aware Conformal Risk Control Under Deployment Shift* (the owner's title). It fits again: the shift is the new city, and G32 shows what breaks. Suggested subtitle: *Learned Beam Search in Unseen Cities*.
+The searcher can be a neural network or a counted belief without a network (BeamCount). The calibration is the same for both. The paper says when each is better.
 
-**Venue:** IEEE TWC or TCCN once the measured gap is closed. **Not ICML in this form:** a transformer that learns to query and to stop across tasks is published (ICPE, ICLR 2026), and calibrating a whole stopping policy is known (section 3). The application and the evidence are the contribution.
+**Title:** *Power-Aware Conformal Risk Control Under Deployment Shift* (the owner's). Suggested subtitle: *Simulation-Trained Beam Search with Local Stopping*.
 
-**Separate from the OJ-COMS paper** (measured, position lookup, one length per site). No shared results; each must cite the other.
+**Venue:** by the rule set before G33: IEEE OJ-COMS, IEEE Access, ICC or Globecom. Not TWC, TCCN or ICML in this form.
 
-## 2. Claims
+**Separate from the OJ-COMS paper** (measured, position lookup, one length per site). It uses the same measured sites, so each paper must cite the other and state what is shared.
+
+## 2. The method
+1. **Train in simulation:** any search that picks the next beam from the readings so far and gives a miss chance after each round.
+2. **At the new site:** 25 full sweeps as context, 19 users for calibration.
+3. **Calibrate the whole search:** for each calibration user, the lowest score at which stopping would have been a miss. The threshold is the second smallest of 19.
+4. **Per user:** search, stop below the threshold; otherwise full scan (without noise) or the calibrated fallback (with noise).
+
+## 3. Claims
 
 | # | Claim | Evidence | Weakest point | Status |
 |---|---|---|---|---|
-| C1 | In four unseen cities the frozen network needs 37% fewer readings than the best rival at 1 dB, 4 per round [26, 47]; 46% at 0.5 dB; 18% without noise | [G31](../../Paper2/G31/REPORT.md), protocol and hashes first | Simulated; cities opened by older methods; runs differ (45, 27, 39%); at 1 dB two thirds of the readings are fallback, so the total depends on its price (41% less in the search part alone) | have |
-| C2 | A copied threshold misses up to 18.5% at a tower; 19 local users bring the mean to at most 10% | [G32](../../Paper2/G32/REPORT.md), G31 | Exploratory | have, repeat by protocol |
-| C3 | The guarantee holds for a non-monotone, noisy search whose served beam may change, with a noisy fallback | [SAFE_STOP](../../Paper2/G28/SAFE_STOP.md), [G29](../../Paper2/G29/REPORT.md) | Small step beyond known results; average only; known noise size | have, short proof to write |
-| C4 | Training with noise is what makes it work at 1 dB (469 to about 49 readings on development cities, 1 per round) | [G30](../../Paper2/G30/REPORT.md) | v3 also got the noise level and a served-beam output; not separated | **gap: ablation** |
-| C5 | It works on measured data | [G33](../../Paper2/G33/REPORT.md), MEASURED, exploratory | Works (misses near 10%, 42% fewer readings than the best list) but only ties with BeamCount-64 | **closed, negative for the network** |
+| C1 | The threshold does not carry over; 19 local users repair it | MEASURED [G34](../../Paper2/G34/REPORT.md): copied, worst site 19% to 28%; local, at most 10.5%. SIMULATED [G32](../../Paper2/G32/REPORT.md): up to 18.5% against 10.4% | Exploratory, six used sites | have |
+| C2 | Two different searches trained only in simulation work at six measured sites with about 42% fewer readings than the best list | MEASURED [G33](../../Paper2/G33/REPORT.md) | **4.5 rounds against 1. Cheaper only if a round costs less than about one reading; with 4 per round the list wins** | have, limit goes in the abstract |
+| C3 | Stopping per user saves 26% to 33% against one length for all with the same search | MEASURED [G34](../../Paper2/G34/REPORT.md) | One length also misses less | have |
+| C4 | With 256 narrow beams and noise the network needs 37% fewer readings than BeamCount in four unseen cities | SIMULATED [G31](../../Paper2/G31/REPORT.md), one-time test | Simulated; runs differ (45, 27, 39%); no ablation | have |
+| C5 | With 64 beams the network brings no dependable gain (0.1% to 4.0%) | MEASURED [G33](../../Paper2/G33/REPORT.md) | | have, reported as a negative result |
+| C6 | A fallback that may fail, charged to the same 10%, removes most of the cost of noise | SIMULATED [STRESS_G30](../../Paper2/STRESS_G30/REPORT.md): 95 to 37 readings | Exploratory; labels need repeated scans, a cost that must be counted | have, repeat under protocol |
 
-## 3. What is new, after reading
-| Paper | What it already has | What it lacks for our question |
+## 4. What is new, after reading
+| Paper (depth) | What it already has | What it lacks for our question |
 |---|---|---|
-| ICPE, Russo et al., ICLR 2026 (2506.01876) | Transformer trained over tasks that picks queries, stops and answers in context, fixed confidence | No beams; the error level is met through training or a test over tasks, not by calibration at the new site |
-| Zhang, Yu, Zhu, Evans, SPAWC 2025 | Causal transformer choosing beams from past pilots, 25 mixed channel settings | Fixed number of rounds; statistical channels, test drawn from the same mixture; no guarantee |
-| BeamCast, 2612.31604 (ICC 2027 submission) | **28 GHz DeepMIMO, 13 training and 3 unseen test cities** | Tracks moving users, noise-free; no stop per user and no miss guarantee |
-| MiCP, 2604.01413 | Conformal thresholds for stopping after several turns, error budget split over turns | Language models; 300 calibration cases |
-| BCEA, 2606.16667 | **States our principle: calibrate the scores of the whole acquisition policy**, sequential stopping allowed | Controls errors among accepted answers and may abstain; needs hundreds of cases |
-| Early classification, 2402.00857 | Calibrated stopping time with learn-then-test | Same: high-confidence statement; the data do not depend on choices |
-| SpikeCP, 2305.11322 | Stop when the conformal set is small, Bonferroni over checkpoints | Passive input stream |
-| Chiu, Ronquillo, Javidi, 1812.07722 | Bayesian adaptive beam search with variable stopping | Error control needs a correct single-path channel model |
-| Deng et al., 2611.07306 | In-context beam sets from 19 local samples | One pass over a set fixed beforehand; new access point in one simulated area |
-| SCAN-BEST, 2503.13801 | Conformal beam set holding a near-best beam | Set fixed beforehand |
+| Wafer inspection, Dekhovich et al., 2610.40421 (method section) | **Closest in structure:** learned choice of the next measurement and a conformal stopping rule per sample, calibrated along the policy's own path | 2,281 calibration samples; the authors say their final thresholds lose the exact finite-sample guarantee; no new site |
+| BCEA, 2606.16667 (most of main text) | **States our principle:** calibrate the whole acquisition policy | Error among accepted answers; hundreds of cases |
+| Learned Beam Refinement, 2612.12723 (helper, full HTML) | **Closest in beams:** learned next beam, stop per user pair from a corrected miss chance | "Calibrated" means a small trained network, no guarantee; same site; no reading noise; 445 pairs |
+| Adaptive probing, 2603.24024 (helper, HTML) | Number of probes set per sweep, tested on DeepSense 43 after 42 and 44 | Number fixed before probing; temperature scaling only; no guarantee |
+| ICPE, 2506.01876 (part) | Transformer that queries and stops in context | Not calibrated at the new site |
+| Noisy twenty questions, 2601.16799 (helper, part) | Next beam from a belief, stop when the belief is sure | Needs a correct channel model; simulated |
+| Chiu et al., 1812.07722 (helper, part) | Bayesian beam search with variable stopping | Needs a correct single-path model |
+| SiGMA, 2611.20665 (helper, extracted summary) | **Trained in simulation, tested on measured DeepSense 3** | Twin of that same site; fixed scan; no guarantee |
+| Digital-twin alignment, 2611.01107 (helper, part) | Beam subset per region from a twin | Fixed subset; simulated only |
+| BeamCast, 2612.31604 (main text) | Unseen test cities | No stop per user, no guarantee |
+| SCAN-BEST, 2503.13801; Deng et al., 2611.07306 | Conformal beam sets; 19 local samples | Set fixed before probing |
+| Best-arm beam search, 2210.12625, 2307.05023 (search summaries only) | Stop when the best beam is known with set confidence | Assumed reading model; no learning from other sites. **Read before writing** |
 
-**We must not claim:** first conformal stopping rule, first in-context search, first beam model for unseen cities, a new conformal principle.
+**We must not claim:** first conformal stopping, first learned beam search that stops per user, first simulation-to-measurement beam model, first unseen cities, a new conformal principle.
 
-**We may claim, as far as we have read:** a learned beam search that adapts to its readings, combined with a miss-rate guarantee calibrated at the new site from 19 users, tested on whole unseen cities with noisy readings. Write "we are not aware of", not "first".
+**We may claim, as far as we have read:** a beam search trained only in simulated cities, with its per-user stop calibrated by 19 users of the new site and an average miss guarantee, tested at several measured sites. Write "we are not aware of", not "first". The novelty is **modest**: a combination plus the evidence. The guarantee needs new users to be like the 19 calibration users.
 
-**Why a guarantee on average?** The high-confidence kind used by BCEA and 2402.00857 cannot be given with 19 users: even with no failure among 19, 0.9^19 = 0.135 is above 0.10, so 90% confidence in a 10% miss rate needs at least 22 users with no failure. Say this openly; it answers a sure referee question.
+**Why a guarantee on average?** With 19 users even zero failures leave 0.9^19 = 0.135 above 0.10, so a 90% confidence statement needs at least 22 users.
 
-## 4. Sections
-1. **Introduction.** New site, costly sweeps, what carries over and what does not (one figure: misses per Nepal tower, copied against local threshold).
-2. **Related work.** Learned active search; conformal beams; calibrated stopping. Table above.
-3. **Problem.** 256 beams, 1 dB target, readings and rounds, noise model, what the site supplies (0 to 25 local sweeps, 19 calibration sweeps).
-4. **Search network.** Inputs, training on towers of other cities, noise, served beam, stop output.
-5. **Guarantee.** Theorem: early error at most q/(n+1), fallback error at most d; random rank. Shortlist fallback as a lemma. Limits stated next to the theorem.
-6. **Setup.** Cities, splits, protocol dates, BeamCount and older rivals.
-7. **Results in unseen cities.** Main table, all three runs, readings against rounds, 25/6/0 local sweeps.
-8. **What breaks under shift.** C2, wrong noise size, wrong positions.
-9. **Measured sites.** Gap 1.
-10. **Limits.**
+## 5. Sections
+1. **Introduction.** What carries over and what does not (figure: misses per measured site, copied against local threshold).
+2. **Related work.** Table above.
+3. **Problem.** Beams, 1 dB target, readings and rounds, what a site must supply.
+4. **Method.** The four steps; network and counted belief as two searchers.
+5. **Guarantee.** Early error at most q/(n+1), fallback error in the same budget; what it does not promise.
+6. **Measured sites.** C1, C2, C3, C5, with time cost beside readings.
+7. **Unseen simulated cities.** C4, C6: when a network pays.
+8. **Limits.** Rounds, used sites, labels under noise, cost of 44 local sweeps, average only.
 
-Figures: (1) copied against local threshold per tower; (2) one search step by step; (3) readings against rounds at three noise levels; (4) saving per tower, 18 towers; (5) measured sites.
-
-## 5. Gaps, in this order
-
+## 6. Gaps, in this order
 | # | Gap | How | Stop rule | Needs |
 |---|---|---|---|---|
-| 1 | **Measured data.** Our network is for 64 antennas and 256 beams; DeepSense has 16 elements and 64 beams (both 4 times oversampled) | Train the same network on the training cities with a simulated 16-antenna, 64-beam array; freeze; run it on the used DeepSense sites with 25 + 19 local sweeps against Lookup, BeamCount and the fixed search | Protocol first. If it does not beat the best rival at most sites, the paper says so and claims simulation only | About 3 trainings; no download. Sites are all used, so **exploratory** |
-| 2 | Ablations: no noise in training, no noise level, strongest reading served, blind to readings, one length for all | Development cities, one training each | Drop C4 if noise training is not the main cause | about 2 hours |
-| 3 | Wrong noise size (told 0.5, true 1 dB), noise in local and calibration sweeps, outliers | Stored models, development cities | If misses pass 12% under mild error, state it in the abstract | under 1 hour |
-| 4 | An established active-search rival: posterior matching adapted to a fixed beam list, or the fixed-round transformer of Zhang et al. | Development cities, tuned on training cities | If within 10%, C1 must be reworded | half a day |
-| 5 | Time instead of readings: sweep cost, delay per round, setup cost of 44 sweeps | From stored traces | none | short |
-| 6 | Fresh confirmation in a locked city | Only after 1 to 4, one run, by protocol | One run | **owner's approval** |
-| 7 | Reading left: the parts of SCAN-BEST v5, 1812.07722, 2302.08969 and SpikeCP not seen in full; a second search | | | short |
-
-**Gap 1 result (2026-12-27): negative.** The network saves 0.1% to 4.0% over BeamCount-64 at the six measured sites; 10% was needed. The second half of the rule below applies.
-
-**Decision rule for the venue.** Gap 1 positive: TWC or TCCN. Gap 1 negative: a simulation paper with an honest measured section, aimed at IEEE OJ-COMS, IEEE Access or a conference (ICC, Globecom).
+| 1 | **A published rival.** All strong rivals are home-made | Best-arm search (2210.12625 or 2307.05023) in simulation and on the stored measured sweeps, same calibration | If within 10% of ours, C2 and C4 are reworded | half a day, no download |
+| 2 | Ablations of the network: no noise in training, no noise size, strongest reading served | Development cities, same steps and seeds | Drop what does not matter | about 2 hours of training |
+| 3 | Time model for both parts, including the 44 local sweeps | Stored traces | none | short |
+| 4 | Calibrated fallback with label cost, by protocol | Development cities | | short |
+| 5 | Write the proof as one short theorem | [SAFE_STOP](../../Paper2/G28/SAFE_STOP.md) and the stress-test protocol | | short |
+| 6 | Reading: 2210.12625, 2307.05023, rest of SCAN-BEST and 1812.07722 | | | short |
+| 7 | Fresh confirmation | Locked simulated city, one run | One run | **owner's approval** |

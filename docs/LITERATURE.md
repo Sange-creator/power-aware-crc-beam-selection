@@ -134,3 +134,14 @@ Depth: **main text** = text of the paper without appendix, read by the assistant
 - **Best Arm Identification Based Beam Acquisition, arXiv 2307.05023:** beam choice as fixed-confidence best-arm identification; picks a beam group, then the best beam; noise depends on the mean power. **Published rival to run or discuss.** It also bears on our shortlist fallback.
 - **Learned Beam Refinement for Full-Duplex Systems, arXiv 2612.12723:** transformer neural process with calibrated early stopping for sequential probing. **Read before claiming anything about learned stopping.**
 - **Selective Conformal Risk Control** (ResearchGate 398721023) and conformal abstention papers: to check against the calibrated fallback of STRESS_G30.
+
+## Novelty check for the search method (2026-12-27)
+Six search rounds plus reading; not a systematic review. *Helper* = read by a web reader that reported back.
+- **2610.40421, Dekhovich, Smith, Soloviev (wafer inspection), method section read:** learned next patch plus conformal stop per wafer, calibrated along the policy's path with 2,281 samples; the authors state that the refined thresholds no longer give an exact finite-sample guarantee. Closest in structure. Credit it.
+- **2612.12723, Ge and Roberts (learned beam refinement), helper, full HTML:** next beam from a transformer neural process, stop per user pair from a miss chance corrected by a small network; no guarantee, same site, readings without noise. Measured self-interference, simulated user links.
+- **2603.24024, Orimogunje et al., helper, HTML:** number of probes set before probing from the entropy of a sensing prior; temperature scaling; DeepSense 42 and 44 to 43; no guarantee.
+- **2601.16799, Sun and Lin Zhou (noisy twenty questions), helper, part:** adaptive queries, stop on the belief; assumes the noise model; simulated.
+- **2611.01107, Saeed and Khokhar (digital twin), helper, part:** fixed beam subset per region; simulated only.
+- **2611.20665, SiGMA, helper, extracted summary:** trained on a twin of DeepSense scenario 3, tested on its measured data; fixed scan. So training in simulation and testing on DeepSense is not new.
+- **2210.12625 and 2307.05023 (best-arm beam search), search summaries only:** stop at a set confidence under an assumed reading model. Next rival to read and run.
+- **Not found:** a beam search trained only in other, simulated places, with a per-user stop calibrated by a few users of the new site and a miss guarantee, tested on measured sites.
