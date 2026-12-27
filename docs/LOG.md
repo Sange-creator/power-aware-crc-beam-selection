@@ -1,3 +1,7 @@
+## 2026-12-27 | Reading, G32 and outline of the unseen-city paper
+
+Owner approved ("Yes, read and outline"). Closest papers read ([list and depth](LITERATURE.md)): learned query-and-stop models (ICPE) and calibrating a whole stopping policy (BCEA) exist, and BeamCast already tests on unseen cities, so none of these may be claimed as new. The combination with calibration at the new site was not found elsewhere. **[G32](../Paper2/G32/REPORT.md), SIMULATED, exploratory:** a threshold copied from other cities misses up to 18.5% at a Nepal tower; with 19 local users the worst was 10.4%. [Outline](../paper/unseen/OUTLINE.md) written; first gap is measured data.
+
 ## 2026-12-27 | G31, one-time test in four unseen cities (SIMULATED), PASSED
 
 Owner approved ("Yes, freeze and test"). The G30 network, frozen with hashes and protocol pushed first, was run once on 18 towers in Pokhara, Biratnagar, Bharatpur and Butwal. **All four marks met.** Main setting (1 dB, 4 per round): 95.4 readings against 151.3 for the best rival, 37.0% fewer [26.4, 46.5], 4 of 4 cities, misses 8.8%; the three training runs save 45%, 27% and 39%. At 0.5 dB, 4 per round 46.0% fewer; without noise 18.3%. With 6 or 0 local sweeps the saving stays near 35% to 38%. Separately written recheck agrees. Older methods had used these cities, so not a fully fresh confirmation; nothing measured. [Report](../Paper2/G31/REPORT.md).

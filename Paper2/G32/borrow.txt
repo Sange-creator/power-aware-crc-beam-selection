@@ -1,0 +1,19 @@
+Exploratory, SIMULATED. Share of users served a bad beam by early stopping (target 10%; the fallback adds at most 0.2 points). Threshold copied from other cities, 10% there.
+
+noise 0.0 dB, 1 per round
+v3_0   development, four other cities: mean 0.092, towers 0.029 to 0.183, over 12% 2/15 | Nepal, from the five development cities: mean 0.117, towers 0.038 to 0.178, over 12% 9/18
+v3_1   development, four other cities: mean 0.093, towers 0.022 to 0.182, over 12% 3/15 | Nepal, from the five development cities: mean 0.118, towers 0.030 to 0.185, over 12% 10/18
+v3_2   development, four other cities: mean 0.092, towers 0.013 to 0.195, over 12% 3/15 | Nepal, from the five development cities: mean 0.118, towers 0.044 to 0.163, over 12% 8/18
+rival  development, four other cities: mean 0.094, towers 0.035 to 0.201, over 12% 3/15 | Nepal, from the five development cities: mean 0.103, towers 0.027 to 0.163, over 12% 4/18
+
+noise 0.5 dB, 4 per round
+v3_0   development, four other cities: mean 0.090, towers 0.022 to 0.189, over 12% 4/15 | Nepal, from the five development cities: mean 0.112, towers 0.025 to 0.164, over 12% 8/18
+v3_1   development, four other cities: mean 0.090, towers 0.013 to 0.197, over 12% 3/15 | Nepal, from the five development cities: mean 0.117, towers 0.026 to 0.177, over 12% 10/18
+v3_2   development, four other cities: mean 0.089, towers 0.011 to 0.218, over 12% 5/15 | Nepal, from the five development cities: mean 0.116, towers 0.036 to 0.181, over 12% 8/18
+rival  development, four other cities: mean 0.086, towers 0.005 to 0.170, over 12% 3/15 | Nepal, from the five development cities: mean 0.109, towers 0.024 to 0.152, over 12% 9/18
+
+noise 1.0 dB, 4 per round
+v3_0   development, four other cities: mean 0.084, towers 0.007 to 0.185, over 12% 2/15 | Nepal, from the five development cities: mean 0.105, towers 0.021 to 0.164, over 12% 7/18
+v3_1   development, four other cities: mean 0.082, towers 0.010 to 0.180, over 12% 2/15 | Nepal, from the five development cities: mean 0.103, towers 0.025 to 0.161, over 12% 6/18
+v3_2   development, four other cities: mean 0.080, towers 0.010 to 0.196, over 12% 2/15 | Nepal, from the five development cities: mean 0.098, towers 0.030 to 0.159, over 12% 4/18
+rival  development, four other cities: mean 0.082, towers 0.022 to 0.146, over 12% 2/15 | Nepal, from the five development cities: mean 0.095, towers 0.036 to 0.124, over 12% 2/18

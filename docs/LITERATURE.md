@@ -114,3 +114,18 @@ See [WCL novelty review](../paper/wcl/NOVELTY.md) for source links and overlap, 
 - SCAN-BEST (arXiv 2503.13801) is the closest work with a conformal guarantee for beams.
 - "Look Again Before You Abstain" (arXiv 2606.16667): repeated looks before abstaining; must be read before any claim about calibrated stopping.
 - Not found: calibrated early stopping of a learned beam search with noisy readings at an unseen site. Quick search only; a full reading is needed before the paper says so.
+
+## Reading for the unseen-city paper (2026-12-27); supersedes the 2026-12-26 search note
+Depth: **main text** = text of the paper without appendix, read by the assistant; *part* = cut off or partly summarised; *agent* = read by a helper that reported back.
+- **ICPE (2506.01876, ICLR 2026), part (methods and first experiments):** transformer trained over tasks picks queries, stops and answers in context; fixed confidence through a learned stop action, formal control by a sequential test over tasks (appendix, not read). Limits our machine-learning novelty.
+- **BCEA, "Look Again Before You Abstain" (2606.16667 v5), most of the main text:** calibrate the scores of the whole acquisition policy, sequential stopping included; selective risk with high confidence, hundreds of cases. **States our calibration principle. Credit it.**
+- **MiCP (2604.01413), main text up to the experiments:** conformal stopping over several turns with an error budget per turn.
+- **Early classification (2402.00857), introduction and marginal method:** learn-then-test stopping time; passive data stream. With 19 users this kind of high-confidence statement is impossible at 10% (0.9^19 = 0.135).
+- **BeamCast (2612.31604), main text except the end:** 28 GHz DeepMIMO, 13 training, 3 validation, 3 unseen test cities; tracking; noise-free; no guarantee. We are not first with unseen cities.
+- **Zhang, Yu, Zhu, Evans, SPAWC 2025, main text:** transformer active sensing, fixed rounds, K = 25 statistical channel settings, tested on the same mixture; no stop, no guarantee.
+- **SpikeCP (2305.11322), agent, part:** stop when the conformal set is small, Bonferroni over checkpoints; passive input.
+- **Chiu et al. (1812.07722), agent, part:** posterior matching with variable stopping; needs a single-path model. **Tandler et al. (2302.08969), agent, part:** reinforcement learning, fixed horizon. **Khalili et al. (2102.10229), agent, full:** fixed number of slots.
+- **Deng et al. (2611.07306), agent, full text without proof or figures:** 19 support samples, one pass over a set fixed beforehand; new access point positions in one 100 m area. The helper doubts the stated 1 - alpha level (leave-one-out sets usually give 1 - 2 alpha); not checked.
+- **Jaensch et al. (2510.17738), agent, full:** 609 areas inside Berlin; the authors say that several cities are left for later.
+- Abstract only: 2611.16148 (calibrated early termination in vector search), 2610.40421 (adaptive wafer inspection with a conformal stop), 2607.00860, 2603.17622, 2602.18151.
+- **Not found:** a learned search that adapts to its readings, with a miss-rate guarantee calibrated at the new site, tested on unseen cities with noisy readings. Two rounds of searching, not a systematic review.
