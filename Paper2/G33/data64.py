@@ -12,11 +12,11 @@ STEP = 90 / 63  # degrees per beam
 
 
 def names(dev):
-    """Training towers, or the held-out development towers."""
+    """Training towers, or the held-out development towers. Varanasi was dropped in G9 (only 7% of its centre has mapped buildings)."""
     o = []
     for f in sorted(OUT.glob("*_[0-2].npz")):
         c = f.stem[:-2]
-        if (c in DEVC) == dev and len(np.load(f)["tile"]) >= 200:
+        if c != "g9_varanasi" and (c in DEVC) == dev and len(np.load(f)["tile"]) >= 200:
             o.append(f.stem)
     return o
 
