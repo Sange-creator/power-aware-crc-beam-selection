@@ -1,6 +1,6 @@
 # E7 adversarial review
 
-- Reviewed: `BM/E7/e7.py`, `summary.txt`, `results.csv.gz`, `run.log`, against `PROTOCOL.md` (commit 53edfb0).
+- Reviewed: `BM/E7/e7.py`, `summary.txt`, `results.csv.gz`, `run.log`, against `PROTOCOL.md` (commit 00eb200).
 - Date: 2026-12-22. Data: MEASURED dev scenarios 1, 2, 3, 4, 7 only. This is development evidence.
 - Reviewer's own code: scratchpad only. Nothing in E1, E2 or E6 was edited, and nothing was committed.
 

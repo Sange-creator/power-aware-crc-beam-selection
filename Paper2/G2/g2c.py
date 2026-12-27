@@ -1,7 +1,7 @@
 """G2-c: the product certificate (PC) at a new tower from K source towers (one per city) and n local sweeps.
 
 SIMULATED DATA (DeepMIMO v4, Remcom, 28 GHz; 17 train cities x 3 towers = 51 towers). Nothing MEASURED here.
-Binding protocol: Paper2/G2/PROTOCOL_G2c.md (committed 3fb7456, before this code). PC rule, staircase bound and
+Binding protocol: Paper2/G2/PROTOCOL_G2c.md (committed 7162b6f, before this code). PC rule, staircase bound and
 default (r, k) table: Paper2/G2/theory_pc.md sections 1-2.
 
 Primary targets: the 27 fresh towers (Los Angeles, Miami, San Diego, Dallas, Austin, Fort Worth, Charlotte,
@@ -503,7 +503,7 @@ def fmt_cells(res, prefix, eps, title, ks_methods=("PC", "M3", "DU"), with_bound
 def main():
     t0 = time.time()
     out = ["G2-c results. SIMULATED (DeepMIMO v4, 28 GHz; 17 train cities x 3 towers = 51). Nothing MEASURED here.",
-           "Protocol: Paper2/G2/PROTOCOL_G2c.md (committed 3fb7456 before this code); PC rule: theory_pc.md s1-2.",
+           "Protocol: Paper2/G2/PROTOCOL_G2c.md (committed 7162b6f before this code); PC rule: theory_pc.md s1-2.",
            f"alpha={ALPHA}, delta={DELTA}, beta=alpha+eps; V = P(target area miss > beta) over targets x reps; "
            f"SE = city-cluster bootstrap ({BOOT}). R={R} reps per target; K source cities, one random tower each.", ""]
     out.append("SELF-CHECKS")

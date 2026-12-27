@@ -1,6 +1,6 @@
 """SIMULATED DATA (DeepMIMO v4, 28 GHz, R256). G1-a early map-model feasibility check.
 
-Rules in PROTOCOL.md (committed before this code, 86bb82b). Beams/maps from build.py.
+Rules in PROTOCOL.md (committed before this code, 8b9c8c5). Beams/maps from build.py.
 Run: python3 Paper2/G1/feasibility.py
 """
 import os

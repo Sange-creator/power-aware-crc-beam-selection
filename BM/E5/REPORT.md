@@ -1,7 +1,7 @@
 # E5 report: SNR-Mondrian calibration of BM-Case1 top-K (kill rule K3)
 
 - **Date:** 2026-12-22.
-- **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (28580a3).
+- **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (3df084d).
 - **Data:** MEASURED DeepSense development scenarios 1, 2, 3, 4 and 7. Development evidence only.
 
 **Files:**

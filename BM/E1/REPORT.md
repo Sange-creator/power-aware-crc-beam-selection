@@ -1,6 +1,6 @@
 # E1 report: conformal top-K beam prediction from a measured subset vs coarse search
 
-**Date:** 2026-12-22. **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (05091ad).
+**Date:** 2026-12-22. **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (9f9d69c).
 
 **Data:** MEASURED DeepSense development scenarios 1, 2, 3, 4 and 7. These are development evidence.
 

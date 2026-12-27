@@ -1,4 +1,4 @@
-"""G0-a D4' check (pre-registered in D4_SKETCH.md section 6, commit 57266c0, before this code).
+"""G0-a D4' check (pre-registered in D4_SKETCH.md section 6, commit 80d94f1, before this code).
 
 SYNTHETIC single path (1 dB read noise, floor -25 dB) and SIMULATED DeepMIMO beams (G0-c).
 Run: python3 Paper2/G0/d4p_check.py

@@ -1,6 +1,6 @@
 """E3 rebuild of the DeepMIMO beam arrays. SIMULATED DATA (DeepMIMO v4, Remcom, 28 GHz). Nothing MEASURED here.
 
-Binding protocol: BM/E3/PROTOCOL.md (commit 394fd9d), section 1, fixes F1-F4 (Paper2/AUDIT/simulation.md SIM-1..4).
+Binding protocol: BM/E3/PROTOCOL.md (commit c53dc3d), section 1, fixes F1-F4 (Paper2/AUDIT/simulation.md SIM-1..4).
 This script implements F1 (codebook) and F2 (yaw), and stores what F3/F4 need (clean powers, median clean peak,
 the per-tower primary floor offset drawn from U[-6, 0] dB with seed 31). Floors and coverage cuts are applied in e3.py.
 

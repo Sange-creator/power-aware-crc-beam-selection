@@ -1,6 +1,6 @@
 # E3 adversarial review (SIMULATED data only)
 
-Date: 2026-12-22. Reviewer role: adversarial checker. I read `PROTOCOL.md` (commit 394fd9d), `e3_build.py`, `e3.py`,
+Date: 2026-12-22. Reviewer role: adversarial checker. I read `PROTOCOL.md` (commit c53dc3d), `e3_build.py`, `e3.py`,
 `summary.txt`, `run.log`, `towers.csv`, `build_towers.csv`, `results.csv.gz`, and the references
 (`Paper2/AUDIT/simulation.md`, `Paper2/G1/build.py`, `Paper2/G0/headroom.py`, `BM/E1/e1.py`, `Sim/noise_floor_fit.py`).
 I changed nothing except adding this file. The check scripts are in the session scratchpad (`e3rev/beams.py`,

@@ -1,7 +1,7 @@
 """E3: BM-Case1 conformal top-K across many simulated towers, on the rebuilt simulation (fixes F1-F4).
 
 SIMULATED DATA ONLY (DeepMIMO v4, Remcom, 28 GHz; 17 train/val cities x 3 towers). Never pooled with measured data.
-Binding protocol: BM/E3/PROTOCOL.md (commit 394fd9d), written before this code. Method frozen from BM/E1/e1.py
+Binding protocol: BM/E3/PROTOCOL.md (commit c53dc3d), written before this code. Method frozen from BM/E1/e1.py
 (MLP-B architecture and training settings, conf_K, served_curve/scores, coarse_served, FIXK).
 
 Inputs: Sim/out/deepmimo/<city>/e3_bs<i>.npz from BM/E3/e3_build.py (clean powers, F1+F2) and, for the descriptive

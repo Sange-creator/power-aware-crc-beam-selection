@@ -2,7 +2,7 @@
 
 Written 2026-12-22, **before any E1 code**, and committed before running.
 
-**Plan:** [Paper2/AUDIT/SYNTHESIS.md](../../Paper2/AUDIT/SYNTHESIS.md) §5, experiment E1, decision D37. Corrected baselines come from [BM/E0/REPORT.md](../E0/REPORT.md). **Kill rule K1** was stated in SYNTHESIS (committed d8a39ed) before this protocol and is used unchanged.
+**Plan:** [Paper2/AUDIT/SYNTHESIS.md](../../Paper2/AUDIT/SYNTHESIS.md) §5, experiment E1, decision D37. Corrected baselines come from [BM/E0/REPORT.md](../E0/REPORT.md). **Kill rule K1** was stated in SYNTHESIS (committed 9b71771) before this protocol and is used unchanged.
 
 **Data:**
 - MEASURED DeepSense development scenarios 1, 2, 3, 4, 7 only.

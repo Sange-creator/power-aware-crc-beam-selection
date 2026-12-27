@@ -1,6 +1,6 @@
 """E0: corrections re-analysis on MEASURED development data (towers A={1,2}, B={3,4}, E={7}).
 
-Binding protocol: BM/E0/PROTOCOL.md (commit f12bc28), written before this code.
+Binding protocol: BM/E0/PROTOCOL.md (commit 67abfc9), written before this code.
 Pipeline = Letter/l2_runs.py (one_per_sequence units, lookup / transfer rankers, 6 fit sweeps, L2 source draws),
 with the protocol fixes implemented locally here (Week files are imported, not edited):
   F1 cross-fitting of every source-derived quantity for the transfer ranker (borrowed cutoff, reweighting

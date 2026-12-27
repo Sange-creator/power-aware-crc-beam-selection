@@ -1,6 +1,6 @@
 """E1: conformal top-K beam prediction from a measured subset (3GPP BM-Case1 style) vs coarse search.
 
-Binding protocol: BM/E1/PROTOCOL.md (commit 05091ad), written before this code.
+Binding protocol: BM/E1/PROTOCOL.md (commit 9f9d69c), written before this code.
 MEASURED DeepSense development scenarios 1, 2, 3, 4, 7 only (towers A={1,2}, B={3,4}, E={7}).
 Development evidence only. Locked scenarios 5, 6, 8, 9 and College Ave are guarded and never loaded.
 

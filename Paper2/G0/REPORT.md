@@ -2,7 +2,7 @@
 
 > **Correction 2026-12-22:** see [docs/ERRATA.md](../../docs/ERRATA.md) — E10 (D4 bound withdrawn). Numbers below are kept as originally reported.
 
-Run 2026-12-20, runtime 58 s (both noise settings). Protocol: [PROTOCOL.md](PROTOCOL.md), committed before code (9e87e6d).
+Run 2026-12-20, runtime 58 s (both noise settings). Protocol: [PROTOCOL.md](PROTOCOL.md), committed before code (222c595).
 
 - **Data:** SIMULATED: DeepMIMO v4 (Remcom), 28 GHz, New York and Phoenix, 3 towers each. The Phoenix file was downloaded with user approval (36.6 MB).
 - **Setup:** α = 10%, 19 calibration sweeps, 100 splits per tower, one user per 10 m tile.

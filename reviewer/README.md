@@ -1,4 +1,4 @@
-# Reviewer package | baseline 8e0a32f plus Weeks 15–17
+# Reviewer package | baseline 60b6c2e plus Weeks 15–17
 Python 3.14.7 CPU on macOS. Use a fresh environment. From the extracted BeamReview directory run
 
     python3 -m pip install -r requirements.txt

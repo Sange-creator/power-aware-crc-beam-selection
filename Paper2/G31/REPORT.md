@@ -3,7 +3,7 @@
 ## Verdict: passed. All four marks are met.
 A network trained in other cities, frozen beforehand, finds a beam within 1 dB of the best in Pokhara, Biratnagar, Bharatpur and Butwal with misses below the 10% limit and **37% fewer readings** than the best rival at 1 dB noise (4 readings per round), and 46% fewer at 0.5 dB.
 
-[Protocol](PROTOCOL.md) and 42 file hashes were pushed before the run (commit cd37d68). Run once on 2026-12-27; nothing was changed afterwards. 18 towers, 25 local sweeps, 19 calibration users, 3 m position error.
+[Protocol](PROTOCOL.md) and 42 file hashes were pushed before the run (commit 1a4a3ba). Run once on 2026-12-27; nothing was changed afterwards. 18 towers, 25 local sweeps, 19 calibration users, 3 m position error.
 
 | Mark | Wanted | Found |
 |---|---|---|
@@ -64,4 +64,4 @@ At 1 dB about two thirds of all readings are fallback, for both methods. The net
 ## Files
 `summary.txt`, `result.npz`, `FROZEN`, `recheck.txt`, `play_*.log`. Run time: 56 minutes for the three networks, alongside 48 minutes for the rivals, on an Apple M1. The four cities are now used up for this method.
 
-**Note on `PROTOCOL.md`.** Commit 49530bb replaced this file by mistake with the protocol of another test (now in `Paper2/STRESS_G30/`), written by a second session working in the same folder at 13:44, after the test and its report. The original of commit cd37d68 was restored the same day and matches its hash in `FROZEN`.
+**Note on `PROTOCOL.md`.** Commit 3369d75 replaced this file by mistake with the protocol of another test (now in `Paper2/STRESS_G30/`), written by a second session working in the same folder at 13:44, after the test and its report. The original of commit 1a4a3ba was restored the same day and matches its hash in `FROZEN`.

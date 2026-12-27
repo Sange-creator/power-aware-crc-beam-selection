@@ -1,7 +1,7 @@
 # E4 report: one-shot confirmation on College Ave
 
 **Date:** 2026-12-22. **Approved by the owner** the same day.
-**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before the code (6b4bd6b). **Code:** [e4.py](e4.py), frozen before any beam data was read (fe1d728).
+**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before the code (fcf2863). **Code:** [e4.py](e4.py), frozen before any beam data was read (340562d).
 **Data:** MEASURED DeepSense 32, 33 and 34: 11,655 samples, 64 drives. **Unseen until this run. Run once.**
 **Files:** [summary.txt](summary.txt), [results.csv.gz](results.csv.gz), [run.log](run.log), [REVIEW.md](REVIEW.md). Runtime 168 s.
 

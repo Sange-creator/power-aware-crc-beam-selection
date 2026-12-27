@@ -1,6 +1,6 @@
 # E16 report: our covering method failed its frozen test; simple power-aware lists beat a floor that no named-beam list can beat
 
-MEASURED DeepSense, 64 beams, position-only models, whole drives held out, 90% target. Rules: [PROTOCOL.md](PROTOCOL.md) with amendment; frozen in commit 1d2a33f; attacks: [CHECKS.md](CHECKS.md). Outputs: `dev_first.txt`, `dev.txt`, `frozen.txt`, `checks.txt`. Run time: dev 84 s, frozen 110 s, checks 28 s.
+MEASURED DeepSense, 64 beams, position-only models, whole drives held out, 90% target. Rules: [PROTOCOL.md](PROTOCOL.md) with amendment; frozen in commit e321162; attacks: [CHECKS.md](CHECKS.md). Outputs: `dev_first.txt`, `dev.txt`, `frozen.txt`, `checks.txt`. Run time: dev 84 s, frozen 110 s, checks 28 s.
 
 ## Frozen predictions (scenarios 5, 8, 9, 32, 33, 34)
 

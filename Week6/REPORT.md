@@ -1,6 +1,6 @@
 # Week 6 report: difficulty-aware list lengths
 
-Run 2026-12-19, 10 min. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before the run (fbb4800). MEASURED data, development groups A = {1, 2}, B = {3, 4}, E = {7}; 5, 6, 8, 9 locked. Same splits as Week 5 (100 per scenario; ± values are Monte Carlo errors over splits that reuse sequences).
+Run 2026-12-19, 10 min. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before the run (765d229). MEASURED data, development groups A = {1, 2}, B = {3, 4}, E = {7}; 5, 6, 8, 9 locked. Same splits as Week 5 (100 per scenario; ± values are Monte Carlo errors over splits that reuse sequences).
 
 ## What was run
 

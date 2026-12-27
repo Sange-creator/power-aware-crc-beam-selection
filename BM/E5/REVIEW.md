@@ -1,6 +1,6 @@
 # E5 adversarial review (TWC-reviewer role)
 
-Reviewed: `BM/E5/e5.py`, `summary.txt`, `results.csv.gz` against `BM/E5/PROTOCOL.md` (commit 28580a3), with `BM/E1/e1.py` and `BM/E0/e0.py`. Written 2026-12-22. MEASURED development data only (scenarios 1, 2, 3, 4, 7). This is development evidence: nothing here was tuned or rerun on locked data.
+Reviewed: `BM/E5/e5.py`, `summary.txt`, `results.csv.gz` against `BM/E5/PROTOCOL.md` (commit 3df084d), with `BM/E1/e1.py` and `BM/E0/e0.py`. Written 2026-12-22. MEASURED development data only (scenarios 1, 2, 3, 4, 7). This is development evidence: nothing here was tuned or rerun on locked data.
 
 **Bottom line.** I found no FATAL problems, and every verdict stands as the protocol words it: H1 (K3) PASS, H2 PASS, H3 FAIL, H4 PASS. But the conditional-control result is much weaker than "PASS" sounds. At n = 19, Mondrian almost always reduces to one of two things: the largest calibration score in the bin, or a full sweep. The H2 gain is confounded with reading 2–2.5 times more beams. The observable bins cannot see tower E's failure in the 3–6 dB true-SNR bin.
 

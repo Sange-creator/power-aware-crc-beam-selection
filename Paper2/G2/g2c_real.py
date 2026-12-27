@@ -1,6 +1,6 @@
 """G2-c section 7: product certificate (PC) vs local split conformal (M1) on MEASURED DeepSense dev towers.
 
-Rules in PROTOCOL_G2c.md (committed 3fb7456 before this code) and theory_pc.md. DESCRIPTIVE ONLY:
+Rules in PROTOCOL_G2c.md (committed 7162b6f before this code) and theory_pc.md. DESCRIPTIVE ONLY:
 three towers cannot estimate V across sites, so no validity claim is made from this run.
 
 MEASURED data, development groups A={1,2}, B={3,4}, E={7}; each group is one tower (scenarios of a group

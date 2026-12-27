@@ -1,6 +1,6 @@
 # G26 report: the one fresh site confirms the saving (MEASURED, one run, 2026-12-24)
 
-Scenario 6 was opened once, after rules, code and hashes were committed (`e58f804`). 915 rows, 12 drives, 33 to 72 m from the tower. Its tower is at least 539 m from every tower used before.
+Scenario 6 was opened once, after rules, code and hashes were committed (`6910305`). 915 rows, 12 drives, 33 to 72 m from the tower. Its tower is at least 539 m from every tower used before.
 
 | Arm | Readings | Misses (target 10%) | 10% guarantee |
 |---|---|---|---|

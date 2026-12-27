@@ -2,7 +2,7 @@
 
 > **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E7. Numbers below are kept as originally reported.
 
-Run 2026-12-19, 338 s. Protocol: [PROTOCOL.md](PROTOCOL.md), approved by the user and committed (21d3d65) before any code. MEASURED data, development sites 1, 2, 3, 4, 7 only (development evidence). The smoke run printed shapes and runtime only; its structure choices were masked. No code changes between smoke and full run.
+Run 2026-12-19, 338 s. Protocol: [PROTOCOL.md](PROTOCOL.md), approved by the user and committed (a20a633) before any code. MEASURED data, development sites 1, 2, 3, 4, 7 only (development evidence). The smoke run printed shapes and runtime only; its structure choices were masked. No code changes between smoke and full run.
 
 Implementation note: the list size is k(x) = ⌊q̂·d(x)⌋ + 1, not ⌈q̂·d(x)⌉. The two differ only when q̂·d(x) is a whole number; the ⌊·⌋+1 form is the one for which "score ≤ q̂" implies k(x) ≥ k*. This is a correctness detail, decided before the run.
 

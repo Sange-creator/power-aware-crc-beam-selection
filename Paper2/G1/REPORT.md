@@ -1,7 +1,7 @@
 # G1-a report: early map-model feasibility check (SIMULATED)
 
 **Run:** 2026-12-20, 453 s on the M1 (training on the MPS GPU with CPU fallback for one operation).
-**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (86bb82b).
+**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (8b9c8c5).
 **Data:** DeepMIMO v4, 28 GHz, 64-element ULA, 256 beams. Downloads approved by the user: 6 cities, about 192 MB.
 
 ## Setup in one paragraph

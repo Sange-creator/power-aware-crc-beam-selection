@@ -1,6 +1,6 @@
 # E6 review (adversarial check, TWC-reviewer stance)
 
-Reviewed: `BM/E6/e6.py`, `summary.txt`, `results.csv.gz`, `run.log` against `BM/E6/PROTOCOL.md` (commit 169f7dd), `BM/E1/PROTOCOL.md`, `BM/E1/e1.py`, `BM/E0/e0.py`. Date 2026-12-22. MEASURED development data (scenarios 1, 2, 3, 4, 7). Development evidence only.
+Reviewed: `BM/E6/e6.py`, `summary.txt`, `results.csv.gz`, `run.log` against `BM/E6/PROTOCOL.md` (commit f1d23ed), `BM/E1/PROTOCOL.md`, `BM/E1/e1.py`, `BM/E0/e0.py`. Date 2026-12-22. MEASURED development data (scenarios 1, 2, 3, 4, 7). Development evidence only.
 
 **Bottom line.** I found no FATAL problem. The code follows the protocol, and my independent re-implementation reproduces the per-split numbers exactly. All four verdicts stand as computed. Two of them still need careful wording in the paper: B-H2 passes only vacuously, and at towers A and B the A-H1 result is partly mechanical. See the MAJOR items.
 

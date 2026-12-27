@@ -1,3 +1,7 @@
+## 2026-12-27 | Commit messages rewritten, all commit numbers changed
+
+Owner's request: the project credits the owner only. A co-author line was removed from 208 commit messages. Content, author, date and order of all 210 commits are identical, but every commit number changed. Citations in reports and code were updated; [COMMIT_MAP.csv](COMMIT_MAP.csv) gives old and new numbers for logs, outputs, `Week8/frozen_commit.txt` and `review/`, which keep the old ones. A backup of the old history is on the owner's computer. Copies cloned earlier must be cloned again.
+
 ## 2026-12-27 | Reading, G32 and outline of the unseen-city paper
 
 Owner approved ("Yes, read and outline"). Closest papers read ([list and depth](LITERATURE.md)): learned query-and-stop models (ICPE) and calibrating a whole stopping policy (BCEA) exist, and BeamCast already tests on unseen cities, so none of these may be claimed as new. The combination with calibration at the new site was not found elsewhere. **[G32](../Paper2/G32/REPORT.md), SIMULATED, exploratory:** a threshold copied from other cities misses up to 18.5% at a Nepal tower; with 19 local users the worst was 10.4%. [Outline](../paper/unseen/OUTLINE.md) written; first gap is measured data.

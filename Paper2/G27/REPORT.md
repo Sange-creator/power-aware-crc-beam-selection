@@ -1,6 +1,6 @@
 # G27 report: uncertainty, link value, learned rivals (MEASURED, exploratory)
 
-Run 2026-12-25 after `PROTOCOL.md` was committed (a767f58). Six used sites, lag removed. The main method did not change. Runtime: jackknife 280 s, link 22 s, learned rivals 162 s.
+Run 2026-12-25 after `PROTOCOL.md` was committed (555b474). Six used sites, lag removed. The main method did not change. Runtime: jackknife 280 s, link 22 s, learned rivals 162 s.
 
 ## (a) Uncertainty of the savings: mark met at 6 of 6 sites
 | Site | Saving of Lookup | 95% interval |

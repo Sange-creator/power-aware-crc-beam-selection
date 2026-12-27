@@ -1,7 +1,7 @@
 # E2 review: adversarial check (TWC-reviewer role)
 
 **Date:** 2026-12-22.
-**Checked:** `e2.py`, `summary.txt` and `results.csv.gz` (uncommitted) against [PROTOCOL.md](PROTOCOL.md) (commit 2c942b0).
+**Checked:** `e2.py`, `summary.txt` and `results.csv.gz` (uncommitted) against [PROTOCOL.md](PROTOCOL.md) (commit 8598c64).
 **Data:** MEASURED DeepSense development scenarios 1, 2, 3, 4 and 7. These are development evidence only.
 
 ## Bottom line

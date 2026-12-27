@@ -2,7 +2,7 @@
 
 > **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E1, E2, E11, E13 (efficiency vs full sweep retracted; borrowed was valid here; one same-campaign tower). Numbers below are kept as originally reported.
 
-Run 2026-12-19, 6 min, once. Protocol: [PROTOCOL.md](PROTOCOL.md), approved by the user (decision D16) before any locked data was read. Eligibility audit (metadata only) committed first (c390817). Code frozen at commit `d01f93530d3e520433c4f159daf22c4e3076a80a` (`frozen_commit.txt`) before the run. MEASURED data. 200 splits per scenario (± = Monte Carlo error over splits that reuse sequences).
+Run 2026-12-19, 6 min, once. Protocol: [PROTOCOL.md](PROTOCOL.md), approved by the user (decision D16) before any locked data was read. Eligibility audit (metadata only) committed first (0dc63bb). Code frozen at commit `fcefec3e6e80024625a69d87a057e525f70c6579` (`frozen_commit.txt`) before the run. MEASURED data. 200 splits per scenario (± = Monte Carlo error over splits that reuse sequences).
 
 ## Eligibility (step 0)
 

@@ -1,6 +1,6 @@
 # E11 report: the "best beam" label cannot be predicted reliably, by any model
 
-MEASURED DeepSense, 60 GHz, 64 beams. Rules: [PROTOCOL.md](PROTOCOL.md) (frozen in commit 428915d before stage 2), attacks: [PROTOCOL_CHECKS.md](PROTOCOL_CHECKS.md).
+MEASURED DeepSense, 60 GHz, 64 beams. Rules: [PROTOCOL.md](PROTOCOL.md) (frozen in commit 421f155 before stage 2), attacks: [PROTOCOL_CHECKS.md](PROTOCOL_CHECKS.md).
 Outputs: `stage1*.txt`, `stage2_dev.txt`, `stage2_frozen.txt`, `checks.txt`. About 1 minute in total.
 
 > **Update after [E12](../E12/REPORT.md), same day:** beam overlap causes much of this. With 16 beams instead of 64 the ceiling rises to 0.65-0.89. Also, "the power is not unreliable" holds for stopped cars; between two drives the named beam is within 1 dB only 0.55-0.97 of the time.

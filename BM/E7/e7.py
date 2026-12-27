@@ -1,6 +1,6 @@
 """E7: report-error sensitivity of censored calibration (A), pooled multi-site baseline (B), overhead model (C).
 
-Binding protocol: BM/E7/PROTOCOL.md (commit 53edfb0), written before this code.
+Binding protocol: BM/E7/PROTOCOL.md (commit 00eb200), written before this code.
 MEASURED DeepSense development scenarios 1, 2, 3, 4, 7 only (towers A={1,2}, B={3,4}, E={7}).
 Development evidence only. Locked scenarios 5, 6, 8, 9 and College Ave are guarded (BM/E1/e1.py guard, raises).
 

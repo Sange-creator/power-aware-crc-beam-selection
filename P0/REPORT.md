@@ -2,7 +2,7 @@
 
 > **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E4, E7. Numbers below are kept as originally reported.
 
-Run 2026-12-19. Protocol: [PROTOCOL.md](PROTOCOL.md), committed (acb2fa4) before the code. MEASURED data, development scenarios 1, 2, 3, 4, 7 only, `lookup` ranker, 6 fit + 9 calibration sweeps, α = 0.1, 100 splits. Runtime a few seconds. Exploratory follow-ups are labelled.
+Run 2026-12-19. Protocol: [PROTOCOL.md](PROTOCOL.md), committed (a41985e) before the code. MEASURED data, development scenarios 1, 2, 3, 4, 7 only, `lookup` ranker, 6 fit + 9 calibration sweeps, α = 0.1, 100 splits. Runtime a few seconds. Exploratory follow-ups are labelled.
 
 ## 1. Literature overlap (OCPQ, GHCP, semi-bandit online conformal)
 

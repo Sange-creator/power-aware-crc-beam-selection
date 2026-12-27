@@ -5,7 +5,7 @@ Two independent agents checked E4. Neither edited the repository.
 ## Before the run (code review, no College Ave beam data read)
 
 - No blocking bug. Methods, splits, statistics and pass rules match [PROTOCOL.md](PROTOCOL.md).
-- Fixed before the freeze commit (fe1d728): all data checks now finish before any method starts; `--check` also needs committed code; results are saved before the summary is built; two more imported files are covered by the freeze check; beam-file paths with a leading slash are handled.
+- Fixed before the freeze commit (340562d): all data checks now finish before any method starts; `--check` also needs committed code; results are saved before the summary is built; two more imported files are covered by the freeze check; beam-file paths with a leading slash are handled.
 - After the fixes, tower E of the dry run was identical to the earlier dry run.
 - Dry run, arm R, against earlier results: P miss 0.0145 / 0.0142 / 0.0191 (A / B / E) against 0.0147 / 0.0137 / 0.0196 in E1; borrowed K at E 0.0521 against 0.0537 in E6.
 

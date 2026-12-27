@@ -1,7 +1,7 @@
 """E6: reviewer asks on measured data -- borrowed K in BM-Case1 (A), per-draw risk and one-sample-per-drive
 calibration (B), non-oversampled 16-beam codebook (C).
 
-Binding protocol: BM/E6/PROTOCOL.md (commit 169f7dd), written before this code.
+Binding protocol: BM/E6/PROTOCOL.md (commit f1d23ed), written before this code.
 MEASURED DeepSense development scenarios 1, 2, 3, 4, 7 only (towers A={1,2}, B={3,4}, E={7}).
 Development evidence only. Locked scenarios 5, 6, 8, 9 and College Ave are guarded (BM/E1/e1.py guard, raises).
 

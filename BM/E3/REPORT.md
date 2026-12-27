@@ -1,7 +1,7 @@
 # E3 report: simulation rebuild, and BM-Case1 conformal top-K across 51 simulated towers
 
 **Date:** 2026-12-22.
-**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (394fd9d).
+**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (c53dc3d).
 **Data:** **SIMULATED** (DeepMIMO v4, 28 GHz), 17 cities × 3 towers. Nothing here is pooled with measured data.
 
 **Files:**

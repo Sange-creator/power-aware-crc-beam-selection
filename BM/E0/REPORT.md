@@ -1,6 +1,6 @@
 # E0 report: corrections re-analysis (MEASURED development data)
 
-Date 2026-12-22. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before code (f12bc28).
+Date 2026-12-22. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before code (67abfc9).
 **MEASURED** DeepSense dev scenarios 1, 2, 3, 4 and 7. Towers: A = {1,2}, B = {3,4}, E = {7}.
 These are **development evidence only**: the audit agents had already looked at these data.
 

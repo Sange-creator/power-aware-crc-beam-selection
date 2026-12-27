@@ -1,7 +1,7 @@
 # E6 report: reviewer asks on measured data
 
 - **Date:** 2026-12-22.
-- **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (169f7dd).
+- **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (f1d23ed).
 - **Data:** MEASURED DeepSense dev scenarios 1, 2, 3, 4, 7. These are development evidence.
 - **Files:** [e6.py](e6.py), [summary.txt](summary.txt), [results.csv.gz](results.csv.gz).
 - **Check:** [REVIEW.md](REVIEW.md). An independent reimplementation matched every K exactly and every per-split miss to within 5e-7.

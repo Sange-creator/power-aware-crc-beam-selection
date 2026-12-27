@@ -1,6 +1,6 @@
 # E0 adversarial review (reviewer role, written 2026-12-22)
 
-**What was reviewed:** `e0.py`, `summary.txt`, `results.csv.gz` and `run.log`, checked against `PROTOCOL.md` (commit f12bc28).
+**What was reviewed:** `e0.py`, `summary.txt`, `results.csv.gz` and `run.log`, checked against `PROTOCOL.md` (commit 67abfc9).
 **Data:** MEASURED development scenarios 1, 2, 3, 4 and 7 only. All results are development evidence.
 **Constraints kept:** no edits to the protocol or to `e0.py`, and no locked data was loaded.
 **Scratch re-implementations** are in `/private/tmp/claude-501/s/825986092096/scratchpad/rev/`:

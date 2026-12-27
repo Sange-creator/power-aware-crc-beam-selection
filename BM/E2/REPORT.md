@@ -1,6 +1,6 @@
 # E2 report: calibration from censored beam reports, and amortised probe cost
 
-**Date:** 2026-12-22. **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (2c942b0).
+**Date:** 2026-12-22. **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (8598c64).
 
 **Data:** MEASURED DeepSense development scenarios 1, 2, 3, 4 and 7. These results are development evidence.
 

@@ -1,6 +1,6 @@
 # NUMBERS: every number in DRAFT.md and where it comes from
 
-Paths are relative to the project root. "L" = line number in the file as committed at 68c7b2f (E0–E5) or 6b71c8b / 854c82f (E6, `BM/CLAIMS.md`), 2026-12-22. Updated for DRAFT v1. Design parameters (e.g. 64 beams, α) are traced to the protocol that fixed them. Derived values (a range or difference computed from listed values) are marked **derived** with the inputs named. Nothing here comes from G2, PC theory, Week 1–13 or ERRATA, and nothing from College Ave (E4 not run). "E6 review" = `BM/E6/REVIEW.md` (independent checker of E6).
+Paths are relative to the project root. "L" = line number in the file as committed at 45be4c6 (E0–E5) or 628e2e7 / 6c2bc40 (E6, `BM/CLAIMS.md`), 2026-12-22. Updated for DRAFT v1. Design parameters (e.g. 64 beams, α) are traced to the protocol that fixed them. Derived values (a range or difference computed from listed values) are marked **derived** with the inputs named. Nothing here comes from G2, PC theory, Week 1–13 or ERRATA, and nothing from College Ave (E4 not run). "E6 review" = `BM/E6/REVIEW.md` (independent checker of E6).
 
 ## Abstract and Introduction
 

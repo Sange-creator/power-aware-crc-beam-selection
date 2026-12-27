@@ -1,7 +1,7 @@
 # E7 report: report-error sensitivity, pooled multi-site baseline, overhead model
 
 **Date:** 2026-12-22.
-**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (53edfb0).
+**Protocol:** [PROTOCOL.md](PROTOCOL.md), committed before code (00eb200).
 **Data:** MEASURED DeepSense dev scenarios 1, 2, 3, 4, 7 (development evidence).
 
 **Files:**

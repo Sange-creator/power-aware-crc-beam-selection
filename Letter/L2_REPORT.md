@@ -2,7 +2,7 @@
 
 > **Correction 2026-12-22:** see [docs/ERRATA.md](../docs/ERRATA.md) — E3, E4, E5, E6, E7 (consolidation not confirmation; CIs under-cover, E local ≈9.3%; transfer source scores in-sample; SNR-conditional failure). Numbers below are kept as originally reported.
 
-Run 2026-12-19: main run 232 s, plus a sensitivity run with scenario 3 lag-corrected. Protocol: [L1_PROTOCOL.md](L1_PROTOCOL.md), committed (ce6568e) before code. MEASURED data, development towers A = {1, 2}, B = {3, 4}, E = {7}. These towers were used in earlier weeks, so this is **consolidation, not independent evidence**; College Ave (L4) is the independent test. Intervals are 95% sequence-level bootstrap. Budget is 15 target sweeps, α = 10%.
+Run 2026-12-19: main run 232 s, plus a sensitivity run with scenario 3 lag-corrected. Protocol: [L1_PROTOCOL.md](L1_PROTOCOL.md), committed (7e9198a) before code. MEASURED data, development towers A = {1, 2}, B = {3, 4}, E = {7}. These towers were used in earlier weeks, so this is **consolidation, not independent evidence**; College Ave (L4) is the independent test. Intervals are 95% sequence-level bootstrap. Budget is 15 target sweeps, α = 10%.
 
 ## Pre-registered results: all six confirmed, in both runs
 

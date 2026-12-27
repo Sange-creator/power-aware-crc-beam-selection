@@ -2,7 +2,7 @@
 
 > **Correction 2026-12-22:** see [docs/ERRATA.md](../../docs/ERRATA.md) — E3, E9, E12 (G2 numbers provisional: no-coverage users and max-of-4 codebook). Numbers below are kept as originally reported.
 
-Date 2026-12-22. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before code (21d7da4).
+Date 2026-12-22. Protocol: [PROTOCOL.md](PROTOCOL.md), committed before code (b3cad3a).
 All G2-a numbers are **SIMULATED** (DeepMIMO v4, 28 GHz, 24 towers = 8 cities × 3) and are
 **development evidence**: a scoping agent had already looked at these towers.
 

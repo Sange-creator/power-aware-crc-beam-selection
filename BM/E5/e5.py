@@ -1,6 +1,6 @@
 """E5: SNR-Mondrian calibration of BM-Case1 top-K (kill rule K3).
 
-Binding protocol: BM/E5/PROTOCOL.md (commit 28580a3), written before this code.
+Binding protocol: BM/E5/PROTOCOL.md (commit 3df084d), written before this code.
 MEASURED DeepSense development scenarios 1, 2, 3, 4, 7 only (towers A={1,2}, B={3,4}, E={7}).
 Development evidence only. Locked scenarios 5, 6, 8, 9 and College Ave are guarded (raise) via BM/E1/e1.py.
 

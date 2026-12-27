@@ -1,6 +1,6 @@
 """E4: one-shot confirmation of the frozen BM-Case1 methods on College Ave (MEASURED, DeepSense 32-34).
 
-Binding protocol: BM/E4/PROTOCOL.md (commit 6b4bd6b), written before this code.
+Binding protocol: BM/E4/PROTOCOL.md (commit fcf2863), written before this code.
 Method code is imported from E1 (ranker, conformal K, coarse search, designs, bootstrap), E2 (censored reports)
 and E5 (observable bins, Mondrian K); none of those files is edited.
 

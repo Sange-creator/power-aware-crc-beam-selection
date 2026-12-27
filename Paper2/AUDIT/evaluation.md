@@ -18,9 +18,9 @@ number below comes from committed summary files, code or git history.
 ## Clean results (no action needed)
 
 - **Week 8 one-shot was done properly.**
-  - Protocol committed 17063e6 (00:21), then approval, then the metadata audit (00:25).
-  - Code frozen d01f935 (00:27). `frozen_commit.txt` matches.
-  - Results committed 11d2fbe (00:34). The 383 s runtime fits that gap.
+  - Protocol committed a753554 (00:21), then approval, then the metadata audit (00:25).
+  - Code frozen fcefec3 (00:27). `frozen_commit.txt` matches.
+  - Results committed bfbfb88 (00:34). The 383 s runtime fits that gap.
   - The diff from the frozen commit to the results commit touches no code.
   - After Week 8, no code loads scenarios 5, 8 or 9: `Week3/calibrate.load` asserts this, and `Letter/l2_runs.py` checks it too.
 - **Weeks 5, 6, 7, 10–13, P0, L1, G0, G1, G2-a and G2-c** all have the protocol commit before the results commit.
@@ -164,7 +164,7 @@ None of it captures between-site variance. Results reported as "PASS by > 2 SE" 
 ### EVALUATION-06 (MINOR): README overstates pre-registration
 
 README says "Every experiment folder has a PROTOCOL.md committed before the run". In fact:
-- **Week 2 and Week 3:** the protocol came in the same commit as code and results (ed4fb94, 68ba301).
+- **Week 2 and Week 3:** the protocol came in the same commit as code and results (07316c0, edcbf87).
 - **Week 1, Week 4 and Week 9:** there is no protocol. The Week 4 pilot ("added outside this session") produced the borrowed-failure hypothesis.
 - **P0:** the protocol commit came only 2 min 35 s before 245 lines of code, results and report.
 - **L1 → L2:** 9 min 49 s, including two runs of about 4 min each.

@@ -2,7 +2,7 @@
 
 Reviewer role: ICML area chair plus TWC reviewer. My aim was to refute the result. Written 2026-12-22, after the runs.
 
-**Inputs.** PROTOCOL_G2c.md (3fb7456), theory_pc.md, g2c.py, g2c_real.py and their outputs.
+**Inputs.** PROTOCOL_G2c.md (7162b6f), theory_pc.md, g2c.py, g2c_real.py and their outputs.
 
 **What I did not touch.** I opened no locked or test data: no DeepSense 5/6/8/9, no College Ave, no DeepMIMO test city. I did not edit or commit anything except this file.
 

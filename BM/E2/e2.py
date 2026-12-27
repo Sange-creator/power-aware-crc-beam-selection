@@ -1,6 +1,6 @@
 """E2: conformal K calibrated from censored top-N beam reports, and amortised probe cost.
 
-Binding protocol: BM/E2/PROTOCOL.md (commit 2c942b0), written before this code.
+Binding protocol: BM/E2/PROTOCOL.md (commit 8598c64), written before this code.
 MEASURED DeepSense development scenarios 1, 2, 3, 4, 7 only (towers A={1,2}, B={3,4}, E={7}).
 Development evidence only. Locked scenarios 5, 6, 8, 9 and College Ave are guarded (raise) and never loaded.
 

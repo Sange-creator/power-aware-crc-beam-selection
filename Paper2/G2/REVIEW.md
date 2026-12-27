@@ -16,7 +16,7 @@ The code does what the protocol says, apart from the deviations the implementer 
 | City-cluster bootstrap SE, own code (2,000 resamples) | M6 n=9: 0.0196 (reported 0.020); M3: 0.0353 (0.036); M1 n=9: 0.0134 (0.013); M4: 0.0348 (0.035) |
 | M1 = M2 at n = 19, 29 | confirmed by hand: P(Bin(19, 0.2) ≤ 1) = 0.083 ≤ 0.1 < P(≤ 2) = 0.154, so the 18th order statistic = ⌈0.9·20⌉; P(Bin(29, 0.2) ≤ 2) = 0.052 ≤ 0.1 < P(≤ 3) = 0.140, so the 27th = ⌈0.9·30⌉ |
 | r index | K = 21 → K₁ = 7, K₂ = 14, r = ⌈0.9·15⌉ = 14 = K₂, so θ̂ = the **maximum** of the 14 source critical levels; exact bound 1/15 = 0.067 |
-| `PROTOCOL.md` unchanged since commit 21d7da4 | `git diff HEAD` is empty |
+| `PROTOCOL.md` unchanged since commit b3cad3a | `git diff HEAD` is empty |
 
 Line-by-line protocol fidelity (`g2a.py`):
 - **M1** (l.140): k = ⌈0.9(n+1)⌉, M if k > n. OK.

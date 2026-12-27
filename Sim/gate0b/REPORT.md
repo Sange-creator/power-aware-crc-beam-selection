@@ -1,6 +1,6 @@
 # Gate 0b report: Sionna twins scored against the measured ceiling
 
-Run 2026-12-19. Protocol: [PROTOCOL.md](PROTOCOL.md), approved by the user and committed (4048da5) before this code was written. SIMULATED beams compared with MEASURED beams, development scenarios 1, 2, 3, 4, 7 only. **Pre-registered but not blind:** it was designed after seeing Gate 0 and its diagnosis.
+Run 2026-12-19. Protocol: [PROTOCOL.md](PROTOCOL.md), approved by the user and committed (c4bb96a) before this code was written. SIMULATED beams compared with MEASURED beams, development scenarios 1, 2, 3, 4, 7 only. **Pre-registered but not blind:** it was designed after seeing Gate 0 and its diagnosis.
 
 ## What was run
 

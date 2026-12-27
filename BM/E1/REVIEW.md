@@ -1,6 +1,6 @@
 # E1 adversarial review (TWC-reviewer stance)
 
-Reviewed 2026-12-22: `e1.py`, `summary.txt`, `results.csv.gz` and `run.log` against `PROTOCOL.md` (commit 05091ad). The reviewer's scratch code is outside the repo (`rev_e1.py`, `rev2.py` in the session scratchpad). It was not committed. MEASURED development data only (scenarios 1, 2, 3, 4, 7).
+Reviewed 2026-12-22: `e1.py`, `summary.txt`, `results.csv.gz` and `run.log` against `PROTOCOL.md` (commit 9f9d69c). The reviewer's scratch code is outside the repo (`rev_e1.py`, `rev2.py` in the session scratchpad). It was not committed. MEASURED development data only (scenarios 1, 2, 3, 4, 7).
 
 ## 1. Independent reproduction
 

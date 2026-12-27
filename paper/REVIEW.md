@@ -1,6 +1,6 @@
 # Internal review of paper draft v0 (2026-12-19)
 
-Reviewed as a strict IEEE TCCN/TWC reviewer would. Draft: `paper/main.tex` at commit 511b5f0. Claims were checked against `Week5`–`Week8` reports and code.
+Reviewed as a strict IEEE TCCN/TWC reviewer would. Draft: `paper/main.tex` at commit 443478e. Claims were checked against `Week5`–`Week8` reports and code.
 
 ## Verdict
 
