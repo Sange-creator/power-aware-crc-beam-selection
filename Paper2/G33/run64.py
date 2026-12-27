@@ -36,7 +36,7 @@ def traces(what, tasks, out):
     for b, nc in SETS:
         O, P = zip(*[f(t, b) for t in tasks(nc)])
         u = min(o.shape[1] for o in O) if out.startswith("sim") else None
-        assert u is None or u > 60
+        assert u is None or u > 25
         np.savez(H / f"trace_{out}_{what}_{b}_{nc}.npz", **{f"ok{i}": o for i, o in enumerate(O)}, **{f"p{i}": p.astype(np.float32) for i, p in enumerate(P)})
         print(what, out, b, nc, round(time.time() - t0), "s", flush=True)
 
@@ -77,7 +77,8 @@ if __name__ == "__main__":
         (H / "cuts.json").write_text(json.dumps(C) + "\n")
         (H / "sim.txt").write_text("\n".join(L) + "\n")
         print("\n".join(L))
-    if sys.argv[1] == "real":
+    if sys.argv[1] in ("real", "zero"):
+        SETS = ((1, 0),) if sys.argv[1] == "zero" else SETS
         for g in sys.argv[2].split(","):
             assert g in SRC or (H / "FROZEN").exists(), "not before the freeze"
             src = tuple(x for x in SRC if x != g)

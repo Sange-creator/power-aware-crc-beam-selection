@@ -80,7 +80,8 @@ def measured(g, src, s, nc=NC, G=None):
     t = M.G.site(g)
     c, ca, te, w = M.split6(g, 1301, s)
     a = (M.G.aim(t, c, M.G.slope(src)) - 31.5) * STEP  # facing from all 25 sweeps
-    return form(10 * np.log10(t["P"]), t["r"], a, c[:nc], np.r_[ca, te]), w
+    R = 10 * np.log10(t["P"])
+    return form(R - R[c].min(), t["r"], a, c[:nc], np.r_[ca, te]), w  # facing and floor always from the 25 sweeps
 
 
 def stop(ok, p, cut, batch=1, full=K):

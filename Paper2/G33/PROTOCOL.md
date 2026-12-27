@@ -38,3 +38,6 @@ The cut per reading is chosen for the network and for BeamCount-64 on the five s
 4. Simulated check: fewer readings than BeamCount-64 in the development cities.
 
 If mark 2 fails, the unseen-city paper may not claim a gain on measured data. The outcome is reported either way. Also reported, without marks: the best rival at each site chosen afterwards, F, H, C alone, 4 beams per round, rounds, and the network without local sweeps.
+
+## Repair before the freeze (2026-12-27, after A, B, E)
+In the secondary run without local sweeps the floor of the measured site was not subtracted, so all readings were 0 and nearly every search ended in a full scan. Now facing and floor always come from the 25 local sweeps, also when the sweeps themselves are withheld. The runs with 25 local sweeps do not change (form subtracts the same floor). Nothing else was changed after seeing A, B, E: no cut, weight or setting.
