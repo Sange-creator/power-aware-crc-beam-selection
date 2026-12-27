@@ -48,6 +48,52 @@ def save(name, R):
     np.savez(H / f"trace_{name}.npz", **{f"ok{j}": r[0] for j, r in enumerate(R)}, **{f"p{j}": np.float32(r[1]) for j, r in enumerate(R)})
 
 
+def logodds(p):
+    p = np.clip(p.astype(float), 1e-6, 1 - 1e-6)
+    return np.log(p / (1 - p))
+
+
+def simlam(z, r, cut, b):
+    """Threshold with 10% misses on the simulated development towers."""
+    f = []
+    for i in range(len(z.files) // 2):
+        p = z[f"p{i}"][r]
+        f.append(np.where(z[f"ok{i}"][r], np.inf, logodds(p) - cut * b * np.arange(1, p.shape[1] + 1)).min(1))
+    f = np.sort(np.concatenate(f))
+    return f[int(.1 * (len(f) + 1)) - 1]
+
+
+def lazy(g36, net, b, dB, V, batch, h, cut, lam, T=48):
+    """g36.search() for one split. Calibration users are played in full, test users until the local threshold, the copied one and the common length are all decided.
+    Later rounds, which no rule reads, are stored as success with miss chance 1."""
+    import torch
+    cal = lambda v: v[:, :19]  # noqa: E731
+    B = {k: cal(v) if k in ("r", "ang") else v for k, v in b.items()}
+    ok, p = [x[0] for x in g36.search(net, B, cal(dB), cal(V), batch, T, h)]
+    price = cut * batch * np.arange(1, ok.shape[1] + 1)
+    low = min(np.sort(np.where(ok, np.inf, logodds(p) - price).min(1))[1], lam)
+    need = np.sort([np.flatnonzero(~o).max() + 2 if (~o).any() else 1 for o in ok])[17]
+    n = dB.shape[1] - 19
+    O, P = np.ones((n, ok.shape[1]), bool), np.ones((n, ok.shape[1]), np.float32)
+    on = np.arange(19, 19 + n)
+    read = torch.zeros((1, n, dB.shape[2]), dtype=torch.bool, device=dB.device)
+    with torch.no_grad():
+        for i in range(ok.shape[1] + 1):
+            t = torch.as_tensor(on, device=dB.device)
+            v = V[:, t]
+            z, s, y = net(dict(b, r=b["r"][:, t], ang=b["ang"][:, t], obs=read.float(), val=v * read))
+            if i:
+                q = torch.sigmoid(s)[0].cpu().numpy()
+                O[on - 19, i - 1], P[on - 19, i - 1] = (dB[:, t].gather(2, y.argmax(-1, keepdim=True))[0, :, 0] >= -1).cpu().numpy(), q
+                go = np.flatnonzero((logodds(q) - price[i - 1] >= low) | (i < need))
+                if not len(go) or i == ok.shape[1]:
+                    break
+                k = torch.as_tensor(go, device=dB.device)
+                on, read, z = on[go], read[:, k], z[:, k]
+            read = g36.choose(torch.softmax(torch.where(read, -1e9, z), -1), read, batch, h)
+    return np.concatenate([ok, O]), np.concatenate([p, P])
+
+
 def gpjob(a):
     x, b = a
     sys.path[1:1] = [str(P2 / "G35")]
@@ -84,11 +130,7 @@ def score():
     say("MEASURED, exploratory, scenario 3 repaired. Sites A B E F H C, 25 + 19 local sweeps, 100 splits")
     for nm, key, b, cut in (("network", "net1", 1, .05), ("network, joint picks", "net4", 4, .05), ("BeamCount-64", "count1", 1, .02), ("GP-UCB", "gp1", 1, gc), ("GP-UCB", "gp4", 4, gc)):
         z = np.load(H / f"trace_{key}_sim.npz") if key != "net1" and key != "count1" else np.load(P2 / f"G33/trace_sim_{dict(net1='net', count1='rival')[key]}_1_25.npz")
-        n, lam = len(z.files) // 2, []
-        for r in range(len(z["ok0"])):
-            q = lambda i: np.clip(z[f"p{i}"][r].astype(float), 1e-6, 1 - 1e-6)  # noqa: E731
-            f = np.sort(np.concatenate([np.where(z[f"ok{i}"][r], np.inf, np.log(q(i) / (1 - q(i))) - cut * b * np.arange(1, q(i).shape[1] + 1)).min(1) for i in range(n)]))
-            lam.append(f[int(.1 * (len(f) + 1)) - 1])
+        lam = [simlam(z, r, cut, b) for r in range(len(z["ok0"]))]
         R = np.zeros((7, len(lam), 3, 100, 3))
         for i, g in enumerate(SITES):
             z = np.load(H / f"trace_{key}_{g}.npz")
@@ -130,10 +172,15 @@ if __name__ == "__main__":
         for x in ("sim", *SITES):
             T = sim() if x == "sim" else real(x)
             for b, h in ((4, rule), (1, g36.OLD)):
-                if (x, b) == ("sim", 1):
+                if (x, b) == ("sim", 1) or (x == "sim" and (H / "trace_net4_sim.npz").exists()):
                     continue
-                R = [[g36.search(m, *pack(t), b, 48, h) for m in N] for t in T]
-                save(f"net{b}_{x}", [(np.stack([v[0][0] for v in r]), np.stack([v[1][0] for v in r])) for r in R])
+                if x == "sim":
+                    save("net4_sim", [tuple(np.stack(v) for v in zip(*[[u[0] for u in g36.search(m, *pack(t), b, 48, h)] for m in N])) for t in T])
+                    continue
+                z = np.load(H / "trace_net4_sim.npz" if b == 4 else P2 / "G33/trace_sim_net_1_25.npz")
+                lam = [simlam(z, r, .05, b) for r in range(3)]
+                save(f"net{b}_{x}", [tuple(np.stack(v) for v in zip(*[lazy(g36, m, *pack(t), b, h, .05, lam[r]) for r, m in enumerate(N)])) for t in T])
+                print(x, b, round(time.time() - t0), "s", flush=True)
             print(x, round(time.time() - t0), "s", flush=True)
     if what == "count":
         import run64
