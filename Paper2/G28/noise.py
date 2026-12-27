@@ -8,6 +8,8 @@ import evaluate as ev
 
 B = (0, .02, .05, .1, .2, .4, 100)
 if __name__ == "__main__":
+    for sigma in (sys.argv[2] if len(sys.argv) > 2 else "0,1").split(","):
+        data.require_noiseless(float(sigma))
     N = {m: ev.nets(m) for m in sys.argv[1].split(",")}
     tree = pickle.load(open(data.H / "kstop_dev.pkl", "rb"))
     for z in [float(v) for v in (sys.argv[2] if len(sys.argv) > 2 else "0,1").split(",")]:

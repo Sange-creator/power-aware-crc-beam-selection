@@ -155,3 +155,16 @@ The exact command, runtime and seed are in each folder's `REPORT.md`.
 [Week18 result](Week18/REPORT.md) supersedes pending status. [Nepal confirmation replay](NepalConfirmation.zip) reproduces the simulated comparison from cached inputs.
 
 [Week19](Week19/REPORT.md) — out-of-city fallback prediction, matched classical policies, nine checkpoints and [replay package](FallbackReview.zip).
+
+
+## 2026-12-24 · Measured letter
+
+[Measured WCL letter](paper/wcl/README.md) with the revised manuscript, statistical replay and novelty review.
+
+## 2026-12-26 · Paired reliability audit
+
+[Week20 report](Week20/REPORT.md) · [Scoring and rollout instructions](Week20/README.md) · [Single-beam proof](Paper2/G28/SAFE_STOP.md) · [Measured journal revision](paper/journal/revision/README.md). Keep the simulation separate from the measured draft.
+
+## Rerun the unseen-city result
+
+[reviewer/unseen](reviewer/unseen/README.md) — check hashes, replay and rescore the one-time test G31 from a fresh clone (needs the artefact zip). [Strict review](docs/STRICT_REVIEW.md) and [stress test](Paper2/STRESS_G30/REPORT.md), 2026-12-27.

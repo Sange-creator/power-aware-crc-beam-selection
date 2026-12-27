@@ -1,0 +1,7 @@
+Exploratory. 1 dB, 4 per round, Nepal. Beams kept x extra readings: network (mean of 3) | best rival at its best cut; saving; share where the certified fallback is used
+ 1 x  0 (256 readings):  539.3 (0.0342) |  553.3 (0.0376); saving 2.5%; certified 0.508; T1 alone for everyone 639.1 (0.0442)
+ 4 x  4 (272 readings):   78.0 (0.0775) |  105.5 (0.0752); saving 26.1%; certified 0.037; T1 alone for everyone 300.3 (0.0116)
+ 8 x  4 (288 readings):   57.9 (0.0806) |   87.6 (0.0800); saving 34.0%; certified 0.019; T1 alone for everyone 301.7 (0.0100)
+ 8 x  8 (320 readings):   36.9 (0.0864) |   68.5 (0.0820); saving 46.1%; certified 0.001; T1 alone for everyone 320.8 (0.0018)
+16 x  8 (384 readings):   38.8 (0.0861) |   73.4 (0.0821); saving 47.2%; certified 0.001; T1 alone for everyone 384.8 (0.0014)
+16 x 16 (512 readings):   39.4 (0.0872) |   81.0 (0.0827); saving 51.4%; certified 0.000; T1 alone for everyone 512.0 (0.0001)

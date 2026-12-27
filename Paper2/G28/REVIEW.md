@@ -1,3 +1,5 @@
+> **2026-12-26 update.** The 48% reduction used the former rival. See [matched results](../../Week20/REPORT.md) for BeamCount, corrected single-beam selection and charged terminal repeats. Historical noisy numbers below are withdrawn as evidence of reliability.
+
 # G28 status and strict review (SIMULATED, development only, 2026-12-25)
 
 **Paused by the owner.** Nothing is frozen and the four test cities have not been touched by this model. One model exists (`v1`, one seed, trained without reading noise). The noise-aware run `v2` was stopped at about 1,000 of 14,000 steps and is lost.

@@ -15,7 +15,7 @@ TMAX = 72
 
 
 def setting(nc):
-    return json.load(open(cl.H / f"tuned_kernel_{min((0, 6, 25), key=lambda v: abs(v - nc))}.json"))["setting"]
+    return json.loads((cl.H / f"tuned_kernel_{min((0, 6, 25), key=lambda v: abs(v - nc))}.json").read_text())["setting"]
 
 
 def run(t, c, q, T=TMAX, noise=0., seed=0):

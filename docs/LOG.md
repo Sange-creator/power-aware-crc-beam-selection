@@ -1,3 +1,7 @@
+## 2026-12-27 | Strict review and stress test of the search network (SIMULATED, exploratory)
+
+User asked for a strict review of everything. [Review](STRICT_REVIEW.md): not ready for TWC or TCCN (nothing measured, no published rival, no ablation). [Stress test](../Paper2/STRESS_G30/REPORT.md), protocol first: with a **calibrated fallback** (its failures count in the same 10% budget) the network needs 37.3 readings against 68.1 in the Nepal cities at 1 dB, 4 per round, 45.2% fewer [41.3, 49.2], misses 8.7%; under the G31 rule 95.5 against 153.4 in the same recount. Runs 44% to 47%. Noisy local sweeps and wrong noise sizes do not break it (receiver noise: 28% to 30%). **Calibration labels from one noisy scan remove the whole saving at 1 dB.** Fresh clone could not rerun G31; [pack and check script](../reviewer/unseen/README.md) made, passes from a clean clone, pack not yet public. Training does not repeat from its seed. During this work the frozen protocol of G31 was overwritten by mistake for about a minute (in commit 3369d75, restored in fdb9d3d); all frozen hashes check.
+
 ## 2026-12-27 | Commit messages rewritten, all commit numbers changed
 
 Owner's request: the project credits the owner only. A co-author line was removed from 208 commit messages. Content, author, date and order of all 210 commits are identical, but every commit number changed. Citations in reports and code were updated; [COMMIT_MAP.csv](COMMIT_MAP.csv) gives old and new numbers for logs, outputs, `Week8/frozen_commit.txt` and `review/`, which keep the old ones. A backup of the old history is on the owner's computer. Copies cloned earlier must be cloned again.
@@ -19,6 +23,10 @@ The owner lifted the training pause ("Yes, train it"). Three training runs of a 
 - **Antenna-aware rival finished** (owner approved the side test). BeamBayes, a hand-written antenna model, found beams no faster than the kernel (9.9 against 9.6 readings on training towers) and was not taken further. BeamCount, a belief whose statistics are counted on training cities, first needed 15.5 readings with its tree stop, then 14.1 after better stop features; the network needs 10.7. That is 33% above the network, outside the 10% kill rule, so the network claim stays alive **without noise only**. BeamCount replaces KernelStop (20.4) as the main rival, and the old 48% saving becomes 25%.
 - **Week20 (other agent) checked independently:** same numbers from new code, proof read, its tests pass.
 - **[G29](../Paper2/G29/REPORT.md), cheap fallback:** one fresh scan, then repeats of the few beams near the top. Same bound, 1 dB cost down 6 to 9 times. With it for both methods the network saves 16.6% [-5.6, 35.3] at 0.5 dB (1 per round) and 31.0% [22.1, 37.9] (4 per round), not the 67% to 70% of Week20's follow-up. At 1 dB the network needs 90% more readings than BeamCount. Training stays paused.
+
+## 2026-12-26 | Week20, SIMULATED development and measured manuscript review
+
+Matched v1 vs BeamCount. At 0.5 dB v1 missed 4.607% but cost 48.00% more. Noiseless 24.62% savings reproduced. The 1 dB primary policy cost thousands of reads. Risk and cost accounting, randomized follow-up and paired batches are in [Week20](../Week20/REPORT.md). No training or new test sites. [Measured review draft](../paper/journal/revision/README.md) corrects retrospective alignment, noisy loss, uncertainty and target language. Original preserved.
 
 ## 2026-12-24 | Week19, simulated development
 Initial tile check stopped at Paris before training. Amended test size to 94 everywhere. Trained nine MLPs and compared six other policies, 3,600 paired splits. Miss 9.01%, 34.49 reads vs nested 32.79. Hindsight saving bound 2.55% (exploratory). [Report](../Week19/REPORT.md). No external data opened.
@@ -173,7 +181,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - Claims 3 and 4 suspended; ERRATA E16–E20. College Ave use here was post hoc and descriptive.
 
 ### 2026-12-22 E4 one-shot confirmation on College Ave (MEASURED, unseen; owner approved) — BM/E4
-- Order: final protocol 6b4bd6b → reviewed, frozen code fe1d728 → beam files extracted, data checks → one run → raw output committed 736a1aa → independent recompute (108,000/108,000 rows match).
+- Order: final protocol fcf2863 → reviewed, frozen code 340562d → beam files extracted, data checks → one run → raw output committed abd7273 → independent recompute (108,000/108,000 rows match).
 - C-H1 validity CONFIRMED: miss 0.0156 / 0.0074 (CA1 / CA2), target 0.02. C-H2 ranking beats coarse at 16 readings CONFIRMED: 0.0086 vs 0.0216, 0.0022 vs 0.0125. C-H3 trade-off passed (15.3 / 16.0 readings) but Holm p 0.0505, not statistically established. C-H4 phone reports FAIL (26.1 / 22.9 amortised), as expected. C-H5, C-H6 PASS.
 - Weakening results: borrowed K was valid here; fixed top-8 missed less than conformal K; coarse search is no worse in mean loss; arm T is within one session.
 - Draft changes before any beam data: missing-beam rule (documented NaNs would have aborted the draft), fit-sweep contradiction, SE and p-value definitions.
@@ -273,14 +281,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - Waiting: approval to download 6 DeepMIMO cities (~210 MB).
 
 ### 2026-12-20 G0-a D4′ check: kill rule FAIL again → D4 becomes characterisation; TCCN target (pre-registered outcome)
-- Pre-registration 57266c0, code `Paper2/G0/d4p_check.py`.
+- Pre-registration 80d94f1, code `Paper2/G0/d4p_check.py`.
 - Guided adaptive search / B′ = 3.1–7.6 (no cell ≤ 3) → FAIL. B′ valid everywhere (P4′ PASS). P2′ holds: guided search keeps its saving flat as beams narrow (σ=5°: 0.46→0.40) while list loses ground (0.54→0.82).
 - Guided adaptive search beats calibrated list at σ ≥ 2°, N ≥ 32 (256 beams, σ=5°: 14.9 vs 31 readings).
 - Problem: with n_cal = 19 its k* score has heavy tail → infinite cutoffs, 29–157 readings. Needs bounded/normalised score.
 - Week-3 gate per plan: headroom PASS, theory FAIL → reframe branch.
 
 ### 2026-12-20 G0-a D4 sketch + numerical check: kill rule FAIL as stated
-- Statement/predictions committed first (cc55550). Check `Paper2/G0/d4_check.py`.
+- Statement/predictions committed first (049c91d). Check `Paper2/G0/d4_check.py`.
 - Kill rule fails: model-free search/bound 2.7–3.4; model bound ~1 reading (overlap double-counting) → ratio up to 44. P4 holds (bound valid, never beaten).
 - P2 false: for fixed angular error, the fraction saved by a calibrated list shrinks with narrower beams (σ=5°: 0.54→0.88 synthetic; 0.49→0.82 DeepMIMO); adaptive search grows only 1.6×/doubling.
 - Findings: model must reach σ ≲ 2–3° at 256 beams; method should be model-guided adaptive search with conformal stopping; synthetic matches DeepMIMO.
@@ -313,7 +321,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - GHCP all-64 at K=2 (w_inf ≈ 0.45 > α), as predicted; GHCP-16 valid but longer (39–41 vs 30–38). Site-level borrowing needs about 1/α towers.
 - Search: source-tuned searches miss up to 21.8%; calibrated search fallback 45–67% at A; every-4th search 20 readings ≤ 0.2%.
 - Group E: per-split miss SD 11.3%, mean 11.3% (1.2 MC SE above 10%); within Beta(1,9) chance.
-- Files: `Letter/` (protocol ce6568e, l2_runs.py, L2_REPORT.md).
+- Files: `Letter/` (protocol 7e9198a, l2_runs.py, L2_REPORT.md).
 
 ### Plan after P0 written (RESEARCH_PLAN §9)
 - Weaknesses W1–W8 updated; letter steps L1–L6 (about 3–4 weeks, College Ave one-shot in L4 with final ranker training); big model training not needed for the letter, only in journal step J2 if D4 passes.
@@ -325,7 +333,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - C3: sequence bootstrap CIs; group E local miss 11.3% [10.1, 12.7] is a flag to show in the letter.
 - C4: D7 (big training) gate FAIL: a ranker would need top-1 0.5–0.9 (lookup 0.23–0.44) to beat free search by 20%.
 - C5: file order consistent with time in all 5 scenarios.
-- Files: `P0/` (protocol acb2fa4, checks.py, REPORT.md, exploratory_lag.py).
+- Files: `P0/` (protocol a41985e, checks.py, REPORT.md, exploratory_lag.py).
 
 ### P0 approved; letter first (plan revision §8)
 - User (pasted direction): approve P0 only; IEEE WCL letter is Deliverable 1 (weeks 1–3, College Ave one-shot before submission); D4 gate only after the letter; NeurIPS/ICML only if a general theorem emerges.
@@ -395,7 +403,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - `paper/main.tex` (IEEEtran, 4 pages), `refs.bib`, three figures from committed results (`paper/figures.py`). Compiles with tectonic. Open items in `paper/README.md` (authors, reference checks, SCAN-BEST full read, venue).
 
 ### Week 8: CONFIRMED on locked site 8/9 (one-shot)
-- Approved protocol (D16); audit first (c390817): 8/9 independent and eligible; 5 is 39 m from a development tower (separate analysis); 6 has 12 sequences (scarcity case, not loaded). Code frozen at d01f935. 6 min.
+- Approved protocol (D16); audit first (0dc63bb): 8/9 independent and eligible; 5 is 39 m from a development tower (separate analysis); 6 has 12 sequences (scarcity case, not loaded). Code frozen at fcefec3. 6 min.
 - Sites 8/9, lookup, 6+9: misses 8.8%; lists 26.4 vs 34.9 beams; far-third misses 13.4% vs 19.8%; SCAN-BEST-style weighted cutoff 11.8% misses. C1–C3 PASS, C4 YES: **CONFIRMED** (single site).
 - Budget 25: 16–18 beams at ≤10% misses. Locked sites now used.
 - Files: `Week8/`.
@@ -404,13 +412,13 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - `Week8/PROTOCOL.md`: frozen recipe (lookup ranker, difficulty-aware power-aware conformal, 6 fit + 9 calibration), eligibility audit first, criteria C1–C4, reporting rules. Awaiting user approval; no locked data read.
 
 ### Week 7: hard vs easy requests; SCAN-BEST-style weighted calibration (measured, dev)
-- Protocol committed first (ad76df6). 8 min.
+- Protocol committed first (63d3e14). 8 min.
 - H1 PASS. H2a CONFIRMED: one fixed length misses 13–17% on the far third of requests. H2b CONFIRMED in all 3 groups and both rankers: difficulty-aware brings the far third to 6–10%.
 - H3 CONFIRMED: feature-weighted source calibration (SCAN-BEST style) still misses 12–20% with the transfer ranker; weighting does not fix site shift.
 - Files: `Week7/`.
 
 ### Week 6: difficulty-aware list lengths (measured, dev)
-- Protocol committed first (fbb4800). List length k(x) = ceil(q·d(x)); d learned on source sites only from label-free features; q from target calibration only, so the target guarantee is unchanged. 10 min.
+- Protocol committed first (765d229). List length k(x) = ceil(q·d(x)); d learned on source sites only from label-free features; q from target calibration only, so the target guarantee is unchanged. 10 min.
 - H1 PASS (all methods ≤10% misses). H2 primary CONFIRMED: 3–7 beams shorter than one fixed length at 6+9 in groups A and E, both rankers; no change in B. H3 (adjacent-beam windows) NOT CONFIRMED.
 - Best so far: budget 25 (16+9) difficulty-aware, 17–31 beams at ≤10% misses. Distance to nearest fit sweep is the main difficulty signal.
 - Files: `Week6/`.
@@ -418,14 +426,14 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 ## 2026-12-18
 
 ### Gate 0: Sionna twins of DeepSense dev sites — FAILED (pre-registered)
-- Protocol committed first (035746d). OSM around Tempe ×2 and Chandler towers; Sionna 60 GHz, LoS + 3 reflections; measured car positions; height/span fitted on scenario 1, yaw/mirror per scenario on first 30% of sequences.
+- Protocol committed first (73a9111). OSM around Tempe ×2 and Chandler towers; Sionna 60 GHz, LoS + 3 reflections; measured car positions; height/span fitted on scenario 1, yaw/mirror per scenario on first 30% of sequences.
 - Within ±2 beams on test scenarios 2, 3, 4, 7: 0.07, 0.35, 0.08, 0.43 (needed ≥0.60 on 3 of 4): **FAIL**. Plain line-of-sight geometry: 0.42, 0.41, 0.53, 0.45.
 - Exploratory diagnosis: reflections change nothing (LoS-only equal); height 2 m vs 8 m tied on scenario 1 and the tie broke the wrong way; even measured nearest-neighbour beams agree only 0.41–0.88 within ±2, so the bar was above the measurement ceiling.
 - Consequence (per D11): no realism claim for simulation; it stays a labelled stress-test tool. Cost measured: about 8 s per 800 positions at depth 3 on the M1.
 - Files: `Sim/gate0/` (PROTOCOL, gate0.py, diagnose.py, REPORT, results).
 
 ### Week 5: budget split between ranking and calibration (measured, dev)
-- Protocol committed first (5120166). 100 splits per scenario, budgets 15 and 25, lookup vs transfer ranker, 5 list rules. 21 min.
+- Protocol committed first (9c6dcdc). 100 splits per scenario, budgets 15 and 25, lookup vs transfer ranker, 5 list rules. 21 min.
 - H1 PASS (local power-aware conformal holds 10%); H2 CONFIRMED (source cutoff up to 26% misses); H3 CONFIRMED (power-aware 13–18 beams shorter than exact-best); H4: 6 fit + 9 calibration best in 5 of 6 cells; H5 CONFIRMED in A and B, reversed in E.
 - Lists still 30–40 of 64 beams: the gap the new method must close. Files: `Week5/`.
 
@@ -505,7 +513,7 @@ Newest first. One entry per run, result, data change or decision. Each entry: wh
 - Exploratory: calibrate-then-fine-tune beats lookup at 3 sweeps in all groups (−0.37, −0.64, −0.42 dB). Shared-model ceiling with perfect calibration: 1.74 / 1.34 / 0.86 dB. Files: `Week3/`.
 
 ### Repo tidy and first commit
-- Old synthetic work moved to `archive/`; README, requirements, .gitignore added. Archived scripts rerun to identical outputs. Commit `ed4fb94`, tag `v0-exploration`.
+- Old synthetic work moved to `archive/`; README, requirements, .gitignore added. Archived scripts rerun to identical outputs. Commit `07316c0`, tag `v0-exploration`.
 
 ### Supervisor review
 - `SUPERVISOR_REVIEW.md`: verdict, 12 reviewer-level problems, thesis options, gated plan.

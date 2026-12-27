@@ -1,8 +1,14 @@
+> **2026-12-27 · Strict review, SIMULATED.** [Review](docs/STRICT_REVIEW.md): the claim survives a cheaper fallback and grows (37 against 68 readings in the Nepal cities, 45% fewer, exploratory, [stress test](Paper2/STRESS_G30/REPORT.md)). Weak points: nothing measured, calibration labels must be trusted and their cost counted, no published rival, no ablation.
+
 > **2026-12-27 · G31, SIMULATED one-time test, PASSED, newest.** The frozen network ([G31](Paper2/G31/REPORT.md)), trained in other cities, needs 37% fewer readings than the best rival [26, 47] in four unseen Nepal cities at 1 dB noise, with 8.8% misses; it also wins with 6 or 0 local sweeps. This is the main goal, reached in simulation. Older methods had used these cities, and nothing is measured yet. The unseen-city paper is [outlined](paper/unseen/OUTLINE.md) after reading the closest papers. **Next decision (owner):** train a 16-antenna, 64-beam version in simulation and try it on the measured DeepSense sites (all used before, so exploratory). The decision named in the G30 note below is settled.
 
 > **2026-12-26 · G30, SIMULATED development, newest.** A search network trained with reading noise ([G30](Paper2/G30/REPORT.md)) beats the best rival in all three training runs, also at 1 dB where the old one lost: 32% to 54% fewer readings with 4 per round, even if the rival picks its best setting afterwards. Misses average about 10% or less. **Next decision (owner):** freeze this method and test it once on the simulated Nepal cities. The G29 decision below is settled.
 
 > **2026-12-26 · G29, SIMULATED development, exploratory.** A cheap trusted fallback ([G29](Paper2/G29/REPORT.md)) cuts the cost at 1 dB by 6 to 9 times. With it the network saves 17% to 31% against BeamCount at 0.5 dB, not 67% to 70%, and loses at 1 dB because it was trained without noise. **Next decision (owner):** resume training for a noise-aware model, or stay paused.
+
+> **2026-12-26 · What we know.** [Week20](Week20/REPORT.md) supersedes the older G28 noisy comparisons. SIMULATED development only. At 0.5 dB the primary correction fails the neural efficiency screen, 196.104 vs 132.505 readings. Keep the independent-rank follow-up exploratory. [Measured journal alternative](paper/journal/revision/README.md) is separate.
+>
+> **Next research decision.** Define a defensible cap, terminal noise assumptions and a failure rule before another evaluation. Do not spend new sites on exploratory variants. D83 training pause retained.
 
 > **2026-12-24 · MEASURED letter.** [WCL revision](paper/wcl/README.md) supersedes the previous letter for review. Median paired savings were 4–16 probes with 64 beams and zero with one decimated subset. Exploratory only.
 

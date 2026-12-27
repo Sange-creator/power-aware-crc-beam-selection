@@ -31,7 +31,7 @@ def nets(name):
     return o
 
 
-def play(N, t, S, noise=0., batch=1, T=TMAX):
+def play(N, t, S, noise=0., batch=1, T=TMAX, *, observations=None):
     """S: list of (context, users), all with the same number of users. Returns ok, miss chance per split x user x reads."""
     import torch
     from model import DEV, NC
@@ -48,7 +48,11 @@ def play(N, t, S, noise=0., batch=1, T=TMAX):
     b |= {k: f(v) for k, v in z.items()}
     D = f(t["dB"][U])
     V = (D + f(t["pk"][U])[..., None])
-    if noise:
+    if observations is not None:
+        if noise or V.shape != observations.shape or not np.isfinite(observations).all():
+            raise ValueError("Expected one finite matched reading per split, user and beam, with noise already applied")
+        V = f(observations)
+    elif noise:
         V = (V + noise * torch.from_numpy(np.random.default_rng(3).normal(size=tuple(V.shape)).astype(np.float32)).to(DEV)).clamp(min=0)
     read = torch.zeros((n, q, K), dtype=torch.bool, device=DEV)
     ok, sc = [], []
@@ -91,6 +95,7 @@ def classic(a):
 
 
 def main(where, n, names, nc=25, noise=0., batch=1, out=None, nt=150):
+    data.require_noiseless(noise)
     t0 = time.time()
     use = "dev" if where == "dev" else "final"
     C = {c: (c,) for c in data.DEV_CITIES} if where == "dev" else data.TEST

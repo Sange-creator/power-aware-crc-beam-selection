@@ -1,0 +1,26 @@
+T1 fails 0.00 skill 0 ties 0 hard users fail more 0: miss 0.0985, certified fallback used 0.000
+T1 fails 0.00 skill 2 ties 0 hard users fail more 1: miss 0.0612, certified fallback used 0.000
+T1 fails 0.00 skill 2 ties 1 hard users fail more 0: miss 0.0260, certified fallback used 0.000
+T1 fails 0.00 skill 0 ties 1 hard users fail more 1: miss 0.0337, certified fallback used 0.000
+T1 fails 0.00 skill 4 ties 0 hard users fail more 1: miss 0.0500, certified fallback used 0.000
+T1 fails 0.02 skill 0 ties 0 hard users fail more 0: miss 0.0960, certified fallback used 0.049
+T1 fails 0.02 skill 2 ties 0 hard users fail more 1: miss 0.0640, certified fallback used 0.057
+T1 fails 0.02 skill 2 ties 1 hard users fail more 0: miss 0.0318, certified fallback used 0.059
+T1 fails 0.02 skill 0 ties 1 hard users fail more 1: miss 0.0417, certified fallback used 0.055
+T1 fails 0.02 skill 4 ties 0 hard users fail more 1: miss 0.0513, certified fallback used 0.049
+T1 fails 0.05 skill 0 ties 0 hard users fail more 0: miss 0.0888, certified fallback used 0.252
+T1 fails 0.05 skill 2 ties 0 hard users fail more 1: miss 0.0583, certified fallback used 0.241
+T1 fails 0.05 skill 2 ties 1 hard users fail more 0: miss 0.0310, certified fallback used 0.244
+T1 fails 0.05 skill 0 ties 1 hard users fail more 1: miss 0.0545, certified fallback used 0.258
+T1 fails 0.05 skill 4 ties 0 hard users fail more 1: miss 0.0452, certified fallback used 0.240
+T1 fails 0.10 skill 0 ties 0 hard users fail more 0: miss 0.0655, certified fallback used 0.578
+T1 fails 0.10 skill 2 ties 0 hard users fail more 1: miss 0.0368, certified fallback used 0.587
+T1 fails 0.10 skill 2 ties 1 hard users fail more 0: miss 0.0285, certified fallback used 0.581
+T1 fails 0.10 skill 0 ties 1 hard users fail more 1: miss 0.0477, certified fallback used 0.593
+T1 fails 0.10 skill 4 ties 0 hard users fail more 1: miss 0.0300, certified fallback used 0.590
+T1 fails 0.30 skill 0 ties 0 hard users fail more 0: miss 0.0030, certified fallback used 0.989
+T1 fails 0.30 skill 2 ties 0 hard users fail more 1: miss 0.0027, certified fallback used 0.987
+T1 fails 0.30 skill 2 ties 1 hard users fail more 0: miss 0.0018, certified fallback used 0.991
+T1 fails 0.30 skill 0 ties 1 hard users fail more 1: miss 0.0037, certified fallback used 0.989
+T1 fails 0.30 skill 4 ties 0 hard users fail more 1: miss 0.0007, certified fallback used 0.992
+OK. Highest miss 0.0985, bound 0.1000, standard error 0.0039

@@ -129,3 +129,8 @@ Depth: **main text** = text of the paper without appendix, read by the assistant
 - **Jaensch et al. (2510.17738), agent, full:** 609 areas inside Berlin; the authors say that several cities are left for later.
 - Abstract only: 2611.16148 (calibrated early termination in vector search), 2610.40421 (adaptive wafer inspection with a conformal stop), 2607.00860, 2603.17622, 2602.18151.
 - **Not found:** a learned search that adapts to its readings, with a miss-rate guarantee calibrated at the new site, tested on unseen cities with noisy readings. Two rounds of searching, not a systematic review.
+
+## Found in the strict review, 2026-12-27 (search summaries only, not read)
+- **Best Arm Identification Based Beam Acquisition, arXiv 2307.05023:** beam choice as fixed-confidence best-arm identification; picks a beam group, then the best beam; noise depends on the mean power. **Published rival to run or discuss.** It also bears on our shortlist fallback.
+- **Learned Beam Refinement for Full-Duplex Systems, arXiv 2612.12723:** transformer neural process with calibrated early stopping for sequential probing. **Read before claiming anything about learned stopping.**
+- **Selective Conformal Risk Control** (ResearchGate 398721023) and conformal abstention papers: to check against the calibrated fallback of STRESS_G30.
