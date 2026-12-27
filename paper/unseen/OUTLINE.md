@@ -1,5 +1,7 @@
 # Outline: the unseen-city paper (version 2, 2026-12-27)
 
+**Draft 1 of the paper: [main.pdf](main.pdf).**
+
 The owner chose the **search method** as the story, not the neural network. Version 1 (network story) is in git history (commit 7a0c51c). Status words: **have** = committed result; **gap** = must be run, proved or read first. Every result is marked SIMULATED or MEASURED.
 
 ## 1. Message
@@ -23,11 +25,11 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 
 | # | Claim | Evidence | Weakest point | Status |
 |---|---|---|---|---|
-| C1 | The threshold does not carry over; 19 local users repair it | MEASURED [G34](../../Paper2/G34/REPORT.md): copied, worst site 19% to 28%; local, at most 10.5%. SIMULATED [G32](../../Paper2/G32/REPORT.md): up to 18.5% against 10.4% | Exploratory, six used sites | have |
-| C2 | Searches prepared only in simulation work at six measured sites. **Lead version (network, 4 beams per round, joint picks): 5.7 readings in 1.4 rounds, 27% below the best list [16, 37] and 22% below GP-UCB [14, 30], at 6 of 6 sites.** With 1 beam per round: network 4.4, BeamCount-64 4.5, GP-UCB 6.2 | MEASURED [G36](../../Paper2/G36/REPORT.md), [G35](../../Paper2/G35/REPORT.md), [G33](../../Paper2/G33/REPORT.md) | Used sites, no mark set. The list is cheaper if a round costs more than about 4.8 readings (1.8 to 26 by site); with 1 beam per round the limit is about one reading | have, limit goes in the abstract |
-| C3 | Stopping per user saves 26% to 33% against one length for all with the same search | MEASURED [G34](../../Paper2/G34/REPORT.md) | One length also misses less | have |
+| C1 | The threshold does not carry over; 19 local users repair it | MEASURED [G37](../../Paper2/G37/REPORT.md): copied, worst site 13% to 31% depending on the search; local, at most 11.1%. SIMULATED [G32](../../Paper2/G32/REPORT.md): up to 18.5% against 10.4% | Exploratory, six used sites | have |
+| C2 | Searches prepared only in simulation work at six measured sites. **Lead version (network, 4 beams per round, joint picks): 5.2 readings in 1.3 rounds, 27% below the best list [16, 37] and 24% below GP-UCB [21, 30], at 6 of 6 sites.** With 1 beam per round: network 3.9, BeamCount-64 4.1, GP-UCB 5.7 | MEASURED [G37](../../Paper2/G37/REPORT.md) (replaces G33, G35, G36) | Used sites. The list is cheaper if a round costs more than about 6.4 readings (1.8 to 26 by site); with 1 beam per round 1.1 | have, limit in the abstract |
+| C3 | Stopping per user saves 20% to 36% against one length for all with the same search | MEASURED [G37](../../Paper2/G37/REPORT.md) | One length also misses less | have |
 | C4 | With 256 narrow beams the network needs 12% to 37% fewer readings than the best published search (GP-UCB) in four Nepal cities with 1 beam per round. With 4 per round and joint picks: 23% fewer at 0.5 dB, **a tie at 1 dB** (development cities) | SIMULATED [G35](../../Paper2/G35/REPORT.md), [G36](../../Paper2/G36/REPORT.md); the one-time test [G31](../../Paper2/G31/REPORT.md) compared only with BeamCount | Exploratory; no ablation | have, reworded after G35 and G36 |
-| C5 | With 64 beams and 1 beam per round the network brings no dependable gain over BeamCount-64 (0.1% to 4.0%) | MEASURED [G33](../../Paper2/G33/REPORT.md) | | have, reported as a negative result |
+| C5 | With 64 beams and 1 beam per round the network brings no dependable gain over BeamCount-64 (5% [-6, 15]) | MEASURED [G37](../../Paper2/G37/REPORT.md) | | have, reported as a negative result |
 | C6 | A fallback that may fail, charged to the same 10%, removes most of the cost of noise | SIMULATED [STRESS_G30](../../Paper2/STRESS_G30/REPORT.md): 95 to 37 readings | Exploratory; labels need repeated scans, a cost that must be counted | have, repeat under protocol |
 
 ## 4. What is new, after reading
@@ -45,7 +47,7 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 | BeamCast, 2612.31604 (main text) | Unseen test cities | No stop per user, no guarantee |
 | SCAN-BEST, 2503.13801; Deng et al., 2611.07306 | Conformal beam sets; 19 local samples | Set fixed before probing |
 | Best-arm beam search, 2210.12625 (algorithm read), 2307.05023 (helper) | Stop when the best beam is known with set confidence | Assumed reading model; no learning from other sites. Run as a rival in G35 |
-| Bayesian optimisation over beams, 2512.00036 (abstract) | Gaussian-process search on measured indoor data | No prior from other sites, no calibrated stop seen. **Its search rule is our strongest rival; read in full** |
+| Bayesian optimisation over beams, 2512.00036 (read by a helper) | Expected improvement on measured indoor data, fixed budget | No prior from other sites, no calibrated stop. Not run; our GP-UCB rival follows 0912.3995 and 1206.6402 |
 
 **We must not claim:** first conformal stopping, first learned beam search that stops per user, first simulation-to-measurement beam model, first unseen cities, a new conformal principle.
 
@@ -71,6 +73,6 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 | 2 | Ablations of the network: no noise in training, no noise size, strongest reading served | Development cities, same steps and seeds | Drop what does not matter | about 2 hours of training |
 | 3 | Time model for both parts, including the 44 local sweeps | Stored traces | none | short |
 | 4 | Calibrated fallback with label cost, by protocol | Development cities | | short |
-| 5 | Write the proof as one short theorem | [SAFE_STOP](../../Paper2/G28/SAFE_STOP.md) and the stress-test protocol | | short |
-| 6 | Reading: 2512.00036 in full, rest of SCAN-BEST and 1812.07722 | | | short |
+| 5 | **Theorem: written** in draft 1 | | | done |
+| 6 | Reading: rest of SCAN-BEST and 1812.07722 (2512.00036 done) | | | short |
 | 7 | Fresh confirmation | Locked simulated city, one run | One run | **owner's approval** |

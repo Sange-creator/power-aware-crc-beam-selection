@@ -1,5 +1,7 @@
 # G36: the network picks its four beams jointly (SIMULATED development; MEASURED, exploratory)
 
+> **Measured numbers replaced by [G37](../G37/REPORT.md) (E34):** site B was used here with a known recording fault.
+
 2026-12-27. [Protocol](PROTOCOL.md) pushed before any result (commit 5c7ca8c). Same weights as before; only the choice of the four beams of a round changed. The rule was tuned on simulated training towers only.
 
 ## Outcome

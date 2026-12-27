@@ -20,7 +20,9 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Update 2026-12-27 (measured sites):** a version of the network for 64 beams, trained only in simulated cities, was run on the six measured sites, all used before. It needs 4.3 to 4.5 readings, the best rival (no neural network) 4.5, the best fixed list 7.8. So searching beam by beam helps on real data, but the network does not beat the simpler search there, and our main mark failed. See [G33](../Paper2/G33/REPORT.md).
 
-> **Update 2026-12-27 (joint picks, newest):** when the network chooses the four beams of a round together, it ties with the published Bayesian search at 1 dB noise in simulation (we needed a 10% lead, so this test failed). On the six measured sites, all used before, it needs 5.7 readings in 1.4 rounds, against 7.3 for the Bayesian search and 7.8 for the best fixed list. See [G36](../Paper2/G36/REPORT.md).
+> **Update 2026-12-27 (first draft of the unseen-city paper, newest):** the [draft](../paper/unseen/main.pdf) is written. While writing we found that the recent measured tests had used a recording with a known position fault. Repaired: the network needs 5.2 readings in 1.3 rounds, the Bayesian search 6.9, the best list 7.1. These replace the measured numbers in the updates below. See [G37](../Paper2/G37/REPORT.md).
+
+> **Update 2026-12-27 (joint picks):** when the network chooses the four beams of a round together, it ties with the published Bayesian search at 1 dB noise in simulation (we needed a 10% lead, so this test failed). On the six measured sites, all used before, it needs 5.7 readings in 1.4 rounds, against 7.3 for the Bayesian search and 7.8 for the best fixed list. See [G36](../Paper2/G36/REPORT.md).
 
 > **Update 2026-12-27 (published rivals):** a Bayesian search from the literature, given the same local help as ours, needs fewer readings than our network in the main simulated setting (1 dB noise, 4 beams per round). The 37% saving in the next update holds only against our own earlier rival. With one beam per round the network is still ahead. See [G35](../Paper2/G35/REPORT.md).
 

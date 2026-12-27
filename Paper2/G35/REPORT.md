@@ -1,5 +1,7 @@
 # G35: published rivals (SIMULATED and MEASURED, exploratory)
 
+> **Measured numbers replaced by [G37](../G37/REPORT.md) (E34):** site B was used here with a known recording fault.
+
 2026-12-27. [Protocol](PROTOCOL.md) pushed before any result; code, settings and development results frozen in [FROZEN](FROZEN) (commit a08f3c5) before the Nepal run.
 
 ## Outcome

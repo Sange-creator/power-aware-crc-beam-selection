@@ -1,5 +1,7 @@
 # G33: the search network on measured sites (trained SIMULATED, tested MEASURED, exploratory)
 
+> **Measured numbers replaced by [G37](../G37/REPORT.md) (E34):** site B was used here with a known recording fault.
+
 2026-12-27. Protocol: [PROTOCOL.md](PROTOCOL.md), written before training. Code, weights and cuts were locked in [FROZEN](FROZEN) and pushed (commit 6daef48) before sites F, H and C were run. All six sites had been used by earlier methods, so this is not a fresh confirmation.
 
 ## Outcome

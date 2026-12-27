@@ -1,0 +1,56 @@
+MEASURED, exploratory, scenario 3 repaired. Sites A B E F H C, 25 + 19 local sweeps, 100 splits
+
+network, 1 per round
+  local threshold    misses % [ 9.9  9.9  9.3  9.9 10.2 10.3] readings [3.6 4.2 4.3 3.4 4.6 3.2] mean 3.87 rounds 3.87
+  one common length  misses % [6.8 8.5 7.6 7.3 7.9 8. ] readings [4.9 6.3 7.2 5.6 5.4 4.7] mean 5.68 rounds 5.68
+  copied threshold   misses % [ 8.8 10.6 13.4  9.5 10.5 10. ] readings [3.4 3.6 3.4 3.2 3.6 2.9] mean 3.33 rounds 3.33
+  target kept (10% + 2 SE) at 6 of 6; runs [3.99 3.83 3.79] copied, by run, worst site [10.7 14.5 15.5]
+
+network, joint picks, 4 per round
+  local threshold    misses % [8.3 9.1 8.9 8.6 8.6 6.3] readings [5.1 5.4 5.7 5.1 5.3 4.7] mean 5.20 rounds 1.30
+  one common length  misses % [4.7 5.8 5.  4.1 5.2 4.6] readings [7.5 8.8 9.7 8.5 7.8 6.4] mean 8.09 rounds 2.02
+  copied threshold   misses % [10.2 14.4 19.5 14.2  9.9  8.1] readings [4.4 4.3 4.2 4.4 4.4 4.1] mean 4.31 rounds 1.08
+  target kept (10% + 2 SE) at 6 of 6; runs [5.3  5.11 5.19] copied, by run, worst site [17.4 20.2 20.9]
+
+BeamCount-64, 1 per round
+  local threshold    misses % [ 9.4 10.2  9.6  9.4  9.9  9.9] readings [4.3 3.6 4.7 3.7 4.2 4. ] mean 4.07 rounds 4.07
+  one common length  misses % [6.6 7.1 7.7 7.1 7.8 7.7] readings [5.3 5.6 6.6 5.8 5.3 5.4] mean 5.67 rounds 5.67
+  copied threshold   misses % [13.7  4.2 17.2 11.5  6.3 10.3] readings [3.4 4.3 3.3 3.3 4.5 4.1] mean 3.84 rounds 3.84
+  target kept (10% + 2 SE) at 6 of 6; runs [4.07] copied, by run, worst site [17.2]
+
+GP-UCB, 1 per round
+  local threshold    misses % [10.8  9.2  9.7  9.6 11.1  9.5] readings [4.8 5.9 6.8 5.1 6.5 4.9] mean 5.66 rounds 5.66
+  one common length  misses % [7.9 7.6 7.7 8.1 8.6 8. ] readings [6.1 7.5 8.1 7.  7.7 6. ] mean 7.07 rounds 7.07
+  copied threshold   misses % [12.9 20.5 31.2 22.2 18.4 19.1] readings [4.3 3.7 1.7 3.  4.3 2.7] mean 3.27 rounds 3.27
+  target kept (10% + 2 SE) at 6 of 6; runs [5.66] copied, by run, worst site [31.2]
+
+GP-UCB, 4 per round
+  local threshold    misses % [ 9.8  9.2  9.8 10.  10.3  8.2] readings [6.3 7.  7.3 6.4 8.2 6. ] mean 6.86 rounds 1.72
+  one common length  misses % [5.1 5.3 5.3 4.9 6.  5. ] readings [ 8.6  9.6  9.8  9.2 10.4  7.6] mean 9.21 rounds 2.30
+  copied threshold   misses % [10.3 16.7 22.2 16.4 18.  11.6] readings [5.7 4.8 4.  4.8 5.3 4.9] mean 4.93 rounds 1.23
+  target kept (10% + 2 SE) at 6 of 6; runs [6.86] copied, by run, worst site [22.2]
+
+kernel list, settings chosen on repaired sites: misses % [5.4 7.2 7.3 6.5 5.8 7.9] readings [ 6.5  8.2  7.9  6.5  6.7 12.3] mean 8.01
+
+kernel list, old settings: misses % [5.4 7.2 7.2 7.3 5.1 8.2] readings [6.5 8.2 7.  5.6 6.4 9. ] mean 7.11
+
+net4 against new: +35.1% [0.227 0.492] fewer at 6 of 6
+net4 against old: +26.9% [0.161 0.375] fewer at 6 of 6
+net4 against gp4: +24.3% [0.205 0.296] fewer at 6 of 6
+net4 against net4 common: +35.8% [0.314 0.393] fewer at 6 of 6
+net1 against gp1: +31.6% [0.286 0.347] fewer at 6 of 6
+count1 against gp1: +28.1% [0.193 0.349] fewer at 6 of 6
+net1 against count1: +5.0% [-0.064  0.149] fewer at 4 of 6
+net1 against net1 common: +31.9% [0.243 0.378] fewer at 6 of 6
+count1 against count1 common: +28.2% [0.229 0.332] fewer at 6 of 6
+gp1 against gp1 common: +19.9% [0.169 0.237] fewer at 6 of 6
+gp4 against gp4 common: +25.5% [0.227 0.283] fewer at 6 of 6
+net1 against new: +51.7% [0.4   0.639] fewer at 6 of 6
+count1 against new: +49.2% [0.38  0.593] fewer at 6 of 6
+gp4 against new: +14.4% [-0.06   0.348] fewer at 5 of 6
+gp1 against new: +29.4% [0.136 0.459] fewer at 6 of 6
+net1: the list is cheaper if a round costs more than 1.44 readings; by site [1.1 1.3 1.1 1.3 0.6 4.1]
+net4: the list is cheaper if a round costs more than 9.42 readings; by site [ 5.4  8.2  5.2  5.   4.5 46.7]
+count1: the list is cheaper if a round costs more than 1.28 readings; by site [0.7 1.8 0.9 1.  0.8 2.7]
+gp1: the list is cheaper if a round costs more than 0.51 readings; by site [0.5 0.5 0.2 0.3 0.  1.9]
+gp4: the list is cheaper if a round costs more than 1.61 readings; by site [ 0.4  1.7  0.7  0.2 -1.4 12.3]

@@ -1,3 +1,7 @@
+## 2026-12-27 | G37, recording fault repaired in the search results; first draft of the unseen-city paper
+
+Owner approved the draft ("Yes, write it"). While writing: G33 to G36 had used scenario 3 without the lag repair of G22 (E34). [G37](../Paper2/G37/REPORT.md), protocol first, MEASURED, exploratory, six used sites: network with 4 per round 5.2 readings in 1.3 rounds, GP-UCB 6.9, stronger list 7.1 (27% [16, 37] and 24% [21, 30] fewer). The copied threshold still fails, worst site 19.5% (28.4% before the repair). [Draft 1](../paper/unseen/main.pdf), 5 pages, with theorem, two figures, two tables. 2512.00036 read: it uses expected improvement, so it is not the source of our GP-UCB rival.
+
 ## 2026-12-27 | G36, joint picks: tie at 1 dB (MAIN MARK FAILED), clear gain on measured sites
 
 Owner approved ("Yes, test it"). Same weights; the four beams of a round are now chosen with the earlier ones in mind, tuned on simulated training towers. [G36](../Paper2/G36/REPORT.md): SIMULATED 1 dB 27.1 against 27.3 for GP-UCB (10% needed, failed), 0.5 dB 14.1 against 18.3. MEASURED, exploratory, 4 per round: 5.7 readings in 1.4 rounds against 7.3 for GP-UCB and 7.8 in one round for the best list. The search now beats the list unless a round costs more than about 4.8 readings. Nepal not run, by the rule set before.
