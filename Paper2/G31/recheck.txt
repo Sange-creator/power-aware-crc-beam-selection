@@ -1,0 +1,5 @@
+Main setting, 1 dB, 4 per round, 25 local sweeps, 40 draws
+v3_0   readings 80.8 misses 0.0913
+v3_1   readings 111.1 misses 0.0891
+v3_2   readings 96.5 misses 0.0882
+rival  readings 148.8 misses 0.0872
