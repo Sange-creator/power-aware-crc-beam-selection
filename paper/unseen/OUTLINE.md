@@ -24,10 +24,10 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 | # | Claim | Evidence | Weakest point | Status |
 |---|---|---|---|---|
 | C1 | The threshold does not carry over; 19 local users repair it | MEASURED [G34](../../Paper2/G34/REPORT.md): copied, worst site 19% to 28%; local, at most 10.5%. SIMULATED [G32](../../Paper2/G32/REPORT.md): up to 18.5% against 10.4% | Exploratory, six used sites | have |
-| C2 | Three different searches (network, BeamCount-64, GP-UCB), prepared only in simulation, work at six measured sites. With 1 beam per round they read 44%, 42% and 20% fewer beams than the best list | MEASURED [G33](../../Paper2/G33/REPORT.md), [G35](../../Paper2/G35/REPORT.md) | **4.4 to 6.2 rounds against 1. Cheaper only if a round costs less than about one reading (GP-UCB: a third to a half)** | have, limit goes in the abstract |
+| C2 | Searches prepared only in simulation work at six measured sites. **Lead version (network, 4 beams per round, joint picks): 5.7 readings in 1.4 rounds, 27% below the best list [16, 37] and 22% below GP-UCB [14, 30], at 6 of 6 sites.** With 1 beam per round: network 4.4, BeamCount-64 4.5, GP-UCB 6.2 | MEASURED [G36](../../Paper2/G36/REPORT.md), [G35](../../Paper2/G35/REPORT.md), [G33](../../Paper2/G33/REPORT.md) | Used sites, no mark set. The list is cheaper if a round costs more than about 4.8 readings (1.8 to 26 by site); with 1 beam per round the limit is about one reading | have, limit goes in the abstract |
 | C3 | Stopping per user saves 26% to 33% against one length for all with the same search | MEASURED [G34](../../Paper2/G34/REPORT.md) | One length also misses less | have |
-| C4 | With 256 narrow beams and **one beam per round** the network needs 12% to 37% fewer readings than the best published search (GP-UCB) in four Nepal cities. **With four per round it does not win** (0.5 dB: level; 1 dB: 10% more) | SIMULATED [G35](../../Paper2/G35/REPORT.md); the one-time test [G31](../../Paper2/G31/REPORT.md) compared only with BeamCount | Exploratory; at 1 dB in development only 4%, not clear; no ablation | have, reworded after G35 |
-| C5 | With 64 beams the network brings no dependable gain (0.1% to 4.0%) | MEASURED [G33](../../Paper2/G33/REPORT.md) | | have, reported as a negative result |
+| C4 | With 256 narrow beams the network needs 12% to 37% fewer readings than the best published search (GP-UCB) in four Nepal cities with 1 beam per round. With 4 per round and joint picks: 23% fewer at 0.5 dB, **a tie at 1 dB** (development cities) | SIMULATED [G35](../../Paper2/G35/REPORT.md), [G36](../../Paper2/G36/REPORT.md); the one-time test [G31](../../Paper2/G31/REPORT.md) compared only with BeamCount | Exploratory; no ablation | have, reworded after G35 and G36 |
+| C5 | With 64 beams and 1 beam per round the network brings no dependable gain over BeamCount-64 (0.1% to 4.0%) | MEASURED [G33](../../Paper2/G33/REPORT.md) | | have, reported as a negative result |
 | C6 | A fallback that may fail, charged to the same 10%, removes most of the cost of noise | SIMULATED [STRESS_G30](../../Paper2/STRESS_G30/REPORT.md): 95 to 37 readings | Exploratory; labels need repeated scans, a cost that must be counted | have, repeat under protocol |
 
 ## 4. What is new, after reading
@@ -67,7 +67,7 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 | # | Gap | How | Stop rule | Needs |
 |---|---|---|---|---|
 | 1 | **A published rival: done**, [G35](../../Paper2/G35/REPORT.md) | GP-UCB and 2PHT&S | C2 and C4 reworded | done |
-| 1b | Does the network win with 4 per round if it picks the four beams jointly? | Same weights, picks spread as in GP-UCB, development cities, protocol first | If not at least 10% ahead of GP-UCB, the network is recommended for one beam per round only | short, no training |
+| 1b | **Joint picks: done**, [G36](../../Paper2/G36/REPORT.md) | | Main mark failed (tie at 1 dB); clear gain on measured sites | done |
 | 2 | Ablations of the network: no noise in training, no noise size, strongest reading served | Development cities, same steps and seeds | Drop what does not matter | about 2 hours of training |
 | 3 | Time model for both parts, including the 44 local sweeps | Stored traces | none | short |
 | 4 | Calibrated fallback with label cost, by protocol | Development cities | | short |

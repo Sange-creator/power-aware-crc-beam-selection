@@ -1,3 +1,7 @@
+## 2026-12-27 | G36, joint picks: tie at 1 dB (MAIN MARK FAILED), clear gain on measured sites
+
+Owner approved ("Yes, test it"). Same weights; the four beams of a round are now chosen with the earlier ones in mind, tuned on simulated training towers. [G36](../Paper2/G36/REPORT.md): SIMULATED 1 dB 27.1 against 27.3 for GP-UCB (10% needed, failed), 0.5 dB 14.1 against 18.3. MEASURED, exploratory, 4 per round: 5.7 readings in 1.4 rounds against 7.3 for GP-UCB and 7.8 in one round for the best list. The search now beats the list unless a round costs more than about 4.8 readings. Nepal not run, by the rule set before.
+
 ## 2026-12-27 | G35, published rivals: a Bayesian search beats the network in the main setting
 
 Owner approved ("Yes, test it"). [G35](../Paper2/G35/REPORT.md), protocol first. GP-UCB with the same local sweeps, simulated tuning and calibration: SIMULATED 1 dB, 4 per round 27.3 readings against 32.8 for the network (development) and 33.9 against 37.3 (Nepal). **Marks 2 and 3 failed; the claim of 37% against the best rival is limited to our own rival (E33).** With 1 beam per round the network leads (Nepal 12% to 37%), and on MEASURED sites network and BeamCount-64 need 28% to 30% fewer readings than GP-UCB. The best-arm search 2PHT&S is far behind.

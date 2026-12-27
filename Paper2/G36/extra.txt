@@ -1,0 +1,6 @@
+MEASURED, 4 per round, network joint picks against GP-UCB: +22.1% [0.139 0.301], sites fewer 6/6, runs +20.9% +22.5% +22.8%
+MEASURED, 4 per round, network joint picks against kernel list: +26.5% [0.163 0.365], sites fewer 6/6, runs +25.5% +27.0% +27.2%
+kernel list by site: readings [ 6.6 12.   7.1  5.5  6.5  9. ] misses [0.056 0.077 0.068 0.076 0.056 0.08 ]
+mean readings 5.71, rounds 1.43; the list (7.77 in 1 round) is cheaper only if a round costs more than 4.8 readings; by site 4.6 3.5 3.4 1.8 2.9 26.4
+SIMULATED 0.5 dB by cut (0, 0.02, 0.05, 0.1, 0.2, 0.4): network 24.4 (0.095) 16.6 (0.094) 14.2 (0.093) 14.1 (0.093) 14.8 (0.093) 15.9 (0.093) | GP-UCB 20.9 (0.097) 18.9 (0.097) 18.3 (0.097) 18.7 (0.097) 20.1 (0.097) 22.0 (0.096)
+SIMULATED 1.0 dB by cut (0, 0.02, 0.05, 0.1, 0.2, 0.4): network 44.2 (0.088) 32.2 (0.087) 27.3 (0.085) 27.1 (0.085) 28.5 (0.084) 30.1 (0.085) | GP-UCB 34.6 (0.092) 29.3 (0.092) 27.3 (0.092) 27.7 (0.092) 29.5 (0.092) 31.7 (0.092)
