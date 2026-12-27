@@ -15,7 +15,7 @@ Status words: **have** = committed result; **gap** = must be run, proved or read
 
 | # | Claim | Evidence | Weakest point | Status |
 |---|---|---|---|---|
-| C1 | In four unseen cities the frozen network needs 37% fewer readings than the best rival at 1 dB, 4 per round [26, 47]; 46% at 0.5 dB; 18% without noise | [G31](../../Paper2/G31/REPORT.md), protocol and hashes first | Simulated; cities opened by older methods; runs differ (45, 27, 39%) | have |
+| C1 | In four unseen cities the frozen network needs 37% fewer readings than the best rival at 1 dB, 4 per round [26, 47]; 46% at 0.5 dB; 18% without noise | [G31](../../Paper2/G31/REPORT.md), protocol and hashes first | Simulated; cities opened by older methods; runs differ (45, 27, 39%); at 1 dB two thirds of the readings are fallback, so the total depends on its price (41% less in the search part alone) | have |
 | C2 | A copied threshold misses up to 18.5% at a tower; 19 local users bring the mean to at most 10% | [G32](../../Paper2/G32/REPORT.md), G31 | Exploratory | have, repeat by protocol |
 | C3 | The guarantee holds for a non-monotone, noisy search whose served beam may change, with a noisy fallback | [SAFE_STOP](../../Paper2/G28/SAFE_STOP.md), [G29](../../Paper2/G29/REPORT.md) | Small step beyond known results; average only; known noise size | have, short proof to write |
 | C4 | Training with noise is what makes it work at 1 dB (469 to about 49 readings on development cities, 1 per round) | [G30](../../Paper2/G30/REPORT.md) | v3 also got the noise level and a served-beam output; not separated | **gap: ablation** |

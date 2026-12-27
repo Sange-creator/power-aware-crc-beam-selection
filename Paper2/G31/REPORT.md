@@ -34,6 +34,18 @@ Without noise the older methods need more: tuned kernel 28.8, Hybrid 31.8, free 
 
 The 19 calibration sweeps are still needed in all three rows. The gain does not depend on having many local sweeps, and local sweeps still help: 25 of them save 77 readings per request, so they are paid back after about 83 requests.
 
+## Where the saving comes from (added 2026-12-27, computed from `result.npz`)
+A fallback costs well over 1,000 readings at 1 dB, so its price matters. Readings split into search and fallback:
+
+| Setting | Network: search + fallback | Best rival: search + fallback | Saving in the search part alone |
+|---|---|---|---|
+| 0.5 dB, 1 | 14.8 + 0.5 | 18.7 + 4.7 | 21% |
+| 1 dB, 1 | 22.4 + 40.7 | 31.0 + 52.0 | 28% |
+| 0.5 dB, 4 | 22.4 + 1.7 | 35.0 + 9.5 | 36% |
+| **1 dB, 4** | 28.5 + 66.9 | 48.5 + 102.8 | **41%** |
+
+At 1 dB about two thirds of all readings are fallback, for both methods. The network is ahead in both parts, but the totals depend on how the fallback is priced: a cheaper one would change them.
+
 ## Checks
 - `recheck.py`, with separately written stopping, fallback and averaging and other random draws: 80.8, 111.1 and 96.5 readings for the runs and 148.8 for the rival (35% fewer), misses 8.7% to 9.1%.
 - All frozen files still match their hashes.
@@ -51,3 +63,5 @@ The 19 calibration sweeps are still needed in all three rows. The gain does not 
 
 ## Files
 `summary.txt`, `result.npz`, `FROZEN`, `recheck.txt`, `play_*.log`. Run time: 56 minutes for the three networks, alongside 48 minutes for the rivals, on an Apple M1. The four cities are now used up for this method.
+
+**Note on `PROTOCOL.md`.** Commit 49530bb replaced this file by mistake with the protocol of another test (now in `Paper2/STRESS_G30/`), written by a second session working in the same folder at 13:44, after the test and its report. The original of commit cd37d68 was restored the same day and matches its hash in `FROZEN`.
