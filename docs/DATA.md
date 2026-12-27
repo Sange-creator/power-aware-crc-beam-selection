@@ -141,3 +141,6 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 ## 2026-12-24 · Measured letter
 
 paper/wcl/INPUTS identifies the exact processed files from entry 1 by SHA-256. Development scenarios 1, 2, 3, 4 and 7 only. No new measurements.
+
+## 2026-12-27 · G31, use of the simulated Nepal cities
+Pokhara (areas 4, 5, 8), Biratnagar, Bharatpur and Butwal, 18 towers, 3 m position files, were used once for the test of the frozen search network ([G31](../Paper2/G31/REPORT.md)). They are used up for this method as well: no tuning on them. No download. The locked cities of `Paper2/G1/CITIES.md` stay closed.

@@ -1,3 +1,7 @@
+## 2026-12-27 | G31, one-time test in four unseen cities (SIMULATED), PASSED
+
+Owner approved ("Yes, freeze and test"). The G30 network, frozen with hashes and protocol pushed first, was run once on 18 towers in Pokhara, Biratnagar, Bharatpur and Butwal. **All four marks met.** Main setting (1 dB, 4 per round): 95.4 readings against 151.3 for the best rival, 37.0% fewer [26.4, 46.5], 4 of 4 cities, misses 8.8%; the three training runs save 45%, 27% and 39%. At 0.5 dB, 4 per round 46.0% fewer; without noise 18.3%. With 6 or 0 local sweeps the saving stays near 35% to 38%. Separately written recheck agrees. Older methods had used these cities, so not a fully fresh confirmation; nothing measured. [Report](../Paper2/G31/REPORT.md).
+
 ## 2026-12-26 | G30, noise-aware search network (SIMULATED development)
 
 The owner lifted the training pause ("Yes, train it"). Three training runs of a network that has seen reading noise, is told its size and chooses the beam it serves; BeamCount got the same help. **Main mark (1 dB, 4 per round) passed by all three runs:** 75.9, 111.8 and 79.5 readings against 191.5, saving 60%, 42% and 59%. At 0.5 dB with 4 per round 42% to 50%. **Mark 1 missed by runs 1 and 2:** 10.2% and 10.1% misses without noise; with calibration users redrawn 100 times the means are 9.9% to 10.1%, so this is chance (exploratory). If the rival may pick its best stopping setting afterwards, the main saving is 32% to 54%; quote that. No leak. Not a fresh test. [Report](../Paper2/G30/REPORT.md).
