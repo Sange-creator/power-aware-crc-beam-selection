@@ -1,0 +1,11 @@
+SIMULATED development cities, 256 beams, 4 per round, joint picks, calibrated fallback. Means of five cities, cut 0.1
+
+noise 1.0 dB   <- main
+full 0:  25.5 (0.088) fallback 0.013, worst tower 0.096, by city [29.1 33.1 27.5 26.2 11.6]; best cut 0.1: 25.5
+full 1:  28.8 (0.083) fallback 0.018, worst tower 0.089, by city [30.2 38.5 31.5 27.8 16.3]; best cut 0.1: 28.8
+full 2:  27.0 (0.083) fallback 0.014, worst tower 0.089, by city [31.2 32.8 29.7 28.  13.2]; best cut 0.1: 27.0
+
+noise 0.5 dB
+full 0:  13.8 (0.094) fallback 0.001, worst tower 0.105, by city [16.2 15.8 16.6 12.8  7.6]; best cut 0.1: 13.8
+full 1:  14.4 (0.093) fallback 0.001, worst tower 0.098, by city [17.1 16.3 17.9 12.8  7.9]; best cut 0.1: 14.4
+full 2:  14.1 (0.093) fallback 0.001, worst tower 0.099, by city [17.2 15.2 17.8 12.7  7.4]; best cut 0.1: 14.1

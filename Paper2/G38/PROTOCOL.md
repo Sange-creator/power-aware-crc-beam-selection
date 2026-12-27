@@ -26,3 +26,6 @@ At least 10% more readings on average, **and** every run of the variant needs mo
 
 ## Limits known beforehand
 The pick rule and the cut were chosen for the full network, which favours it. As a check every variant is also scored with its own best cut. Each test takes out one part only, so parts that replace each other can both look useless. Few sites and cities.
+
+## Addition, 2026-12-28, after the first results
+At 0.5 dB "withheld" needs 9% more readings, inside the band above, so runs 1 and 2 are trained as the rule asks. Runs 1 and 2 are also trained for "clean" and "strongest". The rule does not ask for that (their effects are far above 10%), but it turns a sign from one run into a result. Nothing else changes.

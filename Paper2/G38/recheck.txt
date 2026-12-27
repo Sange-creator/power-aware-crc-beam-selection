@@ -1,0 +1,12 @@
+MEASURED readings (misses), mean of six sites, 10 splits, runs 0 1 2
+full     5.42 (0.077) 4.93 (0.089) 5.25 (0.080) mean 5.2
+nomatch  5.44 (0.075) 5.07 (0.085) 5.22 (0.086) mean 5.24
+noattn   5.32 (0.079) 5.40 (0.081) 5.61 (0.074) mean 5.44
+plain    7.73 (0.091) 7.09 (0.091) 7.31 (0.083) mean 7.38
+SIMULATED 1 dB, 256 beams, 5 towers: readings if a search that never stops costs 72 + 320, fallback failures left out
+full 0       16.1 (0.086)
+full 1       18.1 (0.087)
+full 2       17.5 (0.086)
+clean 0      104.5 (0.086)
+withheld 0   22.6 (0.075)
+strongest 0  115.0 (0.088)
