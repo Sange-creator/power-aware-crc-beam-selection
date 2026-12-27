@@ -25,11 +25,13 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 
 | # | Claim | Evidence | Weakest point | Status |
 |---|---|---|---|---|
-| C1 | The threshold does not carry over; 19 local users repair it | MEASURED [G37](../../Paper2/G37/REPORT.md): copied, worst site 13% to 31% depending on the search; local, at most 11.1%. SIMULATED [G32](../../Paper2/G32/REPORT.md): up to 18.5% against 10.4% | Exploratory, six used sites | have |
-| C2 | Searches prepared only in simulation work at six measured sites. **Lead version (network, 4 beams per round, joint picks): 5.2 readings in 1.3 rounds, 27% below the best list [16, 37] and 24% below GP-UCB [21, 30], at 6 of 6 sites.** With 1 beam per round: network 3.9, BeamCount-64 4.1, GP-UCB 5.7 | MEASURED [G37](../../Paper2/G37/REPORT.md) (replaces G33, G35, G36) | Used sites. The list is cheaper if a round costs more than about 6.4 readings (1.8 to 26 by site); with 1 beam per round 1.1 | have, limit in the abstract |
+| C1 | The threshold does not carry over; 19 local users repair it | MEASURED [G37](../../Paper2/G37/REPORT.md): copied, worst site 13% to 32% depending on the search; local, at most 11.1%. SIMULATED [G32](../../Paper2/G32/REPORT.md): up to 18.5% against 10.4% | Exploratory, six used sites | have |
+| C2 | Searches prepared only in simulation work at six measured sites. **Lead version (network, 4 beams per round, joint picks): 5.2 readings in 1.3 rounds, 27% below the best list [16, 37] and 18% below the best Bayesian search, GP-EI [14, 24], at 6 of 6 sites.** With 1 beam per round: network 3.9, BeamCount-64 4.1, GP-EI 5.5 | MEASURED [G37](../../Paper2/G37/REPORT.md), [G39](../../Paper2/G39/REPORT.md) | Used sites. The list is cheaper if a round costs more than about 6.4 readings (1.8 to 26 by site); with 1 beam per round 1.1 | have, limit in the abstract |
 | C3 | Stopping per user saves 20% to 36% against one length for all with the same search | MEASURED [G37](../../Paper2/G37/REPORT.md) | One length also misses less | have |
-| C4 | With 256 narrow beams the network needs 12% to 37% fewer readings than the best published search (GP-UCB) in four Nepal cities with 1 beam per round. With 4 per round and joint picks: 23% fewer at 0.5 dB, **a tie at 1 dB** (development cities) | SIMULATED [G35](../../Paper2/G35/REPORT.md), [G36](../../Paper2/G36/REPORT.md); the one-time test [G31](../../Paper2/G31/REPORT.md) compared only with BeamCount | Exploratory; no ablation | have, reworded after G35 and G36 |
+| C4 | With 256 narrow beams the network needs 16% to 21% fewer readings than GP-EI with 1 beam per round at 0 and 0.5 dB, and 10% fewer with 4 per round and joint picks at 0.5 dB (development). **No clear difference at 1 dB**; with independent picks it loses in Nepal | SIMULATED [G39](../../Paper2/G39/REPORT.md); the one-time test [G31](../../Paper2/G31/REPORT.md) compared only with BeamCount | Exploratory | have, reworded after G39 |
 | C5 | With 64 beams and 1 beam per round the network brings no dependable gain over BeamCount-64 (5% [-6, 15]) | MEASURED [G37](../../Paper2/G37/REPORT.md) | | have, reported as a negative result |
+| C7 | Varied training signals carry the search to real sites (41% more readings without them, only 10% more in simulation); the structure of the network does not matter at 64 beams | MEASURED [G38](../../Paper2/G38/REPORT.md) | One part at a time | have |
+| C8 | The miss rate holds with 12 to 44 local sweeps; the lead over the best rival needs about 12 context sweeps | MEASURED [G40](../../Paper2/G40/REPORT.md) | Two of three marks failed; used sites | have, reported with the failed marks |
 | C6 | A fallback that may fail, charged to the same 10%, removes most of the cost of noise | SIMULATED [STRESS_G30](../../Paper2/STRESS_G30/REPORT.md): 95 to 37 readings | Exploratory; labels need repeated scans, a cost that must be counted | have, repeat under protocol |
 
 ## 4. What is new, after reading
@@ -47,7 +49,7 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 | BeamCast, 2612.31604 (main text) | Unseen test cities | No stop per user, no guarantee |
 | SCAN-BEST, 2503.13801; Deng et al., 2611.07306 | Conformal beam sets; 19 local samples | Set fixed before probing |
 | Best-arm beam search, 2210.12625 (algorithm read), 2307.05023 (helper) | Stop when the best beam is known with set confidence | Assumed reading model; no learning from other sites. Run as a rival in G35 |
-| Bayesian optimisation over beams, 2512.00036 (read by a helper) | Expected improvement on measured indoor data, fixed budget | No prior from other sites, no calibrated stop. Not run; our GP-UCB rival follows 0912.3995 and 1206.6402 |
+| Bayesian optimisation over beams, 2512.00036 (read by a helper) | Expected improvement on measured indoor data, fixed budget | No prior from other sites, no calibrated stop. Its pick rule is our strongest rival, GP-EI (G39); its full procedure not run |
 
 **We must not claim:** first conformal stopping, first learned beam search that stops per user, first simulation-to-measurement beam model, first unseen cities, a new conformal principle.
 
@@ -70,7 +72,8 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 |---|---|---|---|---|
 | 1 | **A published rival: done**, [G35](../../Paper2/G35/REPORT.md) | GP-UCB and 2PHT&S | C2 and C4 reworded | done |
 | 1b | **Joint picks: done**, [G36](../../Paper2/G36/REPORT.md) | | Main mark failed (tie at 1 dB); clear gain on measured sites | done |
-| 2 | Ablations of the network: no noise in training, no noise size, strongest reading served | Development cities, same steps and seeds | Drop what does not matter | about 2 hours of training |
+| 2 | **Ablations: done**, [G38](../../Paper2/G38/REPORT.md); two more runs of the 256-beam variants in training | | | |
+| 2b | **Expected-improvement rival: done**, [G39](../../Paper2/G39/REPORT.md); **fewer local sweeps: done**, [G40](../../Paper2/G40/REPORT.md) | | | |
 | 3 | Time model for both parts, including the 44 local sweeps | Stored traces | none | short |
 | 4 | Calibrated fallback with label cost, by protocol | Development cities | | short |
 | 5 | **Theorem: written** in draft 1 | | | done |

@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-A millimeter-wave base station at a new site must find a good beam for each user from few beam readings. We train an adaptive beam search only in ray-traced cities and ask what carries over to a real site. The search does; the rule for when to stop does not. With a stopping threshold copied from simulation, a neural search misses the 1~dB target for up to \copyNet\% of requests at one of six measured 60~GHz sites, against a goal of 10\%. We set the threshold again with 19 local users by conformal risk control on the whole search, which bounds the average miss rate by 10\% if new users resemble those 19. With 25 further local sweeps as context, the search then reads \leadR{} of 64 beams in \leadRounds{} feedback rounds on average, \saveList\% fewer readings than the best calibrated beam list and \saveGP\% fewer than a Bayesian search given the same help. The list needs one round and stays cheaper if a round costs more than about \breakeven{} readings. In simulated cities with 256 beams and noisy readings, the neural search leads the Bayesian search when one beam is read per round, but only ties it at 1~dB noise with four. All six measured sites had been used in earlier work of ours, so the measured gains await confirmation at a fresh site.
+A millimeter-wave base station at a new site must find a good beam for each user from few beam readings. We train an adaptive beam search only in ray-traced cities and ask what carries over to a real site. The search does; the rule for when to stop does not. With a stopping threshold copied from simulation, a neural search misses the 1~dB target for up to \copyNet\% of requests at one of six measured 60~GHz sites, against a goal of 10\%. We set the threshold again with 19 local users by conformal risk control on the whole search, which bounds the average miss rate by 10\% if new users resemble those 19. With 25 further local sweeps as context, the search then reads \leadR{} of 64 beams in \leadRounds{} feedback rounds on average, \saveList\% fewer readings than the best calibrated beam list and \saveGP\% fewer than the best of two Bayesian searches given the same help. The list needs one round and stays cheaper if a round costs more than about \breakeven{} readings. In simulated cities with 256 beams the neural search leads the Bayesian search without noise and at 0.5~dB noise, but not at 1~dB. What carries it to real streets is varied training signals, not the structure of the network. All six measured sites had been used in earlier work of ours, so the measured gains await confirmation at a fresh site.
 \end{abstract}
 \begin{IEEEkeywords}
 Beam alignment, conformal risk control, distribution shift, millimeter wave, sequential search, simulation-to-real transfer.
@@ -36,7 +36,8 @@ A search has two parts. One decides \emph{where to look next}. The other decides
 \item \emph{The threshold does not carry over.} Copied from simulation, it lets the neural search miss up to \copyNet\% and a Bayesian search up to \copyGP\% at the worst of six measured sites. With 19 local users no site exceeds \localMax\% on average (Fig.~\ref{fig:threshold}, Section~\ref{sec:real}).
 \item \emph{The search carries over.} Trained without any measured beam, the neural search needs \leadR{} readings at 64 beams, against \listR{} for the best calibrated list and \gpfR{} for the Bayesian search, with fewer readings than both at \sitesFewer{} sites.
 \item \emph{Readings are not time.} The search uses \leadRounds{} rounds of feedback, the list one. Which is faster depends on what a round costs (Fig.~\ref{fig:cost}).
-\item \emph{The best searcher depends on the system.} In simulated cities with 256 beams the neural search leads when beams are read one at a time. With four at a time and strong noise it only ties the Bayesian search (Section~\ref{sec:sim}).
+\item \emph{The best searcher depends on the system.} In simulated cities with 256 beams the neural search needs 10 to 21\% fewer readings than the best Bayesian search at up to 0.5~dB noise. At 1~dB there is no clear difference, and with independent picks it loses (Section~\ref{sec:sim}).
+\item \emph{Training matters more than structure.} Trained on one ideal signal, the same network needs 41\% more readings at the measured sites, but only 10\% more in simulation. Removing its special parts changes little (Section~\ref{sec:abl}).
 \end{itemize}
 
 \textbf{What is not new.} Learned searches that stop per user~\cite{lbr}, calibrating a complete acquisition policy~\cite{bcea,wafer}, conformal beam sets~\cite{scanbest,fewshot}, and training on a simulated twin before testing on measured beams~\cite{sigma} all exist. We are not aware of work that trains a beam search only in other, simulated cities, calibrates its per-user stop with a handful of users at the new site, and tests it at several measured sites. That combination and the evidence for it are the contribution, together with a fallback for noisy readings whose own failures are charged to the same miss budget.
@@ -46,7 +47,7 @@ A search has two parts. One decides \emph{where to look next}. The other decides
 
 \textbf{Searches that stop per user.} Chiu \emph{et al.}~\cite{chiu} and Sun and Zhou~\cite{twenty} update a belief about the beam and stop when it is sure. Best-arm methods~\cite{pht,ghatak} stop at a set confidence. All of them rely on an assumed model of the readings. Learned beam refinement~\cite{lbr} chooses the next beam with a transformer neural process and stops from a corrected miss chance; it is trained and used at the same site and offers no guarantee. Orimogunje \emph{et al.}~\cite{probing} set the number of probes per sweep before probing starts.
 
-\textbf{Bayesian optimization.} Shiroya \emph{et al.}~\cite{rbo} fit a Gaussian process to measured indoor 60~GHz readings, one location at a time, with a fixed budget. We use a different rule, GP-UCB~\cite{gpucb} with batches~\cite{gpbucb}, and give it a prior from local sweeps and a calibrated stop. It is our strongest rival.
+\textbf{Bayesian optimization.} Shiroya \emph{et al.}~\cite{rbo} fit a Gaussian process to measured indoor 60~GHz readings, one location at a time, and pick beams by expected improvement within a fixed budget. We run this pick rule and that of GP-UCB~\cite{gpucb,gpbucb}, and give both a prior from local sweeps and a calibrated stop. Expected improvement is our strongest rival.
 
 \textbf{Calibrated sequential decisions.} Two works outside wireless are closest in structure. One calibrates a full evidence-gathering policy of a vision-language model~\cite{bcea}. The other learns which wafer patch to inspect next and stops by a conformal rule, with 2,281 calibration samples~\cite{wafer}. In-context pure exploration~\cite{icpe} trains a transformer to query and stop. None of them moves to a new site with a few local samples.
 
@@ -63,15 +64,15 @@ Any search fits our method if, after round $t$, it gives (i) the beams to read n
 \begin{equation}
 s_t=\log\frac{p_t}{1-p_t}-c\,B\,t ,
 \end{equation}
-where $c$ is a small price per reading, chosen in simulated development cities. We compare three searches.
+where $c$ is a small price per reading, chosen in simulated development cities. We compare four searches.
 
-\textbf{Neural search.} The input is the user's position, the context sweeps with their positions, and all readings so far. Attention heads compare the user with each context sweep by distance and by how well the sweep agrees with the readings. Their output is a set of beam profiles, which four transformer layers over groups of neighboring beams turn into the three outputs. The network has 0.62~million weights. It learns by playing searches in simulated towers: at every state it is told which unread beams are good, whether the beam it would serve is a miss, and which beam it should serve.
+\textbf{Neural search.} The input is the user's position, the context sweeps with their positions, and all readings so far. The network weights the context sweeps by distance to the user and by agreement with the readings, and turns the resulting beam profiles into the three outputs with four transformer layers. The network has 0.62~million weights. It learns by playing searches in simulated towers: at every state it is told which unread beams are good, whether the beam it would serve is a miss, and which beam it should serve. For 64 beams the simulated signals are varied on purpose: noise floor, compression of the power scale, distance scale, and errors in pointing and position. For 256 beams they carry reading noise.
 
 \textbf{Joint picks.} With $B=4$, the four highest scores are often neighbors that tell the same story. After each pick $b$ we multiply the scores by $1-a\exp(-d^2/2w^2)$, where $d$ is the distance to $b$ in beams. The two values $a,w$ and a power applied to the scores are tuned on training towers.
 
 \textbf{BeamCount.} A belief over best beam and strength, updated with beam-pattern statistics counted in the training cities. A tree ensemble turns the belief into $p_t$.
 
-\textbf{GP-UCB.} A Gaussian process over beams with a Mat\'ern kernel~\cite{gpucb}. Its mean starts from a kernel average of the context sweeps. Inside a round only the variance is updated~\cite{gpbucb}. A tree ensemble trained in simulation gives $p_t$. The prior, the learned stop and the calibration are our additions.
+\textbf{GP-EI and GP-UCB.} A Gaussian process over beams with a Mat\'ern kernel. Its mean starts from a kernel average of the context sweeps. The next beam has the largest expected improvement~\cite{rbo} or the largest upper confidence bound~\cite{gpucb}. Inside a round, a picked beam is treated as if it had returned its expected power~\cite{gpbucb}. A tree ensemble trained in simulation gives $p_t$. The prior, the learned stop and the calibration are our additions, and all settings are tuned on simulated training towers.
 
 \subsection{Local calibration}
 The search is run once for each calibration user. Let $C_i$ be the lowest score at which user $i$ would have been served a bad beam, and $C_i=\infty$ if that never happens. With $n=19$, the threshold $\hat\lambda$ is the second smallest $C_i$. A new user is served at the first round with $s_t<\hat\lambda$. If this never happens, the station falls back.
@@ -115,7 +116,7 @@ This is conformal risk control~\cite{crc} applied to the loss \eqref{eq:loss}. I
 \subsection{Setup}
 We use the DeepSense 6G recordings~\cite{deepsense}: a 60~GHz receiver with 64 beams at the roadside and passing vehicles with position. Six sites come from scenarios 1--5, 7--9 and 32--34; scenarios that share a base station count as one site. Whole drives go either to context (25 sweeps from 6 drives), to calibration (19 drives, one sample each) or to test, in 100 random splits. We remove a known offset of 6 samples between beams and positions in scenario~3~\cite{companion}. A recorded sweep is both the reading and the truth, so there is no reading noise here. Recorded values are used as given; at three sites they fit amplitude better than power, in which case 1~dB here would be 2~dB in power.
 
-The searches for 64 beams are trained on 72 simulated towers in 24 cities (Section~\ref{sec:sim}), seen through a 16-antenna array with random floors, compression and position errors. They never see a measured beam. The direction the array faces is estimated from the 25 context sweeps and from other measured sites.
+The searches for 64 beams are trained on 72 simulated towers in 24 cities (Section~\ref{sec:sim}), seen through a 16-antenna array, with the varied signals of Section~\ref{sec:method}. They never see a measured beam. The direction the array faces is estimated from the 25 context sweeps and from other measured sites.
 
 \textbf{Lists.} The strongest rival without feedback reads a list of beams ranked by a kernel average of the context sweeps, in one round, followed by a check of the two neighbors of the best beam. Its length is calibrated with the same 19 users. Its settings were tuned on measured sites, which favors it. We tuned it twice, before and after the repair of scenario~3, and report the version that needs fewer readings here.
 
@@ -126,9 +127,9 @@ The searches for 64 beams are trained on 72 simulated towers in 24 cities (Secti
 \centering\footnotesize\setlength{\tabcolsep}{2.9pt}
 \input{tab_real}
 \end{table}
-\textbf{The stop must be local.} We copied to each site the threshold that gives 10\% misses over five simulated development cities. Fig.~\ref{fig:threshold} shows the outcome. The worst site has \copyNet\% misses for the neural search and \copyGP\% for GP-UCB with four beams per round; with one per round the worst values are \copyNetOne\%, \copyCount\% and \copyGPOne\% for the neural search, BeamCount and GP-UCB. With 19 local users, the highest site average in Table~\ref{tab:real} is \localMax\%, for a target of 10\% on average over calibration draws.
+\textbf{The stop must be local.} We copied to each site the threshold that gives 10\% misses over five simulated development cities. Fig.~\ref{fig:threshold} shows the outcome. The worst site has \copyNet\% misses for the neural search and \copyGP\% for GP-EI with four beams per round; with one per round the worst values are \copyNetOne\%, \copyCount\% and \copyGPOne\% for the neural search, BeamCount and GP-EI. With 19 local users, the highest site average in Table~\ref{tab:real} is \localMax\%, for a target of 10\% on average over calibration draws.
 
-\textbf{The search saves readings.} With four beams per round the neural search needs \leadR{} readings, \saveList\% fewer than the best list (95\% interval \saveListCI, sites redrawn) and \saveGP\% fewer than GP-UCB (\saveGPCI). The list misses less often than the target asks (Table~\ref{tab:real}), because one length for all users can only be set coarsely; part of the gap comes from that. With one beam per round the neural search and BeamCount are close (\netOne{} and \countOne{} readings), both below GP-UCB (\gpOne). At this setting a neural network is not needed.
+\textbf{The search saves readings.} With four beams per round the neural search needs \leadR{} readings, \saveList\% fewer than the best list (95\% interval \saveListCI, sites redrawn) and \saveGP\% fewer than GP-EI (\saveGPCI), with fewer readings than both at \sitesFewer{} sites. The list misses less often than the target asks (Table~\ref{tab:real}), because one length for all users can only be set coarsely; part of the gap comes from that. With one beam per round the neural search and BeamCount are close (\netOne{} and \countOne{} readings), both below GP-EI (\gpOne). At this setting a neural network is not needed.
 
 \textbf{Stopping per user matters.} If the same neural search uses one calibrated length for all users, it needs \commonR{} readings instead of \leadR. Part of this gap arises because one length can only change in steps of four readings, which leaves misses at \commonMiss\%.
 
@@ -143,6 +144,15 @@ The searches for 64 beams are trained on 72 simulated towers in 24 cities (Secti
 
 \textbf{Local cost.} The 44 sweeps cost 2,816 readings. Compared with a full scan of 64 beams per request, they are paid back after about \payback{} requests. The list needs the same sweeps.
 
+\textbf{Fewer local sweeps.} Table~\ref{tab:budget} repeats the test with fewer sweeps; the direction of the array and the noise floor are then also estimated from fewer. Misses stay near or below 10\% in every case, with site averages of at most 10.9\% for the neural search. Its lead over the best rival is 18 to 23\% from 12 context sweeps on, about 10 to 14\% with 6, and not clear with 3. We had asked for 10\% in every setting, and that condition failed. For the neural search, 12 context and 9 calibration sweeps give fewer readings than 6 and 19, with four sweeps less. For both Bayesian searches it is the other way round. We saw this only after the results. Fewer calibration users make single sites less certain: with 12 context sweeps, the share of splits with more than 20\% misses at a site is 7\% with 9 users and 4\% with 19.
+
+\begin{table}[t]
+\caption{MEASURED. Readings per request with fewer local sweeps, four beams per round, mean of six sites. The list reads all beams in one round.}
+\label{tab:budget}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tab_budget}
+\end{table}
+
 \section{Unseen Simulated Cities}\label{sec:sim}
 \subsection{Setup}
 The measured sites have 64 beams and no separate reading noise. To study narrow beams and noise we use ray-traced cities at 28~GHz: US cities from DeepMIMO~\cite{deepmimo} and others built from OpenStreetMap buildings with Sionna~RT~\cite{sionna}. Towers are 6~m high and serve users within a 120$^\circ$ sector; position errors are 3~m. An array of 64 antennas forms 256 beams. Readings carry Gaussian noise of 0, 0.5 or 1~dB. Training uses 69 towers in 24 cities. Development uses 15 towers in five other cities (Nairobi, Prague, Dhaka, San Francisco, Columbus). The last test uses 18 towers in four cities in Nepal (Pokhara, Biratnagar, Bharatpur, Butwal); three other cities, in the Kathmandu Valley, are in the training set.
@@ -151,33 +161,49 @@ All searches use the fallback of Section~\ref{sec:method}. The neural search has
 
 \subsection{Results}
 \begin{table*}[t]
-\caption{SIMULATED. 256 beams, readings per request (misses in \%). Saving of the neural search over GP-UCB with 95\% interval, cities and towers redrawn; negative means more readings.}
+\caption{SIMULATED. 256 beams, readings per request (misses in \%). Saving of the neural search over GP-EI with 95\% interval, cities and towers redrawn; negative means more readings.}
 \label{tab:sim}
 \centering\footnotesize
 \input{tab_sim}
 \end{table*}
-Table~\ref{tab:sim} gives readings including the fallback. With \emph{one beam per round} the neural search needs 12 to 37\% fewer readings than GP-UCB in the four Nepal cities. In the development cities the gain is similar without and with 0.5~dB noise, but at 1~dB it is only 4\% and not clear.
+Table~\ref{tab:sim} gives readings including the fallback. With \emph{one beam per round} the neural search needs 16 to 21\% fewer readings than GP-EI without noise and at 0.5~dB, in both groups of cities. At 1~dB there is no clear difference.
 
-With \emph{four beams per round} and independent picks the neural search loses to GP-UCB at 1~dB. We had set a gain of 10\% as the condition for a claim, in writing and before the run, and it failed in both groups of cities. Joint picks help: 23\% fewer readings than GP-UCB at 0.5~dB. At 1~dB the two are level (27.1 against 27.3), so the same condition failed again. Joint picks were not run in Nepal for this reason. BeamCount needs about twice the readings of the other two with four beams per round.
+With \emph{four beams per round} and joint picks it needs 10\% fewer readings at 0.5~dB. At 1~dB it needs 7\% more, which is again no clear difference. We had set a gain of 10\% over GP-UCB at 1~dB as the condition for a claim, in writing and before the run, and it failed. For this reason joint picks were not run in Nepal. With independent picks the neural search loses to GP-EI there by about a quarter. It also loses in the development cities (19.3 readings at 0.5~dB and 32.8 at 1~dB). BeamCount needs about twice the readings of the others with four beams per round.
 
-An earlier one-time test in the Nepal cities, with rules fixed before the cities were opened for this network, compared it with BeamCount only and found 37\% fewer readings at 1~dB with four per round, with a costlier fallback. Table~\ref{tab:sim} shows why such a test is not enough: the published style of rival is stronger.
+An earlier one-time test in the Nepal cities, with rules fixed before the cities were opened for this network, compared it with BeamCount only and found 37\% fewer readings at 1~dB with four per round, with a costlier fallback. Table~\ref{tab:sim} shows why such a test is not enough: Bayesian searches are stronger rivals.
 
 \textbf{The fallback.} With a certified fallback, about 1,100 to 1,200 readings at 1~dB, the neural search needs 95 readings per request in the Nepal cities at 1~dB with four beams per round and independent picks. The calibrated fallback of Section~\ref{sec:method} lowers this to 37, with misses just under 9\%. It is used for 2.4\% of the users.
 
 \textbf{The threshold in simulation.} Copied from the development cities to the Nepal towers, it gives up to 18.5\% misses at single towers, against at most 10.4\% with 19 local users. The same pattern as at the measured sites thus appears between simulated cities.
 
+\section{What the Network Needs}\label{sec:abl}
+We removed one part at a time, trained again from scratch and calibrated as before (Table~\ref{tab:abl}). The rule for calling a part useful was fixed before the runs.
+
+\begin{table}[t]
+\caption{Neural search with one part left out. Four beams per round, joint picks. Change in readings with 95\% interval, sites or cities redrawn.}
+\label{tab:abl}
+\centering\footnotesize
+\input{tab_abl}
+\end{table}
+
+\textbf{Varied signals carry the search to real sites.} A network trained on one ideal signal needs 41\% more readings at the measured sites and is worse at all six. In the simulated development cities the same network needs only 10\% more. A study in simulation alone would have missed most of this effect.
+
+\textbf{The structure matters little.} Without the exchange between beam groups, or without matching readings to context sweeps, the network does about as well at 64 beams. We do not claim the structure as a reason for the gains.
+
+\textbf{Noise must be part of training.} At 1~dB, a network trained without noise, or one that serves the strongest reading instead of choosing the beam itself, sends about a quarter of the users to the fallback, which causes most of the extra readings. The noise level is a useful input too.
+
 \section{Limits}
 \begin{itemize}
-\item \emph{No fresh site.} All six measured sites were used by our earlier methods, and the simulated test cities had been opened before. For one beam per round we had fixed, before the first run, a gain of 10\% over the best rival as the condition for claiming a gain of the neural network. It was not met: the gain over BeamCount is \netCount\% \netCountCI. For the version with four beams and joint picks no such condition was set before we first saw its results; when we repeated them with the repaired recording, a 10\% gain over the list and GP-UCB was set and met. The gains need a fresh site.
+\item \emph{No fresh site.} All six measured sites were used by our earlier methods, and the simulated test cities had been opened before. For one beam per round we had fixed, before the first run, a gain of 10\% over the best rival as the condition for claiming a gain of the neural network. It was not met: the gain over BeamCount is \netCount\% \netCountCI. For the version with four beams and joint picks no such condition was set before we first saw its results; when we repeated them with the repaired recording, a 10\% gain over the list and GP-UCB was set and met, and later one over GP-EI. The gains need a fresh site.
 \item \emph{Few sites.} Intervals redraw six sites or four to five cities. The 100 splits of a site share the same drives.
 \item \emph{Labels under noise.} Calibration needs to know whether a served beam was truly good. If one noisy scan supplies this label at 1~dB, misses stay far below 10\% but 62\% of the users fall back and the gain is gone. Labels need repeated readings; their cost is not in our tables. In simulation the context sweeps are taken as noise-free; at 1~dB, noisy ones changed the readings by less than 2.
-\item \emph{Rivals.} GP-UCB is one tuned version. The expected-improvement search of~\cite{rbo} and the full method of~\cite{lbr} were not run. \todo{decide whether to run the first}
-\item \emph{Ablations.} Which part of the network matters is not known yet. \todo{no noise in training; noise level withheld; strongest reading served}
+\item \emph{Rivals.} GP-EI uses the pick rule of~\cite{rbo}, not its full procedure, which starts from scratch at each place with a fixed budget. The full method of~\cite{lbr} was not run. In Table~\ref{tab:budget} the settings of the rivals are those chosen for 25 context sweeps.
+\item \emph{Ablations.} One part was removed at a time, so two parts that replace each other can both look useless. The structure was tested at 64 beams only.
 \item \emph{Steady channel.} Beams do not change during a search or a fallback.
 \end{itemize}
 
 \section{Conclusion}
-A beam search trained only in simulated cities can work at real sites, if the rule for stopping is set again on the spot. Nineteen local users are enough to hold the average miss rate near its target, though not to certify a single site. On measured data the calibrated search reads fewer beams than a calibrated list, and it saves time where a feedback round is cheap. Which searcher is best depends on the number of beams, the noise and the beams read per round. A test at a fresh measured site is the next step.
+A beam search trained only in simulated cities can work at real sites, if the rule for stopping is set again on the spot. Nineteen local users are enough to hold the average miss rate near its target, though not to certify a single site. On measured data the calibrated search reads fewer beams than a calibrated list, and it saves time where a feedback round is cheap. What it needs from simulation is varied signals rather than a special network. Which searcher is best depends on the noise and the beams read per round; at strong noise a Bayesian search is as good. A test at a fresh measured site is the next step.
 
 \section*{Acknowledgment}
 \todo{Funding or ``none''. Statement on the use of AI tools, as IEEE requires.} Building data \copyright{} OpenStreetMap contributors.

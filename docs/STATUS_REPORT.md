@@ -2,7 +2,7 @@
 
 **Power-Aware Conformal Risk Control Under Deployment Shift**
 
-Date: 2026-12-22 (updated after G2-a). Written for a new collaborator, in plain language. Every number below
+Date: 2026-12-22 (updates to 2026-12-28 below). Written for a new collaborator, in plain language. Every number below
 comes from a `REPORT.md` in the experiment folder named next to it (for example `Week8/`,
 `Letter/`, `Paper2/G1/`).
 
@@ -20,7 +20,9 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Update 2026-12-27 (measured sites):** a version of the network for 64 beams, trained only in simulated cities, was run on the six measured sites, all used before. It needs 4.3 to 4.5 readings, the best rival (no neural network) 4.5, the best fixed list 7.8. So searching beam by beam helps on real data, but the network does not beat the simpler search there, and our main mark failed. See [G33](../Paper2/G33/REPORT.md).
 
-> **Update 2026-12-27 (first draft of the unseen-city paper, newest):** the [draft](../paper/unseen/main.pdf) is written. While writing we found that the recent measured tests had used a recording with a known position fault. Repaired: the network needs 5.2 readings in 1.3 rounds, the Bayesian search 6.9, the best list 7.1. These replace the measured numbers in the updates below. See [G37](../Paper2/G37/REPORT.md).
+> **Update 2026-12-28 (stronger rival, newest):** a second Bayesian search is our toughest rival so far. On the six measured sites, all used before, our network needs 5.2 readings, this rival 6.3 and the best list 7.1. In simulation the network is ahead with little noise and level at strong noise. Training with varied signals is what makes the network work on real streets; its special structure hardly matters. A site needs about 12 sweeps to describe it plus 9 or 19 to set the stop. See [G38](../Paper2/G38/REPORT.md), [G39](../Paper2/G39/REPORT.md), [G40](../Paper2/G40/REPORT.md).
+
+> **Update 2026-12-27 (first draft of the unseen-city paper):** the [draft](../paper/unseen/main.pdf) is written. While writing we found that the recent measured tests had used a recording with a known position fault. Repaired: the network needs 5.2 readings in 1.3 rounds, the Bayesian search 6.9, the best list 7.1. These replace the measured numbers in the updates below. See [G37](../Paper2/G37/REPORT.md).
 
 > **Update 2026-12-27 (joint picks):** when the network chooses the four beams of a round together, it ties with the published Bayesian search at 1 dB noise in simulation (we needed a 10% lead, so this test failed). On the six measured sites, all used before, it needs 5.7 readings in 1.4 rounds, against 7.3 for the Bayesian search and 7.8 for the best fixed list. See [G36](../Paper2/G36/REPORT.md).
 

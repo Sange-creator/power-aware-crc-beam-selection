@@ -14,8 +14,10 @@ OR, BL, GR, INK = "#f47230", "#257de0", "#8a8a8a", "#191919"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .6,
                      "axes.edgecolor": "#666666", "xtick.color": INK, "ytick.color": INK, "pdf.fonttype": 42})
 M = {k: T[k].mean(1) for k in ("net1", "net4", "count1", "gp1", "gp4")}  # site x (local, common, copied) x (miss, readings, rounds)
+X = np.load(P / "G39/table64.npz")  # GP-EI, site x rule x split x 3
+M |= {k: X[k].mean(2) for k in ("ei1", "ei4")}
 LIST = min((T[k].mean(1) for k in ("new", "old")), key=lambda v: v[:, 1].mean())  # the stronger of the two tuned versions
-ROW = (("net4", "Network, 4 per round"), ("gp4", "GP-UCB, 4 per round"), ("net1", "Network, 1 per round"), ("count1", "BeamCount, 1 per round"), ("gp1", "GP-UCB, 1 per round"))
+ROW = (("net4", "Network, 4 per round"), ("ei4", "GP-EI, 4 per round"), ("gp4", "GP-UCB, 4 per round"), ("net1", "Network, 1 per round"), ("count1", "BeamCount, 1 per round"), ("ei1", "GP-EI, 1 per round"), ("gp1", "GP-UCB, 1 per round"))
 
 
 def save(f, name):
@@ -26,7 +28,7 @@ def save(f, name):
 
 def threshold():
     f, ax = plt.subplots(1, 2, figsize=(3.45, 1.85), sharey=True)
-    for a, k, t in ((ax[0], "net4", "Network, 4 per round"), (ax[1], "gp4", "GP-UCB, 4 per round")):
+    for a, k, t in ((ax[0], "net4", "Network, 4 per round"), (ax[1], "ei4", "GP-EI, 4 per round")):
         x = np.arange(6)
         a.vlines(x, 100 * M[k][:, 0, 0], 100 * M[k][:, 2, 0], color="#cccccc", lw=1.2, zorder=1)
         a.plot(x, 100 * M[k][:, 2, 0], "D", color=OR, ms=4.5, label="copied from simulation")
@@ -47,7 +49,7 @@ def threshold():
 def cost():
     f, a = plt.subplots(figsize=(3.45, 1.9))
     c = np.linspace(0, 8, 50)
-    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-UCB, 4 per round", M["gp4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("Best list, 1 round", None, INK, (0, (1, 1.2))))
+    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-EI, 4 per round", M["ei4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("Best list, 1 round", None, INK, (0, (1, 1.2))))
     for t, m, col, ls in S:
         r, d = (LIST[:, 1].mean(), 1) if m is None else (m[:, 0, 1].mean(), m[:, 0, 2].mean())
         a.plot(c, r + c * d, color=col, ls=ls, lw=1.6, label=t)
@@ -69,31 +71,56 @@ def table():
         L.append(f"{n} & " + " & ".join(pc(v) for v in M[k][:, 0, 0]) + f" & {pc(M[k][:, 0, 0].mean())} & " + r"\\")
     L.append("Best list & " + " & ".join(pc(v) for v in LIST[:, 0]) + f" & {pc(LIST[:, 0].mean())} & " + r"\\")
     (H / "tab_real.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
-    # simulated: G35 (one per round), G36 (four per round, joint picks, development only)
-    Q = {}
-    for f, kind in (("G35/summary_dev.txt", "dev"), ("G35/summary_nepal.txt", "nepal"), ("G36/summary.txt", "joint")):
-        for b in re.split(r"\n(?=noise )", (P / f).read_text().split("\nMEASURED")[0])[1:]:
-            s, n = re.match(r"noise ([\d.]+) dB, (\d)", b).groups()
-            g = lambda t: tuple(map(float, re.search(rf"^{re.escape(t)} +([\d.]+) \(([\d.]+)\)", b, re.M).groups()))  # noqa: E731
-            net = np.mean([g(f"net {i}") for i in range(3)], 0)
-            q = re.search(r"against GP-UCB: ([+-][\d.]+)% \[(-?[\d.]+)%, (-?[\d.]+)%\]", b).groups()
-            Q[kind, float(s), int(n)] = net, g("GP-UCB"), min(g("BeamCount"), g("BeamCount with noise")), q
-    L = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule", r"Beams per round & Noise & Network & GP-UCB & BeamCount & Saving over GP-UCB \\", r"\midrule"]
-
-    def row(k, a):
-        n, gp, bc, q = Q[k]
-        L.append(f"{a} & {k[1]:g} dB & " + " & ".join(f"{v[0]:.1f} ({100 * v[1]:.1f})" for v in (n, gp, bc)) + f" & ${float(q[0]):.0f}$\\% [${float(q[1]):.0f}$, ${float(q[2]):.0f}$] " + r"\\")
+    # simulated: BeamCount from G35, the rest from G39 (development with 4 per round: joint picks)
+    L = [r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule", r"Beams per round & Noise & Network & GP-EI & GP-UCB & BeamCount & Saving over GP-EI \\", r"\midrule"]
     for kind, t in (("dev", "Five development cities"), ("nepal", "Four cities in Nepal")):
-        L.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\emph{{{t}}}}} \\")
-        for s in (0., .5, 1.):
-            row((kind, s, 1), "1")
-        for s in (.5, 1.):
-            row((kind, s, 4), "4, independent picks")
+        L.append(rf"\multicolumn{{7}}{{@{{}}l}}{{\emph{{{t}}}}} \\")
+        B = {re.match(r"noise ([\d.]+) dB, (\d)", b).groups(): b for b in re.split(r"\n(?=noise )", (P / f"G35/summary_{kind}.txt").read_text())[1:]}
+        for b in re.split(r"\n(?=noise )", (P / f"G39/summary_{kind}.txt").read_text())[1:]:
+            s, n = key = re.match(r"noise ([\d.]+) dB, (\d)", b).groups()
+            g = lambda t, b: tuple(map(float, re.search(rf"^{re.escape(t)} +([\d.]+) \(([\d.]+)\)", b, re.M).groups()))  # noqa: E731
+            q = [float(v) for v in re.search(r"network against GP-EI: ([+-][\d.]+)% \[(-?[\d.]+)%, (-?[\d.]+)%\]", b).groups()]
+            v = g("network", b), g("GP-EI", b), g("GP-UCB", b), min(g("BeamCount", B[key]), g("BeamCount with noise", B[key]))
+            how = "" if n == "1" else ", joint picks" if kind == "dev" else ", independent picks"
+            L.append(f"{n}{how} & {float(s):g} dB & " + " & ".join(f"{a:.1f} ({100 * m:.1f})" for a, m in v) + f" & ${q[0]:.0f}$\\% [${q[1]:.0f}$, ${q[2]:.0f}$] " + r"\\")
         if kind == "dev":
-            for s in (.5, 1.):
-                row(("joint", s, 4), "4, joint picks")
             L.append(r"\midrule")
     (H / "tab_sim.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+
+def budget():
+    """G40: local sweeps"""
+    t, e = np.load(P / "G40/table.npz"), np.load(P / "G40/table_ei.npz")["ei"]
+    sl = {9: slice(1, 11), 19: slice(0, 1)}
+    f = {k: (lambda i, n, k=k: t[k][i][:, :, sl[n]].mean((1, 2))) for k in ("net", "gp", "list")} | {"ei": lambda i, n: e[i][:, :, :, sl[n]].mean((1, 2, 3))}
+    L = [r"\begin{tabular}{@{}rrrrrrr@{}}", r"\toprule", r"Context & Calibr. & Total & Network & GP-EI & GP-UCB & List \\", r"\midrule"]
+    for c, n in sorted(((c, n) for c in (3, 6, 12, 25) for n in (9, 19)), key=sum):
+        i = (3, 6, 12, 25).index(c)
+        L.append(f"{c} & {n} & {c + n} & " + " & ".join(f"{f[k](i, n)[:, 1].mean():.1f}" for k in ("net", "ei", "gp", "list")) + r" \\")
+    (H / "tab_budget.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+
+def ablation():
+    """G38"""
+    a, b = (P / "G38/summary64.txt").read_text(), (P / "G38/summary256.txt").read_text()
+    L = [r"\begin{tabular}{@{}lrr@{}}", r"\toprule", r"Left out & Readings & Change \\", r"\midrule", r"\multicolumn{3}{@{}l}{\emph{MEASURED, 64 beams, three runs each}} \\"]
+    q = float(re.search(r"^full +readings ([\d.]+)", a, re.M)[1])
+    L.append(rf"Nothing & {q:.1f} & \\")
+    pm = lambda x: f"${100 * float(x) + 1e-6:.0f}$"  # noqa: E731
+    for v, t in (("plain", "Varied signals in training"), ("noattn", "Exchange between beam groups"), ("nomatch", "Matching readings to context")):
+        c = re.search(rf"^{v} against full: ([+-][\d.]+)% \[ *(-?[\d.]+) +(-?[\d.]+) *\]", a, re.M).groups()
+        L.append(f"{t} & {float(re.search(rf'^{v} +readings ([\d.]+)', a, re.M)[1]):.1f} & ${float(c[0]):+.0f}$\\% [{pm(c[1])}, {pm(c[2])}] " + r"\\")
+    for s in ("1.0", "0.5"):
+        z = re.split(r"\n(?=noise )", b)[1 if s == "1.0" else 2]
+        assert z.startswith(f"noise {s}")
+        mean = lambda v: np.mean([float(x) for x in re.findall(rf"^{v} \d: +([\d.]+)", z, re.M)])  # noqa: E731
+        n = {v: re.search(rf"^ +{v} \((\d) run", z, re.M)[1] for v in ("clean", "strongest", "withheld")}
+        w = {"1": "one run each", "3": "three runs each"}[max(n.values())] if len(set(n.values())) == 1 else "runs " + str(n)
+        L += [r"\midrule", rf"\multicolumn{{3}}{{@{{}}l}}{{\emph{{SIMULATED, 256 beams, {float(s):g} dB noise, {w}}}}} \\", rf"Nothing & {mean('full'):.1f} & \\"]
+        for v, t in (("clean", "Noise in training"), ("strongest", "Learned choice of served beam"), ("withheld", "Telling the noise level")):
+            c = [float(x) for x in re.search(rf"^ +{v} \(\d runs?\) against full: ([+-][\d.]+)% \[(-?[\d.]+)%, (-?[\d.]+)%\]", z, re.M).groups()]
+            L.append(f"{t} & {mean(v):.1f} & ${c[0]:+.0f}$\\% [${c[1]:.0f}$, ${c[2]:.0f}$] " + r"\\")
+    (H / "tab_abl.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
 def numbers():
@@ -103,13 +130,13 @@ def numbers():
 
     def save_(a, b):
         return f"{100 * (1 - a.mean() / b.mean()):.0f}", "[" + ", ".join(f"{100 * v:.0f}" for v in np.percentile(1 - a[ix].mean(1) / b[ix].mean(1), [2.5, 97.5])) + "]"
-    lead, li, gp = M["net4"][:, 0, 1], LIST[:, 1], M["gp4"][:, 0, 1]
+    lead, li, gp = M["net4"][:, 0, 1], LIST[:, 1], M["ei4"][:, 0, 1]  # gp: the stronger Bayesian rival, GP-EI
     (sl, cl), (sg, cg) = save_(lead, li), save_(lead, gp)
     (sc, cc) = save_(M["net1"][:, 0, 1], M["count1"][:, 0, 1])
     by = (li - lead) / (M["net4"][:, 0, 2] - 1)
-    N = dict(copyNet=worst("net4"), copyGP=worst("gp4"), copyNetOne=worst("net1"), copyCount=worst("count1"), copyGPOne=worst("gp1"), localMax=f"{100 * max(M[k][:, 0, 0].max() for k in M):.1f}",
+    N = dict(copyNet=worst("net4"), copyGP=worst("ei4"), copyNetOne=worst("net1"), copyCount=worst("count1"), copyGPOne=worst("ei1"), localMax=f"{100 * max(M[k][:, 0, 0].max() for k in M):.1f}",
              leadR=f"{lead.mean():.1f}", leadRounds=f"{mean('net4', 0, 2):.1f}", listR=f"{li.mean():.1f}", gpfR=f"{gp.mean():.1f}", saveList=sl, saveListCI=cl, saveGP=sg, saveGPCI=cg, netCount=sc, netCountCI=cc.replace('-', '$-$'),
-             sitesFewer={6: "all six", 5: "five of six", 4: "four of six"}.get(int(((lead < li) & (lead < gp)).sum()), "some"), netOne=f"{mean('net1'):.1f}", countOne=f"{mean('count1'):.1f}", gpOne=f"{mean('gp1'):.1f}",
+             sitesFewer={6: "all six", 5: "five of six", 4: "four of six"}.get(int(((lead < li) & (lead < gp)).sum()), "some"), netOne=f"{mean('net1'):.1f}", countOne=f"{mean('count1'):.1f}", gpOne=f"{mean('ei1'):.1f}", ucbR=f"{mean('gp4'):.1f}", ucbOne=f"{mean('gp1'):.1f}", saveUCB=save_(lead, M["gp4"][:, 0, 1])[0],
              commonR=f"{mean('net4', 1):.1f}", commonMiss=f"{100 * M['net4'][:, 1, 0].min():.0f} to {100 * M['net4'][:, 1, 0].max():.0f}", breakeven=f"{(li.mean() - lead.mean()) / (mean('net4', 0, 2) - 1):.1f}",
              breakRange=f"{by.min():.1f} to {by.max():.0f}", breakOne=f"{(li.mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
     (H / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in N.items()))
@@ -117,5 +144,5 @@ def numbers():
 
 
 if __name__ == "__main__":
-    threshold(), cost(), table(), numbers()
-    print((H / "tab_real.tex").read_text(), (H / "tab_sim.tex").read_text())
+    threshold(), cost(), table(), budget(), ablation(), numbers()
+    print(*((H / f"tab_{k}.tex").read_text() for k in ("real", "sim", "budget", "abl")))

@@ -1,3 +1,11 @@
+## 2026-12-28 | G38, G39, G40: what the network needs, a stronger rival, fewer local sweeps; draft updated
+
+Owner approved the ablations ("Yes, run them") and asked for the next tasks to run overnight without questions. All exploratory, protocols first, used sites and cities only.
+- [G38](../Paper2/G38/REPORT.md), one part left out at a time. MEASURED: without varied training signals 41% more readings [28, 58] (only 10% more in simulated towers); the two special parts of the network change 1% and 3%. SIMULATED at 1 dB, one run each: without noise in training, or serving the strongest reading, about 123 readings instead of 27; without the noise level 36. Two more runs each are being trained.
+- [G39](../Paper2/G39/REPORT.md), expected-improvement rival (GP-EI). It is stronger than GP-UCB on average in every setting. MEASURED, 4 per round: network 5.2, GP-EI 6.3, **18% fewer [14, 24], 6 of 6 sites, mark met**. SIMULATED: network 10% to 21% fewer at 0 and 0.5 dB, **no clear difference at 1 dB**, and about a quarter more readings in Nepal with 4 per round (independent picks).
+- [G40](../Paper2/G40/REPORT.md), MEASURED, fewer local sweeps. Misses hold at every budget. **Marks 2 and 3 failed:** the lead over the best rival is not clear with 3 context sweeps, and the network with 15 sweeps does not beat the list with 44. From 12 context sweeps on the lead is 18% to 23%.
+- [Draft](../paper/unseen/main.pdf), now 6 pages: GP-EI is the reported rival, new section on ablations, new table on local sweeps.
+
 ## 2026-12-27 | G37, recording fault repaired in the search results; first draft of the unseen-city paper
 
 Owner approved the draft ("Yes, write it"). While writing: G33 to G36 had used scenario 3 without the lag repair of G22 (E34). [G37](../Paper2/G37/REPORT.md), protocol first, MEASURED, exploratory, six used sites: network with 4 per round 5.2 readings in 1.3 rounds, GP-UCB 6.9, stronger list 7.1 (27% [16, 37] and 24% [21, 30] fewer). The copied threshold still fails, worst site 19.5% (28.4% before the repair). [Draft 1](../paper/unseen/main.pdf), 5 pages, with theorem, two figures, two tables. 2512.00036 read: it uses expected improvement, so it is not the source of our GP-UCB rival.

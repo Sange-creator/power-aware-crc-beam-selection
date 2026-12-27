@@ -12,7 +12,7 @@
 | 6 + 19 | 25 | 7.0 | 7.7 | 7.8 | 8.5 | 10% fewer [3, 16] |
 | 12 + 19 | 31 | **5.8** | 7.1 | 7.5 | 7.8 | 18% fewer [11, 26] |
 | 25 + 9 | 34 | 5.9 | 7.5 | 8.0 | 8.0 | 22% fewer [17, 28] |
-| 25 + 19 | 44 | 5.2 | 6.4 | 6.9 | 7.1 | 18% fewer [14, 24] |
+| 25 + 19 | 44 | 5.2 | 6.3 | 6.9 | 7.1 | 18% fewer [14, 24] |
 
 ## Marks
 1. **Met.** Misses at most 10% plus two standard errors at all six sites in all eight settings (network, site averages 5.6% to 10.9%).
@@ -27,7 +27,7 @@
 - **31 sweeps are nearly as good as 44** for the network (5.8 against 5.2 readings), and the network with 31 needs 8% fewer readings than GP-EI with 44 [4, 13], at 6 of 6 sites (seen after the results).
 
 ## Checks
-25 + 19 returns the values of G37 and G39. The inputs with all 25 sweeps are identical to those of G33 and G37. [recheck.py](recheck.py), plain loops on 20 splits with new draws of 9 users, gives the same order in all settings.
+25 + 19 returns the values of G37 and G39. The inputs with all 25 sweeps are identical to those of G33 and G37. [recheck.py](recheck.py), plain loops on 20 of the 100 splits, returns the main code's GP-EI values on those splits, and the network first in every setting from 6 context sweeps on. With 3 context sweeps the order of the searches changes with the splits, which fits "no clear difference".
 
 ## Limits
 Used sites. Settings, cuts and stop models were chosen for 25 context sweeps (rivals) or for varying numbers (network); rivals tuned for 3 or 6 sweeps may do better there. The 100 splits of a site share the same drives.
