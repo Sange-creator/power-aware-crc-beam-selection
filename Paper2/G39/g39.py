@@ -39,7 +39,7 @@ def tune(K, k, sec):
         while time.time() - t0 < float(sec):
             h = dict(ei.G0) if n == 0 and k == 0 else ei.draw(g)
             if k > 2:
-                h = {a: v * float(np.exp(g.normal(0, .3))) if a != "lo" else v for a, v in rows(K, "0-2")[n % 4]["setting"].items()}
+                h = {a: v * float(np.exp(g.normal(0, .3))) if a != "lo" else v for a, v in rows(K, "0-2" if k < 6 else "0-5")[n % 4]["setting"].items()}
             n += 1
             o = [ei.gp(h, Z, ep, V, good, s, 32 if K == 64 else 48, extra=x)[0] for Z, ep, x, V, good, s in S]
             v = [np.where(a.any(1), a.argmax(1) + 1, 40).mean() if K == 64 else 1 - a[:, 7:].mean() for a in o]

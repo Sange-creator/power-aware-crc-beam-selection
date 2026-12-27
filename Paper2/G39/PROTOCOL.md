@@ -21,3 +21,6 @@ Tuning gets at least the effort that GP-UCB had: 3 random searches of 150 s, the
 
 ## Limits known beforehand
 Not the published method itself: that one starts from scratch at each place, with 65 readings and 15 more for refining out of 684 beam pairs and no guarantee. Here its pick rule gets the help our searches get.
+
+## Addition before any test, 2026-12-28
+After tuning, the best margin (3.8 and 4.0 dB) lies at the edge of the range that was searched (0.01 to 4 dB). To be fair to the rival, one more refining round is run for each beam count, 3 x 100 s, around the four best settings found so far, with no upper limit on the margin. Then trees, cut and freeze as planned.
