@@ -1,0 +1,71 @@
+Batch 1 262656 user/arm rows
+SIMULATED development only. Equal-weight split, tower, city means.
+
+Noise SD 0.0 dB
+safe v1 10.656 readings, 10.656 rounds, 8.900% miss, 0.000% terminal, 0.000% terminal miss per request, 4/15 above 10%
+safe BeamCount 14.137 readings, 13.709 rounds, 10.274% miss, 0.234% terminal, 0.000% terminal miss per request, 7/15 above 10%
+Saving 24.62%, 5/5 cities, omit-one-city range [23.16%, 26.04%]
+fixed v1 14.700 readings, 14.700 rounds, 8.241% miss, 0.000% terminal, 0.000% terminal miss per request, 4/15 above 10%
+fixed BeamCount 24.933 readings, 23.408 rounds, 9.640% miss, 0.833% terminal, 0.000% terminal miss per request, 7/15 above 10%
+Saving 41.04%, 5/5 cities, omit-one-city range [36.33%, 44.62%]
+legacy v1 10.656 readings, 10.656 rounds, 8.900% miss, 0.000% terminal, 0.000% terminal miss per request, 4/15 above 10%
+legacy BeamCount 14.137 readings, 13.709 rounds, 10.274% miss, 0.234% terminal, 0.000% terminal miss per request, 7/15 above 10%
+Saving 24.62%, 5/5 cities, omit-one-city range [23.16%, 26.04%]
+
+Noise SD 0.5 dB
+safe v1 196.104 readings, 27.870 rounds, 4.607% miss, 9.393% terminal, 0.000% terminal miss per request, 0/15 above 10%
+safe BeamCount 132.505 readings, 28.895 rounds, 5.077% miss, 5.785% terminal, 0.000% terminal miss per request, 1/15 above 10%
+Saving -48.00%, 0/5 cities, omit-one-city range [-66.25%, -29.68%]
+Primary development screen FAIL
+fixed v1 422.950 readings, 34.900 rounds, 4.377% miss, 21.667% terminal, 0.000% terminal miss per request, 0/15 above 10%
+fixed BeamCount 658.900 readings, 46.975 rounds, 4.796% miss, 34.167% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving 35.81%, 5/5 cities, omit-one-city range [27.60%, 42.17%]
+legacy v1 13.311 readings, 13.260 rounds, 9.140% miss, 0.028% terminal, 0.000% terminal miss per request, 5/15 above 10%
+legacy BeamCount 17.875 readings, 16.463 rounds, 10.623% miss, 0.771% terminal, 0.011% terminal miss per request, 7/15 above 10%
+Saving 25.53%, 5/5 cities, omit-one-city range [18.51%, 28.72%]
+
+Noise SD 1.0 dB
+safe v1 3555.600 readings, 61.770 rounds, 4.406% miss, 52.499% terminal, 0.000% terminal miss per request, 0/15 above 10%
+safe BeamCount 2440.812 readings, 56.313 rounds, 5.430% miss, 35.830% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving -45.67%, 0/5 cities, omit-one-city range [-52.41%, -35.37%]
+fixed v1 5890.317 readings, 67.192 rounds, 1.562% miss, 87.500% terminal, 0.000% terminal miss per request, 0/15 above 10%
+fixed BeamCount 6002.975 readings, 68.933 rounds, 1.592% miss, 89.167% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving 1.88%, 3/5 cities, omit-one-city range [0.01%, 4.65%]
+legacy v1 80.930 readings, 42.857 rounds, 10.754% miss, 20.805% terminal, 2.393% terminal miss per request, 11/15 above 10%
+legacy BeamCount 68.455 readings, 41.201 rounds, 11.566% miss, 14.893% terminal, 2.258% terminal miss per request, 11/15 above 10%
+Saving -18.22%, 1/5 cities, omit-one-city range [-23.11%, -15.69%]
+
+Batch 4 58368 user/arm rows
+SIMULATED development only. Equal-weight split, tower, city means.
+
+Noise SD 0.5 dB
+safe v1 232.053 readings, 8.853 rounds, 4.569% miss, 10.998% terminal, 0.000% terminal miss per request, 0/15 above 10%
+safe BeamCount 216.343 readings, 9.840 rounds, 5.088% miss, 9.898% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving -7.26%, 1/5 cities, omit-one-city range [-24.79%, 2.97%]
+fixed v1 568.267 readings, 11.692 rounds, 3.905% miss, 29.167% terminal, 0.000% terminal miss per request, 0/15 above 10%
+fixed BeamCount 863.900 readings, 14.825 rounds, 4.046% miss, 45.000% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving 34.22%, 5/5 cities, omit-one-city range [27.78%, 41.20%]
+
+Replay seconds 3.25
+SIMULATED exploratory rank mixture. Integrated over coin, not terminal errors.
+                       readings     rounds      miss  fallback  terminal_miss  bound
+batch sigma method                                                                  
+1     0.5   count     44.105845  16.417284  0.106102  0.007728            0.0    0.1
+            net       14.358633  13.259546  0.091391  0.000307            0.0    0.1
+      1.0   count   2020.725808  41.092605  0.093267  0.148722            0.0    0.1
+            net     2815.929806  42.873083  0.083568  0.208328            0.0    0.1
+4     0.5   count    108.692705   6.968936  0.092282  0.022575            0.0    0.1
+            net       32.030037   5.094063  0.086759  0.003255            0.0    0.1
+Batch 1: 262656 replay rows verified, 87552 decisions checked independently.
+Batch 4: 58368 replay rows verified, 29184 decisions checked independently.
+1440 randomized branch summaries replayed.
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.067s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 1.870s
+
+OK

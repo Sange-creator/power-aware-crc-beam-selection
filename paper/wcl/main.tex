@@ -1,0 +1,129 @@
+\ifdefined\reviewcopy
+\documentclass[12pt,journal,onecolumn,draftclsnofoot]{IEEEtran}
+\usepackage{setspace}
+\AtBeginDocument{\doublespacing}
+\else
+\documentclass[10pt,journal]{IEEEtran}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,url,cite}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title{\ifdefined\reviewcopy\Large\fi When the Strongest Beam Changes Across Drives:\\The Cost of Exact Labels in GPS-Aided Beam Search}
+\input{authors}
+\maketitle
+\begin{abstract}
+How much does insisting on the strongest beam cost when nearby vehicles observe different beam rankings? We compare 60-GHz sweeps from different drives in five DeepSense scenarios. At reported positions within 0.25 m, the other drive's strongest beam matches the current best in 18--41\% of comparisons but lies within 1 dB in 55--89\%. Holding the ranking fixed, accepting this tolerance yields a median paired reduction of 4--16 beams with 64 candidates. With every fourth beam retained, the median paired reduction is zero in every scenario.
+\end{abstract}
+\begin{IEEEkeywords}
+Beam selection, conformal prediction, millimeter-wave communications, position information.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{ receiver} that tests a short list of beams may miss the strongest beam and still recover nearly all its power. Conversely, naming a particular beam can be difficult even with an accurate position estimate. For a receiver that must decide how many beams to probe, the practical question is how often the distinction changes the search budget.
+
+Measured GPS studies have documented overlapping beam patterns, label variability and the sensitivity of prediction accuracy to positioning errors and data drift~\cite{morais,vlad}. Power-based evaluation is established~\cite{vuckovic}. SCAN-BEST controls near-optimal beam selection using sub-6-GHz observations~\cite{scanbest}. Other work learns a shared beam-pair subset~\cite{shafiei}, and public DeepSense code already implements calibrated candidate sets with a 1-dB tolerance~\cite{sets}.
+
+We study a different comparison. First, we take a beam index from another drive and score it twice on the same anchor sweep. This measures how often a label disagreement has little power cost. Second, we hold a GPS ranking and all drive assignments fixed and change only the definition of success used to calibrate list length. We derive which ranks can contribute to a reduction, then measure its distribution under repeated refitting. A decimated codebook and alternative ranking rules probe when the effect weakens. We make no claim of a new classifier or calibration algorithm.
+
+\section{Two Measures of Repeatability}
+Let $P_i(b)>0$ be the recorded linear power of beam $b$ in sweep $i$, $Y_i=\arg\max_b P_i(b)$ with first-index tie breaking, and
+\begin{equation}
+ d_i(b)=10\log_{10}\!\left(P_i(Y_i)/P_i(b)\right).
+\end{equation}
+For anchor $i$, select a nearby observation $j$ from another drive. Define $A=\Pr(Y_j=Y_i)$ and $B_\tau=\Pr(d_i(Y_j)\leq\tau)$. Both probabilities refer to the same sampling law over ordered pairs. Since an exact match has zero loss,
+\begin{equation}
+ B_\tau-A=\Pr\{Y_j\ne Y_i,\ d_i(Y_j)\leq\tau\}.
+\end{equation}
+Unlike top-1 accuracy, this difference isolates disagreements for which reusing the other index costs at most $\tau$ dB. Pairing is an offline diagnostic; the predictor never receives the other test drive's label.
+
+\subsection{What agreement can bound}
+For ideal independent repeats at precisely the same reported covariate $X$, write $p_b(X)=\Pr(Y=b\mid X)$ and $R=\mathbb E\sum_b p_b(X)^2$. Then $R$ is the probability of exact agreement. This connects repeatability with classical nearest-neighbor error analysis~\cite{coverhart} and list decoding~\cite{sasonverdu,correia}. For completeness we give a sensitivity calculation.
+
+\begin{proposition}
+Let a list $C$ be conditionally independent of the current label given $X$. If it contains that label with probability at least $c$ and $|A-R|\leq\epsilon$, then
+\begin{equation}
+ \mathbb E|C|\geq c^2/\min\{1,A+\epsilon\}.
+\end{equation}
+\end{proposition}
+\begin{IEEEproof}
+Conditional independence gives coverage $\mathbb E\sum_b {\bf1}\{b\in C\}p_b(X)$. Cauchy--Schwarz over beams and observations bounds this by $\sqrt{\mathbb E|C|\,R}$. Substitute the upper bound on $R$.
+\end{IEEEproof}
+
+The inequality is elementary. Its practical limitation is that nearby GPS matches need not be independent replicates, and matching selects a different population. Neither the bias direction nor $\epsilon$ is known. For example, at $c=0.9$ and $A=0.20$, the bound falls from 4.05 to 2.70 if $\epsilon$ increases from zero to 0.10. We therefore report empirical agreement separately and do not treat it as a certified lower bound on list length.
+
+\section{How Tolerance Changes a Calibrated Search}
+A fixed ranker orders $M$ beams using position. Let $S_0$ denote the rank of the named best beam and, for $\tau>0$, let $S_\tau$ be the first rank whose loss is at most $\tau$. Each list contains an initial segment of the same ranking. For nine calibration observations use
+\begin{equation}
+ K_\tau=\max_{1\leq i\leq9} S_{\tau,i}.
+\end{equation}
+This is the split-conformal order statistic $\lceil(9+1)0.9\rceil=9$~\cite{tutorial}. Conditional on a fixed trained ranker, exchangeability of nine calibration scores and one future score bounds the probability of a strict exceedance by $1/10$. Ties are conservative. The statement is marginal over calibration draws and covers each objective separately. It gives no protection against arbitrary changes of site or time.
+
+Since $S_\tau\leq S_0$, the paired saving $D=K_0-K_\tau$ is nonnegative by construction. Its magnitude is the empirical question. Following the order-statistic approach to expected set size~\cite{dhillon}, condition on training and let $F_t(k)=\Pr(S_t\leq k)$ for $t\in\{0,\tau\}$. Under independent identically distributed calibration observations,
+\begin{equation}
+ \mathbb E D=\sum_{k=1}^{M-1}\left[F_\tau(k)^9-F_0(k)^9\right].
+\end{equation}
+Indeed, the event $K_t\leq k$ requires all nine scores to be at most $k$. Subtracting the tail sums gives the formula. Without independence the same identity holds with joint probabilities replacing the powers. A rank saves one probe only if every calibration example accepts that prefix under the tolerant objective and at least one rejects it under the exact objective. Thus a large pairwise disagreement alone cannot predict the saving.
+
+\section{Measurement and Evaluation}
+We use the processed DeepSense 6G release~\cite{deepsense,morais}, scenarios 1, 2, 3, 4 and 7. These are 60-GHz measurements with 64 receive beams. Scenarios 1 and 2 share a base station, as do 3 and 4. The five scenarios represent three base-station locations. We use the supplied sequence identifiers as drive groups, corrected GPS fields for 3 and 4 and original coordinates elsewhere. We approximate distances in a local tangent plane. Power ratios include the recorded noise floor.
+
+\begin{table}[t]\centering
+\caption{Cross-Drive Repeatability at 0.25 m. Percentages Weight Matched Anchors Equally. Last Column Gives the Range of the Paired Gap After Deleting One Drive, in Percentage Points.}
+\label{pairs}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ID & Drives & Matched/total & $A$ (\%) & $B_1$ (\%) & Gap range\\\midrule
+1&29&2261/2422&40.8&88.9&47.6--48.5\\
+2&33&2515/2974&35.5&83.2&46.3--48.7\\
+3&52&1053/1487&21.5&59.7&36.4--39.7\\
+4&72&1074/1867&17.7&55.0&35.8--38.1\\
+7&62&641/856&20.0&67.3&46.5--49.1\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Matching.} Within each scenario, average over anchor frames with a neighbor from another drive within 0.25 m. For each anchor, give equal weight to each eligible other drive and then to its nearby frames. We repeat at 0.10 and 0.50 m and delete one drive at a time from both roles, recomputing eligibility. Ranges measure influence, not sampling confidence.
+
+\textbf{Paired refits.} In each of 500 random partitions per scenario, use $\lfloor N/2\rfloor$ of $N$ drives for fitting, nine for calibration, and the rest for testing. Uniformly sample one frame per calibration and test drive. Each test drive contributes equally. For a query, the 60 nearest training frames vote for their best index with weight $\exp(-d/1.5)$ for distance $d$ in meters. Ties use ascending beam index. The ranker is shared across objectives. We recompute the ranking and both cutoffs for every partition, then average test loss and misses within each partition before averaging partitions. We show the distribution of paired reductions rather than treating overlapping splits as independent trials.
+
+\textbf{Controls.} We repeat the analysis with tolerances of 0.5 and 2 dB and with indices $0,4,\ldots,60$ of the original sweep. For this subset all labels and losses refer to its own best beam. We also examine two post-hoc ranking controls using the same distances: resolve vote ties by weighted power or rank directly by weighted power. Each training sweep is normalized by its peak before averaging.
+
+\section{Results}
+\textbf{Disagreement without large loss.} Table~\ref{pairs} shows that 37--48 percentage points of comparisons disagree on the winning index yet remain within 1 dB. Even deleting the most influential drive leaves a gap of at least 35 percentage points in each scenario. At a 0.10-m radius, the gap ranges from 38 to 54 points, but only 244 of 1867 frames in scenario 4 qualify. At 0.50 m the gap ranges from 36 to 50 points. Changing the radius changes both the eligible population and its channel similarity.
+
+\begin{table}[t]\centering
+\caption{Paired Calibration on 64 Beams. Mean List Sizes, Median Saving, Fraction of Ties, and Mean Loss in dB for the Tolerant List.}
+\label{sizes}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ID & $K_0$ & $K_1$ & Median $D$ & $D=0$ (\%) & Loss\\\midrule
+1&11.11&2.00&4&5.2&0.19\\
+2&16.42&6.16&4&8.0&0.29\\
+3&27.85&12.79&8&8.0&0.26\\
+4&28.05&11.18&9&7.6&0.32\\
+7&33.20&8.70&16&3.2&0.26\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=3.45in]{saving.pdf}
+\caption{Fraction of refits saving more than the indicated number of probes at 1 dB. Curves identify scenarios. The left endpoint is the fraction with a strict reduction. The two panels use different horizontal scales.}
+\label{fig}
+\end{figure}
+
+\textbf{How often does the list shrink?} With 64 beams, the reduction is strict in 92.0--96.8\% of refits (Table~\ref{sizes}). The central 95\% split ranges extend from zero to 53--59 beams, depending on scenario. A small number of poorly ranked calibration examples can force very long lists. The median saving is consequently smaller than the mean in all five scenarios. At 0.5 dB mean savings range from 7.15 to 21.72 probes, increasing to 9.75--26.85 at 2 dB.
+
+\textbf{Power cost.} The exact lists miss the named index in 7.50--10.07\% of test observations averaged across partitions. The 1-dB lists exceed 1 dB in 4.97--8.29\%. These rates concern different events. Under a common 1-dB criterion the exact lists miss in only 0.40--2.66\%. Their mean loss is 0.02--0.09 dB. Shorter lists therefore spend part of a real power margin. The 10.07\% estimate in scenario 3 is above the nominal target; it is an empirical average on reused drives.
+
+\textbf{Codebook sensitivity.} With 16 retained beams, 62.4--74.2\% of refits give identical lengths (Fig.~\ref{fig}). The average saving is still 0.62--1.09 beams. Decimation changes both the available maximum and angular spacing. It does not simulate a redesigned antenna array.
+
+\textbf{Ranking sensitivity.} Unseen labels can tie at zero votes. In scenario 7, power-based tie breaking reduces the mean saving from 24.49 to 13.20 beams. Ranking solely by weighted power reduces it further to 5.64. Across all five scenarios the latter rule saves 3.59--7.35 beams on average at 1 dB. The magnitude depends on how the tail of the ranking is constructed.
+
+\section{Limitations and Conclusion}
+These are exploratory comparisons on previously studied drives. GPS proximity does not equal co-location, and two drives can differ in direction, blockage and time. A high noise floor can make a weak beam look close to the peak. The reported cost counts probes per query, excluding the full sweeps used for fitting and calibration. We do not claim a speedup against adaptive physical search or reliability at an unseen site.
+
+For this measured codebook, recording both the index agreement and the power retained by the other drive's beam exposes a distinction obscured by top-$k$ accuracy. Reporting paired list sizes, their tie frequency and a common power-loss metric shows when that distinction changes the search budget.
+\section*{Acknowledgment}
+OpenAI Codex and Anthropic Claude assisted with analysis code and manuscript drafting. Codex also assisted with the statistical revision, literature review and figure generation.
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

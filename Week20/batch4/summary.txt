@@ -1,0 +1,9 @@
+SIMULATED development only. Equal-weight split, tower, city means.
+
+Noise SD 0.5 dB
+safe v1 232.053 readings, 8.853 rounds, 4.569% miss, 10.998% terminal, 0.000% terminal miss per request, 0/15 above 10%
+safe BeamCount 216.343 readings, 9.840 rounds, 5.088% miss, 9.898% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving -7.26%, 1/5 cities, omit-one-city range [-24.79%, 2.97%]
+fixed v1 568.267 readings, 11.692 rounds, 3.905% miss, 29.167% terminal, 0.000% terminal miss per request, 0/15 above 10%
+fixed BeamCount 863.900 readings, 14.825 rounds, 4.046% miss, 45.000% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving 34.22%, 5/5 cities, omit-one-city range [27.78%, 41.20%]

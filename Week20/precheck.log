@@ -1,0 +1,38 @@
+Batch 1 262656 user/arm rows
+SIMULATED development only. Equal-weight split, tower, city means.
+
+Noise SD 0.0 dB
+safe v1 10.656 readings, 10.656 rounds, 8.900% miss, 0.000% terminal, 0.000% terminal miss per request, 4/15 above 10%
+safe BeamCount 14.137 readings, 13.709 rounds, 10.274% miss, 0.234% terminal, 0.000% terminal miss per request, 7/15 above 10%
+Saving 24.62%, 5/5 cities, omit-one-city range [23.16%, 26.04%]
+fixed v1 14.700 readings, 14.700 rounds, 8.241% miss, 0.000% terminal, 0.000% terminal miss per request, 4/15 above 10%
+fixed BeamCount 24.933 readings, 23.408 rounds, 9.640% miss, 0.833% terminal, 0.000% terminal miss per request, 7/15 above 10%
+Saving 41.04%, 5/5 cities, omit-one-city range [36.33%, 44.62%]
+legacy v1 10.656 readings, 10.656 rounds, 8.900% miss, 0.000% terminal, 0.000% terminal miss per request, 4/15 above 10%
+legacy BeamCount 14.137 readings, 13.709 rounds, 10.274% miss, 0.234% terminal, 0.000% terminal miss per request, 7/15 above 10%
+Saving 24.62%, 5/5 cities, omit-one-city range [23.16%, 26.04%]
+
+Noise SD 0.5 dB
+safe v1 196.104 readings, 27.870 rounds, 4.607% miss, 9.393% terminal, 0.000% terminal miss per request, 0/15 above 10%
+safe BeamCount 132.505 readings, 28.895 rounds, 5.077% miss, 5.785% terminal, 0.000% terminal miss per request, 1/15 above 10%
+Saving -48.00%, 0/5 cities, omit-one-city range [-66.25%, -29.68%]
+Primary development screen FAIL
+fixed v1 422.950 readings, 34.900 rounds, 4.377% miss, 21.667% terminal, 0.000% terminal miss per request, 0/15 above 10%
+fixed BeamCount 658.900 readings, 46.975 rounds, 4.796% miss, 34.167% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving 35.81%, 5/5 cities, omit-one-city range [27.60%, 42.17%]
+legacy v1 13.311 readings, 13.260 rounds, 9.140% miss, 0.028% terminal, 0.000% terminal miss per request, 5/15 above 10%
+legacy BeamCount 17.875 readings, 16.463 rounds, 10.623% miss, 0.771% terminal, 0.011% terminal miss per request, 7/15 above 10%
+Saving 25.53%, 5/5 cities, omit-one-city range [18.51%, 28.72%]
+
+Noise SD 1.0 dB
+safe v1 3555.600 readings, 61.770 rounds, 4.406% miss, 52.499% terminal, 0.000% terminal miss per request, 0/15 above 10%
+safe BeamCount 2440.812 readings, 56.313 rounds, 5.430% miss, 35.830% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving -45.67%, 0/5 cities, omit-one-city range [-52.41%, -35.37%]
+fixed v1 5890.317 readings, 67.192 rounds, 1.562% miss, 87.500% terminal, 0.000% terminal miss per request, 0/15 above 10%
+fixed BeamCount 6002.975 readings, 68.933 rounds, 1.592% miss, 89.167% terminal, 0.000% terminal miss per request, 0/15 above 10%
+Saving 1.88%, 3/5 cities, omit-one-city range [0.01%, 4.65%]
+legacy v1 80.930 readings, 42.857 rounds, 10.754% miss, 20.805% terminal, 2.393% terminal miss per request, 11/15 above 10%
+legacy BeamCount 68.455 readings, 41.201 rounds, 11.566% miss, 14.893% terminal, 2.258% terminal miss per request, 11/15 above 10%
+Saving -18.22%, 1/5 cities, omit-one-city range [-23.11%, -15.69%]
+
+Replay seconds 2.53
