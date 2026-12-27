@@ -27,14 +27,14 @@ def inputs(ci, tw, s):
     return t, z["cx"], z["q"], z["db"], np.maximum(z["db"] + t["pk"][z["q"], None] + z["noise"], 0).astype(np.float32)
 
 
-def play(N_, t, cx, q, db, V, s, batch, T=72):
+def play(N_, t, cx, q, db, V, s, batch, T=72, nc=25):
     """Average of the networks N_; one array split x user x round of success and of the miss chance."""
     import torch
     from net import DEV, NC
     n, m = q.shape
     f = lambda x: torch.tensor(np.asarray(x), dtype=torch.float32, device=DEV)  # noqa: E731
     a = np.arcsin(np.clip(t["ul"], -1, 1))
-    b = dict(r=f(t["r"][q]), ang=f(a[q]), cr=f(t["r"][cx]), cang=f(a[cx]), cd=f(t["dB"][cx]), cpk=f(t["pk"][cx]), m=torch.ones(n, NC, device=DEV), noise=torch.full((n,), float(s), device=DEV))
+    b = dict(r=f(t["r"][q]), ang=f(a[q]), cr=f(t["r"][cx]), cang=f(a[cx]), cd=f(t["dB"][cx]), cpk=f(t["pk"][cx]), m=(torch.arange(NC, device=DEV) < nc).float().expand(n, NC), noise=torch.full((n,), float(s), device=DEV))
     D, V = f(db), f(V)
     read, ok, sc = torch.zeros((n, m, K), dtype=torch.bool, device=DEV), [], []
     with torch.no_grad():
