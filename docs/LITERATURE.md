@@ -143,5 +143,6 @@ Six search rounds plus reading; not a systematic review. *Helper* = read by a we
 - **2601.16799, Sun and Lin Zhou (noisy twenty questions), helper, part:** adaptive queries, stop on the belief; assumes the noise model; simulated.
 - **2611.01107, Saeed and Khokhar (digital twin), helper, part:** fixed beam subset per region; simulated only.
 - **2611.20665, SiGMA, helper, extracted summary:** trained on a twin of DeepSense scenario 3, tested on its measured data; fixed scan. So training in simulation and testing on DeepSense is not new.
-- **2210.12625 and 2307.05023 (best-arm beam search), search summaries only:** stop at a set confidence under an assumed reading model. Next rival to read and run.
+- **2210.12625 and 2307.05023 (best-arm beam search), 2210.12625 algorithm read in the PDF text and run as a rival in G35; 2307.05023 through a helper:** 2PHT&S stops at a set confidence under an assumed reading model, no site knowledge. The other uses a fixed plan with many beams at once.
+- **2512.00036 (Bayesian optimisation over beams), abstract only:** adaptive Gaussian-process search on measured indoor 60 GHz data. With our prior and calibration this kind of search is the strongest rival (G35). **Read in full before writing.**
 - **Not found:** a beam search trained only in other, simulated places, with a per-user stop calibrated by a few users of the new site and a miss guarantee, tested on measured sites.

@@ -1,3 +1,7 @@
+## 2026-12-27 | G35, published rivals: a Bayesian search beats the network in the main setting
+
+Owner approved ("Yes, test it"). [G35](../Paper2/G35/REPORT.md), protocol first. GP-UCB with the same local sweeps, simulated tuning and calibration: SIMULATED 1 dB, 4 per round 27.3 readings against 32.8 for the network (development) and 33.9 against 37.3 (Nepal). **Marks 2 and 3 failed; the claim of 37% against the best rival is limited to our own rival (E33).** With 1 beam per round the network leads (Nepal 12% to 37%), and on MEASURED sites network and BeamCount-64 need 28% to 30% fewer readings than GP-UCB. The best-arm search 2PHT&S is far behind.
+
 ## 2026-12-27 | Search method chosen as the story; G34 and outline version 2
 
 The owner chose the search method over the neural network. [G34](../Paper2/G34/REPORT.md), MEASURED, exploratory, protocol first: stopping per user needs 26% to 33% fewer readings than one length for all; a threshold copied from simulation misses up to 28% at a site, 19 local users bring the worst site to 10.5%; **but the search is cheaper than the best list only if a feedback round costs less than about one reading.** Novelty check: parts of the method exist (wafer inspection 2610.40421, learned refinement 2612.12723), the combination was not found. [Outline version 2](../paper/unseen/OUTLINE.md).
