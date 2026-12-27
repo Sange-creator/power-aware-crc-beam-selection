@@ -1,0 +1,30 @@
+MEASURED, exploratory (all sites used before). Readings (misses)
+
+1 per round, 25 local sweeps
+A: net 0 3.8 (0.096)  net 1 3.8 (0.097)  net 2 3.8 (0.091)  BeamCount-64 4.4 (0.095)  kernel 6.6 (0.056)  Free 13.8 (0.068)  Point 6.2 (0.057)  Lookup 8.1 (0.069)  simple 11.0 (0.099) | rounds net 3.8, no stop 0.000 against 0.000
+B: net 0 7.1 (0.086)  net 1 6.6 (0.091)  net 2 6.8 (0.094)  BeamCount-64 5.5 (0.093)  kernel 12.0 (0.077)  Free 14.6 (0.071)  Point 11.8 (0.087)  Lookup 12.2 (0.085)  simple 12.0 (0.074) | rounds net 6.9, no stop 0.000 against 0.000
+E: net 0 4.2 (0.088)  net 1 4.3 (0.092)  net 2 4.2 (0.091)  BeamCount-64 4.9 (0.093)  kernel 7.1 (0.068)  Free 11.8 (0.045)  Point 7.8 (0.071)  Lookup 8.5 (0.079)  simple 12.0 (0.031) | rounds net 4.2, no stop 0.000 against 0.000
+F: net 0 3.2 (0.113)  net 1 3.2 (0.098)  net 2 3.4 (0.104)  BeamCount-64 3.7 (0.100)  kernel 5.5 (0.076)  Free 14.8 (0.062)  Point 7.1 (0.069)  Lookup 7.5 (0.073)  simple 12.0 (0.076) | rounds net 3.3, no stop 0.000 against 0.000
+H: net 0 5.3 (0.102)  net 1 4.6 (0.101)  net 2 4.4 (0.099)  BeamCount-64 4.3 (0.097)  kernel 6.5 (0.056)  Free 16.6 (0.068)  Point 8.4 (0.067)  Lookup 7.3 (0.063)  simple 12.0 (0.234 OVER) | rounds net 4.8, no stop 0.000 against 0.000
+C: net 0 3.2 (0.103)  net 1 3.2 (0.105)  net 2 3.2 (0.104)  BeamCount-64 4.1 (0.094)  kernel 9.0 (0.080)  Free 10.9 (0.053)  Point 15.2 (0.076)  Lookup 6.6 (0.059)  simple 12.0 (0.015) | rounds net 3.2, no stop 0.000 against 0.000
+mean: net 0 4.47  net 1 4.30  net 2 4.30  BeamCount-64 4.48  kernel 7.77  Free 13.74  Point 9.40  Lookup 8.36  simple 11.83
+best single rival: BeamCount-64. net 0: +0.1%, fewer at 4 of 6, target kept at 6; net 1: +4.0%, fewer at 4 of 6, target kept at 6; net 2: +4.0%, fewer at 4 of 6, target kept at 6
+best rival of each site, chosen afterwards: A BeamCount-64 +13% B BeamCount-64 -24% E BeamCount-64 +13% F BeamCount-64 +11% H BeamCount-64 -10% C BeamCount-64 +22%
+
+4 per round, 25 local sweeps
+A: net 0 7.0 (0.100)  net 1 7.0 (0.095)  net 2 7.1 (0.101)  BeamCount-64 14.3 (0.095) | rounds net 1.8, no stop 0.000 against 0.000
+B: net 0 13.3 (0.097)  net 1 13.1 (0.082)  net 2 13.3 (0.085)  BeamCount-64 17.6 (0.105) | rounds net 3.3, no stop 0.000 against 0.000
+E: net 0 8.7 (0.098)  net 1 8.1 (0.099)  net 2 8.5 (0.091)  BeamCount-64 17.7 (0.105) | rounds net 2.1, no stop 0.000 against 0.000
+F: net 0 7.3 (0.089)  net 1 6.9 (0.095)  net 2 7.4 (0.095)  BeamCount-64 14.6 (0.097) | rounds net 1.8, no stop 0.000 against 0.000
+H: net 0 7.1 (0.099)  net 1 7.1 (0.097)  net 2 6.8 (0.107)  BeamCount-64 13.9 (0.102) | rounds net 1.8, no stop 0.000 against 0.000
+C: net 0 6.9 (0.091)  net 1 6.8 (0.091)  net 2 6.8 (0.085)  BeamCount-64 11.5 (0.098) | rounds net 1.7, no stop 0.000 against 0.000
+mean: net 0 8.37  net 1 8.17  net 2 8.30  BeamCount-64 14.93
+
+1 per round, 0 local sweeps
+A: net 0 5.9 (0.101)  net 1 5.5 (0.099)  net 2 5.7 (0.094)  BeamCount-64 4.0 (0.103) | rounds net 5.7, no stop 0.000 against 0.000
+B: net 0 9.5 (0.100)  net 1 9.5 (0.099)  net 2 9.3 (0.096)  BeamCount-64 5.9 (0.107) | rounds net 9.4, no stop 0.000 against 0.000
+E: net 0 6.5 (0.092)  net 1 7.5 (0.096)  net 2 6.5 (0.101)  BeamCount-64 3.8 (0.100) | rounds net 6.8, no stop 0.000 against 0.000
+F: net 0 6.4 (0.091)  net 1 6.6 (0.096)  net 2 6.7 (0.105)  BeamCount-64 4.2 (0.095) | rounds net 6.6, no stop 0.000 against 0.000
+H: net 0 13.9 (0.093)  net 1 11.6 (0.095)  net 2 11.2 (0.102)  BeamCount-64 5.1 (0.114) | rounds net 12.3, no stop 0.000 against 0.000
+C: net 0 10.1 (0.094)  net 1 9.7 (0.090)  net 2 10.0 (0.098)  BeamCount-64 9.5 (0.097) | rounds net 9.9, no stop 0.000 against 0.000
+mean: net 0 8.73  net 1 8.42  net 2 8.22  BeamCount-64 5.42

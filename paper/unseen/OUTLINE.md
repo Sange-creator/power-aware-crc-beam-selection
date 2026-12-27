@@ -19,7 +19,7 @@ Status words: **have** = committed result; **gap** = must be run, proved or read
 | C2 | A copied threshold misses up to 18.5% at a tower; 19 local users bring the mean to at most 10% | [G32](../../Paper2/G32/REPORT.md), G31 | Exploratory | have, repeat by protocol |
 | C3 | The guarantee holds for a non-monotone, noisy search whose served beam may change, with a noisy fallback | [SAFE_STOP](../../Paper2/G28/SAFE_STOP.md), [G29](../../Paper2/G29/REPORT.md) | Small step beyond known results; average only; known noise size | have, short proof to write |
 | C4 | Training with noise is what makes it work at 1 dB (469 to about 49 readings on development cities, 1 per round) | [G30](../../Paper2/G30/REPORT.md) | v3 also got the noise level and a served-beam output; not separated | **gap: ablation** |
-| C5 | It works on measured data | none | | **gap: decides the venue** |
+| C5 | It works on measured data | [G33](../../Paper2/G33/REPORT.md), MEASURED, exploratory | Works (misses near 10%, 42% fewer readings than the best list) but only ties with BeamCount-64 | **closed, negative for the network** |
 
 ## 3. What is new, after reading
 | Paper | What it already has | What it lacks for our question |
@@ -66,5 +66,7 @@ Figures: (1) copied against local threshold per tower; (2) one search step by st
 | 5 | Time instead of readings: sweep cost, delay per round, setup cost of 44 sweeps | From stored traces | none | short |
 | 6 | Fresh confirmation in a locked city | Only after 1 to 4, one run, by protocol | One run | **owner's approval** |
 | 7 | Reading left: the parts of SCAN-BEST v5, 1812.07722, 2302.08969 and SpikeCP not seen in full; a second search | | | short |
+
+**Gap 1 result (2026-12-27): negative.** The network saves 0.1% to 4.0% over BeamCount-64 at the six measured sites; 10% was needed. The second half of the rule below applies.
 
 **Decision rule for the venue.** Gap 1 positive: TWC or TCCN. Gap 1 negative: a simulation paper with an honest measured section, aimed at IEEE OJ-COMS, IEEE Access or a conference (ICC, Globecom).

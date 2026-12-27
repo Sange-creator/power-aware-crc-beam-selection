@@ -18,7 +18,9 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Update 2026-12-25 (journal draft 3, newest):** the paper goes to IEEE OJ-COMS. The saving in beam readings is above zero at all six used sites, with 95% intervals, and learned rivals do not beat the simple lookup. The practical gain is smaller than the readings suggest: about 3% more link rate than a good fixed search at best, with more rounds of feedback. See [G27](../Paper2/G27/REPORT.md) and the [paper](../paper/journal/main.pdf).
 
-> **Update 2026-12-27 (unseen-city test passed, newest, simulated):** the frozen network was tested once in four Nepal cities it had never seen. It needs 37% fewer beam readings than the best rival at 1 dB noise and 46% fewer at 0.5 dB (4 readings per round), with misses below 10% on average. It is still a simulation. See [G31](../Paper2/G31/REPORT.md).
+> **Update 2026-12-27 (measured sites, newest):** a version of the network for 64 beams, trained only in simulated cities, was run on the six measured sites, all used before. It needs 4.3 to 4.5 readings, the best rival (no neural network) 4.5, the best fixed list 7.8. So searching beam by beam helps on real data, but the network does not beat the simpler search there, and our main mark failed. See [G33](../Paper2/G33/REPORT.md).
+
+> **Update 2026-12-27 (unseen-city test passed, simulated):** the frozen network was tested once in four Nepal cities it had never seen. It needs 37% fewer beam readings than the best rival at 1 dB noise and 46% fewer at 0.5 dB (4 readings per round), with misses below 10% on average. It is still a simulation. See [G31](../Paper2/G31/REPORT.md).
 
 > **Update 2026-12-26 (unseen-city model, newest, simulated):** a network that chooses each next beam from the readings so far, trained with reading noise, needs 32% to 54% fewer readings than the best rival at 1 dB noise (4 readings per round, three training runs) with misses near or below 10%. These are development cities; the one-time test on unseen cities is still to come. See [G30](../Paper2/G30/REPORT.md).
 

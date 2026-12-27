@@ -1,0 +1,6 @@
+plain loops agree with run64.result on every 4th split, all sites
+1 per round: saving by run [0.001 0.04  0.04 ] mean 0.027 sites redrawn 95% [-0.11   0.154]
+without B and H 0.146
+kernel readings whole numbers per split: {'A': False, 'B': False, 'E': False, 'F': False, 'H': False, 'C1': False, 'C2': False}
+4 per round by site: net [ 7.  13.2  8.4  7.2  7.   6.8] rival [14.3 17.6 17.7 14.6 13.9 11.5] kernel list, rounded up to 4 [ 8.8 14.6  9.2  8.2  8.6 10.9]
+means: net 8.28 rival 14.93 kernel rounded 10.07 kernel as is 7.77

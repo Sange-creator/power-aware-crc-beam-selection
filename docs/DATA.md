@@ -13,7 +13,7 @@ Every dataset used or planned. Large data stays outside git (`data/`, `Week1/dat
 | Contents | Per sample: 64 beam powers at 60 GHz, unit-2 GPS (raw; calibrated for 3, 4, 8, 9), base-station GPS, sequence index. 22,828 samples in total |
 | Sites | {1,2} one base station; {3,4} one; 5; 6; 7; {8,9} one |
 | Status | 1, 2, 3, 4, 7 used for development. **5, 6, 8, 9 locked** |
-| Known issues | Sequence IDs are grouping labels, not verified unique drives. Raw dB metric includes noise floor. Codebook and array facing not documented in our files |
+| Known issues | Sequence IDs are grouping labels, not verified unique drives. Raw dB metric includes noise floor. Codebook and array facing not documented in our files. At sites A, B, E the recorded values fit amplitude better than power (G33, not checked against the DeepSense documentation); if so, 1 dB here is 2 dB in power |
 
 ## 2. WAIR-D (SIMULATED, planned)
 
