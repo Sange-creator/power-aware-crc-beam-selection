@@ -14,7 +14,8 @@ Number of beams within 1 dB, strength of the best beam over the lowest recorded 
 - 16 antennas, 64 beams evenly from -45 to 45 degrees, from the ray-traced paths on disk: US cities (DeepMIMO) and the training cities of G9 (Sionna, traced again because paths were not stored). Users within 50 degrees.
 - Development cities Nairobi, Prague, Dhaka, San Francisco, Columbus are held out as before and serve as a simulated check.
 - Signal model, drawn anew for every training tower: recorded value = (power + floor x (1 + e))^g. Exponent g = 0.5 for half the draws, otherwise even from 0.4 to 1. The floor lies 3 to 30 dB (in power) under the tower's median best beam. e: normal, spread even from 0 to 0.1.
-- Distances are scaled by 0.12 to 1.25, because measured cars pass at 10 to 40 m. Position error is added after scaling: 0 to 5 m as before for a scale near 1, 0 to 1.5 m otherwise. Mirror and turn as in G30.
+- Distances are scaled by 0.12 to 1.25, because measured cars pass at 10 to 40 m. Position error is added after scaling: 0 to 5 m as before for a scale near 1, 0 to 1.5 m otherwise. Mirror and turn as in G30. (turn up to 10 beams).
+- Added before training: the direction of a car is told with a slope error (8% standard deviation) and an offset error (2 degrees) per tower, because at a measured site both are estimated. Floor told to every method = lowest value in the local sweeps (without sweeps: the true floor). In half the draws only users in line of sight are used, if a tower has at least 60 such places: at the development sites the best beam lies nearer to the pointing direction (3 to 6 beams) than in the simulation (11).
 
 ## Network
 Search network of [G30](../G30/net.py) with 64 beams. Noise level input 0 and no added noise: a recorded sweep is both reading and truth, as in G13. 14,000 steps, seeds 0, 1, 2, weights of the last step, no choice between seeds.
