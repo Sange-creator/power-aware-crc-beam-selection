@@ -16,3 +16,6 @@ Written 2026-12-28 before any result. The project asks how to split **few** loca
 4. The price of fewer calibration users: the share of splits in which a site has more than 15% and more than 20% misses, for 9 and 19. No mark. The bound is an average, and fewer users make single sites less certain.
 
 Failure of a mark is reported and changes the text, not the method.
+
+## Addition after the first result, before this run, 2026-12-28
+[G39](../G39/PROTOCOL.md) finished after this protocol was written: on the measured sites its GP-EI needs fewer readings than GP-UCB (6.35 against 6.86). By its rule 3 the stronger rival is always reported, so GP-EI with 4 per round is added here (`ei.py`, frozen settings, same inputs and scoring). The first scoring, against GP-UCB and the list, is kept as `summary.txt`; the new one is `summary_ei.txt`. The marks stay, with "better rival" now the best of list, GP-UCB and GP-EI.

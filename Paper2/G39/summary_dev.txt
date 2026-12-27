@@ -1,0 +1,41 @@
+SIMULATED dev, 256 beams, calibrated fallback, readings (misses), means of cities. Rivals with their best cut on these cities, network cut 0.1
+
+noise 0.0 dB, 1 per round
+GP-UCB    15.6 (0.099) fallback 0.002 cut 0.05, worst tower 0.109, by city 19.1 18.2 19.3 13.9 7.7
+GP-EI     13.0 (0.100) fallback 0.001 cut 0.05, worst tower 0.107, by city 14.8 14.9 15.5 12.9 6.8
+network   10.3 (0.098) fallback 0.000 cut 0.1, worst tower 0.108, by city 13.0 11.3 13.0 9.3 5.1
+   GP-EI against GP-UCB: +16.8% [10.2%, 21.7%]
+   network against GP-EI: +20.6% [13.0%, 28.1%]
+   network against GP-UCB: +33.9% [29.3%, 38.4%]
+
+noise 0.5 dB, 1 per round
+GP-UCB    17.9 (0.095) fallback 0.004 cut 0.05, worst tower 0.101, by city 20.8 20.9 21.8 16.8 9.0
+GP-EI     15.0 (0.095) fallback 0.002 cut 0.05, worst tower 0.101, by city 16.5 16.7 18.4 15.3 8.1
+network   12.7 (0.092) fallback 0.001 cut 0.1, worst tower 0.098, by city 15.4 14.5 16.3 11.2 6.0
+   GP-EI against GP-UCB: +15.9% [10.0%, 21.2%]
+   network against GP-EI: +15.7% [6.6%, 25.4%]
+   network against GP-UCB: +29.1% [23.0%, 35.1%]
+
+noise 1.0 dB, 1 per round
+GP-UCB    27.5 (0.091) fallback 0.016 cut 0.05, worst tower 0.097, by city 28.5 32.8 31.8 31.0 13.3
+GP-EI     25.3 (0.090) fallback 0.015 cut 0.05, worst tower 0.097, by city 22.7 31.6 28.0 31.1 13.1
+network   26.4 (0.081) fallback 0.015 cut 0.1, worst tower 0.090, by city 29.7 33.8 29.2 26.9 12.2
+   GP-EI against GP-UCB: +7.9% [-0.2%, 16.5%]
+   network against GP-EI: -4.3% [-21.4%, 9.8%]
+   network against GP-UCB: +4.0% [-6.9%, 13.8%]
+
+noise 0.5 dB, 4 per round, network with joint picks
+GP-UCB    18.3 (0.097) fallback 0.003 cut 0.05, worst tower 0.103, by city 21.0 20.9 22.6 16.8 10.1
+GP-EI     15.7 (0.095) fallback 0.001 cut 0.05, worst tower 0.100, by city 16.9 16.9 19.2 15.3 9.9
+network   14.1 (0.093) fallback 0.001 cut 0.1, worst tower 0.101, by city 16.8 15.8 17.5 12.8 7.7
+   GP-EI against GP-UCB: +14.5% [7.4%, 20.3%]
+   network against GP-EI: +9.9% [1.7%, 18.7%]
+   network against GP-UCB: +23.0% [18.3%, 28.1%]
+
+noise 1.0 dB, 4 per round, network with joint picks
+GP-UCB    27.3 (0.092) fallback 0.015 cut 0.05, worst tower 0.098, by city 27.8 32.2 31.8 30.9 13.7
+GP-EI     25.4 (0.089) fallback 0.013 cut 0.05, worst tower 0.098, by city 24.2 30.6 28.0 30.3 13.9
+network   27.1 (0.085) fallback 0.015 cut 0.1, worst tower 0.091, by city 30.1 34.8 29.5 27.3 13.7
+   GP-EI against GP-UCB: +6.9% [0.2%, 13.4%]
+   network against GP-EI: -6.8% [-21.8%, 6.2%]
+   network against GP-UCB: +0.6% [-11.3%, 10.7%]
