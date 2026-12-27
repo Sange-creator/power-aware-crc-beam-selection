@@ -1,0 +1,71 @@
+SIMULATED development cities, 256 beams, calibrated fallback. Readings (misses) fallback share; means of cities
+
+noise 0.0 dB, 1 per round
+BeamCount                14.4 (0.100) 0.004 cut 0.05, worst tower 0.105, by city 19.9 14.3 17.1 13.8 7.0
+BeamCount with noise     13.9 (0.099) 0.003 cut 0.05, worst tower 0.106, by city 18.4 13.4 16.2 14.0 7.2
+net 0                    10.1 (0.097) 0.000 cut 0.1, worst tower 0.107, by city 12.3 11.5 12.5 9.2 5.2
+net 1                    10.6 (0.098) 0.000 cut 0.1, worst tower 0.107, by city 13.3 11.7 13.3 9.3 5.2
+net 2                    10.3 (0.098) 0.000 cut 0.1, worst tower 0.112, by city 13.2 10.6 13.4 9.3 5.0
+GP-UCB                   15.6 (0.099) 0.002 cut 0.05, worst tower 0.109, by city 19.1 18.2 19.3 13.9 7.7
+2PHT&S calibrated       141.8 (0.059) 0.453 cut 0.02, worst tower 0.083, by city 169.7 152.9 135.9 170.2 80.1
+2PHT&S as published      49.0 (0.083)
+   network (mean of 3, 10.3) against GP-UCB: +33.9% [29.5%, 38.3%], runs +35% +32% +34%
+   network (mean of 3, 10.3) against 2PHT&S calibrated: +92.7% [91.1%, 94.3%], runs +93% +93% +93%
+   network (mean of 3, 10.3) against BeamCount: +28.4% [20.9%, 35.7%], runs +30% +27% +29%
+   network (mean of 3, 10.3) against BeamCount with noise: +25.4% [16.9%, 33.3%], runs +27% +24% +26%
+
+noise 0.5 dB, 1 per round
+BeamCount                21.6 (0.094) 0.012 cut 0.05, worst tower 0.099, by city 31.0 20.5 26.0 20.8 9.7
+BeamCount with noise     20.1 (0.089) 0.011 cut 0.05, worst tower 0.100, by city 27.5 22.3 23.1 18.7 8.8
+net 0                    12.3 (0.091) 0.001 cut 0.1, worst tower 0.099, by city 14.4 14.3 15.5 11.5 5.9
+net 1                    12.9 (0.093) 0.001 cut 0.1, worst tower 0.100, by city 15.4 15.0 16.6 11.1 6.2
+net 2                    12.8 (0.093) 0.001 cut 0.1, worst tower 0.098, by city 16.3 14.3 16.6 10.8 6.1
+GP-UCB                   17.9 (0.095) 0.004 cut 0.05, worst tower 0.101, by city 20.8 20.9 21.8 16.8 9.0
+2PHT&S calibrated       240.1 (0.063) 0.459 cut 0.05, worst tower 0.080, by city 297.5 262.2 228.5 300.1 111.9
+2PHT&S as published      56.0 (0.085)
+   network (mean of 3, 12.7) against GP-UCB: +29.1% [23.1%, 35.2%], runs +31% +28% +28%
+   network (mean of 3, 12.7) against 2PHT&S calibrated: +94.7% [93.4%, 96.0%], runs +95% +95% +95%
+   network (mean of 3, 12.7) against BeamCount: +41.4% [31.6%, 49.9%], runs +43% +40% +41%
+   network (mean of 3, 12.7) against BeamCount with noise: +36.9% [29.1%, 43.3%], runs +39% +36% +36%
+
+noise 1.0 dB, 1 per round
+BeamCount               101.8 (0.087) 0.189 cut 0.02, worst tower 0.096, by city 104.3 119.1 91.9 101.7 92.2
+BeamCount with noise     42.0 (0.078) 0.050 cut 0.05, worst tower 0.088, by city 49.9 56.3 43.3 41.2 19.1
+net 0                    24.9 (0.084) 0.013 cut 0.1, worst tower 0.094, by city 28.9 31.7 27.0 25.9 10.8
+net 1                    28.2 (0.080) 0.018 cut 0.1, worst tower 0.091, by city 30.1 37.8 31.5 27.6 14.0
+net 2                    26.0 (0.080) 0.014 cut 0.1, worst tower 0.088, by city 30.1 32.0 29.0 27.3 11.7
+GP-UCB                   27.5 (0.091) 0.016 cut 0.05, worst tower 0.097, by city 28.5 32.8 31.8 31.0 13.3
+2PHT&S calibrated       162.1 (0.087) 0.226 cut 0.02, worst tower 0.099, by city 192.3 187.9 151.1 189.0 90.2
+2PHT&S as published     116.6 (0.073)
+   network (mean of 3, 26.4) against GP-UCB: +4.0% [-6.9%, 13.8%], runs +9% -3% +5%
+   network (mean of 3, 26.4) against 2PHT&S calibrated: +83.7% [80.9%, 86.3%], runs +85% +83% +84%
+   network (mean of 3, 26.4) against BeamCount: +74.1% [69.6%, 80.5%], runs +76% +72% +74%
+   network (mean of 3, 26.4) against BeamCount with noise: +37.2% [31.8%, 41.8%], runs +41% +33% +38%
+
+noise 0.5 dB, 4 per round
+BeamCount                37.7 (0.095) 0.022 cut 0.1, worst tower 0.105, by city 50.5 36.1 46.8 40.3 14.8
+BeamCount with noise     37.1 (0.093) 0.031 cut 0.05, worst tower 0.100, by city 47.0 38.1 45.8 40.6 14.2
+net 0                    18.5 (0.096) 0.002 cut 0.1, worst tower 0.105, by city 21.9 20.5 24.6 16.7 8.7
+net 1                    19.7 (0.095) 0.003 cut 0.1, worst tower 0.103, by city 23.3 22.5 26.3 17.0 9.4
+net 2                    19.7 (0.095) 0.002 cut 0.1, worst tower 0.101, by city 24.9 20.6 26.8 17.0 9.4
+GP-UCB                   18.3 (0.097) 0.003 cut 0.05, worst tower 0.103, by city 21.0 20.9 22.6 16.8 10.1
+2PHT&S calibrated       240.3 (0.058) 0.452 cut 0.02, worst tower 0.078, by city 295.4 267.4 235.8 296.5 106.3
+2PHT&S as published      68.2 (0.084)
+   network (mean of 3, 19.3) against GP-UCB: -5.5% [-14.9%, 4.2%], runs -1% -8% -8%
+   network (mean of 3, 19.3) against 2PHT&S calibrated: +92.0% [89.8%, 93.8%], runs +92% +92% +92%
+   network (mean of 3, 19.3) against BeamCount: +48.8% [41.4%, 55.0%], runs +51% +48% +48%
+   network (mean of 3, 19.3) against BeamCount with noise: +48.0% [41.8%, 54.1%], runs +50% +47% +47%
+
+noise 1.0 dB, 4 per round   <- main
+BeamCount               114.4 (0.091) 0.201 cut 0.05, worst tower 0.098, by city 120.4 130.0 109.8 118.0 93.6
+BeamCount with noise     61.6 (0.085) 0.082 cut 0.05, worst tower 0.092, by city 70.0 72.2 70.6 68.9 26.4
+net 0                    30.9 (0.088) 0.017 cut 0.1, worst tower 0.099, by city 35.2 36.5 36.1 32.3 14.2
+net 1                    34.4 (0.087) 0.023 cut 0.1, worst tower 0.095, by city 37.0 45.7 39.4 33.3 16.4
+net 2                    33.1 (0.086) 0.018 cut 0.1, worst tower 0.095, by city 37.6 39.7 38.8 34.0 15.4
+GP-UCB                   27.3 (0.092) 0.015 cut 0.05, worst tower 0.098, by city 27.8 32.2 31.8 30.9 13.7
+2PHT&S calibrated       163.4 (0.088) 0.210 cut 0.02, worst tower 0.101, by city 188.7 186.3 151.7 201.6 88.9
+2PHT&S as published     249.1 (0.042)
+   network (mean of 3, 32.8) against GP-UCB: -20.2% [-33.1%, -7.2%], runs -13% -26% -21%
+   network (mean of 3, 32.8) against 2PHT&S calibrated: +79.9% [76.3%, 83.7%], runs +81% +79% +80%
+   network (mean of 3, 32.8) against BeamCount: +71.3% [66.8%, 77.2%], runs +73% +70% +71%
+   network (mean of 3, 32.8) against BeamCount with noise: +46.8% [43.4%, 50.9%], runs +50% +44% +46%

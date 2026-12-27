@@ -1,0 +1,23 @@
+MEASURED, exploratory (all sites used before), 64 beams, 25 + 19 local sweeps, 100 splits. Readings (misses). Sites A B E F H C
+
+1 per round
+network (mean of 3)  mean  4.36, rounds  4.4 | 3.8 (0.095)  6.9 (0.090)  4.2 (0.090)  3.3 (0.105)  4.8 (0.101)  3.2 (0.104)
+BeamCount-64         mean  4.48, rounds  4.5 | 4.4 (0.095)  5.5 (0.093)  4.9 (0.093)  3.7 (0.100)  4.3 (0.097)  4.1 (0.094)
+GP-UCB               mean  6.19, rounds  6.2 | 5.2 (0.097)  7.9 (0.097)  6.8 (0.095)  5.1 (0.100)  7.3 (0.102)  4.9 (0.096)
+2PHT&S calibrated    mean 14.69, rounds 14.7 | 16.1 (0.067)  15.6 (0.068)  13.3 (0.075)  16.3 (0.062)  16.2 (0.075)  10.7 (0.088)
+2PHT&S as published  mean 21.68, rounds 21.7 | 21.5 (0.005)  21.6 (0.000)  22.0 (0.002)  21.6 (0.001)  21.4 (0.001)  22.0 (0.001)
+   network (mean of 3) against GP-UCB: +29.6% [0.214 0.359], fewer at 6 of 6
+   network (mean of 3) against 2PHT&S calibrated: +70.3% [0.636 0.761], fewer at 6 of 6
+   BeamCount-64 against GP-UCB: +27.7% [0.205 0.339], fewer at 6 of 6
+   BeamCount-64 against 2PHT&S calibrated: +69.5% [0.65  0.739], fewer at 6 of 6
+
+4 per round
+network (mean of 3)  mean  8.28, rounds  2.1 | 7.0 (0.099)  13.2 (0.088)  8.4 (0.096)  7.2 (0.093)  7.0 (0.101)  6.8 (0.089)
+BeamCount-64         mean 14.93, rounds  3.7 | 14.3 (0.095)  17.6 (0.105)  17.7 (0.105)  14.6 (0.097)  13.9 (0.102)  11.5 (0.098)
+GP-UCB               mean  7.32, rounds  1.8 | 6.6 (0.090)  8.9 (0.102)  7.5 (0.089)  6.3 (0.097)  8.5 (0.101)  6.1 (0.081)
+2PHT&S calibrated    mean 18.31, rounds  4.6 | 20.2 (0.041)  19.5 (0.052)  16.6 (0.066)  20.4 (0.041)  20.2 (0.045)  13.0 (0.068)
+2PHT&S as published  mean 23.78, rounds  5.9 | 23.7 (0.005)  23.8 (0.000)  24.0 (0.002)  23.7 (0.001)  23.6 (0.001)  24.0 (0.001)
+   network (mean of 3) against GP-UCB: -13.1% [-0.327  0.046], fewer at 1 of 6
+   network (mean of 3) against 2PHT&S calibrated: +54.8% [0.431 0.632], fewer at 6 of 6
+   BeamCount-64 against GP-UCB: -104.0% [-1.247 -0.834], fewer at 0 of 6
+   BeamCount-64 against 2PHT&S calibrated: +18.4% [0.061 0.277], fewer at 5 of 6
