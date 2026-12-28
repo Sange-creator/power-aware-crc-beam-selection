@@ -1,3 +1,7 @@
+## 2026-12-28 | G41, calibration from noisy readings only: works at 0.5 dB, ONE MARK FAILED at 1 dB
+
+Owner asked for the work to go on without questions. Protocol first, SIMULATED, exploratory, five used cities. Context sweeps are noisy and the 19 calibration users are labelled by repeated readings, all cost counted. Misses hold (8.9% at 0.5 dB, 5.8% at 1 dB). Readings with 16 repeats: 14.9 against 14.2 with true labels at 0.5 dB; **90 against 28 at 1 dB (failed)**; 64 repeats bring it to 34 for 14,900 more readings per site. **The lead over GP-EI at 0.5 dB, 4 per round, is no longer clear** (6% [-2, 14]). Separate recheck agrees. [Report](../Paper2/G41/REPORT.md); new paragraph in the draft, abstract toned down.
+
 ## 2026-12-28 | G38 completed: three runs for every variant
 
 The six extra 256-beam networks are trained and scored. SIMULATED, 1 dB, 4 per round: 27.1 readings for the full network, 117 without noise in training (+333% [258, 482]), 111 when the strongest reading is served (+310% [262, 387]), 36.8 without the noise level (+36% [26, 48]). At 0.5 dB +33%, +78%, +13%. All three matter by the rule fixed before; only "noise level at 0.5 dB" changed from undecided. [Report](../Paper2/G38/REPORT.md), table and text of the draft updated.

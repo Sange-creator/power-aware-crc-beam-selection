@@ -104,6 +104,7 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 | D95 | 2026-12-28 | The unseen-city paper always reports the strongest rival, now GP-EI instead of GP-UCB (measured saving 18% instead of 24%; no claim for the network at 1 dB noise) | Rule 3 of the G39 protocol, written before the runs | Agent, under the owner's request to run the next tasks | A stronger published rival is found |
 | D96 | 2026-12-28 | The structure of the network is not presented as a reason for the gain; varied training signals are | G38: structure 1% to 3%, training signal 41% on measured sites | Agent | Structure matters in a test with 256 beams |
 | D97 | 2026-12-28 | Keep 25 + 19 local sweeps as the main setting of the paper; report fewer sweeps beside it, with the two failed marks | G40; changing the main setting after seeing results would be picking on used sites (D93) | Agent | Fresh site: choose the split before the test |
+| D98 | 2026-12-28 | The draft no longer claims a clear lead over GP-EI at 0.5 dB noise without the condition "noise-free local sweeps"; label cost is reported with 16 and 64 repeats | G41: with noisy context and measured labels the lead is 6% [-2, 14]; at 1 dB 16 repeats are too few | Agent | A fresh test with noisy calibration shows a clear lead |
 
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
 

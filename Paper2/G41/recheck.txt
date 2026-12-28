@@ -1,0 +1,4 @@
+1.0 dB net run 0 readings 88.2 misses 0.0588
+1.0 dB GP-EI, cut .1 readings 77.5 misses 0.0656
+0.5 dB net run 0 readings 14.3 misses 0.0903
+0.5 dB GP-EI, cut .1 readings 16.1 misses 0.0931
