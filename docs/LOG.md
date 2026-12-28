@@ -1,3 +1,7 @@
+## 2026-12-29 | Hostile self-review; G43: the network BREAKS its target in time order
+
+Owner asked for a harsh critique. [Review](HARSH_REVIEW_2026-12-29.md): do not submit yet. [G43](../Paper2/G43/REPORT.md), protocol first, MEASURED, exploratory: in drive order the network keeps the 10% target at 2 of 6 sites (worst 25.1%), GP-EI and the list at 3 (**mark failed**, 5 needed). At equal misses the saving over the list is 22% [9, 35], not 27%. Abstract, results, limits and conclusion of the unseen-city draft changed (D102).
+
 ## 2026-12-29 | Statements drafted for both papers; site distances added to the journal paper
 
 Owner asked for drafts. Funding ("no external funding", to be confirmed by both authors) and an AI-use statement naming the tools and what they did are in both papers. The sentence that the authors reviewed the content stays marked in red until it is true. The contact e-mail is left open for the owner. The OJ-COMS paper now says in its limits that Sites 1, 4 and 5 stand 38 to 153 m apart and that five of six sites are in one part of one city; no number changed.

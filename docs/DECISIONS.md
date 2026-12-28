@@ -109,6 +109,7 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 
 | D100 | 2026-12-28 | Scenario 41 is not used as the confirming new-site test; its powers stay unread. Replaces the first choice in D99. A labelled one-time check on fresh recordings of a known street stays open | Audit marks on drives failed; same street as sites 1/2, 5 and 8/9 ([G42](../Paper2/G42/AUDIT_REPORT.md)) | Agent, by the rule written before | A measured set from a truly new place |
 | D101 | 2026-12-29 | Finish the unseen-city paper without a fresh measured site and state that as a limit. Scenario 41 powers stay unread. Say wherever six sites are quoted that sites 1, 4 and 5 (A, F, H) are one street | No new place in the public sets searched; towers 38 to 153 m apart | Owner (limit); agent (wording) | New measured data from another place |
+| D102 | 2026-12-29 | Neither paper is submitted for now. The time-order failure of G43 stands in the abstract of the unseen-city draft. Proposed, waits for the owner: merge both papers around calibration that goes stale, after testing renewed sweeps for the network and GP-EI | [G43](../Paper2/G43/REPORT.md), [review](HARSH_REVIEW_2026-12-29.md) | Agent (review); owner decides on merging | Renewal test |
 
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
 
