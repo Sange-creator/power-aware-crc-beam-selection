@@ -116,6 +116,7 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 | D105 | 2026-12-29 | "Trained on many cities" leaves the claims. The paper says instead: varied signals matter, and networks that never saw Tempe do as well at the measured sites ([G45](../Paper2/G45/REPORT.md)) | 3 against 23 cities: 3.9% more readings, 10% was needed | Agent, by the marks set before | A test with 256 beams and noise |
 | D106 | 2026-12-29 | The rule of G36 and D93 is set aside for one run of joint picks in Nepal ([G47](../Paper2/G47/REPORT.md)). Claim with four beams per round in unseen simulated cities: at 0.5 dB only, labelled exploratory. The rule holds again from now on | The lead version was untested in unseen cities; mark at 0.5 dB met, at 1 dB failed | Owner | New cities |
 | D107 | 2026-12-29 | The repository is public; code under the MIT licence | Reviewers must be able to open the link | Owner | |
+| D108 | 2026-12-29 | The paper recommends the network only where it wins: four beams per round, 64 beams, stable site. BeamCount for one beam per round; GP-EI with new sweeps or the fixed search if the site may change | Review loop: the stored results say so | Agent | New data |
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
 
 

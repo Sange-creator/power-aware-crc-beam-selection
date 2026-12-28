@@ -50,7 +50,7 @@ def threshold():
 def cost():
     f, a = plt.subplots(figsize=(3.45, 1.9))
     c = np.linspace(0, 28, 50)
-    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-EI, 4 per round", M["ei4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("Best list, with climb", LIST, INK, "-"), ("List read in one round", ONE, INK, (0, (1, 1.2))))
+    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-EI, 4 per round", M["ei4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("BeamCount, 1 per round", M["count1"], GR, (0, (4, 2))), ("Best list, with climb", LIST, INK, "-"), ("List read in one round", ONE, INK, (0, (1, 1.2))))
     for t, m, col, ls in S:
         r, d = (m[:, 1].mean(), m[:, 2].mean()) if m.ndim == 2 else (m[:, 0, 1].mean(), m[:, 0, 2].mean())
         a.plot(c, r + c * d, color=col, ls=ls, lw=1.6, label=t)
@@ -113,6 +113,19 @@ def budget():
     (H / "tab_budget.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
+def order():
+    """G44: recorded order"""
+    t = (P / "G44/summary.txt").read_text()
+    L = [r"\begin{tabular}{@{}llrrrrrrrr@{}}", r"\toprule", r"& New & \multicolumn{6}{c}{Misses at site (\%)} & Sites & \\ \cmidrule(lr){3-8}", r"Search & sweeps & 1 & 2 & 3 & 4 & 5 & 6 & kept & Read. \\", r"\midrule"]
+    for k, n in (("network", "Network"), ("GP-EI", "GP-EI"), ("list", "List"), ("fixed search", "Fixed search")):
+        for a, w in (("never", "no"), ("every drive", "yes")):
+            m, c, r = re.search(rf"^ +{k} +{a} +misses \[(.*?)\] kept at (\d) of 6 \| readings \[.*?\] mean ([\d.]+)", t, re.M).groups()
+            v = [float(x) for x in m.split()]
+            assert len(v) == 6 and sum(x <= 12 for x in v) == int(c)
+            L.append(f"{n} & {w} & " + " & ".join(f"{x:.1f}" for x in v) + f" & {c} & {float(r):.1f} " + r"\\")
+    (H / "tab_order.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+
 def ablation():
     """G38"""
     a, b = (P / "G38/summary64.txt").read_text(), (P / "G38/summary256.txt").read_text()
@@ -161,5 +174,5 @@ def numbers():
 
 
 if __name__ == "__main__":
-    threshold(), cost(), table(), budget(), ablation(), numbers()
-    print(*((H / f"tab_{k}.tex").read_text() for k in ("real", "sim", "budget", "abl")))
+    threshold(), cost(), table(), budget(), order(), ablation(), numbers()
+    print(*((H / f"tab_{k}.tex").read_text() for k in ("real", "sim", "budget", "order", "abl")))

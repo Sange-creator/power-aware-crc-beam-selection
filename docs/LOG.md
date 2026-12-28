@@ -1,3 +1,16 @@
+## 2026-12-29 | Agent review loop on the unseen-city paper: three rounds, 51 answers, no new runs
+
+Reviewers attacked, a researcher checked each point against stored results, an executor edited; then a check of the edits by hand. Scores out of 10: editor 5, 5.5, 5.5 (major revision each time); number checker 6, 5.5, 6.5 (last: minor); newcomer 6 (first round only). No fatal finding; theorem, proof and main numbers held. The last round's edits were not reviewed again by an agent.
+
+Real defects repaired:
+- The ranges of the varied signals were chosen after looking at Sites 1 to 3. The paper now says so and gives the savings apart: 15% there, 21% at Sites 4 to 6.
+- With one beam per round, and with no context sweeps, the simpler BeamCount is as good or better; now stated, with the 5.4 against 8.2 to 8.7 readings of G33 (before the scenario 3 repair).
+- The price of renewed sweeps (64 readings each) was missing, and so was a description of the fixed search, the safest one in recorded order.
+- Training was not described well enough to repeat. It is now, with a code statement; the weights of the three main 64-beam networks are added to the repository.
+- Introduction shortened, contribution on page 1, advice on which search to use.
+
+Left open: a fresh measured site, and misses over time.
+
 ## 2026-12-29 | G47: joint picks in the Nepal cities, run once; main mark MET
 
 The owner set the rule of G36 and D93 aside for one run ("Yes, run it once"). [G47](../Paper2/G47/REPORT.md), SIMULATED, exploratory, protocol first. 0.5 dB: 16.8 readings against 19.0 for GP-EI, 12% fewer [5, 21], 15 of 18 towers. 1 dB: level (30.6 against 30.3), mark failed. In the paper with the broken rule stated.
