@@ -1,5 +1,15 @@
 # Power-Aware Conformal Risk Control Under Deployment Shift
 
+> **Current state (2026-12-29).** We train a beam search in simulated cities and set its stopping rule at a new mmWave site with 44 local sweeps, by conformal risk control. Read the [draft paper](paper/unseen/main.pdf) (preprint in preparation, not peer reviewed).
+>
+> | Test | Result |
+> |---|---|
+> | MEASURED, six used 60 GHz sites, 64 beams | 5.2 beams read per request, 18% fewer than the best Bayesian search (exploratory) |
+> | SIMULATED, four cities outside the training set, 256 beams, one beam per round | 17 to 21% fewer readings at up to 0.5 dB noise, no clear gain at 1 dB; with independent picks of four beams it loses |
+> | Recorded time order | The 10% miss target fails at five of six sites |
+>
+> Code: `Paper2/` (search, rivals, tests), `paper/unseen/figures.py` (tables and figures). Corrections: [docs/ERRATA.md](docs/ERRATA.md). The measured data are not included; see the data table below for sources and licences. **Sections below are older and kept as a record; where they differ, this box holds.**
+
 **2026-12-23 review:** [review/](review/REPORT.md) contains the referee report, checks and candidate fix. [Week14/](Week14/REPORT.md) quantifies the simulated fallback cost. [Replay](review/README.md).
 
 **New here? Read [the full story in plain words](docs/FULL_STORY.pdf) first.**
@@ -29,7 +39,7 @@ base-station site when only a few full beam sweeps are allowed**.
 
 > **2026-12-24 (simulated):** a classical kernel method tuned on 12 cities [matches our neural network](Paper2/G11/REPORT.md) in unseen Pokhara (27.5 and 27.7 beam readings; best simple rule 35.2). The [Pokhara test](Paper2/G10/REPORT.md) stays passed after a calibration repair (18.4% fewer than the simple rule), the Biratnagar test does not.
 
-## Status (2026-12-22)
+## Older status (2026-12-22)
 
 | Part | State |
 |---|---|

@@ -1,3 +1,7 @@
+## 2026-12-29 | Repository made public
+
+At the owner's request. Checked first: no secrets in any commit, no raw DeepSense files. README opens with the current state. No licence file yet, so others may read but not reuse the code.
+
 ## 2026-12-29 | Title shortened; joint picks in Nepal not run
 
 Title is now "Train in Simulated Cities, Stop With Local Data: Calibrated Beam Search at New mmWave Sites", keyword "5G beam management" added; no 5G or 6G in the title because no 5G system was tested. Considered running the frozen joint picks in the four Nepal cities to fill the gap in Table III. Not done: the protocol of G36 rules it out after its failed mark, and so does D93. Only the owner can lift that.
