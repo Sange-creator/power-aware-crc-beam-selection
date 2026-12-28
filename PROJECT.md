@@ -1,4 +1,6 @@
-> **2026-12-29 · STOP: do not submit yet, newest.** In recorded drive order the unseen-city network keeps its 10% target at only 2 of 6 measured sites, worst 25% ([G43](Paper2/G43/REPORT.md)). Savings hold only on randomly mixed drives; 22% over the list at equal misses. [Harsh review](docs/HARSH_REVIEW_2026-12-29.md) proposes one merged paper (D102).
+> **2026-12-29 · Renewal is not enough for the network, newest.** One new sweep per drive lifts it from 2 to 4 of 6 sites; 5 were required ([G44](Paper2/G44/REPORT.md), D103). GP-EI and the list hold better but read more. Next decision: merge both papers into one study of stale calibration.
+
+> **2026-12-29 · STOP: do not submit yet.** In recorded drive order the unseen-city network keeps its 10% target at only 2 of 6 measured sites, worst 25% ([G43](Paper2/G43/REPORT.md)). Savings hold only on randomly mixed drives; 22% over the list at equal misses. [Harsh review](docs/HARSH_REVIEW_2026-12-29.md) proposes one merged paper (D102).
 
 > **2026-12-28 · No fresh measured site yet.** DeepSense scenario 41 was downloaded and failed the position audit: same street as sites 1/2, 5 and 8/9, only 4 drives ([G42](Paper2/G42/AUDIT_REPORT.md), D100). Its powers are unread. Owner decided to state this as a limit: [draft 2](paper/unseen/main.pdf) does, and also says that five of the six used sites lie within 1.1 km (D101). This replaces any line below that names scenario 41 as the next test.
 

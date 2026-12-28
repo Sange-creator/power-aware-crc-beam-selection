@@ -1,3 +1,7 @@
+## 2026-12-29 | G44: renewed sweeps help, but the network still FAILS the time-order mark
+
+Owner approved ("Yes, test it"). [G44](../Paper2/G44/REPORT.md), protocol committed first, MEASURED, exploratory. With one new sweep per drive the network keeps misses at 12% or less at 4 of 6 sites (2 without, **5 needed, failed**; site A by 0.2 points, F with 4 later drives). GP-EI 6 of 6 and the list 5 of 6 after renewal, no mark was set for them. By the rule written before, no claim that the network keeps its target over time (D103). Seen afterwards: the fewer beams a method reads, the more it goes stale (18% misses at 4.6 readings, 5% at 11.3). Draft corrected.
+
 ## 2026-12-29 | Hostile self-review; G43: the network BREAKS its target in time order
 
 Owner asked for a harsh critique. [Review](HARSH_REVIEW_2026-12-29.md): do not submit yet. [G43](../Paper2/G43/REPORT.md), protocol first, MEASURED, exploratory: in drive order the network keeps the 10% target at 2 of 6 sites (worst 25.1%), GP-EI and the list at 3 (**mark failed**, 5 needed). At equal misses the saving over the list is 22% [9, 35], not 27%. Abstract, results, limits and conclusion of the unseen-city draft changed (D102).

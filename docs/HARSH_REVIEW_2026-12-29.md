@@ -25,4 +25,6 @@
 The code reproduces. A copied threshold fails; that is solid. On mixed drives the network reads fewer beams than every rival at 6 of 6 sites, also at equal misses. Varied training signals matter for real sites.
 
 ## Recommendation
+**Update after [G44](../Paper2/G44/REPORT.md):** renewal lifts the network only to 4 of 6 sites (5 required). So: a study of stale calibration, not a method paper for the network.
+
 One paper, not two: **"calibration goes stale"** as the honest main result, measured, for the list, the Bayesian search and the network, with renewed sweeps as the proposed repair. First test whether renewal repairs the network and GP-EI. If it does not, there is no method paper, only a study of failures.
