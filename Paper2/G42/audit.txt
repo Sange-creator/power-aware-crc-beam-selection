@@ -1,0 +1,16 @@
+G42 audit, MEASURED scenario 41. No beam or power value read.
+rows 22500 | drives 4 | missing cells {}
+time 14-02-53.363636 to 14-43-03.272727 | unit1_loc ['../resources/static_pos_unit1.txt']
+old towers, m: {'1/2': 825, '3/4': 1130, '7': 19938, '5': 787, '6': 188, '8/9': 940}
+unit1_pwr1 distinct files 20456 of 22500 | repeated rows 2044 | example unit1/pwr1/pwr_14-02-47.372863.txt
+unit1_pwr2 distinct files 20456 of 22500 | repeated rows 2044 | example unit1/pwr2/pwr_14-02-47.372863.txt
+unit1_pwr3 distinct files 20456 of 22500 | repeated rows 2044 | example unit1/pwr3/pwr_14-02-47.372863.txt
+unit2_gps1 distinct files 22494 of 22500 | repeated rows 6 | example unit2/gps1/gps_2578_14-02-53.363636.txt
+range m min/5/50/95/max [696.6, 733.9, 848.4, 1003.3, 1010.6] | hdop 50/95/max [0.54, 0.609090909, 0.9]
+bearing deg from north, histogram by 30 from -180: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22500]
+drive: rows, start (e,n), end (e,n), path m, seconds-equivalent, median step m, distinct places
+  1: 955, (144,-796) -> (147,-843), 524 m, 96 s, 0.55, 955
+  2: 9521, (132,-720) -> (148,-863), 5685 m, 952 s, 0.63, 8254
+  3: 5800, (148,-854) -> (150,-999), 3826 m, 580 s, 0.69, 5305
+  4: 6224, (140,-835) -> (137,-775), 3898 m, 622 s, 0.65, 5599
+without first drive: rows 21545 drives 3 distinct 1 m places 1546

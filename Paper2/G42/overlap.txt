@@ -1,0 +1,11 @@
+car latitude 5/50/95% [33.41877, 33.42017, 33.42121], longitude [-111.92901, -111.92892, -111.92881]
+tower 1/2: closest car 15 m, median 79 m, share of rows within 100 m 0.70
+tower 5: closest car 16 m, median 65 m, share of rows within 100 m 0.64
+tower 8/9: closest car 9 m, median 95 m, share of rows within 100 m 0.52
+tower 3/4: closest car 255 m, median 341 m, share of rows within 100 m 0.00
+tower 6: closest car 519 m, median 668 m, share of rows within 100 m 0.00
+tower page position of 41: closest car 697 m, median 848 m, share of rows within 100 m 0.00
+drive 1: 3 north or south passes, distinct power files 868
+drive 2: 20 north or south passes, distinct power files 8656
+drive 3: 14 north or south passes, distinct power files 5273
+drive 4: 14 north or south passes, distinct power files 5659

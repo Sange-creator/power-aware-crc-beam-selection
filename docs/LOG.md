@@ -1,3 +1,7 @@
+## 2026-12-28 | G42 step 1: scenario 41 downloaded, FAILS as a new site; powers unread
+
+Owner approved and signed in. Beam, position and index files taken (70 MB). [Audit](../Paper2/G42/AUDIT_REPORT.md) of positions only, marks fixed first. The cars drove on the street of sites 1/2, 5 and 8/9 (closest 15, 16 and 9 m from those towers), 700 to 1,000 m from the tower position printed on the page, which must be wrong (E35). Only 4 drives, 3 usable; 10 were needed. Not used as the confirming test (D100). The unseen-city paper still has no fresh measured site.
+
 ## 2026-12-28 | Search for a fresh measured site: one good candidate, nothing downloaded
 
 Owner said "Yes, find data". Dataset pages read, no data file opened. **DeepSense scenario 41** fits best: a tower 187 m from the nearest used one, three arrays of 64 beams, 22,500 samples, GPS, drive numbers. It is the same city and the same type of radio, so it tests a new tower, not a new city. No public outdoor set from another city with all beams per spot was found. Two pages (5G BEAMS, Vienna) could not be read. [Table](DATA.md). Next: owner's approval and sign-in, position-only audit, frozen protocol, one run.

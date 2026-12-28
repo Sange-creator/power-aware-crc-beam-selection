@@ -149,7 +149,12 @@ Reused 15 development towers in Nairobi, Prague, Dhaka, San Francisco and Columb
 ## 2026-12-27 · G31, use of the simulated Nepal cities
 Pokhara (areas 4, 5, 8), Biratnagar, Bharatpur and Butwal, 18 towers, 3 m position files, were used once for the test of the frozen search network ([G31](../Paper2/G31/REPORT.md)). They are used up for this method as well: no tuning on them. No download. The locked cities of `Paper2/G1/CITIES.md` stay closed.
 
-## Search for a fresh measured site (2026-12-28; pages read, NOTHING downloaded)
+## DeepSense scenario 41, downloaded 2026-12-28 (MEASURED, powers UNREAD)
+`data/deepsense/raw41/`, CC BY-NC-ND 4.0, not committed. `scenario41.csv` (sha256 a820629c...), `scenario41_gps.zip.001` (fea69914...), `scenario41_pwr.zip.001` (f6f9453f...), 70 MB. Camera files and `resources.zip` not taken. 22,500 rows, 4 drives, 20,456 distinct power files per array. **Failed the position audit as a new site** ([report](../Paper2/G42/AUDIT_REPORT.md)): same street as sites 1/2, 5 and 8/9, and too few drives. Do not read best beams or powers without a frozen protocol.
+
+## Search for a fresh measured site (2026-12-28; pages read before any download)
+
+> Corrected the same day: the tower position and the distances given for scenario 41 below come from a wrong position on the public page (E35).
 
 Owner asked for new measured data. Needed: received power of **all** beams at every spot, separate drives, user position, one fixed base station, a tower at least 100 m from every used tower.
 

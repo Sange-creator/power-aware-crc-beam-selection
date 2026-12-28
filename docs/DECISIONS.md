@@ -107,6 +107,8 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 | D98 | 2026-12-28 | The draft no longer claims a clear lead over GP-EI at 0.5 dB noise without the condition "noise-free local sweeps"; label cost is reported with 16 and 64 repeats | G41: with noisy context and measured labels the lead is 6% [-2, 14]; at 1 dB 16 repeats are too few | Agent | A fresh test with noisy calibration shows a clear lead |
 | D99 | 2026-12-28 | DeepSense scenario 41 is the first choice for the fresh measured test of the unseen-city paper; scenario 23 only as a separate stress test. Order: download beam and GPS files only, audit positions and drives without reading powers, freeze protocol and code, run once. Drive 1 is left out because its first rows are shown on the web page | Only open set found with all beams, positions, drives and a tower at least 100 m from used ones ([table](DATA.md)) | Agent (choice); owner asked for the search | Owner approves the download; the audit shows enough drives |
 
+| D100 | 2026-12-28 | Scenario 41 is not used as the confirming new-site test; its powers stay unread. Replaces the first choice in D99. A labelled one-time check on fresh recordings of a known street stays open | Audit marks on drives failed; same street as sites 1/2, 5 and 8/9 ([G42](../Paper2/G42/AUDIT_REPORT.md)) | Agent, by the rule written before | A measured set from a truly new place |
+
 | W19 | 2026-12-24 | Use 94 test tiles uniformly after Paris tower 1 failed the 144-tile check. Retain always-nested Hybrid as comparator. | Amendment before any training. The neural switch failed the 5% screen. | Agent | New action family and development protocol |
 
 
