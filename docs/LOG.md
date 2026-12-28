@@ -1,3 +1,7 @@
+## 2026-12-29 | Review against the main goal; drift stopped
+
+The owner pointed out drift. [Review](GOAL_REVIEW_2026-12-29.md): unseen city reached in simulation; "many cities" never tested for the current search; few sweeps only partly shown; no fresh test possible without new data. Merger around stale calibration withdrawn (D104). 5G mmWave problem, not a 6G claim. No experiment run.
+
 ## 2026-12-29 | G44: renewed sweeps help, but the network still FAILS the time-order mark
 
 Owner approved ("Yes, test it"). [G44](../Paper2/G44/REPORT.md), protocol committed first, MEASURED, exploratory. With one new sweep per drive the network keeps misses at 12% or less at 4 of 6 sites (2 without, **5 needed, failed**; site A by 0.2 points, F with 4 later drives). GP-EI 6 of 6 and the list 5 of 6 after renewal, no mark was set for them. By the rule written before, no claim that the network keeps its target over time (D103). Seen afterwards: the fewer beams a method reads, the more it goes stale (18% misses at 4.6 readings, 5% at 11.3). Draft corrected.

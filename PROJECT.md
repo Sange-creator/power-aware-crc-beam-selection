@@ -1,4 +1,6 @@
-> **2026-12-29 · Renewal is not enough for the network, newest.** One new sweep per drive lifts it from 2 to 4 of 6 sites; 5 were required ([G44](Paper2/G44/REPORT.md), D103). GP-EI and the list hold better but read more. Next decision: merge both papers into one study of stale calibration.
+> **2026-12-29 · Back to the main goal, newest.** Goal: a model trained on many cities that finds good beams in an unseen city with few local sweeps, under conformal risk control. The "stale calibration" merger is withdrawn as drift (D104). [Review against the goal](docs/GOAL_REVIEW_2026-12-29.md). **Next step:** test whether many training cities help the current search (3, 8 or 24 cities). 5G mmWave problem, not a 6G claim.
+
+> **2026-12-29 · Renewal is not enough for the network.** One new sweep per drive lifts it from 2 to 4 of 6 sites; 5 were required ([G44](Paper2/G44/REPORT.md), D103). GP-EI and the list hold better but read more. (The proposed merger was withdrawn, D104.)
 
 > **2026-12-29 · STOP: do not submit yet.** In recorded drive order the unseen-city network keeps its 10% target at only 2 of 6 measured sites, worst 25% ([G43](Paper2/G43/REPORT.md)). Savings hold only on randomly mixed drives; 22% over the list at equal misses. [Harsh review](docs/HARSH_REVIEW_2026-12-29.md) proposes one merged paper (D102).
 
