@@ -1,3 +1,7 @@
+## 2026-12-29 | Statements drafted for both papers; site distances added to the journal paper
+
+Owner asked for drafts. Funding ("no external funding", to be confirmed by both authors) and an AI-use statement naming the tools and what they did are in both papers. The sentence that the authors reviewed the content stays marked in red until it is true. The contact e-mail is left open for the owner. The OJ-COMS paper now says in its limits that Sites 1, 4 and 5 stand 38 to 153 m apart and that five of six sites are in one part of one city; no number changed.
+
 ## 2026-12-29 | Unseen-city draft 2: the missing fresh site is stated as a limit
 
 Owner chose "State the limit". [Draft 2](../paper/unseen/main.pdf), 6 pages: abstract, setup, limits and conclusion say that all six measured sites were used before, that no fresh site was found, and why scenario 41 was not used. New and more important: the towers of sites 1, 4 and 5 (A, F, H) are 38 to 153 m apart, and five of six sites lie within about 1.1 km, so the intervals are likely too narrow. Check added after the results: counting those three as one place, the network still needs 31% fewer readings than the best list (27% over six sites) and 17% fewer than GP-EI (18%), better at 4 of 4 places. No new experiment, no powers of scenario 41 read (D101).

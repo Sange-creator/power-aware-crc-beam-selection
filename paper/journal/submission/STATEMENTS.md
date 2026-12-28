@@ -4,6 +4,6 @@
 
 **Code.** [Choose: public repository at submission / on acceptance / on request.]
 
-**Use of AI.** [IEEE asks for this in the acknowledgments: name the system, the sections, and the level of use.] Facts to state here: AI assistants (Claude, Anthropic; ChatGPT, OpenAI, in parts of the wider project) wrote code, ran the experiments, and drafted text under the authors' direction. [The authors confirm that they have checked the content and take responsibility for it. Only true once done.]
+**Use of AI.** Drafted 2026-12-29 in the acknowledgment of both papers: tools named (Claude, Anthropic; ChatGPT, OpenAI, in parts of the wider project), what they did, and that all sections were drafted with them. The sentence that the authors reviewed the content and take responsibility stays marked until both authors have really done so.
 
-**Funding.** [ ]
+**Funding.** Drafted as "This work received no external funding." Both authors must confirm.

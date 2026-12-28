@@ -19,7 +19,7 @@
 \author{SAANGE TAMANG\IEEEauthorrefmark{1} AND SULAV KANDEL\IEEEauthorrefmark{1}}
 \affil{Paschimanchal Campus, Institute of Engineering, Tribhuvan University, Pokhara, Nepal}
 \corresp{CORRESPONDING AUTHOR: Saange Tamang (e-mail: \todo{address})}
-\authornote{\todo{Funding}}
+\authornote{This work received no external funding. \todo{authors confirm}}
 \markboth{Position-Aided Beam Search With a Calibrated Miss Rate}{Tamang and Kandel}
 
 \begin{abstract}
@@ -187,7 +187,7 @@ To see whether the picture holds with narrower beams and blocked users, we ray-t
 \item Only one site was fresh. It has 12 drives, and it tests the saving with leave-one-out calibration, not the split calibration of the main tables and not the upkeep. All other results are exploratory.
 \item The main results use a repaired recording at Site~2, and the saving there is just above 10\%.
 \item All sites come from one dataset family with one codebook of overlapping beams, mostly in clear view.
-\item Six sites are few. The intervals of Table~\ref{tab:main} cover the choice of drives, not of sites. In 5 to 33\% of single splits, depending on the site, Lookup needs more readings than the chosen fixed search.
+\item Six sites are few, and they are not six separate places. The towers of Sites 1, 4 and 5 stand 38 to 153~m apart on one street, Sites 2 and 6 are about 0.3 to 0.8~km from them in the same city, and only Site~3 is far away, about 19~km. The intervals of Table~\ref{tab:main} cover the choice of drives, not of sites. In 5 to 33\% of single splits, depending on the site, Lookup needs more readings than the chosen fixed search.
 \item The rivals were chosen per site with hindsight, which favors them. The networks of~\cite{scanbest,fewshot} were not run.
 \item Recorded order is confirmed by clock times only at Site~6.
 \item The rate gains come from a model without feedback delay, not from a running link.
@@ -198,7 +198,7 @@ To see whether the picture holds with narrower beams and blocked users, we ray-t
 On six measured sites and with a 1~dB tolerance, position and 44 local sweeps shorten a calibrated beam search by 11 to 37\%, and by 47\% in one test at a fresh site, provided that the position order is combined with a first grid and a climb and that positions and beams are aligned. In time, this matters only where beam training is frequent and feedback is fast. The miss rate holds on average as long as calibration and use look alike. In recorded order they may not, whether the site or the positioning changes, and renewing the sweeps repairs most of it. Whether position is worth it then depends on how many requests each new sweep serves. Studies of position-aided beam selection should compare with a tuned search that needs no position, and should test in time order.
 
 \section*{ACKNOWLEDGMENT}
-\todo{AI-use disclosure and thanks; data and code statement. Drafts in submission/STATEMENTS.md.}
+The authors used Claude (Anthropic) throughout this work, and ChatGPT (OpenAI) in parts of the wider project. Under the authors' direction, these tools proposed methods and tests, searched the literature, wrote the code, ran the experiments, and drafted the text of all sections, the figures and the tables. \todo{Keep the next sentence only when it is true:} The authors reviewed and edited the content and take full responsibility for it. \todo{data and code statement}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
