@@ -1,6 +1,6 @@
 ## 2026-12-29 | Repository made public
 
-At the owner's request. Checked first: no secrets in any commit, no raw DeepSense files. README opens with the current state. No licence file yet, so others may read but not reuse the code.
+At the owner's request. Checked first: no secrets in any commit, no raw DeepSense files. README opens with the current state. Code under the MIT licence (owner's choice, 2026-12-29); datasets, map data and paper texts are excluded.
 
 ## 2026-12-29 | Title shortened; joint picks in Nepal not run
 

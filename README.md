@@ -178,3 +178,11 @@ The exact command, runtime and seed are in each folder's `REPORT.md`.
 ## Rerun the unseen-city result
 
 [reviewer/unseen](reviewer/unseen/README.md) — check hashes, replay and rescore the one-time test G31 from a fresh clone (needs the artefact zip). [Strict review](docs/STRICT_REVIEW.md) and [stress test](Paper2/STRESS_G30/REPORT.md), 2026-12-27.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The licence does not cover:
+
+- **Datasets.** DeepSense 6G and DeepMIMO are not ours and keep their own terms.
+- **Map data** and files derived from it (`Sim/osm/`, scenes, the simulated arrays in the zip files): © OpenStreetMap contributors, ODbL.
+- **Papers and reports** (`paper/`, `docs/`): © the authors. `IEEEoj.cls` belongs to IEEE.
