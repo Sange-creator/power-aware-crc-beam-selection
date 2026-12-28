@@ -1,0 +1,5 @@
+MEASURED. list, sites A B E F H C, 100 splits, 25 + 19 sweeps
+new settings, with climb: readings [ 6.5  8.2  7.9  6.5  6.7 12.3] mean 8.01 | misses % [5.4 7.2 7.3 6.5 5.8 7.9] mean 6.7 | rounds [3.31 3.19 3.15 3.27 3.6  3.07] mean 3.27 | largest difference from the stored G37 values 5.3e-15
+new settings, one round, no climb: readings [14.  10.1  8.4 10.  17.2 11. ] mean 11.78 | misses % [7.1 9.  7.9 8.9 7.2 8. ] mean 8.0 | rounds [1. 1. 1. 1. 1. 1.] mean 1.00
+old settings, with climb: readings [6.5 8.2 7.  5.6 6.4 9. ] mean 7.11 | misses % [5.4 7.2 7.2 7.3 5.1 8.2] mean 6.7 | rounds [3.31 3.19 3.24 3.47 3.61 3.11] mean 3.32 | largest difference from the stored G37 values 2.8e-17
+old settings, one round, no climb: readings [14.  10.1  7.8  9.6 16.9  7.8] mean 11.02 | misses % [7.1 9.  7.2 8.5 6.9 8.2] mean 7.8 | rounds [1. 1. 1. 1. 1. 1.] mean 1.00

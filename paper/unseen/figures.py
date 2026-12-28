@@ -16,7 +16,8 @@ plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.spines.top": 
 M = {k: T[k].mean(1) for k in ("net1", "net4", "count1", "gp1", "gp4")}  # site x (local, common, copied) x (miss, readings, rounds)
 X = np.load(P / "G39/table64.npz")  # GP-EI, site x rule x split x 3
 M |= {k: X[k].mean(2) for k in ("ei1", "ei4")}
-LIST = min((T[k].mean(1) for k in ("new", "old")), key=lambda v: v[:, 1].mean())  # the stronger of the two tuned versions
+_r = np.load(P / "G46/rounds.npz")["R"]  # settings x site x (with climb, one round) x (miss, readings, rounds)
+LIST, ONE = [min(_r[:, :, i], key=lambda v: v[:, 1].mean()) for i in (0, 1)]  # the stronger of the two tuned versions
 ROW = (("net4", "Network, 4 per round"), ("ei4", "GP-EI, 4 per round"), ("gp4", "GP-UCB, 4 per round"), ("net1", "Network, 1 per round"), ("count1", "BeamCount, 1 per round"), ("ei1", "GP-EI, 1 per round"), ("gp1", "GP-UCB, 1 per round"))
 
 
@@ -48,12 +49,12 @@ def threshold():
 
 def cost():
     f, a = plt.subplots(figsize=(3.45, 1.9))
-    c = np.linspace(0, 8, 50)
-    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-EI, 4 per round", M["ei4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("Best list, 1 round", None, INK, (0, (1, 1.2))))
+    c = np.linspace(0, 28, 50)
+    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-EI, 4 per round", M["ei4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("Best list, with climb", LIST, INK, "-"), ("List read in one round", ONE, INK, (0, (1, 1.2))))
     for t, m, col, ls in S:
-        r, d = (LIST[:, 1].mean(), 1) if m is None else (m[:, 0, 1].mean(), m[:, 0, 2].mean())
+        r, d = (m[:, 1].mean(), m[:, 2].mean()) if m.ndim == 2 else (m[:, 0, 1].mean(), m[:, 0, 2].mean())
         a.plot(c, r + c * d, color=col, ls=ls, lw=1.6, label=t)
-    a.set(xlim=(0, 8), ylim=(0, 24), xlabel="Cost of one feedback round (in beam readings)", ylabel="Total cost (readings)")
+    a.set(xlim=(0, 28), ylim=(0, 60), xlabel="Cost of one feedback round (in beam readings)", ylabel="Total cost (readings)")
     a.grid(color="#eeeeee", lw=.6)
     a.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(.47, -.24), ncol=2, handlelength=2.6)
     save(f, "fig_cost")
@@ -65,11 +66,13 @@ def table():
     for k, n in ROW:
         m = M[k][:, 0]
         L.append(f"{n} & " + " & ".join(f"{v:.1f}" for v in m[:, 1]) + f" & {m[:, 1].mean():.1f} & {m[:, 2].mean():.1f} " + r"\\")
-    L.append("Best list & " + " & ".join(f"{v:.1f}" for v in LIST[:, 1]) + f" & {LIST[:, 1].mean():.1f} & 1.0 " + r"\\")
+    for n, m in (("Best list, with climb", LIST), ("List read in one round", ONE)):
+        L.append(f"{n} & " + " & ".join(f"{v:.1f}" for v in m[:, 1]) + f" & {m[:, 1].mean():.1f} & {m[:, 2].mean():.1f} " + r"\\")
     L += [r"\midrule", r"& \multicolumn{6}{c}{Misses at site (\%)} & & \\ \cmidrule(lr){2-7}"]
     for k, n in ROW:
         L.append(f"{n} & " + " & ".join(pc(v) for v in M[k][:, 0, 0]) + f" & {pc(M[k][:, 0, 0].mean())} & " + r"\\")
-    L.append("Best list & " + " & ".join(pc(v) for v in LIST[:, 0]) + f" & {pc(LIST[:, 0].mean())} & " + r"\\")
+    for n, m in (("Best list, with climb", LIST), ("List read in one round", ONE)):
+        L.append(f"{n} & " + " & ".join(pc(v) for v in m[:, 0]) + f" & {pc(m[:, 0].mean())} & " + r"\\")
     (H / "tab_real.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     # simulated: BeamCount from G35, the rest from G39 (development with 4 per round: joint picks)
     L = [r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule", r"Beams per round & Noise & Network & GP-EI & GP-UCB & BeamCount & Saving over GP-EI \\", r"\midrule"]
@@ -133,12 +136,12 @@ def numbers():
     lead, li, gp = M["net4"][:, 0, 1], LIST[:, 1], M["ei4"][:, 0, 1]  # gp: the stronger Bayesian rival, GP-EI
     (sl, cl), (sg, cg) = save_(lead, li), save_(lead, gp)
     (sc, cc) = save_(M["net1"][:, 0, 1], M["count1"][:, 0, 1])
-    by = (li - lead) / (M["net4"][:, 0, 2] - 1)
+    by = (ONE[:, 1] - lead) / (M["net4"][:, 0, 2] - 1)
     N = dict(copyNet=worst("net4"), copyGP=worst("ei4"), copyNetOne=worst("net1"), copyCount=worst("count1"), copyGPOne=worst("ei1"), localMax=f"{100 * max(M[k][:, 0, 0].max() for k in M):.1f}",
              leadR=f"{lead.mean():.1f}", leadRounds=f"{mean('net4', 0, 2):.1f}", listR=f"{li.mean():.1f}", gpfR=f"{gp.mean():.1f}", saveList=sl, saveListCI=cl, saveGP=sg, saveGPCI=cg, netCount=sc, netCountCI=cc.replace('-', '$-$'),
              sitesFewer={6: "all six", 5: "five of six", 4: "four of six"}.get(int(((lead < li) & (lead < gp)).sum()), "some"), netOne=f"{mean('net1'):.1f}", countOne=f"{mean('count1'):.1f}", gpOne=f"{mean('ei1'):.1f}", ucbR=f"{mean('gp4'):.1f}", ucbOne=f"{mean('gp1'):.1f}", saveUCB=save_(lead, M["gp4"][:, 0, 1])[0],
-             commonR=f"{mean('net4', 1):.1f}", commonMiss=f"{100 * M['net4'][:, 1, 0].min():.0f} to {100 * M['net4'][:, 1, 0].max():.0f}", breakeven=f"{(li.mean() - lead.mean()) / (mean('net4', 0, 2) - 1):.1f}",
-             breakRange=f"{by.min():.1f} to {by.max():.0f}", breakOne=f"{(li.mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
+             commonR=f"{mean('net4', 1):.1f}", commonMiss=f"{100 * M['net4'][:, 1, 0].min():.0f} to {100 * M['net4'][:, 1, 0].max():.0f}", breakeven=f"{(ONE[:, 1].mean() - lead.mean()) / (mean('net4', 0, 2) - 1):.0f}",
+             breakRange=f"{by.min():.0f} to {by.max():.0f}", breakOne=f"{(ONE[:, 1].mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", listRounds=f"{LIST[:, 2].mean():.1f}", oneR=f"{ONE[:, 1].mean():.1f}", saveOne=save_(lead, ONE[:, 1])[0], saveOneCI=save_(lead, ONE[:, 1])[1], payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
     # sites 1, 4, 5 (A, F, H) have towers 38 to 153 m apart on one street: count them as one place, leaving four (added 2026-12-29, after the results)
     pl = lambda v: np.array([v[[0, 3, 4]].mean(), v[1], v[2], v[5]])  # noqa: E731
     f = lambda b: (f"{100 * (1 - pl(lead).mean() / pl(b).mean()):.0f}", "{:.0f} to {:.0f}".format(*(100 * np.sort(1 - pl(lead) / pl(b))[[0, -1]])))  # noqa: E731

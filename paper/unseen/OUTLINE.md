@@ -48,7 +48,7 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 | Digital-twin alignment, 2611.01107 (helper, part) | Beam subset per region from a twin | Fixed subset; simulated only |
 | BeamCast, 2612.31604 (main text) | Unseen test cities | No stop per user, no guarantee |
 | SCAN-BEST, 2503.13801; Deng et al., 2611.07306 | Conformal beam sets; 19 local samples | Set fixed before probing |
-| Best-arm beam search, 2210.12625 (algorithm read), 2307.05023 (helper) | Stop when the best beam is known with set confidence | Assumed reading model; no learning from other sites. Run as a rival in G35 |
+| Best-arm beam search, 2210.12625 (algorithm read), 2307.05023 (helper) | 2210.12625 stops at a set confidence; 2307.05023 has a fixed budget (E38) | Assumed reading model; no learning from other sites. Run as a rival in G35 |
 | Bayesian optimisation over beams, 2512.00036 (read by a helper) | Expected improvement on measured indoor data, fixed budget | No prior from other sites, no calibrated stop. Its pick rule is our strongest rival, GP-EI (G39); its full procedure not run |
 
 **We must not claim:** first conformal stopping, first learned beam search that stops per user, first simulation-to-measurement beam model, first unseen cities, a new conformal principle.

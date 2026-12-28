@@ -1,5 +1,7 @@
 # G34: which part of the search method matters on measured data (MEASURED, exploratory)
 
+> **Correction E37 (2026-12-29):** the kernel or best list needs 3.3 feedback rounds on average, not one. The round-cost limits against the list in this report are wrong; see [ERRATA](../../docs/ERRATA.md).
+
 > **Measured numbers replaced by [G37](../G37/REPORT.md) (E34):** site B was used here with a known recording fault.
 
 2026-12-27. [Protocol](PROTOCOL.md) pushed before the run. The stored searches of [G33](../G33/REPORT.md) were scored again: no training and no new data. All six sites had been used before. Numbers: [summary.txt](summary.txt), code: [ablate.py](ablate.py) (6 s).

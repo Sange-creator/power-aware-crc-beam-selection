@@ -131,7 +131,7 @@ Depth: **main text** = text of the paper without appendix, read by the assistant
 - **Not found:** a learned search that adapts to its readings, with a miss-rate guarantee calibrated at the new site, tested on unseen cities with noisy readings. Two rounds of searching, not a systematic review.
 
 ## Found in the strict review, 2026-12-27 (search summaries only, not read)
-- **Best Arm Identification Based Beam Acquisition, arXiv 2307.05023:** beam choice as fixed-confidence best-arm identification; picks a beam group, then the best beam; noise depends on the mean power. **Published rival to run or discuss.** It also bears on our shortlist fallback.
+- **Best Arm Identification Based Beam Acquisition, arXiv 2307.05023:** beam choice as best-arm identification with a fixed budget (corrected 2026-12-29, E38); picks a beam group, then the best beam; noise depends on the mean power. **Published rival to run or discuss.** It also bears on our shortlist fallback.
 - **Learned Beam Refinement for Full-Duplex Systems, arXiv 2612.12723:** transformer neural process with calibrated early stopping for sequential probing. **Read before claiming anything about learned stopping.**
 - **Selective Conformal Risk Control** (ResearchGate 398721023) and conformal abstention papers: to check against the calibrated fallback of STRESS_G30.
 

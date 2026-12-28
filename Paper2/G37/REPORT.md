@@ -1,5 +1,7 @@
 # G37: the measured results without the recording fault (MEASURED, exploratory)
 
+> **Correction E37 (2026-12-29):** the kernel or best list needs 3.3 feedback rounds on average, not one. The round-cost limits against the list in this report are wrong; see [ERRATA](../../docs/ERRATA.md).
+
 2026-12-27. [Protocol](PROTOCOL.md) pushed before any result. G33 to G36 had used scenario 3 (site B) with positions 6 samples (about 6.5 m) out of step with the beams. The fault also shifted the pointing slope used at the other sites. All six used sites were run again with the repair of G22. **These numbers replace the measured numbers of G33 to G36.**
 
 ## Outcome: all three marks met

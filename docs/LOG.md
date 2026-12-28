@@ -1,3 +1,7 @@
+## 2026-12-29 | Draft 3 of the unseen-city paper, reviewed by four independent reviewers
+
+New title and goal-first abstract, self-contained text, 5G framing, about 40 findings checked and applied. The largest: the best list was wrongly charged one feedback round (E37, [G46](../Paper2/G46/rounds.py), a recount of stored results, no protocol, no mark). The correction favours the search: fewer readings and fewer rounds. Failure counts made stricter (E38). Added close prior work (Jiang and Alkhateeb 2023, Sohrabi et al. 2021, Zhang et al. 2025, Cevik and Coleri 2026, AL-Fadhli). Release files in `paper/unseen/submission/`. G45 still training.
+
 ## 2026-12-29 | G45 started: number of training cities; Tempe found in the training set (E36)
 
 Owner approved ("Yes, test it"). [Protocol](../Paper2/G45/PROTOCOL.md) pushed first. 3, 8 and 23 cities, three runs each, all without Tempe; 23 cities with one tower each as a control. While preparing it: simulated Tempe was a training city, although most measured sites are in Tempe. Draft corrected at once. No result yet.
