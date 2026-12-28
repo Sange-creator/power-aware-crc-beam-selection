@@ -139,6 +139,10 @@ def numbers():
              sitesFewer={6: "all six", 5: "five of six", 4: "four of six"}.get(int(((lead < li) & (lead < gp)).sum()), "some"), netOne=f"{mean('net1'):.1f}", countOne=f"{mean('count1'):.1f}", gpOne=f"{mean('ei1'):.1f}", ucbR=f"{mean('gp4'):.1f}", ucbOne=f"{mean('gp1'):.1f}", saveUCB=save_(lead, M["gp4"][:, 0, 1])[0],
              commonR=f"{mean('net4', 1):.1f}", commonMiss=f"{100 * M['net4'][:, 1, 0].min():.0f} to {100 * M['net4'][:, 1, 0].max():.0f}", breakeven=f"{(li.mean() - lead.mean()) / (mean('net4', 0, 2) - 1):.1f}",
              breakRange=f"{by.min():.1f} to {by.max():.0f}", breakOne=f"{(li.mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
+    # sites 1, 4, 5 (A, F, H) have towers 38 to 153 m apart on one street: count them as one place, leaving four (added 2026-12-29, after the results)
+    pl = lambda v: np.array([v[[0, 3, 4]].mean(), v[1], v[2], v[5]])  # noqa: E731
+    f = lambda b: (f"{100 * (1 - pl(lead).mean() / pl(b).mean()):.0f}", "{:.0f} to {:.0f}".format(*(100 * np.sort(1 - pl(lead) / pl(b))[[0, -1]])))  # noqa: E731
+    (N["placeList"], N["placeListR"]), (N["placeGP"], N["placeGPR"]) = f(li), f(gp)
     (H / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in N.items()))
     print((H / "numbers.tex").read_text())
 

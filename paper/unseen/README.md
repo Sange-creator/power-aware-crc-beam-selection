@@ -1,4 +1,4 @@
-# Unseen-city paper, draft 1 (2026-12-27, updated 2026-12-28)
+# Unseen-city paper, draft 2 (2026-12-29)
 
 `main.tex`, `refs.bib`, PDF `main.pdf`. Plan and claims: [OUTLINE.md](OUTLINE.md).
 

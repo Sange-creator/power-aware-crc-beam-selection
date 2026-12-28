@@ -1,3 +1,7 @@
+## 2026-12-29 | Unseen-city draft 2: the missing fresh site is stated as a limit
+
+Owner chose "State the limit". [Draft 2](../paper/unseen/main.pdf), 6 pages: abstract, setup, limits and conclusion say that all six measured sites were used before, that no fresh site was found, and why scenario 41 was not used. New and more important: the towers of sites 1, 4 and 5 (A, F, H) are 38 to 153 m apart, and five of six sites lie within about 1.1 km, so the intervals are likely too narrow. Check added after the results: counting those three as one place, the network still needs 31% fewer readings than the best list (27% over six sites) and 17% fewer than GP-EI (18%), better at 4 of 4 places. No new experiment, no powers of scenario 41 read (D101).
+
 ## 2026-12-28 | G42 step 1: scenario 41 downloaded, FAILS as a new site; powers unread
 
 Owner approved and signed in. Beam, position and index files taken (70 MB). [Audit](../Paper2/G42/AUDIT_REPORT.md) of positions only, marks fixed first. The cars drove on the street of sites 1/2, 5 and 8/9 (closest 15, 16 and 9 m from those towers), 700 to 1,000 m from the tower position printed on the page, which must be wrong (E35). Only 4 drives, 3 usable; 10 were needed. Not used as the confirming test (D100). The unseen-city paper still has no fresh measured site.
