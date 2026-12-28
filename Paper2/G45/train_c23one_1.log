@@ -1,0 +1,17 @@
+23 training towers
+1 100 rank 3.274 stop 0.329 choice 1.239 found 0.30 reads 3.7 9 s
+1 1000 rank 3.041 stop 0.490 choice 2.039 found 0.55 reads 5.2 52 s
+1 2000 rank 2.887 stop 0.432 choice 1.780 found 0.61 reads 4.6 99 s
+1 3000 rank 2.679 stop 0.397 choice 1.456 found 0.64 reads 4.7 144 s
+1 4000 rank 2.779 stop 0.397 choice 1.614 found 0.62 reads 4.4 193 s
+1 5000 rank 2.802 stop 0.395 choice 1.532 found 0.63 reads 4.2 240 s
+1 6000 rank 2.841 stop 0.376 choice 1.463 found 0.64 reads 4.4 288 s
+1 7000 rank 2.731 stop 0.367 choice 1.477 found 0.63 reads 4.4 338 s
+1 8000 rank 2.755 stop 0.388 choice 1.461 found 0.62 reads 4.2 385 s
+1 9000 rank 2.750 stop 0.402 choice 1.507 found 0.63 reads 4.2 428 s
+1 10000 rank 2.678 stop 0.392 choice 1.681 found 0.62 reads 4.1 474 s
+1 11000 rank 2.794 stop 0.390 choice 1.714 found 0.61 reads 4.4 518 s
+1 12000 rank 2.704 stop 0.376 choice 1.598 found 0.62 reads 4.4 562 s
+1 13000 rank 2.656 stop 0.371 choice 1.525 found 0.63 reads 4.3 607 s
+1 14000 rank 2.729 stop 0.374 choice 1.579 found 0.63 reads 4.4 652 s
+train 654 s

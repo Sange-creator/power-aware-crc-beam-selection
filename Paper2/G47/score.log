@@ -1,0 +1,21 @@
+G47. SIMULATED, exploratory, four Nepal cities, 256 beams, 4 per round, calibrated fallback. Readings (misses), means of cities. Rivals with their best price here, network 0.1
+
+noise 0.5 dB
+GP-UCB                22.97 (0.0965) fallback 0.007, worst tower 0.105, by city 19.5 27.4 22.0 23.0
+GP-EI                 19.02 (0.0947) fallback 0.002, worst tower 0.105, by city 17.4 21.2 18.3 19.2
+network, independent  23.67 (0.0946) fallback 0.004, worst tower 0.102, by city 23.3 28.2 19.0 24.2
+network, joint        16.77 (0.0935) fallback 0.001, worst tower 0.100, by city 16.2 19.8 14.0 17.1
+runs: 16.45 (0.094), 17.00 (0.093), 16.88 (0.093)
+   joint against GP-EI: +11.8% [5.3%, 20.7%], fewer at 15 of 18 towers
+   joint against GP-UCB: +27.0% [18.9%, 35.8%], fewer at 17 of 18 towers
+   joint against network, independent: +29.1% [25.9%, 31.0%], fewer at 18 of 18 towers
+
+noise 1.0 dB
+GP-UCB                33.92 (0.0913) fallback 0.020, worst tower 0.103, by city 28.6 42.7 30.6 33.7
+GP-EI                 30.34 (0.0918) fallback 0.021, worst tower 0.101, by city 26.0 38.8 28.1 28.4
+network, independent  37.30 (0.0874) fallback 0.024, worst tower 0.097, by city 35.7 46.7 29.0 37.7
+network, joint        30.60 (0.0837) fallback 0.019, worst tower 0.092, by city 28.4 40.0 23.5 30.6
+runs: 29.63 (0.086), 32.24 (0.081), 29.93 (0.084)
+   joint against GP-EI: -0.8% [-12.3%, 10.9%], fewer at 7 of 18 towers
+   joint against GP-UCB: +9.8% [-0.8%, 21.0%], fewer at 12 of 18 towers
+   joint against network, independent: +18.0% [15.2%, 20.6%], fewer at 18 of 18 towers

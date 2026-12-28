@@ -1,3 +1,11 @@
+## 2026-12-29 | G47: joint picks in the Nepal cities, run once; main mark MET
+
+The owner set the rule of G36 and D93 aside for one run ("Yes, run it once"). [G47](../Paper2/G47/REPORT.md), SIMULATED, exploratory, protocol first. 0.5 dB: 16.8 readings against 19.0 for GP-EI, 12% fewer [5, 21], 15 of 18 towers. 1 dB: level (30.6 against 30.3), mark failed. In the paper with the broken rule stated.
+
+## 2026-12-29 | G45: many cities are NOT needed; Tempe did not cause the gain
+
+[G45](../Paper2/G45/REPORT.md), MEASURED, exploratory. Main mark failed: 3 cities need only 3.9% more readings than 23 (10% needed), so "trained on many cities" leaves the claims. Networks that never saw Tempe need 5.19 readings against 5.20, 18% fewer than GP-EI [13, 25]; three-city networks without any Arizona city 15% fewer [10, 21]. So the measured gain also holds in a city absent from training.
+
 ## 2026-12-29 | Repository made public
 
 At the owner's request. Checked first: no secrets in any commit, no raw DeepSense files. README opens with the current state. Code under the MIT licence (owner's choice, 2026-12-29); datasets, map data and paper texts are excluded.

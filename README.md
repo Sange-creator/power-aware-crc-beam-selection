@@ -5,7 +5,8 @@
 > | Test | Result |
 > |---|---|
 > | MEASURED, six used 60 GHz sites, 64 beams | 5.2 beams read per request, 18% fewer than the best Bayesian search (exploratory) |
-> | SIMULATED, four cities outside the training set, 256 beams, one beam per round | 17 to 21% fewer readings at up to 0.5 dB noise, no clear gain at 1 dB; with independent picks of four beams it loses |
+> | SIMULATED, four cities outside the training set, 256 beams | 12 to 21% fewer readings at up to 0.5 dB noise, no clear gain at 1 dB (exploratory) |
+> | Training cities | 3 do nearly as well as 23; networks that never saw Tempe, the city of most measured sites, do equally well |
 > | Recorded time order | The 10% miss target fails at five of six sites |
 >
 > Code: `Paper2/` (search, rivals, tests), `paper/unseen/figures.py` (tables and figures). Corrections: [docs/ERRATA.md](docs/ERRATA.md). The measured data are not included; see the data table below for sources and licences. **Sections below are older and kept as a record; where they differ, this box holds.**

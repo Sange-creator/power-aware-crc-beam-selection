@@ -88,6 +88,16 @@ def table():
             L.append(f"{n}{how} & {float(s):g} dB & " + " & ".join(f"{a:.1f} ({100 * m:.1f})" for a, m in v) + f" & ${q[0]:.0f}$\\% [${q[1]:.0f}$, ${q[2]:.0f}$] " + r"\\")
         if kind == "dev":
             L.append(r"\midrule")
+        else:  # G47: joint picks, run once later
+            A = np.load(P / "G47/table.npz")["A"][:, :, 2:, 3, 1].mean(2)
+            miss = {x: np.mean([v[i].mean() for i in (slice(9), slice(9, 12), slice(12, 15), slice(15, 18))]) for x, v in zip((.5, 1.), A)}
+            for b in re.split(r"\n(?=noise )", (P / "G47/summary.txt").read_text())[1:]:
+                x = float(re.match(r"noise ([\d.]+) dB", b)[1])
+                w = {n: re.search(rf"^{re.escape(n)} +([\d.]+) \(([\d.]+)\)", b, re.M).groups() for n in ("network, joint",)}
+                q = [float(v) for v in re.search(r"joint against GP-EI: ([+-][\d.]+)% \[(-?[\d.]+)%, (-?[\d.]+)%\]", b).groups()]
+                c = next(l for l in L if l.startswith(f"4, independent picks & {x:g} dB")).split(" & ")
+                c = " & ".join(c[3:6])  # rivals as in the rows above
+                L.append(f"4, joint picks & {x:g} dB & " + f"{float(w['network, joint'][0]):.1f} ({100 * miss[x]:.1f}) & {c} & ${q[0]:.0f}$\\% [${q[1]:.0f}$, ${q[2]:.0f}$] " + r"\\")
     (H / "tab_sim.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
@@ -141,7 +151,7 @@ def numbers():
              leadR=f"{lead.mean():.1f}", leadRounds=f"{mean('net4', 0, 2):.1f}", listR=f"{li.mean():.1f}", gpfR=f"{gp.mean():.1f}", saveList=sl, saveListCI=cl, saveGP=sg, saveGPCI=cg, netCount=sc, netCountCI=cc.replace('-', '$-$'),
              sitesFewer={6: "all six", 5: "five of six", 4: "four of six"}.get(int(((lead < li) & (lead < gp)).sum()), "some"), netOne=f"{mean('net1'):.1f}", countOne=f"{mean('count1'):.1f}", gpOne=f"{mean('ei1'):.1f}", ucbR=f"{mean('gp4'):.1f}", ucbOne=f"{mean('gp1'):.1f}", saveUCB=save_(lead, M["gp4"][:, 0, 1])[0],
              commonR=f"{mean('net4', 1):.1f}", commonMiss=f"{100 * M['net4'][:, 1, 0].min():.0f} to {100 * M['net4'][:, 1, 0].max():.0f}", breakeven=f"{(ONE[:, 1].mean() - lead.mean()) / (mean('net4', 0, 2) - 1):.0f}",
-             breakRange=f"{by.min():.0f} to {by.max():.0f}", breakOne=f"{(ONE[:, 1].mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", listRounds=f"{LIST[:, 2].mean():.1f}", oneR=f"{ONE[:, 1].mean():.1f}", saveOne=save_(lead, ONE[:, 1])[0], saveOneCI=save_(lead, ONE[:, 1])[1], payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
+             breakRange=f"{by.min():.0f} to {by.max():.0f}", breakOne=f"{(ONE[:, 1].mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", noTempe=f"{np.load(P / 'G45/table64.npz')['c23'][:, :, 0, 1].mean():.1f}", listRounds=f"{LIST[:, 2].mean():.1f}", oneR=f"{ONE[:, 1].mean():.1f}", saveOne=save_(lead, ONE[:, 1])[0], saveOneCI=save_(lead, ONE[:, 1])[1], payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
     # sites 1, 4, 5 (A, F, H) have towers 38 to 153 m apart on one street: count them as one place, leaving four (added 2026-12-29, after the results)
     pl = lambda v: np.array([v[[0, 3, 4]].mean(), v[1], v[2], v[5]])  # noqa: E731
     f = lambda b: (f"{100 * (1 - pl(lead).mean() / pl(b).mean()):.0f}", "{:.0f} to {:.0f}".format(*(100 * np.sort(1 - pl(lead) / pl(b))[[0, -1]])))  # noqa: E731

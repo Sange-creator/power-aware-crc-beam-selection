@@ -1,0 +1,5 @@
+c3 against c23: MEASURED +3.9% [+3.1%, +4.6%] readings, more at 6 of 6; every run worse False, better False -> no clear effect | SIMULATED +0.6%, every run worse False | site C alone 4.84 against 4.74
+c8 against c23: MEASURED -1.5% [-2.7%, -0.5%] readings, more at 0 of 6; every run worse False, better False -> no clear effect | SIMULATED -0.4%, every run worse False | site C alone 4.73 against 4.74
+c23one against c23: MEASURED -0.9% [-2.1%, +0.5%] readings, more at 1 of 6; every run worse False, better False -> no clear effect | SIMULATED -1.1%, every run worse False | site C alone 4.68 against 4.74
+c8 against c23one: MEASURED -0.6% [-1.6%, +0.4%] readings, more at 2 of 6; every run worse False, better False -> no clear effect | SIMULATED +0.6%, every run worse False | site C alone 4.73 against 4.68
+c23 against full: MEASURED -0.1% [-1.1%, +1.0%] readings, more at 3 of 6; every run worse False, better False -> no clear effect | SIMULATED +0.5%, every run worse False | site C alone 4.74 against 4.65
