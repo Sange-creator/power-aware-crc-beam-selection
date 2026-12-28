@@ -2,7 +2,7 @@
 
 Dear Editor,
 
-please consider our manuscript "Train in Simulated Cities, Stop With Local Data: Beam Search With Conformal Risk Control at New mmWave Sites".
+please consider our manuscript "Train in Simulated Cities, Stop With Local Data: Calibrated Beam Search at New mmWave Sites".
 
 A base station at a new site has almost no data of its own. We train a beam search in simulated cities and set its stopping rule at the new site with a few local sweeps, by conformal risk control on the whole search. At six measured 60 GHz sites it reads 5.2 of 64 beams, 18% fewer than the stronger of two Bayesian searches given the same help, 44 local sweeps per site. These are new towers, not a new city: the city of most of them was among the simulated training cities. In simulated cities not used in training it reads 17 to 21% fewer beams one at a time at up to 0.5 dB noise.
 

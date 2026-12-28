@@ -1,3 +1,7 @@
+## 2026-12-29 | Title shortened; joint picks in Nepal not run
+
+Title is now "Train in Simulated Cities, Stop With Local Data: Calibrated Beam Search at New mmWave Sites", keyword "5G beam management" added; no 5G or 6G in the title because no 5G system was tested. Considered running the frozen joint picks in the four Nepal cities to fill the gap in Table III. Not done: the protocol of G36 rules it out after its failed mark, and so does D93. Only the owner can lift that.
+
 ## 2026-12-29 | Draft 3 of the unseen-city paper, reviewed by four independent reviewers
 
 New title and goal-first abstract, self-contained text, 5G framing, about 40 findings checked and applied. The largest: the best list was wrongly charged one feedback round (E37, [G46](../Paper2/G46/rounds.py), a recount of stored results, no protocol, no mark). The correction favours the search: fewer readings and fewer rounds. Failure counts made stricter (E38). Added close prior work (Jiang and Alkhateeb 2023, Sohrabi et al. 2021, Zhang et al. 2025, Cevik and Coleri 2026, AL-Fadhli). A second check of the corrected text found twelve more points, all applied: the sentence on our other manuscript wrongly said the simulated cities were only in this paper; the four-beam loss in Nepal, the noise-free sweeps behind the simulated gain (D98) and the safer GP-EI after renewal are now in the front matter; a third failed mark of G40 is reported. Release files in `paper/unseen/submission/`. G45 still training.

@@ -6,7 +6,7 @@
 \input{numbers}
 % Draft 3 of the unseen-city paper. Numbers: Paper2/G30-G37, STRESS_G30. Figures, tables, numbers.tex: python3 paper/unseen/figures.py. Compile: tectonic main.tex
 \begin{document}
-\title{Train in Simulated Cities, Stop With Local Data: Beam Search With Conformal Risk Control at New mmWave Sites}
+\title{Train in Simulated Cities, Stop With Local Data: Calibrated Beam Search at New mmWave Sites}
 \author{Saange~Tamang and Sulav~Kandel%
 \thanks{The authors are with Paschimanchal Campus, Institute of Engineering, Tribhuvan University, Pokhara, Nepal. \todo{contact e-mail} This work received no external funding. \todo{authors confirm}}}
 \markboth{Preprint, January 2027}{Tamang and Kandel: Train in Simulated Cities, Stop With Local Data}
@@ -16,7 +16,7 @@
 A millimeter-wave base station at a new site must find a good beam for each user from few beam readings, with almost no data of its own. We train an adaptive beam search in ray-traced cities and prepare it for a new site with 44 local beam sweeps: 25 describe the site, and 19 set the stopping rule by conformal risk control on the whole search. If calibration and new users are drawn alike, a user is served a beam more than 1~dB below the best with probability at most 10\%, averaged over the choice of the 19 users. At six measured 60~GHz sites with 64 beams, the search reads \leadR{} beams in \leadRounds{} feedback rounds, \saveGP\% fewer beams than the stronger of two Bayesian searches. These are new towers, not a new city: the city of most of them was simulated in training. In four simulated cities outside the training set, with 256 beams read one at a time and noise-free local sweeps, it needs 17 to 21\% fewer readings at up to 0.5~dB noise, with no clear gain at 1~dB. With independent picks of four beams it needs about a quarter more. A stopping rule copied from simulation misses up to \copyNet\% at a measured site, so local calibration is needed. Calibration can also go stale: in recorded order misses reach 25\%, and one new sweep per vehicle brings only four of six sites within 12\%. All test sites had been used in our earlier work, so the gains are exploratory.
 \end{abstract}
 \begin{IEEEkeywords}
-Beam alignment, conformal risk control, distribution shift, millimeter wave, sequential search, simulation-to-real transfer.
+5G beam management, beam alignment, conformal risk control, distribution shift, millimeter wave, sequential search, simulation-to-real transfer.
 \end{IEEEkeywords}
 
 \section{Introduction}
