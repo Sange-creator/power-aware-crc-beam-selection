@@ -1,3 +1,7 @@
+## 2026-12-28 | G38 completed: three runs for every variant
+
+The six extra 256-beam networks are trained and scored. SIMULATED, 1 dB, 4 per round: 27.1 readings for the full network, 117 without noise in training (+333% [258, 482]), 111 when the strongest reading is served (+310% [262, 387]), 36.8 without the noise level (+36% [26, 48]). At 0.5 dB +33%, +78%, +13%. All three matter by the rule fixed before; only "noise level at 0.5 dB" changed from undecided. [Report](../Paper2/G38/REPORT.md), table and text of the draft updated.
+
 ## 2026-12-28 | G38, G39, G40: what the network needs, a stronger rival, fewer local sweeps; draft updated
 
 Owner approved the ablations ("Yes, run them") and asked for the next tasks to run overnight without questions. All exploratory, protocols first, used sites and cities only.

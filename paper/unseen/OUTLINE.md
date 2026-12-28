@@ -72,7 +72,7 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 |---|---|---|---|---|
 | 1 | **A published rival: done**, [G35](../../Paper2/G35/REPORT.md) | GP-UCB and 2PHT&S | C2 and C4 reworded | done |
 | 1b | **Joint picks: done**, [G36](../../Paper2/G36/REPORT.md) | | Main mark failed (tie at 1 dB); clear gain on measured sites | done |
-| 2 | **Ablations: done**, [G38](../../Paper2/G38/REPORT.md); two more runs of the 256-beam variants in training | | | |
+| 2 | **Ablations: done**, [G38](../../Paper2/G38/REPORT.md); three runs for every variant | | | |
 | 2b | **Expected-improvement rival: done**, [G39](../../Paper2/G39/REPORT.md); **fewer local sweeps: done**, [G40](../../Paper2/G40/REPORT.md) | | | |
 | 3 | Time model for both parts, including the 44 local sweeps | Stored traces | none | short |
 | 4 | Calibrated fallback with label cost, by protocol | Development cities | | short |

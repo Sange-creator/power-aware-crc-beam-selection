@@ -5,19 +5,31 @@ full 0:  25.5 (0.088) fallback 0.013, worst tower 0.096, by city [29.1 33.1 27.5
 full 1:  28.8 (0.083) fallback 0.018, worst tower 0.089, by city [30.2 38.5 31.5 27.8 16.3]; best cut 0.1: 28.8
 full 2:  27.0 (0.083) fallback 0.014, worst tower 0.089, by city [31.2 32.8 29.7 28.  13.2]; best cut 0.1: 27.0
 clean 0: 122.6 (0.088) fallback 0.236, worst tower 0.095, by city [113.3 140.8 110.  119.2 129.8]; best cut 0.1: 122.6
+clean 1: 112.3 (0.086) fallback 0.207, worst tower 0.094, by city [104.  135.9 103.1 111.2 107.2]; best cut 0.05: 111.3
+clean 2: 117.2 (0.087) fallback 0.220, worst tower 0.095, by city [105.4 140.5 107.7 115.2 117. ]; best cut 0.05: 115.8
 withheld 0:  36.2 (0.079) fallback 0.029, worst tower 0.086, by city [38.4 45.2 35.1 37.4 24.9]; best cut 0.1: 36.2
+withheld 1:  36.8 (0.078) fallback 0.031, worst tower 0.090, by city [40.9 48.  36.  38.8 20.1]; best cut 0.1: 36.8
+withheld 2:  37.5 (0.079) fallback 0.032, worst tower 0.092, by city [40.  50.7 36.9 40.7 19.1]; best cut 0.1: 37.5
 strongest 0: 122.6 (0.087) fallback 0.262, worst tower 0.093, by city [131.1 139.6 136.4 117.1  88.8]; best cut 0.2: 119.3
-   clean (1 run) against full: +352.5% [271.3%, 522.7%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +352.5%
-   withheld (1 run) against full: +33.5% [21.6%, 55.9%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +33.5%
-   strongest (1 run) against full: +352.4% [301.9%, 435.4%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +340.2%
+strongest 1: 110.3 (0.087) fallback 0.228, worst tower 0.096, by city [118.4 122.3 127.5 107.8  75.3]; best cut 0.2: 109.0
+strongest 2: 100.2 (0.089) fallback 0.195, worst tower 0.099, by city [ 96.4 117.1 104.3  98.1  84.9]; best cut 0.1: 100.2
+   clean (3 runs) against full: +333.0% [258.0%, 481.7%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +330.2%
+   withheld (3 runs) against full: +35.8% [26.5%, 47.8%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +35.8%
+   strongest (3 runs) against full: +309.6% [261.8%, 386.9%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +304.0%
 
 noise 0.5 dB
 full 0:  13.8 (0.094) fallback 0.001, worst tower 0.105, by city [16.2 15.8 16.6 12.8  7.6]; best cut 0.1: 13.8
 full 1:  14.4 (0.093) fallback 0.001, worst tower 0.098, by city [17.1 16.3 17.9 12.8  7.9]; best cut 0.1: 14.4
 full 2:  14.1 (0.093) fallback 0.001, worst tower 0.099, by city [17.2 15.2 17.8 12.7  7.4]; best cut 0.1: 14.1
 clean 0:  19.2 (0.094) fallback 0.009, worst tower 0.100, by city [21.9 20.4 24.3 19.4 10.2]; best cut 0.1: 19.2
+clean 1:  18.4 (0.092) fallback 0.008, worst tower 0.103, by city [21.8 19.3 22.8 18.9  9.1]; best cut 0.1: 18.4
+clean 2:  18.7 (0.093) fallback 0.008, worst tower 0.102, by city [21.1 19.8 23.3 19.5  9.6]; best cut 0.1: 18.7
 withheld 0:  15.4 (0.091) fallback 0.002, worst tower 0.102, by city [18.6 18.  18.4 13.9  8. ]; best cut 0.1: 15.4
+withheld 1:  16.1 (0.086) fallback 0.003, worst tower 0.103, by city [19.5 18.9 19.3 15.   7.8]; best cut 0.05: 16.0
+withheld 2:  16.1 (0.092) fallback 0.003, worst tower 0.100, by city [19.5 20.3 19.  14.3  7.7]; best cut 0.1: 16.1
 strongest 0:  27.1 (0.095) fallback 0.030, worst tower 0.107, by city [44.  27.2 33.  20.4 11. ]; best cut 0.4: 21.9
-   clean (1 run) against full: +36.4% [27.0%, 47.3%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +36.4%
-   withheld (1 run) against full: +9.0% [5.1%, 13.8%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +9.0%
-   strongest (1 run) against full: +92.4% [57.4%, 136.7%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +55.6%
+strongest 1:  25.0 (0.094) fallback 0.023, worst tower 0.100, by city [32.6 27.5 32.4 23.1  9.3]; best cut 0.2: 21.8
+strongest 2:  23.2 (0.094) fallback 0.019, worst tower 0.103, by city [31.  24.3 30.  20.6 10.4]; best cut 0.2: 20.2
+   clean (3 runs) against full: +33.1% [23.8%, 45.0%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +33.1%
+   withheld (3 runs) against full: +12.6% [7.1%, 19.4%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +12.3%
+   strongest (3 runs) against full: +78.2% [53.6%, 101.2%], more in 5 of 5 cities; every run worse True, every run better False; best cuts +51.1%

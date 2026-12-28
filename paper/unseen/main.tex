@@ -190,7 +190,7 @@ We removed one part at a time, trained again from scratch and calibrated as befo
 
 \textbf{The structure matters little.} Without the exchange between beam groups, or without matching readings to context sweeps, the network does about as well at 64 beams. We do not claim the structure as a reason for the gains.
 
-\textbf{Noise must be part of training.} At 1~dB, a network trained without noise, or one that serves the strongest reading instead of choosing the beam itself, sends about a quarter of the users to the fallback, which causes most of the extra readings. The noise level is a useful input too.
+\textbf{Noise must be part of training.} At 1~dB, a network trained without noise, or one that serves the strongest reading instead of choosing the beam itself, sends 22 to 23\% of the users to the fallback, which causes most of the extra readings. Telling the network the noise level helps too, by 36\% at 1~dB and 13\% at 0.5~dB.
 
 \section{Limits}
 \begin{itemize}

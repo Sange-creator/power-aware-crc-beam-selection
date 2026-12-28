@@ -1,0 +1,15 @@
+clean 1 100 rank 5.853 stop 0.296 choice 5.424 found 0.12 reads 10.7 10 s
+clean 1 1000 rank 5.181 stop 0.483 choice 5.851 found 0.38 reads 10.8 90 s
+clean 1 2000 rank 4.981 stop 0.465 choice 5.358 found 0.42 reads 8.6 180 s
+clean 1 3000 rank 4.700 stop 0.470 choice 4.586 found 0.46 reads 8.0 271 s
+clean 1 4000 rank 4.765 stop 0.450 choice 4.745 found 0.45 reads 8.1 362 s
+clean 1 5000 rank 4.708 stop 0.460 choice 4.274 found 0.47 reads 8.4 453 s
+clean 1 6000 rank 4.809 stop 0.453 choice 4.689 found 0.46 reads 8.5 544 s
+clean 1 7000 rank 4.748 stop 0.446 choice 4.384 found 0.47 reads 8.3 635 s
+clean 1 8000 rank 4.823 stop 0.462 choice 4.650 found 0.45 reads 8.6 726 s
+clean 1 9000 rank 4.858 stop 0.423 choice 4.624 found 0.46 reads 9.2 816 s
+clean 1 10000 rank 4.730 stop 0.453 choice 4.367 found 0.47 reads 9.0 907 s
+clean 1 11000 rank 4.801 stop 0.437 choice 4.379 found 0.47 reads 9.1 998 s
+clean 1 12000 rank 4.792 stop 0.438 choice 4.222 found 0.48 reads 9.2 1089 s
+clean 1 13000 rank 4.805 stop 0.435 choice 4.301 found 0.48 reads 9.4 1179 s
+clean 1 14000 rank 4.846 stop 0.423 choice 4.645 found 0.45 reads 9.1 1270 s
