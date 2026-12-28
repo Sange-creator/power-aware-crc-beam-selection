@@ -9,6 +9,7 @@
 |---|---|---|
 | Unseen city | **Reached in simulation** (four Nepal cities), one simulator, four cities, one country | [G31](../Paper2/G31/REPORT.md), passed all its marks, against our own BeamCount only |
 | Better than the strongest rival | **Partly.** GP-EI came later. Nepal, 1 beam per round: 21% fewer readings without noise, 17% at 0.5 dB, no clear difference at 1 dB. With 4 per round the network **loses** by 24% and 23% there (independent picks; joint picks never run there) | [G39](../Paper2/G39/REPORT.md) |
+| Real sites in an **unseen** city | **No** (found after this review): simulated Tempe was a training city, and most measured sites are in Tempe. New towers, not a new city | [E36](ERRATA.md) |
 | Trained on **many** cities | **Not tested for this model.** We train on 24 cities and never asked whether 3 would do as well. An older model gained from 3 to 15 cities (18.1 to 15.2 readings, G4); 13 more at 3.5 GHz did not help it (G6) | [G4](../Paper2/G4/REPORT.md), [G6](../Paper2/G6/REPORT.md) |
 | **Few** local sweeps | **Weak.** The main numbers use 44. With 21 the measured lead over the best rival is 23%; with 12 or 22 (3 of them for context) there is no clear lead | [G40](../Paper2/G40/REPORT.md) |
 | Miss target | Kept if drives are mixed at random; **not** in recorded order (2 of 6 sites, 4 with renewal) | [G43](../Paper2/G43/REPORT.md), [G44](../Paper2/G44/REPORT.md) |

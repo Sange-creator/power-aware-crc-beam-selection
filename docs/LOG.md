@@ -1,3 +1,7 @@
+## 2026-12-29 | G45 started: number of training cities; Tempe found in the training set (E36)
+
+Owner approved ("Yes, test it"). [Protocol](../Paper2/G45/PROTOCOL.md) pushed first. 3, 8 and 23 cities, three runs each, all without Tempe; 23 cities with one tower each as a control. While preparing it: simulated Tempe was a training city, although most measured sites are in Tempe. Draft corrected at once. No result yet.
+
 ## 2026-12-29 | Review against the main goal; drift stopped
 
 The owner pointed out drift. [Review](GOAL_REVIEW_2026-12-29.md): unseen city reached in simulation; "many cities" never tested for the current search; few sweeps only partly shown; no fresh test possible without new data. Merger around stale calibration withdrawn (D104). 5G mmWave problem, not a 6G claim. No experiment run.

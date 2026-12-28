@@ -6,7 +6,7 @@ Written 2026-12-29 before any training or result (only one 100-step test run wit
 The goal says "trained on many cities". The current search was trained on 24 and never on fewer.
 
 ## Found while preparing: Tempe was a training city
-One of the 24 simulated training cities is Tempe, the city of the measured sites. Its three simulated towers stand 0.47 to 0.68 km from the College Ave tower (site C) and about 1.1 to 1.4 km from those of sites F and H. The draft says the search is trained in *other* cities and does not mention this. For the measured test that is not true. The simulated tests (Nepal, development cities) are not touched. **So all networks here are trained without Tempe.**
+One of the 24 simulated training cities is Tempe, the city of the measured sites. Its three simulated towers stand 0.49 to 0.68 km from the College Ave tower (site C) and about 1.1 to 1.4 km from those of sites F and H. The draft says the search is trained in *other* cities and does not mention this. For the measured test that is not true. The simulated tests (Nepal, development cities) are not touched. **So all networks here are trained without Tempe.**
 
 ## Networks (64 beams, code and settings of G33 unchanged, 14,000 steps, three runs each)
 | Name | Training cities | Towers |
