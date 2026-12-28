@@ -78,4 +78,4 @@ The searcher can be a neural network, a counted belief (BeamCount) or a Bayesian
 | 4 | **Labels and context from noisy readings, cost counted: done**, [G41](../../Paper2/G41/REPORT.md) | Works at 0.5 dB; at 1 dB labels need 64 repeats | One mark failed, reported | done |
 | 5 | **Theorem: written** in draft 1 | | | done |
 | 6 | Reading: rest of SCAN-BEST and 1812.07722 (2512.00036 done) | | | short |
-| 7 | Fresh confirmation | Locked simulated city, one run | One run | **owner's approval** |
+| 7 | Fresh confirmation, measured | DeepSense scenario 41, new tower in the same city ([search](../../docs/DATA.md), D99) | One run | **owner's approval and sign-in** |

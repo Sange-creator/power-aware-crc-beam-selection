@@ -1,3 +1,7 @@
+## 2026-12-28 | Search for a fresh measured site: one good candidate, nothing downloaded
+
+Owner said "Yes, find data". Dataset pages read, no data file opened. **DeepSense scenario 41** fits best: a tower 187 m from the nearest used one, three arrays of 64 beams, 22,500 samples, GPS, drive numbers. It is the same city and the same type of radio, so it tests a new tower, not a new city. No public outdoor set from another city with all beams per spot was found. Two pages (5G BEAMS, Vienna) could not be read. [Table](DATA.md). Next: owner's approval and sign-in, position-only audit, frozen protocol, one run.
+
 ## 2026-12-28 | G41, calibration from noisy readings only: works at 0.5 dB, ONE MARK FAILED at 1 dB
 
 Owner asked for the work to go on without questions. Protocol first, SIMULATED, exploratory, five used cities. Context sweeps are noisy and the 19 calibration users are labelled by repeated readings, all cost counted. Misses hold (8.9% at 0.5 dB, 5.8% at 1 dB). Readings with 16 repeats: 14.9 against 14.2 with true labels at 0.5 dB; **90 against 28 at 1 dB (failed)**; 64 repeats bring it to 34 for 14,900 more readings per site. **The lead over GP-EI at 0.5 dB, 4 per round, is no longer clear** (6% [-2, 14]). Separate recheck agrees. [Report](../Paper2/G41/REPORT.md); new paragraph in the draft, abstract toned down.

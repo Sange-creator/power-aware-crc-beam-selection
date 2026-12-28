@@ -148,3 +148,23 @@ Reused 15 development towers in Nairobi, Prague, Dhaka, San Francisco and Columb
 
 ## 2026-12-27 · G31, use of the simulated Nepal cities
 Pokhara (areas 4, 5, 8), Biratnagar, Bharatpur and Butwal, 18 towers, 3 m position files, were used once for the test of the frozen search network ([G31](../Paper2/G31/REPORT.md)). They are used up for this method as well: no tuning on them. No download. The locked cities of `Paper2/G1/CITIES.md` stay closed.
+
+## Search for a fresh measured site (2026-12-28; pages read, NOTHING downloaded)
+
+Owner asked for new measured data. Needed: received power of **all** beams at every spot, separate drives, user position, one fixed base station, a tower at least 100 m from every used tower.
+
+| Dataset | What the page says | Fit |
+|---|---|---|
+| **DeepSense scenario 41** (first choice) | South McAllister Ave., Tempe, day. 60 GHz, **three** 16-element arrays (left, front, right) with 64 beams each, all powers stored; 22,500 samples at 10 per second; vehicle GPS; sequence index per drive. Tower 33.427675, -111.930482. CC BY-NC-ND 4.0. Sign-in needed; beam, GPS and camera files can be taken separately | **Best.** Nearest used tower: scenario 6, 187 m; all others 559 m or more. Same city and same type of radio as before: a new tower, not a new city. Number of drives not stated |
+| DeepSense scenario 23 (stress test) | Drone, Thude Park, Chandler. 60 GHz, 64 beams, 11,387 samples, GPS. Array lies on a table and faces the sky | New town, but a drone in open air is another problem than a street user. Report apart, never as the main test |
+| DeepSense scenario 31 (reserve) | McAllister Ave., 7,012 samples, 64 beams, GPS | Tower position not on the page; may stand near a used tower |
+| DeepSense scenario 35 | Rural Road, 3,045 samples; best beam only a few dB above noise | Same road as scenarios 3 and 4, weak signal. Audit first |
+| DeepSense 13 to 15 | 64 beams, no user position | Not usable |
+| DeepSense 36 to 39 | Car to car | No fixed base station |
+| FLASH (Northeastern) | 60 GHz Talon routers, 34 irregular sectors, GPS once per second, 31,923 samples | Other beam shapes than our network was trained for; whether every sector is stored each time is not stated |
+| COSMOS, West Harlem, 28 GHz (arXiv 2503.11876) | Rotating 10-degree horn, more than 3,000 links outdoors | Would be a real new city. **No public outdoor files found**; the linked NIST set (submission 131) is outdoor to indoor and needs an agreement |
+| NSF POWDER, 28 GHz (Zenodo 7178597, CC BY 4.0, 28.9 GB) | Beam-steered drives in urban and suburban areas | A full sweep per position is not stated |
+| TalTech, 26 GHz (10.48726/p1hk3-ve652) | Commercial 5G, position, beam index | Restricted; seems to hold detected beams only |
+| 5G BEAMS (Minnesota), Vienna drive tests (arXiv 2603.02638) | Commercial 5G | Pages could not be read; not judged |
+
+**Seen before the test:** the web pages of scenarios 31 and 41 show the best beam and its power for the first rows of drive 1, and the page of 35 for its first rows. Leave drive 1 out of any test on these scenarios. Do not read other power values before a protocol is frozen.
