@@ -1,0 +1,10 @@
+  Network, 4 per round, CPU: median 1.06 ms, 95% point 1.13 ms, 504 values
+  GP-EI, 4 per round, CPU: median 1.59 ms, 95% point 1.63 ms, 462 values
+  GP-EI, 4 per round, CPU, preparation and first round, once per user, without the stop score: median 0.52 ms, 95% point 0.53 ms, 42 values
+  BeamCount, 4 per round, CPU: median 2.10 ms, 95% point 2.27 ms, 462 values
+  BeamCount, 4 per round, CPU, preparation and first round, once per user, without the stop score: median 1.21 ms, 95% point 1.38 ms, 42 values
+  GP-EI, 1 per round, CPU: median 1.50 ms, 95% point 1.89 ms, 1974 values
+  GP-EI, 1 per round, CPU, preparation and first round, once per user, without the stop score: median 0.49 ms, 95% point 0.71 ms, 42 values
+  BeamCount, 1 per round, CPU: median 1.77 ms, 95% point 1.90 ms, 1974 values
+  BeamCount, 1 per round, CPU, preparation and first round, once per user, without the stop score: median 1.03 ms, 95% point 1.16 ms, 42 values
+  (cpu: load average before the run 5.4, after 4.7, torch threads 1)

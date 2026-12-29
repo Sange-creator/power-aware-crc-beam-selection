@@ -1,0 +1,16 @@
+MEASURED, exploratory, recorded order, sites A B E F H C. Design of ../G44; BeamCount with one beam per round added. Limit 12% misses at five of six sites, with one new sweep per drive
+  BeamCount, 1 per round      never             misses [38.  14.5 14.4 23.  31.2 14.2] mean 22.6 within 12% at 0 of 6, within 10% at 0 | readings [2.1 3.3 3.8 3.8 3.  5.3] mean 3.53 | rounds 3.53 | mean loss 0.87 dB
+  BeamCount, 1 per round      calibration only  misses [14.1 11.4 12.8 19.3  9.2 13.9] mean 13.5 within 12% at 2 of 6, within 10% at 1 | readings [4.1 3.7 4.1 4.2 4.9 5.2] mean 4.36 | rounds 4.36 | mean loss 0.50 dB
+  BeamCount, 1 per round      every drive       misses [16.6 12.  10.2 17.  11.1 12.4] mean 13.2 within 12% at 2 of 6, within 10% at 0 | readings [4.2 3.6 4.5 4.5 4.1 5.2] mean 4.34 | rounds 4.34 | mean loss 0.49 dB
+  BeamCount, 1 per round      every 4th drive   misses [32.9 11.6 10.  18.5 14.8 13.9] mean 16.9 within 12% at 2 of 6, within 10% at 0 | readings [2.5 3.5 4.3 4.4 3.5 5.1] mean 3.89 | rounds 3.89 | mean loss 0.64 dB
+  network, 4 per round (G44)  never             misses [20.1 19.8 10.2 27.3 20.3 10.8] mean 18.1 within 12% at 2 of 6, within 10% at 0 | readings [4.1 4.  5.2 4.6 4.6 5.1] mean 4.60 | rounds 1.15
+  network, 4 per round (G44)  calibration only  misses [10.7 11.5 10.8 25.7  9.6 10. ] mean 13.0 within 12% at 5 of 6, within 10% at 2 | readings [5.1 5.1 5.2 4.7 6.3 5.3] mean 5.28 | rounds 1.32
+  network, 4 per round (G44)  every drive       misses [12.2 11.7 10.9 24.2  8.2  9.8] mean 12.8 within 12% at 4 of 6, within 10% at 2 | readings [5.  5.2 5.3 5.2 5.2 5.2] mean 5.17 | rounds 1.29
+  network, 4 per round (G44)  every 4th drive   misses [18.9 12.4 12.1 25.8 11.3 10.1] mean 15.1 within 12% at 2 of 6, within 10% at 0 | readings [4.2 4.9 5.1 5.  5.1 5.2] mean 4.90 | rounds 1.23
+  GP-EI, 4 per round (G44)    never             misses [15.8 17.2 11.7 11.3 11.7 11.6] mean 13.2 within 12% at 4 of 6, within 10% at 0 | readings [5.7 4.6 5.8 6.8 9.  6.7] mean 6.46 | rounds 1.61
+  GP-EI, 4 per round (G44)    calibration only  misses [10.1 10.7  9.  11.8  9.4 11.7] mean 10.4 within 12% at 6 of 6, within 10% at 2 | readings [5.9 6.  6.6 6.9 9.5 6.3] mean 6.89 | rounds 1.72
+  GP-EI, 4 per round (G44)    every drive       misses [10.2 11.4  9.8  9.8  9.4 10.8] mean 10.2 within 12% at 6 of 6, within 10% at 3 | readings [6.  6.  6.5 7.5 8.6 6.6] mean 6.84 | rounds 1.71
+  GP-EI, 4 per round (G44)    every 4th drive   misses [13.  11.9 11.5 10.  11.2 11.6] mean 11.5 within 12% at 5 of 6, within 10% at 1 | readings [5.9 5.6 6.  7.4 7.4 6.5] mean 6.47 | rounds 1.62
+  SE over later drives, BeamCount, every drive: [2.9 1.2 0.9 4.4 0.6 1.2 1.1] (C1 and C2 apart); later drives [37, 99, 37, 4, 194, 8, 6]
+LIMIT: 2 of 6 -> FAILED
+  one new sweep (64 readings) repaid against the renewed fixed search after [ 8.  8. 12.  9.  8. 13.] requests by site, mean 9

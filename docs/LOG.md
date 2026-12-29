@@ -1,3 +1,21 @@
+## 2026-12-29 | Unseen-city paper: review answers applied, no new runs
+
+- **Correction.** The limit of 19 readings per round, "computing included", was wrong: the one-round list needs no computing after its readings. With computing c and waiting w, the network is ahead only if 1.3c + 0.3w is below about 5.8. Paper and [G48 report](../Paper2/G48/REPORT.md) corrected.
+- The abstract, introduction and conclusion now put the stopping rule and recorded order first, and give the cost of new sweeps (11.6 against 11.3 readings at ten requests), the round of 28 readings (no lead on average) and the whole range at 14 (-5.0 to +2.6%).
+- Computed after the results from stored files (`paper/unseen/checks.py`): GP-EI with new sweeps misses 13.6% at one tower of Site 6, hidden by the mean of two towers. By t intervals the four-beam gain at 0.5 dB noise is 11% [0.1, 21.5] in the development cities and 12% [-2, 25] in Nepal, so it is not clear.
+- New limits: no beam tracking tested, no one-round list ranked by the network, coarse 5G power reports, noise floor hides part of the loss, other programs open during the timing.
+- Cut to stay at 11 pages: first-round misses and ROC area (16.5 against 20.8%, 0.85 against 0.75), the lead at 7 readings per round, why misses of the best list cost most, the step bound after Proposition 1, sites above the 10% target with renewal (network four, GP-EI three; see Table IV), share of the fallback with joint picks, the fixed search in Table V (still in Table VI). The numbers stay in `checks.txt` and the reports.
+- Left open: a fresh measured site, misses over time, the three red marks.
+
+## 2026-12-29 · Loop checked, abstract fixed, pushed
+Checked the loop's edits and rebuilt the paper (11 pages, abstract 250 words; checks.py and figures.py reproduce). Abstract now says one tower is an exception for the Bayesian search. Final-round TWC-editor score 4/10, statistician 6, practitioner 5.5: not ready for TWC; a journal such as OJ-COMS fits. Open: overlap with the other manuscript, owner items in submission/CHECKLIST.md.
+
+## 2026-12-29 | G48 and a further review round on the unseen-city paper
+
+- G48 (MEASURED powers, rate from a MODEL, exploratory): loss of the served beam, computing time, BeamCount in recorded order. Results and failures in [REPORT](../Paper2/G48/REPORT.md). Added after the results: `g48.py extra` (rate against the best other search, share of users per round, recorded order without Site F), from stored files only.
+- Paper: the rate is now compared with the best other search, not mainly with the fixed search. The network never leads with free rounds and gains at most 2.6% when a round costs 14 readings. Added: settings table, fixed search in the main table, 76% of users served after one round, the meaning of 1 dB, sharing of sweeps between users. The recorded-order gap to GP-EI rests mostly on Site 4 with four later drives; now stated.
+- Left open: a fresh measured site, misses over time, the same network trained without simulated cities. The three red marks wait for the authors.
+
 ## 2026-12-29 | Agent review loop on the unseen-city paper: three rounds, 51 answers, no new runs
 
 Reviewers attacked, a researcher checked each point against stored results, an executor edited; then a check of the edits by hand. Scores out of 10: editor 5, 5.5, 5.5 (major revision each time); number checker 6, 5.5, 6.5 (last: minor); newcomer 6 (first round only). No fatal finding; theorem, proof and main numbers held. The last round's edits were not reviewed again by an agent.

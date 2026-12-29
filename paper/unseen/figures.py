@@ -41,7 +41,7 @@ def threshold():
         a.grid(axis="y", color="#eeeeee", lw=.6)
         a.set_axisbelow(True)
     ax[0].set_ylabel("Misses (%)")
-    ax[0].set_ylim(0)
+    ax[0].set_ylim(0, 25)
     f.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(.53, -.13), handletextpad=.2)
     f.tight_layout(w_pad=.8)
     save(f, "fig_threshold")
@@ -49,15 +49,98 @@ def threshold():
 
 def cost():
     f, a = plt.subplots(figsize=(3.45, 1.9))
-    c = np.linspace(0, 28, 50)
-    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-EI, 4 per round", M["ei4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("BeamCount, 1 per round", M["count1"], GR, (0, (4, 2))), ("Best list, with climb", LIST, INK, "-"), ("List read in one round", ONE, INK, (0, (1, 1.2))))
+    c = np.linspace(0, 30, 50)
+    S = (("Network, 4 per round", M["net4"], BL, "-"), ("GP-EI, 4 per round", M["ei4"], OR, "-"), ("Network, 1 per round", M["net1"], BL, (0, (4, 2))), ("BeamCount, 1 per round", M["count1"], GR, (0, (4, 2))), ("Best list", LIST, INK, "-"), ("One-round list", ONE, INK, (0, (1, 1.2))))
     for t, m, col, ls in S:
         r, d = (m[:, 1].mean(), m[:, 2].mean()) if m.ndim == 2 else (m[:, 0, 1].mean(), m[:, 0, 2].mean())
         a.plot(c, r + c * d, color=col, ls=ls, lw=1.6, label=t)
-    a.set(xlim=(0, 28), ylim=(0, 60), xlabel="Cost of one feedback round (in beam readings)", ylabel="Total cost (readings)")
+    n = M["net4"][:, 0]
+    x = (ONE[:, 1] - n[:, 1]) / (n[:, 2] - 1)  # crossing with the one-round list, by site; the axis ends at 30
+    for q in (14, 28):
+        a.axvline(q, color=GR, lw=.8, ls=(0, (1, 2)))
+    a.plot([x.min(), min(x.max(), 30)], [3, 3], color=GR, lw=3, solid_capstyle="butt", alpha=.6)
+    a.plot((ONE[:, 1].mean() - n[:, 1].mean()) / (n[:, 2].mean() - 1), 3, "|", color=INK, ms=7)
+    a.set(xlim=(0, 30), ylim=(0, 60), xlabel="Cost of one feedback round (in beam readings)", ylabel="Total cost (readings)")
     a.grid(color="#eeeeee", lw=.6)
     a.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(.47, -.24), ncol=2, handlelength=2.6)
     save(f, "fig_cost")
+
+
+def method():
+    """Overview, no data. Drawn at print size: 7.16 in wide, so font sizes are the printed ones."""
+    f = plt.figure(figsize=(7.16, 1.86))
+    a = f.add_axes([0, 0, 1, 1])
+    a.set(xlim=(0, 7.16), ylim=(0, 1.86))
+    a.axis("off")
+
+    def box(x, y, w, h, t, col=INK, fill="white", lw=.8):
+        a.add_patch(plt.Rectangle((x, y), w, h, fc=fill, ec=col, lw=lw))
+        a.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7.5, color=INK, linespacing=1.25)
+
+    def arrow(*p, col=INK):  # through the points p, head at the last
+        a.plot(*zip(*p[:-1]), color=col, lw=.9, solid_capstyle="butt")
+        a.annotate("", p[-1], p[-2], arrowprops=dict(arrowstyle="-|>", color=col, lw=.9, shrinkA=0, shrinkB=0, mutation_scale=7))
+
+    def word(x, y, t, **k):
+        a.text(x, y, t, **{"fontsize": 7.5, "color": INK, "ha": "center", "va": "center"} | k)
+    for x, w, t in ((.03, 1.42, "1  Simulated cities"), (1.67, 1.5, "2  New site, once"), (3.39, 3.74, "3  New site, each user")):
+        a.add_patch(plt.Rectangle((x, .03), w, 1.58, fc="#f5f5f5", ec="none"))
+        word(x, 1.74, t, ha="left", fontsize=8, weight="bold")
+    box(.13, .93, 1.22, .55, "Train the search\nin 24 cities")
+    word(.74, .48, "Not trained again\nat the new site", style="italic")
+    box(1.77, .93, 1.3, .55, "25 context sweeps\ndescribe the site", BL)
+    box(1.77, .16, 1.3, .55, "19 calibration users\nset the threshold", OR)
+    box(3.49, .93, .92, .55, "Read\nfour beams", BL)
+    box(4.72, .93, 1.02, .55, "Estimate the\nmiss chance", BL)
+    box(6.05, .93, .98, .55, "Serve\none beam", lw=1.4)
+    box(4.72, .16, 1.02, .55, "Below the local\nthreshold?", OR)
+    box(6.05, .16, .98, .55, "Fallback:\nscan the beams")
+    arrow((1.35, 1.205), (1.77, 1.205))
+    arrow((3.07, 1.205), (3.49, 1.205), col=BL)
+    arrow((2.42, .93), (2.42, .71))
+    arrow((3.07, .25), (4.72, .25), col=OR)
+    arrow((4.41, 1.205), (4.72, 1.205))
+    arrow((5.23, .93), (5.23, .71))
+    arrow((4.72, .55), (3.95, .55), (3.95, .93))
+    word(4.32, .64, "no: go on")
+    arrow((5.74, .60), (5.895, .60), (5.895, 1.205), (6.05, 1.205))
+    word(5.87, .80, "yes", ha="right")
+    arrow((5.74, .30), (6.05, .30))
+    word(5.895, .20, "limit", va="top")
+    arrow((6.54, .71), (6.54, .93))
+    save(f, "fig_method")
+
+
+def sim():
+    """SIMULATED, Nepal cities: the rows of tab_sim, from the same files (G39; joint picks G47)."""
+    num = lambda t, b: float(re.search(rf"^{re.escape(t)} +([\d.]+) \(", b, re.M)[1])  # noqa: E731
+    gain = lambda t, b: [float(v) for v in re.search(rf"{t} against GP-EI: ([+-][\d.]+)% \[(-?[\d.]+)%, (-?[\d.]+)%\]", b).groups()]  # noqa: E731
+    parts = lambda p: re.split(r"\n(?=noise )", (P / p).read_text())[1:]  # noqa: E731
+    J = {re.match(r"noise ([\d.]+)", b)[1]: b for b in parts("G47/summary.txt")}
+    D = {"1": [], "4": []}  # noise, network, GP-EI, GP-UCB, saving and its interval
+    for b in parts("G39/summary_nepal.txt"):
+        s, n = re.match(r"noise ([\d.]+) dB, (\d)", b).groups()
+        src, t, g = (b, "network", "network") if n == "1" else (J[s], "network, joint", "joint")
+        D[n].append([float(s), num(t, src), num("GP-EI", b), num("GP-UCB", b), *gain(g, src)])
+    f, ax = plt.subplots(2, 2, figsize=(3.45, 2.75), sharex=True, sharey="row", height_ratios=(1.5, 1))
+    for j, (n, t) in enumerate((("4", "Four beams per round"), ("1", "One beam per round"))):
+        d, a, b = np.array(D[n]).T, ax[0, j], ax[1, j]
+        for y, l, col, m, ls, dx in ((d[3], "GP-UCB", GR, "^", (0, (1, 1.2)), 0), (d[2], "GP-EI", OR, "s", (0, (4, 2)), .04), (d[1], "Network", BL, "o", "-", -.04)):  # dx: markers side by side
+            a.plot(d[0] + dx, y, color=col, marker=m, mfc="white" if l == "GP-EI" else col, ls=ls, ms=4.5, lw=1.4, label=l)
+        b.errorbar(d[0], d[4], yerr=(d[4] - d[5], d[6] - d[4]), color=BL, fmt="o", ms=4.5, lw=1.2, capsize=2.5)
+        b.axhline(0, color=INK, lw=.7)
+        a.set_title(t, fontsize=8)
+        b.set(xticks=(0, .5, 1), xticklabels=("0", "0.5", "1"), xlim=(-.12, 1.12), xlabel="Reading noise (dB)")
+        for q in (a, b):
+            q.grid(axis="y", color="#eeeeee", lw=.6)
+            q.set_axisbelow(True)
+    ax[0, 0].text(0, 14.6, "not\nrun", ha="center", va="center", fontsize=7.5, color="#666666")
+    ax[0, 0].set(ylim=(0, 38), ylabel="Readings")
+    ax[1, 0].set(ylim=(-16, 32), yticks=(-10, 0, 10, 20, 30), ylabel="Saving over\nGP-EI (%)")
+    h, l = ax[0, 0].get_legend_handles_labels()
+    f.tight_layout(w_pad=.8, h_pad=.6)
+    f.legend(h[::-1], l[::-1], loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(.55, .02), handlelength=2.6)
+    save(f, "fig_sim")
 
 
 def table():
@@ -66,13 +149,16 @@ def table():
     for k, n in ROW:
         m = M[k][:, 0]
         L.append(f"{n} & " + " & ".join(f"{v:.1f}" for v in m[:, 1]) + f" & {m[:, 1].mean():.1f} & {m[:, 2].mean():.1f} " + r"\\")
-    for n, m in (("Best list, with climb", LIST), ("List read in one round", ONE)):
+    for n, m in (("Best list", LIST), ("One-round list", ONE)):
         L.append(f"{n} & " + " & ".join(f"{v:.1f}" for v in m[:, 1]) + f" & {m[:, 1].mean():.1f} & {m[:, 2].mean():.1f} " + r"\\")
+    F = np.load(P / "G48/table.npz")["loss_fixed"]  # G22 played again: site x (.., misses 3, .., readings 5, rounds 6)
+    L.append("Fixed search & " + " & ".join(f"{v:.1f}" for v in F[:, 5]) + f" & {F[:, 5].mean():.1f} & {F[:, 6].mean():.1f} " + r"\\")
     L += [r"\midrule", r"& \multicolumn{6}{c}{Misses at site (\%)} & & \\ \cmidrule(lr){2-7}"]
     for k, n in ROW:
         L.append(f"{n} & " + " & ".join(pc(v) for v in M[k][:, 0, 0]) + f" & {pc(M[k][:, 0, 0].mean())} & " + r"\\")
-    for n, m in (("Best list, with climb", LIST), ("List read in one round", ONE)):
+    for n, m in (("Best list", LIST), ("One-round list", ONE)):
         L.append(f"{n} & " + " & ".join(pc(v) for v in m[:, 0]) + f" & {pc(m[:, 0].mean())} & " + r"\\")
+    L.append("Fixed search & " + " & ".join(pc(v) for v in F[:, 3]) + f" & {pc(F[:, 3].mean())} & " + r"\\")
     (H / "tab_real.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     # simulated: BeamCount from G35, the rest from G39 (development with 4 per round: joint picks)
     L = [r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule", r"Beams per round & Noise & Network & GP-EI & GP-UCB & BeamCount & Saving over GP-EI \\", r"\midrule"]
@@ -106,7 +192,7 @@ def budget():
     t, e = np.load(P / "G40/table.npz"), np.load(P / "G40/table_ei.npz")["ei"]
     sl = {9: slice(1, 11), 19: slice(0, 1)}
     f = {k: (lambda i, n, k=k: t[k][i][:, :, sl[n]].mean((1, 2))) for k in ("net", "gp", "list")} | {"ei": lambda i, n: e[i][:, :, :, sl[n]].mean((1, 2, 3))}
-    L = [r"\begin{tabular}{@{}rrrrrrr@{}}", r"\toprule", r"Context & Calibr. & Total & Network & GP-EI & GP-UCB & List \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}rrrrrrr@{}}", r"\toprule", r"Context & Calibr. & Total & Network & GP-EI & GP-UCB & Best list \\", r"\midrule"]
     for c, n in sorted(((c, n) for c in (3, 6, 12, 25) for n in (9, 19)), key=sum):
         i = (3, 6, 12, 25).index(c)
         L.append(f"{c} & {n} & {c + n} & " + " & ".join(f"{f[k](i, n)[:, 1].mean():.1f}" for k in ("net", "ei", "gp", "list")) + r" \\")
@@ -117,13 +203,34 @@ def order():
     """G44: recorded order"""
     t = (P / "G44/summary.txt").read_text()
     L = [r"\begin{tabular}{@{}llrrrrrrrr@{}}", r"\toprule", r"& New & \multicolumn{6}{c}{Misses at site (\%)} & Sites & \\ \cmidrule(lr){3-8}", r"Search & sweeps & 1 & 2 & 3 & 4 & 5 & 6 & kept & Read. \\", r"\midrule"]
-    for k, n in (("network", "Network"), ("GP-EI", "GP-EI"), ("list", "List"), ("fixed search", "Fixed search")):
+    for k, n in (("network", "Network"), ("GP-EI", "GP-EI"), ("list", "Best list"), ("fixed search", "Fixed search")):
         for a, w in (("never", "no"), ("every drive", "yes")):
             m, c, r = re.search(rf"^ +{k} +{a} +misses \[(.*?)\] kept at (\d) of 6 \| readings \[.*?\] mean ([\d.]+)", t, re.M).groups()
             v = [float(x) for x in m.split()]
             assert len(v) == 6 and sum(x <= 12 for x in v) == int(c)
             L.append(f"{n} & {w} & " + " & ".join(f"{x:.1f}" for x in v) + f" & {c} & {float(r):.1f} " + r"\\")
+    z = np.load(P / "G48/order.npz")  # BeamCount, one beam per round: draw x run x drive x arm x (miss, readings, rounds, loss)
+    q = {g: z[g].mean((0, 1, 2)) for g in z.files}
+    v = np.array([q[g] for g in "ABEFH"] + [(q["C1"] + q["C2"]) / 2])
+    L[9:9] = [f"BeamCount & {w} & " + " & ".join(f"{100 * x:.1f}" for x in v[:, i, 0]) + f" & {(v[:, i, 0] <= .12).sum()} & {v[:, i, 1].mean():.1f} " + r"\\" for i, w in ((0, "no"), (2, "yes"))]  # after GP-EI
     (H / "tab_order.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+
+def ranges():
+    """MODEL of G48: smallest and largest change of the rate of the network over the four cases, from its stored table; the row for 28 readings from checks.txt"""
+    z = np.load(P / "G48/table.npz")
+    Y = {k[5:]: z[k].mean(0) for k in z.files if k.startswith("rate_")}  # dB meaning x SNR x share x cost of a round (0, 14)
+    best = np.max([v for k, v in Y.items() if k != "net4"], 0)
+    L = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule", r"Against & Round & $x=5\%$ & $x=20\%$ & $x=50\%$ \\", r"\midrule"]
+    for ref, n in ((best, ("Best other", "search")), (Y["oneround"], ("One-round", "list")), (Y["full"], ("Full scan", ""))):
+        for r in (0, 1):
+            c = 100 * (Y["net4"] / ref - 1)[..., r].reshape(4, 3)
+            f = lambda v: f"${v:+.0f}$" if abs(v) >= 50 else f"${v:+.1f}$"  # noqa: E731
+            L.append(f"{n[r]} & {(0, 14)[r]} & " + " & ".join(f"{f(a)} to {f(b)}" for a, b in zip(c.min(0), c.max(0))) + r" \\")
+        if ref is best:  # 28 readings: only in checks.txt
+            t = re.search(r"best other search, a round costs 28 readings: .*?; x 5% \[(.*?)\], 20% \[(.*?)\], 50% \[(.*?)\]", (H / "checks.txt").read_text()).groups()
+            L.append(" & 28 & " + " & ".join(f"{f(min(v))} to {f(max(v))}" for v in ([float(x) for x in s.split()] for s in t)) + r" \\")
+    (H / "tab_range.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
 def ablation():
@@ -160,11 +267,13 @@ def numbers():
     (sl, cl), (sg, cg) = save_(lead, li), save_(lead, gp)
     (sc, cc) = save_(M["net1"][:, 0, 1], M["count1"][:, 0, 1])
     by = (ONE[:, 1] - lead) / (M["net4"][:, 0, 2] - 1)
+    rd = M["net4"][:, 0, 2]
+    be = np.percentile((ONE[:, 1][ix].mean(1) - lead[ix].mean(1)) / (rd[ix].mean(1) - 1), [2.5, 97.5])  # sites redrawn; added 2026-12-29, after the results
     N = dict(copyNet=worst("net4"), copyGP=worst("ei4"), copyNetOne=worst("net1"), copyCount=worst("count1"), copyGPOne=worst("ei1"), localMax=f"{100 * max(M[k][:, 0, 0].max() for k in M):.1f}",
              leadR=f"{lead.mean():.1f}", leadRounds=f"{mean('net4', 0, 2):.1f}", listR=f"{li.mean():.1f}", gpfR=f"{gp.mean():.1f}", saveList=sl, saveListCI=cl, saveGP=sg, saveGPCI=cg, netCount=sc, netCountCI=cc.replace('-', '$-$'),
              sitesFewer={6: "all six", 5: "five of six", 4: "four of six"}.get(int(((lead < li) & (lead < gp)).sum()), "some"), netOne=f"{mean('net1'):.1f}", countOne=f"{mean('count1'):.1f}", gpOne=f"{mean('ei1'):.1f}", ucbR=f"{mean('gp4'):.1f}", ucbOne=f"{mean('gp1'):.1f}", saveUCB=save_(lead, M["gp4"][:, 0, 1])[0],
              commonR=f"{mean('net4', 1):.1f}", commonMiss=f"{100 * M['net4'][:, 1, 0].min():.0f} to {100 * M['net4'][:, 1, 0].max():.0f}", breakeven=f"{(ONE[:, 1].mean() - lead.mean()) / (mean('net4', 0, 2) - 1):.0f}",
-             breakRange=f"{by.min():.0f} to {by.max():.0f}", breakOne=f"{(ONE[:, 1].mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", noTempe=f"{np.load(P / 'G45/table64.npz')['c23'][:, :, 0, 1].mean():.1f}", listRounds=f"{LIST[:, 2].mean():.1f}", oneR=f"{ONE[:, 1].mean():.1f}", saveOne=save_(lead, ONE[:, 1])[0], saveOneCI=save_(lead, ONE[:, 1])[1], payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
+             breakCI=f"[{be[0]:.0f}, {be[1]:.0f}]", breakRange=f"{by.min():.0f} to {by.max():.0f}", breakOne=f"{(ONE[:, 1].mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", noTempe=f"{np.load(P / 'G45/table64.npz')['c23'][:, :, 0, 1].mean():.1f}", listRounds=f"{LIST[:, 2].mean():.1f}", oneR=f"{ONE[:, 1].mean():.1f}", saveOne=save_(lead, ONE[:, 1])[0], saveOneCI=save_(lead, ONE[:, 1])[1], compMax=f"{(ONE[:, 1].mean() - lead.mean()) / mean('net4', 0, 2):.1f}", compFirst=f"{(ONE[:, 1].mean() - lead.mean()) / (mean('net4', 0, 2) + 1):.1f}", payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
     # sites 1, 4, 5 (A, F, H) have towers 38 to 153 m apart on one street: count them as one place, leaving four (added 2026-12-29, after the results)
     pl = lambda v: np.array([v[[0, 3, 4]].mean(), v[1], v[2], v[5]])  # noqa: E731
     f = lambda b: (f"{100 * (1 - pl(lead).mean() / pl(b).mean()):.0f}", "{:.0f} to {:.0f}".format(*(100 * np.sort(1 - pl(lead) / pl(b))[[0, -1]])))  # noqa: E731
@@ -174,5 +283,5 @@ def numbers():
 
 
 if __name__ == "__main__":
-    threshold(), cost(), table(), budget(), order(), ablation(), numbers()
-    print(*((H / f"tab_{k}.tex").read_text() for k in ("real", "sim", "budget", "order", "abl")))
+    threshold(), cost(), method(), sim(), table(), budget(), order(), ranges(), ablation(), numbers()
+    print(*((H / f"tab_{k}.tex").read_text() for k in ("real", "sim", "budget", "order", "range", "abl")))

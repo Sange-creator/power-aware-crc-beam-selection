@@ -1,0 +1,2 @@
+  Network, 4 per round, GPU: median 9.81 ms, 95% point 11.15 ms, 504 values
+  (gpu: load average before the run 4.7, after 4.0, torch threads 1)

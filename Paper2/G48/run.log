@@ -1,0 +1,82 @@
+list A
+oneround A
+list B
+oneround B
+list E
+oneround E
+list F
+oneround F
+list H
+oneround H
+list C1
+oneround C1
+list C2
+oneround C2
+fixed A
+fixed B
+fixed E
+fixed F
+fixed H
+fixed C1
+fixed C2
+ei4 E
+ei4 A
+ei4 B
+ei4 F
+ei4 C1
+ei4 C2
+ei1 A
+ei4 H
+ei1 F
+ei1 B
+ei1 E
+ei1 C1
+ei1 C2
+ei1 H
+cpu 237 s
+ordertest 6 s
+windows and GP-EI of ../G44, site A, first draw: largest difference from the stored values 0.0
+net4 A
+4 A 46 s
+net4 B
+4 B 225 s
+net4 E
+4 E 335 s
+net4 F
+4 F 362 s
+net4 H
+4 H 1001 s
+net4 C1
+4 C1 1062 s
+net4 C2
+4 C2 1102 s
+net 4 1103 s
+net1 A
+1 A 146 s
+net1 B
+1 B 187 s
+net1 E
+1 E 272 s
+net1 H
+1 H 662 s
+net1 C1
+1 C1 695 s
+net1 C2
+1 C2 721 s
+net 1 100 B,E,H,C1,C2 722 s
+count1 A
+69 s
+count1 B
+200 s
+count1 E
+276 s
+count1 F
+309 s
+count1 H
+555 s
+count1 C1
+596 s
+count1 C2
+632 s
+count 632 s
+done
