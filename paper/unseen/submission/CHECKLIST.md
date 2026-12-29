@@ -9,7 +9,7 @@
 - [ ] Sentence "The authors reviewed and edited the content" is true; only then the red mark is removed
 - [ ] Confirm the [related manuscript](OVERLAP.md) status and update the cover letter and reference before submission
 - [x] Journal: IEEE OJ-COMS (owner, 2026-12-29, D120). Submit `../ojcoms/main.pdf`, in the official template
-- [ ] **Submit before 1 February 2027.** The rules read on comsoc.org on 25 December allow at most 14 pages from that day; the journal version has 16. Otherwise cut two pages of appendix
+- [ ] **Submit before 1 February 2027.** The rules read on comsoc.org on 25 December allow at most 14 pages from that day; the journal version has 17. Otherwise cut three pages of appendix
 - [ ] Fee, read the same day: US$2,245 for articles submitted in 2027. Ask IEEE about a waiver before submitting. Both amounts and the page rule: check again on the day
 - [ ] ORCID of both authors
 - [ ] Graphical abstract: `graphical_abstract.png`
