@@ -33,3 +33,6 @@ Seen: mark C failed. A stricter copied threshold holds at every used site, for t
 4. Cost at 0 and 14 readings per round for all of them.
 5. Other networks, mixed drives: without Tempe (G45), from 3 cities, without varied signals (G38). Each uses its own simulated threshold.
 6. Worst single training run, and worst window of ten drives in recorded order.
+
+## Amendment 3, written after Amendment 2's results
+Mixed drives were scored on the calibration users, because the stored test users of the network stop at the 10% threshold. The network is played once more on the test users of all 100 splits until the 1% threshold is decided, so that Table I of the paper uses the same users for every column. No new rule. Check: the 10% level and the local threshold must equal G37.
