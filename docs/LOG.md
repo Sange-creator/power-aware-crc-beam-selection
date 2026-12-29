@@ -1,3 +1,7 @@
+## 2026-12-30 | G62: one frozen test on scenario 41
+
+[G62](../Paper2/G62/REPORT.md), MEASURED, rules and hashes pushed first. One frozen test on DeepSense scenario 41, fresh recordings on a used street, 47 m from the tower of Site 1: with the threshold copied at 2% the network missed 3.9% with 6.8 readings and met the primary mark. The 5% level failed (11.8%), 19 local passes gave 12.0%. With the mirrored beam order corrected, a planned side check, 1.4% and 3.7%. A new place is still untested. Marks: primary met, second failed, third met. Owner approved the run and the download of `resources.zip` (881 bytes, true tower position). Opening the DeepSense file list also started a 49.5 GB download of the whole scenario by accident; it is not needed. Draft 11 with a new section and table. D121, E42.
+
 ## 2026-12-29 | OJ-COMS chosen, journal version built
 
 No new result. `paper/unseen/make_ojcoms.py` writes the paper into the official template: 16 pages. From 1 February 2027 the journal allows 14 (rule read on 25 December), so submit in January or cut. D120.

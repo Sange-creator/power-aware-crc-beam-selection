@@ -13,6 +13,8 @@
 >
 > [G49](Paper2/G49/REPORT.md) checks ten consecutive drives. Even with renewal, both learned and Bayesian searches exceeded 12% in some windows at all four eligible sites. [G50](Paper2/G50/REPORT.md) finds that updating beam order reduced readings on each of three development sites.
 >
+> **Draft 11: frozen test** ([G62](Paper2/G62/REPORT.md)). One frozen test on DeepSense scenario 41, fresh recordings on a used street, 47 m from the tower of Site 1: with the threshold copied at 2% the network missed 3.9% with 6.8 readings and met the primary mark. The 5% level failed (11.8%), 19 local passes gave 12.0%. With the mirrored beam order corrected, a planned side check, 1.4% and 3.7%. A new place is still untested.
+>
 > **Draft 10: headline corrected** ([G61](Paper2/G61/REPORT.md)). The search trained in simulation works at the six used sites, and so does its stopping threshold if it is set with a margin. Copied at 10% it misses 12.7% (worst site 19.5%). Copied at 5% it misses 5.0% on mixed drives and 9.5% in recorded order (worst 12.2%) with 5.6 readings; at 2%, 2.2% (worst 4.2%) with 8.0. The threshold from 19 local users misses 18.1% in recorded order. The margin has no guarantee and was found after looking: it needs fresh drives. No speed gain.
 >
 > **Draft 9 (its claim about the threshold is withdrawn).** The search trained in simulation can be reused at a new site (18% fewer readings than a Bayesian search on mixed drives, used sites); its stopping threshold cannot (up to 19.5% misses when copied). A local threshold also ages in recorded order. No speed gain is claimed.
@@ -117,6 +119,7 @@ Experiment folders, briefly:
 | `P0` | Audit before new theory | Claims robust; scenario 3 has ~6.5 m GPS lag. |
 | `Letter` | Six pre-registered letter claims | Consolidation of earlier results, not independent confirmation (ERRATA E5). |
 | `Paper2/G59` | Does any frozen configuration meet both the 20.86 cost budget and 10% at each site at ten requests per drive? | No. [Next strategy](docs/METHOD_STRATEGY.md) |
+| `Paper2/G62` | Does the copied margin hold on recordings never used before? (measured, frozen, one run) | Yes at the 2% level, no at 5%. Same street as Site 1 |
 | `Paper2/G61` | Can the stopping threshold be copied from simulation? (measured, used sites) | Yes with a margin, for the network. Not at the 10% level |
 | `Paper2/G60` | Does choosing beams from whole predicted profiles shorten a one-round list? (simulated) | No. 21% more costly than the G55 trees, stopped |
 | `Paper2/G51` | Does adaptive search beat a separately tuned list at 14? | No at all three development sites. |

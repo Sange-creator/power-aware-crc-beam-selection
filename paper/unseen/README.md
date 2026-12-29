@@ -1,4 +1,8 @@
-# Unseen-city paper, draft 10 (2026-12-29)
+# Unseen-city paper, draft 11 (2026-12-30)
+
+Draft 11 adds the frozen test on scenario 41 ([G62](../../Paper2/G62/REPORT.md); `tab_fresh.tex` from `python3 Paper2/G62/table.py`) and states that the direction input at Site 6 was mirrored (E42).
+
+## Draft 10 (2026-12-29)
 
 Draft 10 withdraws the claim that the stopping threshold cannot be copied ([G61](../../Paper2/G61/REPORT.md), [review of draft 9](REVIEW9.md)). Copied with a margin it works on the six used sites; set with 19 local users it has a bound for mixed drives but misses more in recorded order. `tab_main.tex`, `tab_copy.tex` and `fig_threshold` come from G61.
 
