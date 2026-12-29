@@ -1,4 +1,6 @@
-# Unseen-city paper, draft 8 (2026-12-29)
+# Unseen-city paper, draft 9 (2026-12-29)
+
+Draft 9 cuts the paper to one message: the search can be reused, its stopping threshold cannot. The main text is about five pages with one results table (`tab_main.tex`). Settings, noisy readings, per-site tables, recorded order, time and rate, simulated cities and further limits are in Appendices A to G. No result was changed or dropped.
 
 `main.tex`, `refs.bib`, PDF `main.pdf`. Plan and claims: [OUTLINE.md](OUTLINE.md).
 

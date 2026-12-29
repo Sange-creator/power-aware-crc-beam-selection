@@ -216,6 +216,25 @@ def order():
     (H / "tab_order.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
+def main_table():
+    """The one table of the main text: mixed drives (G37, G39, G46), copied threshold, recorded order (tab_order.tex, so run order() first)."""
+    o = {}
+    for line in (H / "tab_order.tex").read_text().splitlines():
+        c = [x.strip(" \\") for x in line.split("&")]
+        if len(c) == 10 and c[1] in ("no", "yes"):
+            o[c[0], c[1]] = np.mean([float(x) for x in c[2:8]])
+    fx = re.search(r"Fixed search & (.*?) \\\\.*Fixed search & (.*?) \\\\", (H / "tab_real.tex").read_text(), re.S)
+    fr, fm = ([float(x) for x in s.split("&") if x.strip()] for s in fx.groups())
+    L = [r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule", r"& & & \multicolumn{4}{c}{Misses (\%)} \\ \cmidrule(l){4-7}", r"& & & \multicolumn{2}{c}{Mixed drives} & \multicolumn{2}{c}{Recorded order} \\ \cmidrule(lr){4-5}\cmidrule(l){6-7}", r"Search & Read. & Rounds & local & copied & fixed & renewed \\", r"\midrule"]
+    for k, n, q in (("net4", "Network", "Network"), ("ei4", "GP-EI", "GP-EI")):
+        m = M[k].mean(0)
+        L.append(f"{n} & {m[0, 1]:.1f} & {m[0, 2]:.1f} & {100 * m[0, 0]:.1f} & {100 * m[2, 0]:.1f} ({100 * M[k][:, 2, 0].max():.1f}) & {o[q, 'no']:.1f} & {o[q, 'yes']:.1f} " + r"\\")
+    b = LIST.mean(0)
+    L.append(f"Best list & {b[1]:.1f} & {b[2]:.1f} & {100 * b[0]:.1f} & -- & {o['Best list', 'no']:.1f} & {o['Best list', 'yes']:.1f} " + r"\\")
+    L.append(f"Fixed search & {fr[6]:.1f} & {fr[7]:.1f} & {fm[6]:.1f} & -- & {o['Fixed search', 'no']:.1f} & {o['Fixed search', 'yes']:.1f} " + r"\\")
+    (H / "tab_main.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+
 def ranges():
     """MODEL of G48: smallest and largest change of the rate of the network over the four cases, from its stored table; the row for 28 readings from checks.txt"""
     z = np.load(P / "G48/table.npz")
@@ -283,5 +302,5 @@ def numbers():
 
 
 if __name__ == "__main__":
-    threshold(), cost(), method(), sim(), table(), budget(), order(), ranges(), ablation(), numbers()
-    print(*((H / f"tab_{k}.tex").read_text() for k in ("real", "sim", "budget", "order", "range", "abl")))
+    threshold(), cost(), method(), sim(), table(), budget(), order(), main_table(), ranges(), ablation(), numbers()
+    print(*((H / f"tab_{k}.tex").read_text() for k in ("main", "real", "sim", "budget", "order", "range", "abl")))

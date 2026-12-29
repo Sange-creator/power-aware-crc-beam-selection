@@ -1,3 +1,7 @@
+## 2026-12-29 | Draft 9: paper cut to one message
+
+No new experiment. Main text about five pages (was about eleven with everything in it), 13 pages with appendices. New Theorem 1 covers the case without noise with a short proof; the general version is Theorem 2 in Appendix B. New `tab_main.tex` from stored G37, G39, G44, G46 results. Failed tests stay in the paper: main text for recorded order, the joint-pick condition and speed, appendices for the rest. Cover letter and Zenodo text rewritten to match. D117.
+
 ## 2026-12-29 | G60: one-round profile coverage, gate failed
 
 SIMULATED, 100 s. [G60](../Paper2/G60/REPORT.md) tests the method of METHOD_STRATEGY.md on 15 development towers: 24.07 against 19.88 for the G55 trees (5% less was asked). Stopped, D116. Before this, G59 was rerun in a separate folder and gave the identical summary; Draft 8 numbers from it were checked.

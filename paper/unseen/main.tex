@@ -5,7 +5,7 @@
 \newtheorem{proposition}{Proposition}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \input{numbers}
-% Draft 8 of the unseen-city paper. Numbers: Paper2/G30-G59, STRESS_G30, checks.txt (python3 paper/unseen/checks.py); tab_rate.tex: python3 Paper2/G48/g48.py table. Figures, tables, numbers.tex: python3 paper/unseen/figures.py. Compile: tectonic main.tex
+% Draft 9 of the unseen-city paper. Numbers: Paper2/G30-G59, STRESS_G30, checks.txt (python3 paper/unseen/checks.py); tab_rate.tex: python3 Paper2/G48/g48.py table. Figures, tables, numbers.tex: python3 paper/unseen/figures.py. Compile: tectonic main.tex
 \begin{document}
 \bstctlcite{ctl}
 \title{Train in Simulated Cities, Stop With Local Data: Calibrated Beam Search at New mmWave Sites}
@@ -15,8 +15,9 @@
 \maketitle
 
 \begin{abstract}
-Can a beam search trained in simulated cities serve a new millimeter-wave site? Across six previously studied 60~GHz sites the search transferred better than its stopping threshold. We use 25 local sweeps to describe the site and 19 to calibrate when to stop. Conditional on context, exchangeability of calibration and new drives gives a marginal 10\% miss bound for a beam more than 1~dB below the best on the recorded scale. With four beams per round, a threshold copied from simulation missed up to \copyNet\% at one site. Local calibration with randomly mixed drives gave 8.3\% misses on average. The network read \saveGP\% fewer beams than a Bayesian search, but this did not establish a speed advantage. Charging 14 readings per feedback round, the network with batch sizes selected in simulation cost 22.5 on average against 20.9 for a one-round tree model also trained on measured sites. With drives in recorded order and one new sweep per drive, the respective miss rates were 10.9\% and 19.3\%. A fixed search without renewal stayed below 10\% at every site. These exploratory results separate the ability to rank beams from the reliability of a stopping rule as traffic changes.
+A beam search trained in simulated cities can be reused at a new millimeter-wave site, but its stopping threshold cannot. We train a neural network in simulation to choose which beams to read and to estimate when it has found a good one. At a new site its weights stay fixed. It gets 25 full sweeps of the site as input, and 19 more set the threshold at which it stops. If the calibration drives and a new drive are exchangeable, the chance of serving a beam more than 1~dB below the best is at most 10\%. We replay recordings of six 60~GHz sites with 64 beams. With drives mixed at random, the search reads \leadR{} beams and misses 8.3\%; this is \saveGP\% fewer beams than a Bayesian search with the same calibration. With the threshold copied from simulation, misses exceed 10\% at four sites and reach \copyNet\%. Local calibration has a limit of its own: with drives in recorded order, misses average 18.1\%, and 12.8\% with one new sweep per drive. A fixed search that reads 11.3 beams stays below 10\% at every site. Fewer readings are not a gain in speed: when a feedback round costs as much as 14 readings, lists read in one round cost the same or less. All six sites were used in our earlier work, so the results are exploratory.
 \end{abstract}
+
 \begin{IEEEkeywords}
 5G beam management, beam alignment, conformal risk control, distribution shift, millimeter wave, sequential search, simulation-to-real transfer.
 \end{IEEEkeywords}
@@ -24,20 +25,23 @@ Can a beam search trained in simulated cities serve a new millimeter-wave site? 
 \section{Introduction}
 \IEEEPARstart{N}{arrow} beams give millimeter-wave links their range, and finding the right one costs time~\cite{giordani}. A base station can read a few beams, look at the powers, and choose the next beams from what it saw. How well this works depends on the site. A new site has almost no data of its own. Simulated cities are cheap, so it is natural to train the search there.
 
-A search has two parts. One decides \emph{where to look next}. The other decides \emph{when to stop}. From many simulated towers we learn the first part and an estimate of the chance of a miss. How small this estimate must be to stop is set at the site itself with a few full sweeps, that is, readings of all beams at one user position.
-
-\textbf{Contribution.} We train the weights of a beam search only in simulated cities, calibrate its per-user stop at the new site, and test it at several measured sites. We separate transfer of the beam order from transfer of the stopping threshold, then compare mixed drives with recorded order. The closest works train on a simulated copy of the test site and have no stop per user~\cite{jiang,sigma,aims}, or calibrate beam sets that are fixed in advance and test in simulation~\cite{fewshot}. We did not train on signals without ray tracing, so we do not know how much the cities themselves contribute; varying the signals matters more than the number of cities (Section~\ref{sec:abl}). We add a fallback for noisy readings whose own failures are charged to the same miss budget.
+Such a search has two parts. One decides \emph{where to look next}. The other decides \emph{when to stop}: it stops once the estimated chance of a miss is low enough. We ask which of the two can be taken from simulation to a real site.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=.86\columnwidth]{fig_threshold}
-\caption{MEASURED. Misses at six sites for two searches trained only on simulated data. GP-EI is a Bayesian search (Section~\ref{sec:method}). With a stopping threshold copied from simulated cities, misses exceed the 10\% target (dashed) at some sites. Calibration with 19 local users brings them back to about 10\% when drives are mixed at random; in recorded order without new sweeps both exceed 10\% at all six sites with four beams per round (Table~\ref{tab:order}).}
+\caption{MEASURED, drives mixed at random. Misses at six sites for two searches trained only on simulated data. GP-EI is a Bayesian search (Section~\ref{sec:method}). With a stopping threshold copied from simulated cities, misses exceed the 10\% target (dashed) at some sites. Calibration with 19 local users brings them back to about 10\%.}
 \label{fig:threshold}
 \end{figure}
 
-\textbf{What transfers?} On mixed drives the network saves readings against Bayesian search with four beams per round. Freezing the initial order increases readings at all three development sites. This comparison is exploratory because we revised the method and continued after a failed simulation criterion.
+\textbf{Main finding.} \emph{The search can be reused; its stopping threshold cannot.} We train the search in simulated cities, keep its weights fixed, and replay it at six measured sites.
+\begin{itemize}
+\item \emph{The search transfers.} With a local threshold it reads \leadR{} of 64 beams, \saveGP\% fewer than a Bayesian search and \saveList\% fewer than the best calibrated list, at \sitesFewer{} sites.
+\item \emph{The threshold does not.} Copied from simulation, it gives more than 10\% misses at four of six sites, up to \copyNet\% (Fig.~\ref{fig:threshold}). Nineteen local users restore the target when drives are mixed at random, as theory says.
+\item \emph{A local threshold also ages.} With drives in recorded order the target fails, and one new sweep per drive repairs it only in part.
+\end{itemize}
 
-The copied stopping threshold fails (Fig.~\ref{fig:threshold}). Local calibration restores a marginal guarantee under exchangeability. We test its limits by preserving drive order and charging for the sweeps used to refresh it.
+\textbf{What is new.} The closest works train on a simulated copy of the test site and have no stop per user~\cite{jiang,sigma,aims}, or calibrate beam sets that are fixed in advance and test in simulation~\cite{fewshot}. We separate the transfer of the beam order from the transfer of the stopping threshold, and test both on measured sites. We do not claim a faster search: Section~\ref{sec:worth} shows that lists read in a single round do as well or better once feedback is slow.
 
 \section{Related Work}
 \textbf{Beam sets with a guarantee.} SCAN-BEST~\cite{scanbest} uses conformal methods~\cite{crc,cohen} to choose a set of beams that contains a good one. Deng \emph{et al.}~\cite{fewshot} are closest to our setting: a transformer trained on many simulated environments adapts to an unseen one from 19 local samples, without retraining, and conformal calibration gives the set. Their set is fixed before any beam is read, their tests are simulated, and all environments lie in one area of 100~m by 100~m. We add a search that reacts to its readings, a stop per user, and measured sites. Public code for a manuscript in preparation~\cite{fadhli} controls the same kind of miss for beam sets on DeepSense recordings. Simeone \emph{et al.}~\cite{ccreview} review conformal calibration for wireless systems. We use a calibrated list as a rival.
@@ -56,36 +60,137 @@ The copied stopping threshold fails (Fig.~\ref{fig:threshold}). Local calibratio
 
 The same recordings are used in a separate manuscript of ours~\cite{own}, on position-aided searches with one calibrated length per site. It shares the six sites, the 1~dB miss, the 44 sweeps, the test in recorded order and the renewal of sweeps, and also covers Pokhara and Biratnagar with other methods. The fixed search (11.3 readings) and the best list (7.1) appear in both. The search network, the stop per user and the calibrated fallback are only in this paper.
 
+
 \section{Problem}
-A base station has $K$ beams. A user has a coarse position. Reading beam $b$ returns its power, possibly with noise. A round ends when the station uses the readings to serve a beam or choose the next batch. Adaptive searches read $B=1$ or 4 beams per round. A static list reads its entire calibrated prefix in one round. The request is a \emph{miss} if the served beam is more than 1~dB below the strongest of the $K$ beams. We want few readings and a miss rate of at most $\alpha=10\%$. We study the first search for a user, without a beam from an earlier request.
+A base station has $K$ beams. A user has a coarse position. Reading beam $b$ returns its power, possibly with noise. A round ends when the station uses the readings to serve a beam or choose the next batch. The main text uses $B=4$ beams per round for adaptive searches; the appendices also use $B=1$. A static list reads its entire calibrated prefix in one round. The request is a \emph{miss} if the served beam is more than 1~dB below the strongest of the $K$ beams. We want few readings and a miss rate of at most $\alpha=10\%$. We study the first search for a user, without a beam from an earlier request.
 
 Our 28 and 60~GHz frequencies lie in 5G bands n257 and n263~\cite{ts38101}. The recordings are not 5G signals. Counts apply to on-demand readings per user, not periodic broadcasts shared by all. We model a local receiver. A downlink implementation would need feedback of beam powers for adaptive decisions, or a winning index for a static list. We test neither payload limits nor 5G reporting steps of 1~dB for the strongest beam and 2~dB for others~\cite{ts38214}. Position acquisition costs are excluded.
 
 At a new site the station may take 44 full sweeps, each over all $K$ beams at one user position. Twenty-five serve as context: they show what the site looks like. Nineteen are kept for calibration. No sweep of the site is used for training.
 
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.9\textwidth]{fig_method}
-\caption{Overview, with four beams per round. The search is trained in simulated cities only. At a new site, 25 context sweeps are an input to the search and 19 calibration users set the stopping threshold. A user who is not served by the length limit gets the fallback. Not shown: if the fallback itself fails too often for the calibration users, all users get a certified scan (Algorithm~\ref{alg}).}
+\caption{Overview, with four beams per round. The search is trained in simulated cities only. At a new site, 25 context sweeps are an input to the search and 19 calibration users set the stopping threshold. A user who is not served by the length limit gets the fallback. At the measured sites the fallback reads all remaining beams. Appendix~\ref{app:noise} gives the version for noisy readings.}
 \label{fig:method}
 \end{figure*}
 
 \section{Method}\label{sec:method}
-Fig.~\ref{fig:method} gives an overview.
-\subsection{Search prepared in simulation}
+Fig.~\ref{fig:method} gives an overview. Appendix~\ref{app:method} has all settings.
+\subsection{Search Prepared in Simulation}
 A search fits our method if, after round $t$, it gives (i) the beams to read next, (ii) the beam it would serve now, and (iii) an estimate $p_t$ of the chance that this beam is a miss. We stop on the score
 \begin{equation}
 s_t=\log\frac{p_t}{1-p_t}-c\,B\,t ,
 \end{equation}
-where $c$ is a small price per reading, chosen in simulated development cities; the neural search uses $c=0.05$ for 64 beams and $0.1$ for 256; for 64 beams BeamCount uses 0.02 and the Bayesian searches 0. We compare four searches.
+where $c$ is a small price per reading, chosen in simulated development cities.
 
-\textbf{Neural search.} The input is the user's position, the context sweeps with their positions, and all readings so far. Readings are in dB over a floor. For 64 beams it is estimated from the context sweeps (Section~\ref{sec:real}); for 256 it is the lowest power at the tower, given to all searches. The network weights the context sweeps by distance to the user and by agreement with the readings, and turns the resulting beam profiles into three outputs with four transformer layers that exchange information between groups of neighboring beams: a score for each beam as the next one to read, the miss chance $p_t$, and a score for each beam as the one to serve. It has 0.62~million weights. The beam with the highest serve score is served; unread beams get a large penalty but are not excluded. Table~\ref{tab:set} gives the settings of all searches.
+\textbf{Neural search.} The input is the user's position, the context sweeps with their positions, and all readings so far. The network weights the context sweeps by distance to the user and by agreement with the readings. Four transformer layers turn the resulting beam profiles into three outputs: a score for each beam as the next one to read, the miss chance $p_t$, and a score for each beam as the one to serve. It has 0.62~million weights. It learns by playing searches at simulated towers, with 0 to 25 context sweeps. The four beams of a round are picked one after another, and each pick lowers the scores of its neighbors.
+
+\textbf{Varied signals.} Real recordings differ from ray tracing in power scale, noise floor, distances and direction. We therefore draw these at random for each training tower. Section~\ref{sec:abl} shows that this matters most.
+
+\textbf{Bayesian search (GP-EI).} A Gaussian process over beams starts from a kernel average of the context sweeps and reads the beams with the largest expected improvement~\cite{rbo}. A tree ensemble trained in simulation gives its $p_t$. The prior, the learned stop and the calibration are our additions. It gets the same local sweeps and the same calibration as the network. Two further searches, GP-UCB and BeamCount, are in the appendices.
+
+\subsection{Local Calibration}
+The search is run once for each of $n=19$ calibration users. Let $C_i$ be the lowest score at which user $i$ would have been served a bad beam, and $C_i=\infty$ if that never happens. The threshold $\hat\lambda$ is the second smallest $C_i$. A new user is served at the first round with $s_t<\hat\lambda$. If this has not happened after 48 readings, the station reads all remaining beams, $K$ in total, and serves the best. Without reading noise, as in the measured replay, this fallback cannot miss.
+
+\begin{theorem}\label{thm}
+Fix the search, its settings and the context sweeps. Suppose $C_1,\dots,C_{n+1}$ of the calibration users and a new user are exchangeable and the fallback cannot miss. If $\hat\lambda$ is the $k$-th smallest of $C_1,\dots,C_n$, the new user is missed with probability at most $k/(n+1)$.
+\end{theorem}
+\begin{proof}
+A miss means that a bad beam was served at a score below $\hat\lambda$, so $C_{n+1}<\hat\lambda$. Then at most $k-1$ of the other $n$ values are at most $C_{n+1}$. Among any $n+1$ values, at most $k$ have this property: the largest of those that have it is at least as large as all the others that have it. By exchangeability the probability is at most $k/(n+1)$.
+\end{proof}
+With $k=2$ and $n=19$ the bound is 10\%. This is conformal risk control~\cite{crc} for a miss. It averages over calibration and the new request, for a fixed context. One calibration set can do worse: with i.i.d.\ users and continuous $C_i$, the bound on its own miss rate has law $\mathrm{Beta}(2,18)$ and exceeds 20\% with probability about 0.08. The theorem says nothing about users that differ from the calibration users. Appendix~\ref{app:noise} extends it to noisy readings and to bounded change.
+
+\section{Measured Sites}\label{sec:real}
+\subsection{Setup}
+\textbf{Sites.} We use the DeepSense 6G recordings~\cite{deepsense}: a 60~GHz receiver with 64 beams at the roadside and passing vehicles with position. Site~1 is scenarios 1 and 2, Site~2 scenarios 3 and 4, Site~3 scenario 7, Site~4 scenario 5, Site~5 scenarios 8 and 9, and Site~6 scenarios 32 to 34. Site~6 has two towers less than 100~m apart on one street (scenarios 32 and 33, and scenario 34). Each gets its own sweeps and threshold, and we report the mean of the two. The towers of sites 1, 4 and 5 stand 38 to 153~m apart on one street, sites 2 and 6 are about 0.3 to 0.8~km from them in the same city, and only site 3 is far away, about 19~km.
+
+\textbf{Splits.} Whole drives go either to context (25 sweeps from 6 drives), to calibration (19 drives, one sample each) or to test, in 100 random splits. In the test each drive counts the same and gives at most ten random samples. The bound therefore refers to a random position of a random new drive, not to every position along one drive. We remove a known offset of 6 samples between beams and positions in scenario~3 (Site~2).
+
+\textbf{Power readings.} The recorded power includes the noise floor. A recorded sweep is both the reading and the truth, so we add no reading noise, and misses are judged on the recorded values as given. These look like amplitude rather than power (Appendix~\ref{app:real}). If so, 1~dB here is 2~dB in power.
+
+\textbf{Training data.} The searches are trained on 72 simulated towers in 24 cities. The weights never see a measured beam. But we chose the ranges of the varied signals after looking at recordings of Sites~1 to~3, and one of the 24 cities is a simulated Tempe, the city of most measured sites. Section~\ref{sec:abl} repeats the test with networks that never saw Tempe.
+
+\textbf{Rivals without a learned search.} The \emph{best list} ranks the beams by a kernel average of the context sweeps, in the spirit of position-based lists~\cite{va,morais}, reads the first ones and climbs to the local peak. The \emph{fixed search} uses no position: it reads a regular grid of beams, then usually more near the strongest. The same 19 users set the length of both. Appendix~\ref{app:real} gives details and a list read in one round.
+
+\begin{table}[t]
+\caption{MEASURED, mean of six sites, 64 beams, 25 context and 19 calibration sweeps, four beams per round for Network and GP-EI. Readings and rounds are for mixed drives with the local threshold. ``Local'' and ``copied'': source of the threshold; in brackets: worst site. ``Fixed'' and ``renewed'': local sweeps never renewed, or one new sweep per drive. A miss is a loss of more than 1~dB on the recorded scale. Network: mean of three training runs. By site: Tables~\ref{tab:real} and~\ref{tab:order}.}
+\label{tab:main}
+\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\input{tab_main}
+\end{table}
+
+\subsection{The Search Transfers}
+With 19 local users for the threshold, the network needs \leadR{} readings (Table~\ref{tab:main}). This is \saveGP\% fewer than GP-EI (95\% interval \saveGPCI, sites redrawn) and \saveList\% fewer than the best list (\saveListCI), with fewer readings than both at \sitesFewer{} sites. It serves 76\% of the users after the first round. The list misses less often than the target asks; at the miss rates of the network the saving is 22\% [9, 35] (post hoc).
+
+The trained search does more than rank the beams once. At Sites~1 to~3 we froze its first ranking but let it stop and serve as before. It then needed 6.7, 10.5 and 11.5 readings instead of 5.1, 5.6 and 5.5.
+
+These savings are exploratory. Picking the four beams jointly was added after a first version had lost to a Bayesian search, and we kept it although it failed a condition we had set in simulation. The sites also lie close together. If those on one street are counted as one place, the savings are \placeGP\% and \placeList\%. With one beam per round the network has no clear lead over BeamCount, a simpler search without a neural network (Appendix~\ref{app:real}).
+
+\subsection{The Threshold Does Not}
+We copied to each site the threshold that gives 10\% misses over five simulated development cities (Fig.~\ref{fig:threshold}). The network then misses more than 10\% at four of six sites, and \copyNet\% at the worst. GP-EI, a different search with its own learned stop, also fails at four, with up to \copyGP\%. The copied threshold stops too early: the network reads 4.3 beams instead of \leadR. Nothing at the site shows this unless full sweeps are taken there.
+
+With 19 local users, the site averages of the network are 6.3 to 9.1\% and those of GP-EI 8.3 to 10.1\%, as Theorem~\ref{thm} leads us to expect for mixed drives. So the order of the beams and the chance estimate remain useful at a new site, while the level at which this estimate is low enough has to be set there.
+
+\subsection{A Local Threshold Ages}\label{sec:age}
+So far drives were mixed at random, which makes them exchangeable. A real station calibrates first and serves later. We therefore gave the first 6 drives to the context, the next 19 to calibration, and tested on all later drives in order. Misses of the network rise to 18.1\% on average and exceed 10\% at all six sites (Table~\ref{tab:main}). GP-EI rises to 13.2\%.
+
+We then let each passing drive give one new full sweep, keep the newest 19 for calibration and the 25 before them as context. This lowers the averages to 12.8 and 10.2\%. Before the test we had required at most 12\% misses at five of six sites. The network passed at four and failed; GP-EI passed at six. Much of the remaining gap between the two comes from Site~4, which has only four later drives. A larger first batch or an adaptive miss level~\cite{aci} lowers the average of the network to between 10.2 and 11.1\%, but does not keep 10\% at every site (Appendix~\ref{app:order}).
+
+The fixed search stays below 10\% at every site without any new sweep, at 11.3 readings. It ignores the position and reads widely. On these recordings it is the safer choice where nobody can renew the sweeps.
+
+\subsection{What the Saving Is Worth}\label{sec:worth}
+Each round needs a report before the next beams can be chosen. Let a round cost as much time as $\rho$ readings. In 5G at 120~kHz the shortest report delay is 14 symbols~\cite{ts38331}, so $\rho=14$ is a lower bound for a report over the air at one symbol per reading; a receiver that measures locally may need no report. We chose the batch sizes of the network in simulation for this cost. On mixed drives it then costs 22.5 on average, against 25.7 for GP-EI with the same choice. But a kernel list tuned for a single round costs 22.7, and boosted trees that rank the beams once and set a length per request cost 20.9. The trees were also trained on measured sites. At $\rho=28$ and more, a single round is cheaper.
+
+In recorded order the ranking changes again. With one new sweep per drive the trees miss 19.3\% and the tuned list 17.4\%, against 10.9\% for the network with chosen batch sizes; without Site~4 these are 13.1, 9.7 and 8.9\%. If a drive brings ten requests, the new sweeps make the network cost 29.0, while GP-EI without new sweeps costs 28.0 and misses 8.9\%. No method we tried is both cheapest and within 10\% at every site. The saving in readings is therefore a finding about transfer, not a gain in speed or rate. Appendix~\ref{app:time} has the full comparison, computing times and a rate model.
+
+\section{What Makes the Search Transfer}\label{sec:abl}
+We removed one part at a time, trained again from scratch and calibrated as before (Table~\ref{tab:abl}).
+
+\begin{table}[t]
+\caption{Neural search with one part left out. Four beams per round, joint picks. Change in readings with 95\% interval, sites or cities redrawn.}
+\label{tab:abl}
+\centering\footnotesize
+\input{tab_abl}
+\end{table}
+
+\textbf{Varied signals carry the search to real sites.} A network trained on one ideal signal needs 41\% more readings at the measured sites and is worse at all six. The loss is 35\% at Sites~1 to~3, whose recordings guided the ranges, and 47\% at Sites~4 to~6 (computed afterwards).
+
+\textbf{The structure and the number of cities matter little.} Without the exchange between beam groups, or without matching readings to context sweeps, the network does about as well. Trained in 3 cities instead of 23 it needs 3.9\% more readings [3.1, 4.6]. Trained without Tempe it needs \noTempe{} readings, as the main network does. We did not train on signals without ray tracing, so we do not know how much the cities themselves contribute.
+
+\textbf{Unseen simulated cities.} We repeated the test in four simulated cities in Nepal with 256 narrow beams and noisy readings (Appendix~\ref{sec:sim}). The network reads 17 to 21\% fewer beams than GP-EI with one beam per round and up to 0.5~dB of noise, and has no clear lead at 1~dB. There too a copied threshold fails: up to 18.5\% misses at a single tower, against at most 10.9\% with 19 local users.
+
+\section{Limits}\label{sec:lim}
+\begin{itemize}
+\item \emph{No fresh site.} All six measured sites were used by our earlier methods, and the simulated test cities had been opened before. We found no unused public recording that fits (Appendix~\ref{app:real}). A frozen method must be tested on new drives.
+\item \emph{Few sites, close together.} Five of the six sites lie in one part of one city and all use the same type of radio. The intervals are likely too narrow and say nothing about other cities or hardware.
+\item \emph{Not safe over time.} The network does not keep 10\% at every site in recorded order, with new sweeps, chosen batch sizes or an adaptive level.
+\item \emph{No radio test.} Costs of a round are assumed, and computing is left out of them. The network takes 1.9~ms per request on one laptop thread, the tuned list 0.13~ms.
+\item \emph{Scale of the recordings.} If the recorded values are amplitudes, 1 recorded dB is 2~dB of power. Part of the failure of the copied threshold could come from such differences in scale, not from propagation.
+\item \emph{Cost of the local sweeps.} The 44 sweeps take 2,816 readings per tower, and each new sweep 64. Calibration needs true powers of all beams.
+\item \emph{First search only.} A station that serves a vehicle again could start from its last beam. We did not test such tracking.
+\end{itemize}
+Appendix~\ref{app:lim} lists further limits of the rivals, intervals and simulations.
+
+\section{Conclusion}
+A beam search trained in simulated cities kept its value at six measured sites without new training. Its stopping threshold did not: copied from simulation, it missed the target at four of them. Nineteen local sweeps repair this as long as new drives resemble the calibration drives. In recorded order they do not, and even renewed sweeps did not keep the network within 10\% at every site. A station that uses a simulated search should therefore set the stop with its own data, keep checking it, and hold a wide fixed search in reserve. The next step is a test of a frozen method on fresh measured drives.
+
+\section*{Code and Data}
+Project repository: \url{https://github.com/Sange-creator/power-aware-crc-beam-selection} (folder Paper2). The weights of the main networks are in Sim/out/g28\_models; the others and the simulated training data are not included, but scripts to rebuild them are in Paper2. The measured recordings must be obtained from DeepSense~6G~\cite{deepsense}.
+
+\section*{Acknowledgment}
+The authors used Claude (Anthropic) throughout this work, and ChatGPT (OpenAI) for review, additional analyses and revisions. Under the authors' direction, these tools proposed methods and tests, searched the literature, wrote the simulation, training and analysis code, ran the experiments, and drafted the text of all sections, the figures and the tables. \todo{Keep the next sentence only when it is true:} The authors reviewed and edited the content and take full responsibility for it. Building data \copyright{} OpenStreetMap contributors.
+
+\appendices
+\section{Settings of the Searches}\label{app:method}
+\textbf{Price and floor.} The neural search uses $c=0.05$ for 64 beams and $0.1$ for 256; for 64 beams BeamCount uses 0.02 and the Bayesian searches 0. Readings are in dB over a floor. For 64 beams it is the lowest value in the context sweeps, and lower readings are set to 0~dB; in training it is found in the same way. For 256 beams it is the lowest power at the tower, given to all searches. The serve score gives unread beams a large penalty but does not exclude them. A search has at most 48 readings for 64 beams and 72 for 256. Table~\ref{tab:set} gives the other settings.
 
 \textbf{Training.} The network learns by playing 192 searches at a time, 24 users at each of 8 simulated towers; a tower is replaced after 40 steps (60 for 256 beams). Each step reads one beam per user, also for later use with four per round. It is random in 8\% of the cases, drawn from the scores in 22\%, and otherwise the best-scored one. A search ends at random once the beam it would serve is good, or after more than 45 readings (90). The number of context sweeps varies from 0 to 25. At every state three losses are added. For the next beam, while the beam it would serve is a miss: the negative log of the probability given to unread good beams (within 1~dB of the best), plus 0.3 times a cross-entropy to a target that falls with the power lost. For $p_t$: a binary cross-entropy. For the beam to serve: the negative log of the probability given to good beams, with a tenth of the weight until a good beam has been read. We use AdamW with a one-cycle learning rate (peak $10^{-3}$, weight decay 0.01), 14,000 steps, a running average of the weights taken at the last step, and three seeds.
 
 \textbf{Varied signals.} For 64 beams the recorded value is $(P+f)^g$, with power $P$ and noise floor $f$. For each tower we draw $g=0.5$ in half of the cases and otherwise from 0.4 to 1, which compresses the power scale; $f$ from 3 to 30~dB below the median best beam, with a random spread of up to 10\% from reading to reading; and a factor of 0.12 to 1.25 on all distances. Directions carry a slope error of 8\% and an offset error of $2^\circ$, and positions an error of up to 5~m (standard deviations). In half of the draws only users in line of sight are used, if a tower has enough of them. For both networks half of the towers drawn are mirrored, and in half the beams are shifted at random, by up to 10 of 64 or 40 of 256. For 256 beams distances are also scaled by 0.78 to 1.28, positions carry an error of up to 5~m, and readings carry noise: none in a fifth of the towers, otherwise with a standard deviation of 0 to 1.2~dB.
 
-\textbf{Joint picks.} With $B=4$, the four highest scores are often neighbors that tell the same story. After each pick $b$ we multiply the scores (softmax probabilities over the unread beams) by $1-a\exp(-d^2/2w^2)$, where $d$ is the distance to $b$ in beams. The two values $a,w$ and a power applied to the scores are tuned on training towers ($a=0.84$, $w=1.6$, power 0.57 for 64 beams; 0.88, 1.8, 0.63 for 256). Without this step we speak of independent picks. We added it after independent picks had lost to GP-UCB (Section~\ref{sec:real}).
+\textbf{Joint picks.} With $B=4$, the four highest scores are often neighbors that tell the same story. After each pick $b$ we multiply the scores (softmax probabilities over the unread beams) by $1-a\exp(-d^2/2w^2)$, where $d$ is the distance to $b$ in beams. The two values $a,w$ and a power applied to the scores are tuned on training towers ($a=0.84$, $w=1.6$, power 0.57 for 64 beams; 0.88, 1.8, 0.63 for 256). Without this step we speak of independent picks. We added it after independent picks had lost to GP-UCB (Appendix~\ref{app:real}).
 
 \textbf{BeamCount.} A belief over the best beam $j$ and its strength $s$, which starts from the context sweeps. A reading $v$ of beam $b$ changes it to
 \begin{equation}
@@ -93,7 +198,7 @@ where $c$ is a small price per reading, chosen in simulated development cities; 
 \end{equation}
 where $q$ is counted on the simulated training towers and $k_b$ is a class of the context score of beam $b$. A tree ensemble turns the belief into $p_t$. It reads the beam with the largest belief over it and its two neighbors, with $B=4$ the best four, and serves the strongest beam read.
 
-\textbf{GP-EI and GP-UCB.} A Gaussian process over beams with a Mat\'ern kernel. Its mean starts from a kernel average of the context sweeps. The next beam has the largest expected improvement~\cite{rbo} over the best posterior mean among the beams read plus a tuned margin (4.4~dB for 64 beams, 3.8~dB for 256) or the largest upper confidence bound~\cite{gpucb}. Inside a round, a picked beam is treated as if it had returned its expected power~\cite{gpbucb}. The read beam with the highest posterior mean is served. A tree ensemble trained in simulation gives $p_t$. The prior, the learned stop and the calibration are our additions, and acquisition settings were tuned on simulated training towers. Section~\ref{sec:sim} gives rivals an oracle choice of stopping price.
+\textbf{GP-EI and GP-UCB.} A Gaussian process over beams with a Mat\'ern kernel. Its mean starts from a kernel average of the context sweeps. The next beam has the largest expected improvement~\cite{rbo} over the best posterior mean among the beams read plus a tuned margin (4.4~dB for 64 beams, 3.8~dB for 256) or the largest upper confidence bound~\cite{gpucb}. Inside a round, a picked beam is treated as if it had returned its expected power~\cite{gpbucb}. The read beam with the highest posterior mean is served. A tree ensemble trained in simulation gives $p_t$. The prior, the learned stop and the calibration are our additions, and acquisition settings were tuned on simulated training towers. Appendix~\ref{sec:sim} gives rivals an oracle choice of stopping price.
 
 \begin{table}[t]
 \caption{Settings for 64 beams. $d$ is the distance in m between the user and a context sweep. Values for 256 beams are in the code.}
@@ -111,10 +216,8 @@ Trees & Gradient boosting, 400 rounds, rate 0.05, 31 leaves \\
 \end{tabular}
 \end{table}
 
-\subsection{Local calibration}
-The search is run once for each calibration user. Let $C_i$ be the lowest score at which user $i$ would have been served a bad beam, and $C_i=\infty$ if that never happens. With $n=19$, the threshold $\hat\lambda$ is the second smallest $C_i$. A new user is served at the first round with $s_t<\hat\lambda$. A search has at most 48 readings for 64 beams and 72 for 256, and $C_i$ is taken over all rounds up to this limit. If a new user has not been served by then, the station falls back. With 9 calibration users, used once below, the threshold is the smallest $C_i$, and the bound of Theorem~\ref{thm} is again $1/10$.
-
-\textbf{Fallback without noise.} Read all remaining beams, $K$ readings in total. This cannot miss.
+\section{Noisy Readings and Changing Users}\label{app:noise}
+This appendix extends Theorem~\ref{thm} to a fallback that can fail and to users that are not exchangeable. The simulated tests use it.
 
 \textbf{Fallback with noise.} One noisy scan is not safe, since noise can lift a poor beam. Repeating beams until the choice is certain costs over a thousand readings. We use a cheaper fallback $F_1$ that may fail: one fresh scan of all $K$ beams, then the 8 strongest are read 8 more times and the one with the best average of these is served. For $K=256$ this is 320 readings, on top of those of the search. Its failures are calibrated together with the search. Let $e_i=1$ if $F_1$ fails for calibration user $i$. For an allowance $m$, define the loss
 \begin{equation}
@@ -138,56 +241,53 @@ If $\sum_i e_i>m$, every user gets a certified fallback $F_0$ without search, wh
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{What is guaranteed}
-\begin{theorem}\label{thm}
+\begin{theorem}\label{thm2}
 Fix the search, its settings and the context sweeps. Suppose the pairs $(C_i,e_i)$ of the $n$ calibration users and of a new user are exchangeable, and that $F_0$ misses with probability at most $\delta$ whatever the calibration data. For fixed $m<n$, the new user is missed with probability at most $(m+1)/(n+1)+\delta$.
 \end{theorem}
 \begin{proof}
 Order the policies as $\bot$ ($F_0$ for everyone), then $\lambda\in[-\infty,\infty]$ with $F_1$. Put $L_i(\bot)=0$ and use \eqref{eq:loss} otherwise. Each $L_i$ is nondecreasing along this order and left-continuous in $\lambda$, so the largest policy with $\sum_{i\le n}L_i\le m$ exists; call it $\hat\pi$. It is the policy of Algorithm~\ref{alg}. Let $\pi^*$ be the largest policy with $\sum_{i\le n+1}L_i\le m+1$. Since $L_{n+1}\le1$, $\hat\pi$ satisfies this condition, so $\hat\pi\le\pi^*$ and $L_{n+1}(\hat\pi)\le L_{n+1}(\pi^*)$. As $\pi^*$ does not depend on the order of the $n+1$ users, exchangeability gives $\mathbb E L_{n+1}(\pi^*)=\mathbb E\frac1{n+1}\sum_i L_i(\pi^*)\le\frac{m+1}{n+1}$. If a user is served early with a bad beam at score $s_t<\hat\lambda$, then $C_{n+1}<\hat\lambda$; if $F_1$ is used and fails, then $e_{n+1}=1$. So outside $\bot$ a miss implies $L_{n+1}(\hat\pi)=1$. Under $\bot$ a miss has probability at most $\delta$.
 \end{proof}
-This is conformal risk control~\cite{crc} applied to the loss \eqref{eq:loss}. Without noise $e_i=0$, $\delta=0$ and $m=1$, so the bound is $2/20=10\%$. With noise, drawing $m$ as in Algorithm~\ref{alg} gives $0.10-\delta+\delta=10\%$. Only $F_0$ needs a noise model. Our results average over the two values of $m$ with these weights.
+
+This is conformal risk control~\cite{crc} applied to the loss \eqref{eq:loss}. Without noise $e_i=0$, $\delta=0$ and $m=1$, which gives Theorem~\ref{thm} with $k=2$. With noise, drawing $m$ as in Algorithm~\ref{alg} gives $0.10-\delta+\delta=10\%$. Only $F_0$ needs a noise model. Our simulated results average over the two values of $m$ with these weights.
 
 \textbf{One fixed calibration set.} The guarantee averages over calibration and the new request. With i.i.d.\ users, continuous $C_i$ and an infallible fallback, the probability mass below the second order statistic has law $\mathrm{Beta}(2,18)$. It bounds the conditional miss rate from above and exceeds 10\% and 20\% with probabilities about 0.42 and 0.08. For 90\% confidence at 10\% risk, using the smallest $C_i$ of 22 such users suffices since $0.9^{22}<0.1$.
 
 \textbf{If users change.} Known bounds without exchangeability add an average of total variation distances to the target~\cite{beyond,nexcrc}. For our loss and independent users, a one-sided distance is enough; this follows from known arguments.
 \begin{proposition}\label{prop}
-Keep the setting of Theorem~\ref{thm}, but let the pairs $(C_j,e_j)$ of the $n$ calibration users and of the new user, $j=n+1$, be independent, not necessarily alike. Let $R_j(\lambda)=\mathbb P(L_j(\lambda)=1)$. If, for some $\Delta\ge0$, $R_{n+1}(\lambda)\le R_j(\lambda)+\Delta$ for all $\lambda$ and all $j\le n$, the new user is missed with probability at most $(m+1)/(n+1)+\delta+\Delta$.
+Keep the setting of Theorem~\ref{thm2}, but let the pairs $(C_j,e_j)$ of the $n$ calibration users and of the new user, $j=n+1$, be independent, not necessarily alike. Let $R_j(\lambda)=\mathbb P(L_j(\lambda)=1)$. If, for some $\Delta\ge0$, $R_{n+1}(\lambda)\le R_j(\lambda)+\Delta$ for all $\lambda$ and all $j\le n$, the new user is missed with probability at most $(m+1)/(n+1)+\delta+\Delta$.
 \end{proposition}
 \begin{proof}
-Put $R_j(\bot)=0$ and $r=\max\{0,R_{n+1}-\Delta\}$. Then $r$ is nondecreasing and left-continuous along the policies, and $r\le R_j$ for $j\le n$. For independent uniform $U_j$ on $(0,1)$ represent $L_j(\pi)$ in law by $\mathbf1\{U_j<R_j(\pi)\}$. This preserves the process law since the events are nested and the paths left-continuous in $\lambda$. For $j\le n$ use the same uniforms to form $L'_j(\pi)=\mathbf1\{U_j<r(\pi)\}\le L_j(\pi)$. Calibration on them gives a policy $\pi'\ge\hat\pi$. The new user is independent of $\hat\pi$, hence $\mathbb E L_{n+1}(\hat\pi)=\mathbb E R_{n+1}(\hat\pi)\le\Delta+\mathbb E r(\hat\pi)\le\Delta+\mathbb E r(\pi')$. By the proof of Theorem~\ref{thm} for users who all have the law of $L'_1$, $\mathbb E r(\pi')\le(m+1)/(n+1)$. The policy $\bot$ adds at most $\delta$.
+Put $R_j(\bot)=0$ and $r=\max\{0,R_{n+1}-\Delta\}$. Then $r$ is nondecreasing and left-continuous along the policies, and $r\le R_j$ for $j\le n$. For independent uniform $U_j$ on $(0,1)$ represent $L_j(\pi)$ in law by $\mathbf1\{U_j<R_j(\pi)\}$. This preserves the process law since the events are nested and the paths left-continuous in $\lambda$. For $j\le n$ use the same uniforms to form $L'_j(\pi)=\mathbf1\{U_j<r(\pi)\}\le L_j(\pi)$. Calibration on them gives a policy $\pi'\ge\hat\pi$. The new user is independent of $\hat\pi$, hence $\mathbb E L_{n+1}(\hat\pi)=\mathbb E R_{n+1}(\hat\pi)\le\Delta+\mathbb E r(\hat\pi)\le\Delta+\mathbb E r(\pi')$. By the proof of Theorem~\ref{thm2} for users who all have the law of $L'_1$, $\mathbb E r(\pi')\le(m+1)/(n+1)$. The policy $\bot$ adds at most $\delta$.
 \end{proof}
 Here $\Delta$ bounds the rise in expected \emph{upper-bound loss} at fixed policies. A bad candidate counted by $L_j$ may never be served. Observed misses alone therefore cannot identify $\Delta$ or certify a changing site.
 
-\section{Measured Sites}\label{sec:real}
-\subsection{Setup}
-\textbf{Sites.} We use the DeepSense 6G recordings~\cite{deepsense}: a 60~GHz receiver with 64 beams at the roadside and passing vehicles with position. Site~1 is scenarios 1 and 2, Site~2 scenarios 3 and 4, Site~3 scenario 7, Site~4 scenario 5, Site~5 scenarios 8 and 9, and Site~6 scenarios 32 to 34. Site~6 has two towers less than 100~m apart on one street (scenarios 32 and 33, and scenario 34). Each gets its own sweeps and threshold, and we report the mean of the two. The towers of sites 1, 4 and 5 stand 38 to 153~m apart on one street, sites 2 and 6 are about 0.3 to 0.8~km from them in the same city, and only site 3 is far away, about 19~km.
-
-\textbf{Splits.} Whole drives go either to context (25 sweeps from 6 drives), to calibration (19 drives, one sample each) or to test, in 100 random splits. In the test each drive counts the same and gives at most ten random samples. The bound therefore refers to a random position of a random new drive, not to every position along one drive. We remove a known offset of 6 samples between beams and positions in scenario~3 (Site~2).
-
-\textbf{Power readings.} The beams overlap: half of the samples have at least 4 to 8 beams within 1~dB of the best, depending on the tower. The recorded power includes the noise floor, and at Site~3 the best beam is typically only 3.1~dB above the lowest recorded value. A recorded sweep is both the reading and the truth, so we add no further reading noise. Misses are judged on the recorded values as given. The four searches of Section~\ref{sec:method} see a reading in dB over a floor, the lowest value in the 25 context sweeps; lower readings are set to 0~dB. In training the floor is found in the same way. We fitted the pattern of a 16-antenna array to the strongest samples at Sites~1 to 3, the only sites checked, and the values look like amplitude rather than power. If so, 1~dB here is 2~dB in power.
-
-\textbf{Training data.} The searches for 64 beams are trained on 72 simulated towers in 24 cities.\footnote{From DeepMIMO: Austin, Charlotte, Chicago, Dallas, Denver, Fort Worth, Houston, Indianapolis, Los Angeles, Miami, New York, Philadelphia, Phoenix, San Diego, Santa Clara. From OpenStreetMap: Bhaktapur, Kathmandu, Lalitpur, Paris, Rome, Shimla, Singapore, Tempe, Tokyo.} The cities are those of Section~\ref{sec:sim}, but the array differs: 16 antennas form 64 beams spread evenly from $-45^\circ$ to $45^\circ$, and users lie within $50^\circ$ of its axis.
-
-\textbf{What the training knew about the sites.} The weights never see a measured beam. But we chose the ranges of the varied signals after looking at recordings of Sites~1 to 3: strength over the floor, power scale, beam pattern, distances, and how far the best beam lies from the direction of the user. One of the 24 cities is a simulated Tempe, the city of most measured sites; its three towers stand about 0.5~km from Site~6 and more than 1~km from Sites~4 and 5. For the main network the measured test is therefore a test at new towers, not in a new city. Section~\ref{sec:abl} repeats it with networks that never saw Tempe.
-
-\textbf{Direction of the array.} The offset between direction and beam number comes from the context sweeps. The slope, in beams per degree, belongs to the antenna; we take it from the other measured sites among Sites~1 to~3, where an operator would use the data sheet. All searches get the same estimate.
-
-\textbf{Lists.} The strongest rival that does not adapt its first round ranks the beams by a kernel average of the context sweeps, in the spirit of position-based beam lists~\cite{va,morais}. It reads the best-ranked beams in one round. Then it climbs from the strongest of them to the local peak. Its length is calibrated with the same 19 users: for each we take the shortest length from which on the served beam is always good, and we use the second largest of these. The climb takes further rounds, \listRounds{} in total on average. We also report the same list without the climb, which is truly read in one round. Its settings are the best of 300 random ones, tuned with the climb on the measured Sites~1 to~3 (without the tested site). This six-site list inherits settings tuned for climbing. We separately optimize a one-round list on development sites below. We tuned twice, before and after the repair of scenario~3, and report the version that needs fewer readings here.
-
-\textbf{Fixed search.} This rival uses no positions. It reads a regular grid of beams, then usually more near the strongest. For each number of readings, one of 925 such searches is picked with the context sweeps and the other measured sites; the 19 calibration users set the number.
-
-\subsection{Misses and Readings}
+\section{Measured Sites: Details}\label{app:real}
 \begin{table}[t]
 \caption{MEASURED. Six sites, 64 beams, 25 context and 19 calibration sweeps. A miss is a loss of more than 1~dB on the recorded scale, which may be 2~dB of power. Network: mean of three training runs. The six-site one-round list uses settings tuned for climbing.}
 \label{tab:real}
 \centering\footnotesize\setlength{\tabcolsep}{2.7pt}
 \input{tab_real}
 \end{table}
-\textbf{Copying the threshold fails.} We copied to each site the threshold that gives 10\% misses over five simulated development cities (Fig.~\ref{fig:threshold}). The worst site has \copyNet\% misses for the neural search and \copyGP\% for GP-EI with four beams per round; with one per round it has \copyNetOne\% and \copyGPOne\%, and BeamCount \copyCount\%. With 19 local users, the highest site average in Table~\ref{tab:real} is \localMax\% (GP-UCB, one beam per round, Site~5). The 0.6-point standard error across splits measures Monte Carlo uncertainty conditional on these recordings. The theorem concerns the average over calibration and new requests, not the largest observed mean.
 
-\textbf{The search saves readings.} With four beams per round the neural search needs \leadR{} readings, \saveList\% fewer than the best list (95\% interval \saveListCI, sites redrawn) and \saveGP\% fewer than GP-EI (\saveGPCI), with fewer readings than both at \sitesFewer{} sites. It serves 76\% of the users after the first round, 20\% after the second and 4\% later; for GP-EI these are 54, 36 and 10\%. The list misses less often than the target asks. In a post hoc comparison using test miss rates to match the network at each site, it needs 6.6 readings and the saving is 22\% [9, 35].
+\textbf{Power readings.} The beams overlap: half of the samples have at least 4 to 8 beams within 1~dB of the best, depending on the tower. The recorded power includes the noise floor, and at Site~3 the best beam is typically only 3.1~dB above the lowest recorded value. A recorded sweep is both the reading and the truth, so we add no further reading noise. Misses are judged on the recorded values as given. We fitted the pattern of a 16-antenna array to the strongest samples at Sites~1 to 3, the only sites checked, and the values look like amplitude rather than power. If so, 1~dB here is 2~dB in power.
 
-\textbf{The lead needs joint picks, which came later.} With independent picks, as first planned, the network needed 8.3 readings at these sites and lost to GP-UCB with 7.3 (before the repair of scenario~3). We then added joint picks, tuned on simulated training towers only, and needed 5.7 readings on the same data (\leadR{} after the repair). Our protocol said that, if this version did not beat GP-UCB by 10\% at 1~dB noise in the simulated development cities, the network would be recommended for one beam per round only. It did not (Section~\ref{sec:sim}). Using four beams departs from that rule and is exploratory.
+\textbf{Training data.} The searches for 64 beams are trained on 72 simulated towers in 24 cities.\footnote{From DeepMIMO: Austin, Charlotte, Chicago, Dallas, Denver, Fort Worth, Houston, Indianapolis, Los Angeles, Miami, New York, Philadelphia, Phoenix, San Diego, Santa Clara. From OpenStreetMap: Bhaktapur, Kathmandu, Lalitpur, Paris, Rome, Shimla, Singapore, Tempe, Tokyo.} The cities are those of Appendix~\ref{sec:sim}, but the array differs: 16 antennas form 64 beams spread evenly from $-45^\circ$ to $45^\circ$, and users lie within $50^\circ$ of its axis.
+
+\textbf{What the training knew about the sites.} The weights never see a measured beam. But we chose the ranges of the varied signals after looking at recordings of Sites~1 to 3: strength over the floor, power scale, beam pattern, distances, and how far the best beam lies from the direction of the user. One of the 24 cities is a simulated Tempe, the city of most measured sites; its three towers stand about 0.5~km from Site~6 and more than 1~km from Sites~4 and 5. For the main network the measured test is therefore a test at new towers, not in a new city. Section~\ref{sec:abl} repeats it with networks that never saw Tempe.
+
+\textbf{Direction of the array.} The offset between direction and beam number comes from the context sweeps. The slope, in beams per degree, belongs to the antenna; we take it from the other measured sites among Sites~1 to~3, where an operator would use the data sheet. All searches get the same estimate.
+
+\textbf{Lists.} The strongest rival that does not adapt its first round ranks the beams by a kernel average of the context sweeps, in the spirit of position-based beam lists~\cite{va,morais}. It reads the best-ranked beams in one round. Then it climbs from the strongest of them to the local peak. Its length is calibrated with the same 19 users: for each we take the shortest length from which on the served beam is always good, and we use the second largest of these. The climb takes further rounds, \listRounds{} in total on average. We also report the same list without the climb, which is truly read in one round. Its settings are the best of 300 random ones, tuned with the climb on the measured Sites~1 to~3 (without the tested site). This six-site list inherits settings tuned for climbing. We separately optimize a one-round list on development sites in Appendix~\ref{app:time}. We tuned twice, before and after the repair of scenario~3, and report the version that needs fewer readings here.
+
+\textbf{Fixed search.} This rival uses no positions. It reads a regular grid of beams, then usually more near the strongest. For each number of readings, one of 925 such searches is picked with the context sweeps and the other measured sites; the 19 calibration users set the number.
+
+\textbf{Unused recordings.} DeepSense scenario 41 lies on the street of sites 1, 4 and 5 and holds four drives, so by rules fixed before the check we did not use it or read its beam powers.
+
+\textbf{Copying the threshold fails.} With the copied threshold the worst site has \copyNet\% misses for the neural search and \copyGP\% for GP-EI with four beams per round; with one per round it has \copyNetOne\% and \copyGPOne\%, and BeamCount \copyCount\%. With 19 local users, the highest site average in Table~\ref{tab:real} is \localMax\% (GP-UCB, one beam per round, Site~5). The 0.6-point standard error across splits measures Monte Carlo uncertainty conditional on these recordings. The theorem concerns the average over calibration and new requests, not the largest observed mean.
+
+\textbf{Rounds.} The network serves 76\% of the users after the first round, 20\% after the second and 4\% later; for GP-EI these are 54, 36 and 10\%. At its own miss rates the best list needs 7.1 readings, at those of the network 6.6.
+
+\textbf{The lead needs joint picks, which came later.} With independent picks, as first planned, the network needed 8.3 readings at these sites and lost to GP-UCB with 7.3 (before the repair of scenario~3). We then added joint picks, tuned on simulated training towers only, and needed 5.7 readings on the same data (\leadR{} after the repair). Our protocol said that, if this version did not beat GP-UCB by 10\% at 1~dB noise in the simulated development cities, the network would be recommended for one beam per round only. It did not (Appendix~\ref{sec:sim}). Using four beams departs from that rule and is exploratory.
 
 \textbf{How sure is this?} Savings above compare arithmetic means. The exploratory intervals treat six nearby sites as independent. If sites 1, 4 and 5 are counted as one place, the savings are \placeList\% and \placeGP\%, and range over the four places from \placeListR\% and from \placeGPR\%. The saving over GP-EI is 15\% at Sites~1 to 3, whose recordings guided the simulated signals, and 21\% at Sites~4 to 6. Both checks were added after the results.
 
@@ -206,8 +306,8 @@ Here $\Delta$ bounds the rise in expected \emph{upper-bound loss} at fixed polic
 \input{tab_budget}
 \end{table}
 
-\subsection{Recorded Order}
-\textbf{Recorded order breaks the target.} So far drives were mixed at random. Before testing in recorded order we required the neural search to stay within 12\% misses, a tolerance of 2 points above the target, at five sites. In a first test, with roles drawn at random among the first 25 drives, the neural search passed at only two sites (misses up to 25.1\%) and GP-EI at three (up to 17.4\%). In a second design (Table~\ref{tab:order}) the first 6 drives give the 25 context sweeps and the next 19 one calibration sweep each, in order. We then also let each passing drive give one new sweep, keep the newest 19 for calibration and the 25 before them as context, and recalibrate. Each new sweep can affect only later drives. The seven towers in site order have 37, 99, 37, 4, 194, 8 and 6 later drives. Within each drive we average over 10 draws of positions for the network, GP-EI and BeamCount, and 100 for the list and fixed search (4 and 30 at Site~5).
+\section{Recorded Order: Details}\label{app:order}
+\textbf{Design.} Before testing in recorded order we required the neural search to stay within 12\% misses, a tolerance of 2 points above the target, at five sites. In a first test, with roles drawn at random among the first 25 drives, the neural search passed at only two sites (misses up to 25.1\%) and GP-EI at three (up to 17.4\%). In a second design (Table~\ref{tab:order}) the first 6 drives give the 25 context sweeps and the next 19 one calibration sweep each, in order. We then also let each passing drive give one new sweep, keep the newest 19 for calibration and the 25 before them as context, and recalibrate. Each new sweep can affect only later drives. The seven towers in site order have 37, 99, 37, 4, 194, 8 and 6 later drives. Within each drive we average over 10 draws of positions for the network, GP-EI and BeamCount, and 100 for the list and fixed search (4 and 30 at Site~5).
 
 With renewal, observed means were at most 10\% at two sites for the network and three for GP-EI. At 12\% the network again failed its five-site criterion (four passed). GP-EI passed at all six, but the two towers of Site~6 averaged 13.6 and 8.0\% for GP-EI and 12.9 and 6.7\% for the network. Without renewal, fixed-search tower means were 3.4, 5.0, 4.1, 6.6, 8.6, 6.3 and 2.9\%.
 
@@ -226,17 +326,52 @@ Theorem~\ref{thm} does not cover a moving window when the site changes. Our adap
 \input{tab_order}
 \end{table}
 
-\subsection{Time, Computing and Rate}
-\textbf{Time.} Ignoring computing, cost equals readings plus $\rho$ times rounds (Fig.~\ref{fig:cost}). Across six sites the one-beam network leads below $\rho\approx0.5$, then the four-beam network up to \breakeven{} (95\% interval \breakCI, range \breakRange), then the original one-round list. At 120~kHz, 5G devices report delays of 14, 28 or 56 symbols from measurement to report, so 14 is a lower bound, with at least 14 additional symbols from trigger to signal for receive-beam switching~\cite{ts38331}. Assuming one symbol per reading, the four-beam network beats the original list at four sites at 14 and loses on average at 28. Local receive measurements may need no report.
+\textbf{Which one holds over time?} With renewal, the network with chosen sizes misses 10.9\% and the tuned list 17.4\%. At the 10\% target the network, GP-EI, tuned list, common-length trees and variable-length trees pass at 4, 5, 3, 2 and 0 sites, respectively. Site~4 has only four later drives (20.9 versus 56.3\%). Without it the means are 8.9 and 9.7\%, against 10.4\% for common-length trees and 13.1\% for variable-length trees. We corrected a double time-shift repair at Site~2. The network now stays within 12\% at five sites instead of four. An adaptive level (step 0.05, updated from the newest sweep) reduces its mean to 10.2\% but still misses 19.4\% at Site~4. Every method tested with this update exceeds 12\% there.
 
-\textbf{Computing.} Median per-round times on one Apple M1 core were 1.06~ms for the four-beam network, 1.6 for four-beam GP-EI and 1.8 for one-beam BeamCount. With initial choices ready, the network beats the original list only if computing and waiting per round in reading units satisfy $1.3\rho_c+0.3\rho_w<5.8$. Even at zero wait this allows about 0.04~ms of computing. The rate model excludes computing.
+\section{Time, Computing and Rate}\label{app:time}
+\begin{table}[t]
+\caption{MEASURED, exploratory. Cost at $\rho=14$ on mixed drives, and misses in recorded order with one new sweep per drive (mean of six sites), at the fixed 10\% level and with an adaptive level. In brackets: misses in \% for the cost, readings for recorded order. ``Kept'': sites within 12\% at the fixed level; with the adaptive level all kept five. New sweeps are not counted in the readings.}
+\label{tab:one}
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Cost (misses), sites} & \multicolumn{3}{c}{Recorded order, misses (read.)} \\
+Search & 1--3 & 4--6 & fixed & kept & adaptive \\
+\midrule
+Network, 4 per round & 24.2 (8.7) & 22.6 (7.8) & 12.8 (5.2) & 4 & 11.1 (7.8) \\
+Network, chosen sizes & 23.0 (8.1) & 22.1 (6.7) & 10.9 (5.8) & 5 & 10.2 (7.6) \\
+GP-EI, chosen sizes & 25.2 (7.3) & 26.1 (6.6) & 8.3 (9.1) & 5 & -- \\
+Tuned list & 22.8 (8.1) & 22.6 (9.1) & 17.4 (8.1) & 4 & 13.4 (12.2) \\
+Trees, common length & 23.4 (8.4) & 20.3 (8.7) & 15.6 (6.6) & 5 & 13.5 (9.8) \\
+Trees, length per request & 22.1 (9.5) & 19.6 (10.1) & 19.3 (5.6) & 1 & 15.1 (10.0) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Time.} Ignoring computing, cost equals readings plus $\rho$ times rounds (Fig.~\ref{fig:cost}). Across six sites the one-beam network leads below $\rho\approx0.5$, then the four-beam network up to \breakeven{} (95\% interval \breakCI, range \breakRange), then the original one-round list. At 120~kHz, 5G devices report delays of 14, 28 or 56 symbols from measurement to report, so 14 is a lower bound, with at least 14 additional symbols from trigger to signal for receive-beam switching~\cite{ts38331}. Assuming one symbol per reading, the four-beam network beats the original list at four sites at 14 and loses on average at 28. Local receive measurements may need no report.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=.86\columnwidth]{fig_cost}
-\caption{MEASURED, six-site mean cost excluding computing. The one-round list was tuned for climbing. Bars show site crossovers (two beyond the axis). Dotted lines mark 14 and 28 symbols. The fixed search and full scan cost more than this list. The separately tuned three-site comparison follows in the text.}
+\caption{MEASURED, six-site mean cost excluding computing. The one-round list was tuned for climbing. Bars show site crossovers (two beyond the axis). Dotted lines mark 14 and 28 symbols. The fixed search and full scan cost more than this list. The separately tuned three-site comparison is in Appendix~\ref{app:time}.}
 \label{fig:cost}
 \end{figure}
+
+\textbf{Batch sizes chosen for the round.} In Table~\ref{tab:main} the network reads four beams per round whatever a round costs. We now choose the first batch, the later batches and the price $c$ on the 15 simulated development towers of Appendix~\ref{sec:sim}, here with 64 beams, for $\rho=14$, and give GP-EI the same choice. The weights stay the same. The network then reads 5 beams first and 4 in later rounds with $c=0$, GP-EI 8 and 4 with $c=0.05$. We had seen on Sites~1--3 that a larger first batch helps; the choice itself was frozen before one run on all sites. It lowers the cost of the network at every site, by 0.8 on average. Against the tuned list there is no clear difference: 22.5 against 22.7, lower at two of six sites, difference $-0.2$ [$-3.4$, 2.3] with sites redrawn. It rests on Site~6: without it the network costs 1.3 more. The modeled rate is higher in all 12 cases, by only 0.1 to 0.5\%. On Sites~4--6 we had required a lower cost at two sites; it was lower only at Site~6, so this test failed. Training the network on whole batches gained 0.1 in simulation, below the 0.5 we had required, and was not run on measured data.
+
+\textbf{A learned one-round list.} We also trained boosted trees, on simulated towers and on Sites~1--3 (leaving the tested site out), to rank the beams once with the same 44 sweeps, with a common calibrated length or a length per request. We changed the method once after seeing Sites~1--3. The frozen version ran once on Sites~4--6. Its cost is lower than that of the tuned list, but most of the gain comes from the ranking and nearly all of it from Site~6, where the tuned list transfers poorly (28.2 against 19.7). At Site~2 the trees cost more (27.2 against 23.6). On Sites~4--6 the modeled rate was higher in 8 of 12 cases, where we had required all, and the second-round version cost 21.9 with 6.7\% misses. The trees take 3.0~ms per request on one CPU thread.
+
+\textbf{Tuning for one round reverses the mean cost comparison.} At development Sites~1--3 we chose among 300 kernel settings by minimizing calibrated length over 20 splits at each of the other two sites, without climbing. We used the second largest of 19 first ranks within 1~dB. On 100 mixed splits per site it fell from 10.59 to 8.82 readings overall but rose from 7.76 to 9.36 at Site~3. The network needs 5.38. At $\rho=14$ the original list cost 24.59 there. Network and tuned list cross at $\rho=10.0$ (8.7--12.1 by site). The network cost 0.74 to 2.07 more at 14 (post hoc 95\% interval over splits, conditional on recordings, tuning and training runs). At 14 the network lost 0.20 to 4.36\% in modeled rate across all 12 cases at each site (post hoc). These cases share data.
+
+\textbf{Slower rounds.} At $\rho=56$ the tuned list costs 64.7 and the network 67.8 with sizes chosen for 28; at 224 these are 232.7 and 248.8.
+
+\textbf{Cost in recorded order.} We exclude 2,816 startup readings per tower for each method. In a post hoc replay calculation we add $64/Q$ readings for renewal at $Q$ requests per drive, ignoring any extra reporting cost. At $Q=10$ and $\rho=14$, the renewed network with chosen sizes costs 28.96 including rounds, versus 28.01 for GP-EI with chosen sizes and no renewal (8.9\% mean misses, 12.25\% worst site). The renewed network first costs less at 12 requests per drive. At ten requests, none of the ten configurations (five methods with or without renewal) met both checks: cost below the mixed-drive tree reference of 20.86 and observed misses at most 10\% at every site. The renewed variable-length tree model costs 25.98 but misses 19.3\%. These workloads are hypothetical. The fixed search costs 11.3 in readings alone before feedback.
+
+\textbf{Reports in steps.} We gave the network the strongest beam read so far by name and to 1~dB, and the others in 2~dB steps below it, in calibration and use (one training run, 12 or 25 splits per site). With four per round it needs 5.57 readings instead of 5.48, with 8.4\% misses in both cases. With chosen sizes the cost at 14 rises by 0.9. All earlier readings are stepped again from their exact values in each round, which real reports do not allow, so this may be optimistic. If the strongest beam is not named, the network needs about 50 readings.
+
+\textbf{Computing.} Median per-round times on one Apple M1 core were 1.06~ms for the four-beam network, 1.6 for four-beam GP-EI and 1.8 for one-beam BeamCount. With initial choices ready, the network beats the original list only if computing and waiting per round in reading units satisfy $1.3\rho_c+0.3\rho_w<5.8$. Even at zero wait this allows about 0.04~ms of computing. The rate model excludes computing.
+
+\textbf{Request timing.} On one M1 CPU thread we timed ranking through service for 300 paired requests (first ten test positions in each of ten splits at Sites~1--3, one network seed, median of three warm runs). Positions cluster by drive. Median software times were 1.92~ms for the network and 0.13 for the tuned list (95th percentiles 3.71 and 0.51). The network saved 3.69 readings, worth only 33~$\mu$s. Its inputs were prepared in advance. Caching the list's context too gave no-wait means of 2.22 and 0.14~ms. Radio hardware and scheduling were excluded.
 
 \textbf{What a miss costs.} We played the same searches again and kept the recorded power of the beam they serve (Table~\ref{tab:rate}, exploratory). With four beams per round the neural search serves a beam 0.35~dB below the best on average, against 0.23~dB for the fixed search and 0.24~dB for the best list. Its misses lose 2.5~dB on average and 2.6\% of its users lose more than 3~dB, more than for the fixed search and GP-EI.
 
@@ -258,48 +393,15 @@ Against the six-site rivals (Table~\ref{tab:range}), the network leads in none o
 \input{tab_rate}
 \end{table}
 
-\textbf{Tuning for one round reverses the mean cost comparison.} At development Sites~1--3 we chose among 300 kernel settings by minimizing calibrated length over 20 splits at each of the other two sites, without climbing. We used the second largest of 19 first ranks within 1~dB. On 100 mixed splits per site it fell from 10.59 to 8.82 readings overall but rose from 7.76 to 9.36 at Site~3. The network needs 5.38. At $\rho=14$ the original list cost 24.59 there. Network and tuned list cross at $\rho=10.0$ (8.7--12.1 by site). The network cost 0.74 to 2.07 more at 14 (post hoc 95\% interval over splits, conditional on recordings, tuning and training runs). At 14 the network lost 0.20 to 4.36\% in modeled rate across all 12 cases at each site (post hoc). These cases share data.
-
-\begin{table}[t]
-\caption{MEASURED, exploratory. Cost at $\rho=14$ on mixed drives, and misses in recorded order with one new sweep per drive (mean of six sites), at the fixed 10\% level and with an adaptive level. In brackets: misses in \% for the cost, readings for recorded order. ``Kept'': sites within 12\% at the fixed level; with the adaptive level all kept five. New sweeps are not counted in the readings.}
-\label{tab:one}
-\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-& \multicolumn{2}{c}{Cost (misses), sites} & \multicolumn{3}{c}{Recorded order, misses (read.)} \\
-Search & 1--3 & 4--6 & fixed & kept & adaptive \\
-\midrule
-Network, 4 per round & 24.2 (8.7) & 22.6 (7.8) & 12.8 (5.2) & 4 & 11.1 (7.8) \\
-Network, chosen sizes & 23.0 (8.1) & 22.1 (6.7) & 10.9 (5.8) & 5 & 10.2 (7.6) \\
-GP-EI, chosen sizes & 25.2 (7.3) & 26.1 (6.6) & 8.3 (9.1) & 5 & -- \\
-Tuned list & 22.8 (8.1) & 22.6 (9.1) & 17.4 (8.1) & 4 & 13.4 (12.2) \\
-Trees, common length & 23.4 (8.4) & 20.3 (8.7) & 15.6 (6.6) & 5 & 13.5 (9.8) \\
-Trees, length per request & 22.1 (9.5) & 19.6 (10.1) & 19.3 (5.6) & 1 & 15.1 (10.0) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Batch sizes chosen for the round.} So far the network read four beams per round whatever a round cost. We now choose the first batch, the later batches and the price $c$ on the 15 simulated development towers of Section~\ref{sec:sim}, here with 64 beams, for $\rho=14$, and give GP-EI the same choice. The weights stay the same. The network then reads 5 beams first and 4 in later rounds with $c=0$, GP-EI 8 and 4 with $c=0.05$. We had seen on Sites~1--3 that a larger first batch helps; the choice itself was frozen before one run on all sites. It lowers the cost of the network at every site, by 0.8 on average. Against the tuned list there is no clear difference: 22.5 against 22.7, lower at two of six sites, difference $-0.2$ [$-3.4$, 2.3] with sites redrawn. It rests on Site~6: without it the network costs 1.3 more. The modeled rate is higher in all 12 cases, by only 0.1 to 0.5\%. On Sites~4--6 we had required a lower cost at two sites; it was lower only at Site~6, so this test failed. Training the network on whole batches gained 0.1 in simulation, below the 0.5 we had required, and was not run on measured data.
-
-\textbf{A learned one-round list.} We also trained boosted trees, on simulated towers and on Sites~1--3 (leaving the tested site out), to rank the beams once with the same 44 sweeps, with a common calibrated length or a length per request. We changed the method once after seeing Sites~1--3. The frozen version ran once on Sites~4--6. Its cost is lower than that of the tuned list, but most of the gain comes from the ranking and nearly all of it from Site~6, where the tuned list transfers poorly (28.2 against 19.7). At Site~2 the trees cost more (27.2 against 23.6). On Sites~4--6 the modeled rate was higher in 8 of 12 cases, where we had required all, and the second-round version cost 21.9 with 6.7\% misses. The trees take 3.0~ms per request on one CPU thread.
-
-\textbf{Which one holds over time?} With renewal, the network with chosen sizes misses 10.9\% and the tuned list 17.4\%. At the 10\% target the network, GP-EI, tuned list, common-length trees and variable-length trees pass at 4, 5, 3, 2 and 0 sites, respectively. Site~4 has only four later drives (20.9 versus 56.3\%). Without it the means are 8.9 and 9.7\%, against 10.4\% for common-length trees and 13.1\% for variable-length trees. We corrected a double time-shift repair at Site~2. The network now stays within 12\% at five sites instead of four. An adaptive level (step 0.05, updated from the newest sweep) reduces its mean to 10.2\% but still misses 19.4\% at Site~4. Every method tested with this update exceeds 12\% there.
-
-\textbf{Reports in steps.} We gave the network the strongest beam read so far by name and to 1~dB, and the others in 2~dB steps below it, in calibration and use (one training run, 12 or 25 splits per site). With four per round it needs 5.57 readings instead of 5.48, with 8.4\% misses in both cases. With chosen sizes the cost at 14 rises by 0.9. All earlier readings are stepped again from their exact values in each round, which real reports do not allow, so this may be optimistic. If the strongest beam is not named, the network needs about 50 readings.
-
-\textbf{Request timing.} On one M1 CPU thread we timed ranking through service for 300 paired requests (first ten test positions in each of ten splits at Sites~1--3, one network seed, median of three warm runs). Positions cluster by drive. Median software times were 1.92~ms for the network and 0.13 for the tuned list (95th percentiles 3.71 and 0.51). The network saved 3.69 readings, worth only 33~$\mu$s. Its inputs were prepared in advance. Caching the list's context too gave no-wait means of 2.22 and 0.14~ms. Radio hardware and scheduling were excluded.
-
-\textbf{Cost in recorded order.} We exclude 2,816 startup readings per tower for each method. In a post hoc replay calculation we add $64/Q$ readings for renewal at $Q$ requests per drive, ignoring any extra reporting cost. At $Q=10$ and $\rho=14$, the renewed network with chosen sizes costs 28.96 including rounds, versus 28.01 for GP-EI with chosen sizes and no renewal (8.9\% mean misses, 12.25\% worst site). The renewed network first costs less at 12 requests per drive. At ten requests, none of the ten configurations (five methods with or without renewal) met both checks: cost below the mixed-drive tree reference of 20.86 and observed misses at most 10\% at every site. The renewed variable-length tree model costs 25.98 but misses 19.3\%. These workloads are hypothetical. The fixed search costs 11.3 in readings alone before feedback.
-
 \section{Unseen Simulated Cities}\label{sec:sim}
 \subsection{Setup}
 The measured sites have 64 beams and no separate reading noise. To study narrow beams and noise we use ray-traced cities at 28~GHz: US cities from DeepMIMO~\cite{deepmimo} and others built from OpenStreetMap buildings with Sionna~RT~\cite{sionna}. Towers are 6~m high and serve users within a 120$^\circ$ sector; position errors are 3~m. An array of 64 antennas forms 256 beams. Readings carry Gaussian noise of 0, 0.5 or 1~dB. The neural search is trained on 72 towers in 24 cities; the rivals are tuned on the 69 of them that have enough user positions. All searches are told the size of the noise. Development uses 15 towers in five cities (Nairobi, Prague, Dhaka, San Francisco, Columbus). The last test uses 18 towers in four cities in Nepal (Pokhara, Biratnagar, Bharatpur, Butwal); three other cities, in the Kathmandu Valley, are in the training set. For each tower we draw the 25 context sweeps 8 times, with 19 calibration users and up to 150 test users, all from different 10~m tiles. The calibration users are redrawn 40 times. Values are means over towers, then cities, then three training runs; intervals use 4,000 redraws.
 
-All searches use the fallback of Section~\ref{sec:method}. The neural search has its price $c$ fixed in advance, while each rival gets the best price for each setting, chosen on the tested cities. This gives an optimistic benchmark. Theorem~\ref{thm} applies to each fixed price and does not cover selection on test outcomes.
+All searches use the fallback of Appendix~\ref{app:noise}. The neural search has its price $c$ fixed in advance, while each rival gets the best price for each setting, chosen on the tested cities. This gives an optimistic benchmark. Theorem~\ref{thm2} applies to each fixed price and does not cover selection on test outcomes.
 
 \subsection{Results}
 \begin{table*}[t]
-\caption{SIMULATED. 256 beams, readings per request (misses in \%). Saving of the neural search over GP-EI with 95\% interval, cities and towers redrawn; negative means more readings. Joint or independent picks refer to the neural search; the Bayesian searches use the rule of Section~\ref{sec:method} and BeamCount takes its four best beams.}
+\caption{SIMULATED. 256 beams, readings per request (misses in \%). Saving of the neural search over GP-EI with 95\% interval, cities and towers redrawn; negative means more readings. Joint or independent picks refer to the neural search; the Bayesian searches use the rule of Appendix~\ref{app:method} and BeamCount takes its four best beams.}
 \label{tab:sim}
 \centering\footnotesize
 \input{tab_sim}
@@ -334,50 +436,23 @@ Noise & Repeats & true & noisy & noisy & cost & Users \\
 
 \textbf{The threshold in simulation.} Copied from the development cities to the Nepal towers, it gives up to 18.5\% misses at a single tower for one training run (no noise, one beam per round). With 19 local users the highest tower average is 10.9\%.
 
-\section{What the Network Needs}\label{sec:abl}
-We removed one part at a time, trained again from scratch and calibrated as before (Table~\ref{tab:abl}).
 
-\begin{table}[t]
-\caption{Neural search with one part left out. Four beams per round, joint picks. Change in readings with 95\% interval, sites or cities redrawn.}
-\label{tab:abl}
-\centering\footnotesize
-\input{tab_abl}
-\end{table}
+\textbf{Noise must be part of training.} At 1~dB, a network trained without noise, or one that serves the strongest reading instead of choosing the beam itself, sends 22 to 23\% of the users to the fallback, which causes most of the extra readings (Table~\ref{tab:abl}).
 
-\textbf{Varied signals carry the search to real sites.} A network trained on one ideal signal ($g=1$, floor 30~dB down, 3~m position error, no other error) needs 41\% more readings at the measured sites and is worse at all six. In simulated development cities it needs 10\% more. The ranges were chosen after looking at Sites~1 to 3, but the loss is not confined to them: it is 35\% there and 47\% at Sites~4 to 6 (computed afterwards).
+\section{Further Limits}\label{app:lim}
+\textbf{Ablations and cities.} The ideal signal of the ablation has $g=1$, a floor 30~dB down, 3~m position error and no other error; in simulated development cities it costs 10\% more readings. Parts were removed one at a time, so two that replace each other can both look useless. The structure was tested at 64 beams only. Networks trained without Tempe (three runs in 23 cities) read 18\% fewer beams than GP-EI [13, 25]; Phoenix, its neighbor, is still among the 23. Networks from 8 or 3 of these cities, chosen at random for each of three runs, and from 23 cities with one tower each need 5.1, 5.4 and 5.1 readings, on average fewer than GP-EI at all six sites. Those from three cities, none of them in Arizona, save 15\% [10, 21], but their runs differ more and the weakest saves only 9\%. The cost of three cities is below the 10\% we had set for a claim, so we make none. The picking rule and the rivals were still tuned with all 24 cities.
 
-\textbf{The structure matters little.} Without the exchange between beam groups, or without matching readings to context sweeps, the network does about as well at 64 beams.
+\textbf{Rate only from a model.} Tables~\ref{tab:range} and~\ref{tab:rate} use measured powers, but SNR, time share and cost of a round are assumed, and the noise floor in the recordings hides part of the loss. The gain over a full scan holds only if the scan is made for one user. If more than about 12 users share it ($64/5.2$), it needs fewer readings. Timing used one laptop with other programs open; request timing covered only the network and tuned list.
 
-\textbf{Tempe did not cause the gain.} We trained the 64-beam network again without Tempe, three runs in 23 cities. At the measured sites it needs \noTempe{} readings, as the main network does, and 18\% fewer than GP-EI [13, 25]. Phoenix, its neighbor, is still among the 23.
+\textbf{Conditions set late.} For four beams and joint picks at the measured sites we set a condition only after the first results, when we repeated them with the repaired recording; it was met.
 
-\textbf{No clear need for many cities.} We also trained in 8 or 3 of these cities, chosen at random for each of three runs, and in 23 cities with one tower each. These need 5.1, 5.4 and 5.1 readings, on average fewer than GP-EI at all six sites. The networks from three cities, none of them in Arizona, save 15\% [10, 21], but their runs differ more and the weakest saves only 9\%. Three cities cost 3.9\% more readings than 23 [3.1, 4.6], at all six sites. This is below the 10\% we had set for a claim, so we make none, but a small benefit is possible. The picking rule and the rivals were still tuned with all 24 cities.
+\textbf{Intervals.} Intervals redraw six sites or four to five cities. Five of the six measured sites lie in one part of one city and all use the same type of radio, so the intervals are likely too narrow and say nothing about other cities or hardware. Percentile intervals from so few units also tend to be too narrow. Paired $t$ intervals on the log ratio (post hoc) give savings of 18\% [10, 25] against GP-EI and 26\% [8, 40] against the best list at the measured sites, and for four beams at 0.5~dB noise 11\% [0.1, 21.5] in the development cities and 12\% [$-$2, 25] in Nepal. Intervals condition on shared tuning and exclude training variability; the three runs need 5.1 to 5.3 readings.
 
-\textbf{Noise must be part of training.} At 1~dB, a network trained without noise, or one that serves the strongest reading instead of choosing the beam itself, sends 22 to 23\% of the users to the fallback, which causes most of the extra readings.
+\textbf{Labels under noise.} Table~\ref{tab:sim} and Table~\ref{tab:abl} assume true labels and noise-free context. Appendix~\ref{sec:sim} shows what changes without them, for one setting and in the development cities only. The noise there is Gaussian in dB and independent between readings.
 
-\section{Limits}\label{sec:lim}
-\begin{itemize}
-\item \emph{Not safe over time.} The neural search does not keep its 10\% target at every site in recorded order, with new sweeps, chosen batch sizes or an adaptive level.
-\item \emph{Rate only from a model.} Tables~\ref{tab:range} and~\ref{tab:rate} use measured powers, but SNR, time share and cost of a round are assumed, and the noise floor in the recordings hides part of the loss. The gain over a full scan holds only if the scan is made for one user. If more than about 12 users share it ($64/5.2$), it needs fewer readings. Timing used one laptop with other programs open; request timing covered only the network and tuned list.
-\item \emph{Scale of the recordings.} If the recorded values are amplitudes (Section~\ref{sec:real}), 1 recorded dB corresponds to 2~dB of power. Differences in scale as well as propagation can therefore affect the copied threshold.
-\item \emph{No fresh site.} All six measured sites were used by our earlier methods, and the simulated test cities had been opened before. For four beams and joint picks we set a condition only after the first results, when we repeated them with the repaired recording; it was met. The measured gains are therefore exploratory. DeepSense scenario 41 lies on the street of sites 1, 4 and 5 and holds four drives, so by rules fixed before the check we did not use it or read its beam powers.
-\item \emph{Few sites, close together.} Intervals redraw six sites or four to five cities. Five of the six measured sites lie in one part of one city and all use the same type of radio, so the intervals are likely too narrow and say nothing about other cities or hardware. Percentile intervals from so few units also tend to be too narrow. Paired $t$ intervals on the log ratio (post hoc) give savings of 18\% [10, 25] against GP-EI and 26\% [8, 40] against the best list at the measured sites, and for four beams at 0.5~dB noise 11\% [0.1, 21.5] in the development cities and 12\% [$-$2, 25] in Nepal. Intervals condition on shared tuning and exclude training variability; the three runs need 5.1 to 5.3 readings.
-\item \emph{Labels under noise.} Table~\ref{tab:sim} and Table~\ref{tab:abl} assume true labels and noise-free context. Section~\ref{sec:sim} shows what changes without them, for one setting and in the development cities only. The noise there is Gaussian in dB and independent between readings.
-\item \emph{Rivals.} GP-EI uses the pick rule of~\cite{rbo}, not its full procedure, which starts from scratch at each place with a limited budget. The full method of~\cite{lbr} was not run. The six-site one-round list favors the network because it was tuned for climbing. The main six-site comparison lacks a one-round neural list. The frozen-order control covers only three development sites. We did not train the same network on the other measured sites, nor on signals without ray tracing.
-\item \emph{Ablations.} Parts were removed one at a time, so two that replace each other can both look useless. The structure was tested at 64 beams only.
-\item \emph{No memory between requests.} A station that serves a vehicle again could start from its last beam and read a few neighbors. We did not test such tracking. It could need fewer readings than all searches here, above all when requests are frequent ($x=20$ and 50\%).
-\item \emph{Steady channel.} Beams do not change during a search, and except in one small test readings are not rounded to the steps of 5G reports.
-\end{itemize}
+\textbf{Rivals.} GP-EI uses the pick rule of~\cite{rbo}, not its full procedure, which starts from scratch at each place with a limited budget. The full method of~\cite{lbr} was not run. The six-site one-round list favors the network because it was tuned for climbing. The main six-site comparison lacks a one-round neural list. The frozen-order control covers only three development sites. We did not train the same network on the other measured sites, nor on signals without ray tracing.
 
-\section{Conclusion}
-Across six previously used sites, the learned search could rank beams without local retraining. The stopping threshold copied from simulation missed the target. Nineteen local calibration drives give a marginal bound under exchangeability, but renewal did not keep the network within 10\% at every site in recorded order.
-
-At a feedback cost of 14 readings, the network with chosen batch sizes showed no clear cost advantage over the tuned list. Variable-length trees were cheapest on mixed drives but missed most often among the renewed methods in Table~\ref{tab:one}. The fixed search stayed below 10\% at all six sites without renewal. Testing a frozen policy on fresh measured drives remains essential.
-
-\section*{Code and Data}
-Project repository: \url{https://github.com/Sange-creator/power-aware-crc-beam-selection} (folder Paper2). The weights of the main networks are in Sim/out/g28\_models; the others and the simulated training data are not included, but scripts to rebuild them are in Paper2. The measured recordings must be obtained from DeepSense~6G~\cite{deepsense}.
-
-\section*{Acknowledgment}
-The authors used Claude (Anthropic) throughout this work, and ChatGPT (OpenAI) for review, additional analyses and revisions. Under the authors' direction, these tools proposed methods and tests, searched the literature, wrote the simulation, training and analysis code, ran the experiments, and drafted the text of all sections, the figures and the tables. \todo{Keep the next sentence only when it is true:} The authors reviewed and edited the content and take full responsibility for it. Building data \copyright{} OpenStreetMap contributors.
+\textbf{Steady channel.} Beams do not change during a search, and except in one small test readings are not rounded to the steps of 5G reports.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

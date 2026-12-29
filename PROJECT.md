@@ -1,3 +1,5 @@
+> **2026-12-29 · [Draft 9](paper/unseen/main.pdf): one message** (D117). The search trained in simulation can be reused at a new site, its stopping threshold cannot. Main text about five pages, side results in appendices. Waits for the authors' details and approval.
+>
 > **2026-12-29 · The proposed one-round method failed its simulated gate** ([G60](Paper2/G60/REPORT.md), D116): cost 24.1 against 19.9 for the G55 trees. Stopped. The paper goes on with the transfer result only.
 >
 > **2026-12-29 · [Draft 8](paper/unseen/main.pdf) and [next method](docs/METHOD_STRATEGY.md).** At ten requests per drive in recorded order, GP-EI without renewal had lower cost and misses than the renewed network ([G59](Paper2/G59/REPORT.md)). No method passed the joint check. D114 remains active. New one-round proposal only, no measured tuning. [Fresh data screen](docs/FRESH_SITE_SCREEN.md).
