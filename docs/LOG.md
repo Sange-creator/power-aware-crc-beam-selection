@@ -1,3 +1,7 @@
+## 2026-12-29 | Draft 8 and next-method strategy
+
+[G59](../Paper2/G59/REPORT.md), exploratory measured accounting only, 0.3 s. At Q=10 the renewed network costs 28.96 with 10.86% misses and unrenewed GP-EI 28.01 with 8.90% misses. Zero of ten configurations pass both criteria. No new tuning. [Draft 8 reviews](../paper/unseen/REVIEW8.md) and [candidate decision rule](METHOD_STRATEGY.md). Retired the preliminary G54 plan without running after recognizing overlap with G55. Synthetic invariants only for the proposed rule. No new measured downloads or submission.
+
 ## 2026-12-29 | G56 to G58: what limits the search, batch sizes, open review findings
 
 - [G56](../Paper2/G56/REPORT.md), MEASURED, exploratory. Of the cost at 14 (22 to 24), 15 cannot be avoided. Wrong batch size about 2, ranking at an unseen site about 3.7 readings, calibration from 19 users 1.3 to 1.8. Adaptive level: 12% kept at 5 of 6 sites by all methods tested, with more readings. Rounded reports cost almost nothing (5.57 against 5.48 readings). Repair of the G55 training defects: no effect (22.20 against 22.12).

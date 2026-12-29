@@ -1,6 +1,8 @@
-# Unseen-city paper, draft 7 (2026-12-29)
+# Unseen-city paper, draft 8 (2026-12-29)
 
 `main.tex`, `refs.bib`, PDF `main.pdf`. Plan and claims: [OUTLINE.md](OUTLINE.md).
+
+[Draft 8 review](REVIEW8.md). [G59](../../Paper2/G59/REPORT.md) adds cost accounting for the later batch sizes from stored results. Run `python3 Paper2/G59/g59.py` from root.
 
 [Draft 7 review](REVIEW7.md), [draft 6 review](REVIEW6.md), [draft 5 review](REVIEW5.md) and [G51–G53 reproduction instructions](../../Paper2/G51/REPRODUCE.md). The separately tuned list and timing comparisons cover Sites 1–3 only. The six-site tables retain the original comparator tuned for climbing.
 

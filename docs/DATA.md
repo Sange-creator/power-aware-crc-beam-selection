@@ -181,3 +181,5 @@ G51–53 used development sites A, B and E only. No new dataset was added. [Scen
 ## 2026-12-29 · Search for fresh measured sites, second pass (descriptions only, nothing downloaded)
 
 The full DeepSense scenario list ends at 44. Scenarios 42 to 44 are indoor sensing recordings without user position. NSF POWDER 28 GHz (Zenodo 7178597) steers a horn mechanically and stores no reading of every beam. An indoor 60 GHz set ([arXiv 2605.05824](https://arxiv.org/abs/2605.05824), IEEE DataPort 10.21227/bv69-n602) has 350 positions with 63 x 63 sweeps in one 1.95 x 3.60 m area; beams form a 21 x 3 grid. It is not a street site. No set found can confirm the method.
+
+[29 December supplementary site screen](FRESH_SITE_SCREEN.md) covers Yokohama, Sacramento, FLASH and V2X-SenseComm. No new measured files were used.
