@@ -1,0 +1,8 @@
+correlation of beam and direction in the context sweeps, smallest and largest over all draws
+  A: -1.00 to -0.78, sign kept
+  B: -1.00 to -0.37, sign kept
+  E: -0.99 to -0.85, sign kept
+  F: -1.00 to -0.93, sign kept
+  H: -1.00 to -0.81, sign kept
+  C1: +0.47 to +1.00, sign turned
+  C2: +0.83 to +1.00, sign turned
