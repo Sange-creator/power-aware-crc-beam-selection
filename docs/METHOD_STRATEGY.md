@@ -1,5 +1,7 @@
 # One-round beam selection with a locally calibrated stopping rule
 
+> **Result, 2026-12-29:** the first version of this method failed its simulated gate, 21% more costly than the G55 trees ([G60](../Paper2/G60/REPORT.md), D116). Not carried further.
+
 **Recommendation for the next study.** Keep the paper's transfer result. Develop one new competitor for high feedback costs. Use the simulator to predict a distribution over near-optimal beams before any reading. Choose one diversified list, calibrate its length locally and read it in a single round. Do not claim a win until it beats both G55 and G51 under the same information and cost rules.
 
 ## The choice today

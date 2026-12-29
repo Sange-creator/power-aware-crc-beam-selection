@@ -1,0 +1,9 @@
+SIMULATED, 15 development towers, 60 tasks. columbus g9_dhaka g9_nairobi g9_prague sanfrancisco
+T own length     cost 19.88 misses 9.39% readings by city [3.17 6.82 6.06 7.21 6.16]
+T common length  cost 20.37 misses 9.18% readings by city [3.08 7.67 6.08 8.08 6.92]
+M                cost 25.61 misses 10.91% readings by city [ 4.14 20.82  7.18 10.32 15.61] chosen [('M', 23), ('M', 5), ('M', 21), ('M', 21), ('M', 15)]
+H                cost 23.37 misses 8.86% readings by city [ 2.83 13.54  7.58 11.25 11.66] chosen [('H', 21), ('H', 8), ('H', 21), ('H', 21), ('H', 21)]
+HT               cost 24.07 misses 9.06% readings by city [ 3.48 13.67  7.62 12.95 12.64] chosen [('HT', 21), ('HT', 7), ('HT', 21), ('HT', 13), ('HT', 19)]
+CHOSEN           cost 24.07 misses 9.06% readings by city [ 3.48 13.67  7.62 12.95 12.64] chosen [('HT', 21), ('HT', 7), ('HT', 21), ('HT', 13), ('HT', 19)]
+best setting picked with hindsight, cost by arm: [23.42 23.01 22.84]
+GATE FAILED: cost +21.1% against T own length

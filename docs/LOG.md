@@ -1,3 +1,7 @@
+## 2026-12-29 | G60: one-round profile coverage, gate failed
+
+SIMULATED, 100 s. [G60](../Paper2/G60/REPORT.md) tests the method of METHOD_STRATEGY.md on 15 development towers: 24.07 against 19.88 for the G55 trees (5% less was asked). Stopped, D116. Before this, G59 was rerun in a separate folder and gave the identical summary; Draft 8 numbers from it were checked.
+
 ## 2026-12-29 | Draft 8 and next-method strategy
 
 [G59](../Paper2/G59/REPORT.md), exploratory measured accounting only, 0.3 s. At Q=10 the renewed network costs 28.96 with 10.86% misses and unrenewed GP-EI 28.01 with 8.90% misses. Zero of ten configurations pass both criteria. No new tuning. [Draft 8 reviews](../paper/unseen/REVIEW8.md) and [candidate decision rule](METHOD_STRATEGY.md). Retired the preliminary G54 plan without running after recognizing overlap with G55. Synthetic invariants only for the proposed rule. No new measured downloads or submission.

@@ -113,6 +113,7 @@ Experiment folders, briefly:
 | `P0` | Audit before new theory | Claims robust; scenario 3 has ~6.5 m GPS lag. |
 | `Letter` | Six pre-registered letter claims | Consolidation of earlier results, not independent confirmation (ERRATA E5). |
 | `Paper2/G59` | Does any frozen configuration meet both the 20.86 cost budget and 10% at each site at ten requests per drive? | No. [Next strategy](docs/METHOD_STRATEGY.md) |
+| `Paper2/G60` | Does choosing beams from whole predicted profiles shorten a one-round list? (simulated) | No. 21% more costly than the G55 trees, stopped |
 | `Paper2/G51` | Does adaptive search beat a separately tuned list at 14? | No at all three development sites. |
 | `Paper2/G52` and `G53` | Is the network faster in software? | No with either caching setup. |
 | `Paper2/G49` | Do site averages hide short runs of misses? | Yes, including after renewal. |
