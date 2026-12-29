@@ -1,0 +1,28 @@
+MEASURED, scenario 41, one frozen run (main). 4709 rows, 48 passes
+net local       first sweeps      misses 12.0 [10.9, 13.2] by run [13.5 10.3 12.3] | readings 5.22 rounds 1.31
+net local       one new per pass  misses 8.5 [7.3, 9.7] by run [9.  8.  8.6] | readings 5.39 rounds 1.35
+net copied 10%  first sweeps      misses 18.8 [17.4, 20.2] by run [18.9 18.3 19.2] | readings 4.31 rounds 1.08 | all 42 later passes 17.3
+net copied 10%  one new per pass  misses 14.2 [12.3, 16.1] by run [13.7 14.  14.7] | readings 4.46 rounds 1.11
+net copied 5%   first sweeps      misses 11.8 [10.5, 13.2] by run [11.1 12.  12.4] | readings 5.02 rounds 1.25 | all 42 later passes 11.0
+net copied 5%   one new per pass  misses 8.5 [7.1, 10.1] by run [8.3 8.6 8.7] | readings 5.10 rounds 1.28
+net copied 2%   first sweeps      misses 3.9 [3.3, 4.5] by run [3.1 4.  4.6] | readings 6.81 rounds 1.70 | all 42 later passes 3.2
+net copied 2%   one new per pass  misses 2.8 [2.2, 3.5] by run [2.3 3.2 2.9] | readings 6.85 rounds 1.71
+net copied 1%   first sweeps      misses 1.8 [1.3, 2.2] by run [1.5 1.3 2.4] | readings 8.76 rounds 2.19 | all 42 later passes 1.3
+net copied 1%   one new per pass  misses 1.1 [0.8, 1.6] by run [1.  1.1 1.3] | readings 8.90 rounds 2.23
+gp  local       first sweeps      misses 10.7 [9.4, 12.1] by run [10.7] | readings 11.23 rounds 2.74
+gp  local       one new per pass  misses 10.2 [8.6, 11.9] by run [10.2] | readings 10.63 rounds 2.59
+gp  copied 10%  first sweeps      misses 25.1 [23.4, 26.9] by run [25.1] | readings 5.63 rounds 1.41 | all 42 later passes 24.7
+gp  copied 10%  one new per pass  misses 22.3 [20.0, 24.5] by run [22.3] | readings 5.64 rounds 1.41
+gp  copied 5%   first sweeps      misses 15.8 [14.5, 17.2] by run [15.8] | readings 7.01 rounds 1.75 | all 42 later passes 16.0
+gp  copied 5%   one new per pass  misses 14.4 [12.6, 16.4] by run [14.4] | readings 6.97 rounds 1.74
+gp  copied 2%   first sweeps      misses 8.6 [7.2, 10.1] by run [8.6] | readings 8.72 rounds 2.18 | all 42 later passes 9.0
+gp  copied 2%   one new per pass  misses 8.0 [6.4, 9.6] by run [8.] | readings 8.68 rounds 2.17
+gp  copied 1%   first sweeps      misses 5.8 [4.6, 7.0] by run [5.8] | readings 10.07 rounds 2.52 | all 42 later passes 6.0
+gp  copied 1%   one new per pass  misses 5.3 [4.1, 6.5] by run [5.3] | readings 10.11 rounds 2.53
+MARK PRIMARY 2% at most 10: MET
+MARK SECOND 5% at most 10: FAILED
+MARK THIRD 2% not above local: MET
+slope used -0.640, seen in the context sweeps of draw 0: correlation of beam and direction 0.99
+by pass 26 to 48, copied 2%: [3. 3. 2. 3. 5. 3. 7. 6. 6. 6. 5. 4. 2. 3. 2. 4. 6. 4. 3. 3. 3. 2. 4.]
+   local: [12. 11.  7.  9. 11. 12. 17. 18. 17. 14. 14. 14.  8. 10. 12. 14. 14. 12.
+ 12.  9. 10. 11.  9.]
