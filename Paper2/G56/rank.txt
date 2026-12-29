@@ -1,0 +1,13 @@
+MEASURED, exploratory, one common length. site, ranking, length from 19 users, misses %, shortest length with 10% misses, share with a good beam in the first 1 2 4 8
+('A', 'tuned list', 8.05, 7.3, 6, [0.564, 0.688, 0.822, 0.945])
+('A', 'trees', 6.4, 6.6, 5, [0.574, 0.726, 0.884, 0.962])
+('A', 'own-site trees', 4.35, 6.7, 3, [0.659, 0.831, 0.942, 0.981])
+('B', 'tuned list', 9.88, 7.9, 8, [0.52, 0.647, 0.79, 0.906])
+('B', 'trees', 9.43, 7.6, 7, [0.525, 0.674, 0.816, 0.916])
+('B', 'own-site trees', 6.88, 6.6, 5, [0.611, 0.756, 0.88, 0.962])
+('E', 'tuned list', 9.2, 8.6, 9, [0.569, 0.649, 0.764, 0.899])
+('E', 'trees', 7.55, 8.5, 6, [0.55, 0.678, 0.828, 0.933])
+('E', 'own-site trees', 4.75, 7.7, 4, [0.692, 0.826, 0.926, 0.98])
+mean tuned list: 19 users 9.04 (7.9%), exact 7.67
+mean trees: 19 users 7.79 (7.6%), exact 6.00
+mean own-site trees: 19 users 5.33 (7.0%), exact 4.00
