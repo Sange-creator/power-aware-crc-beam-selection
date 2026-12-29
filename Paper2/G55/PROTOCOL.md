@@ -25,3 +25,7 @@ Sites F, H, C1, C2 (used before by older methods, never for tuning; C is the mea
 **Primary, on F, H, C:** mean cost at 14 lower than the rival's, with fewer than 10% misses on average (+2 standard errors over splits), and lower at at least 2 of 3 sites. "Beats" also needs a higher modeled rate at 14 in all 12 cases of G48 for the three-site mean.
 Secondary: costs at 0 and 28, all six sites, computing time per request on one thread, recorded order (G44 design) for the frozen version.
 All of it is exploratory: every site was used by earlier work. All failures are reported.
+
+## Amendment 1 (the one allowed revision), written after V1 and V2 on A, B and E
+Seen: with request-dependent length and one round, V2 costs 20.2 / 29.7 / 20.9 at A / B / E against 21.5 / 23.6 / 23.4 for the G51 list. The two-round version loses (27.8 on average). At B the learned order is as good as the list's, but it was cut off at 24 beams, so that a hard calibration user forced a full scan.
+Revision (V3): order and length model run over all 64 beams. **The main version is now one round with a length per request**; two rounds and the common length stay as ablations. Spacing is chosen for the one-round cost on the SIMULATED development towers. Models are trained as V2. If V3 has a lower mean cost at 14 than the G51 list on A, B, E, it is frozen, fitted once on simulation plus A, B, E, and run once on F, H, C. If not, no frozen run.
