@@ -174,7 +174,7 @@ def lazy(net, g36, h, b, dB, V, a, bb, lam, c):
             v = V[:, on]
             z, s, y = net(dict(b, r=b["r"][:, on], ang=b["ang"][:, on], obs=read.float(), val=v * read))
             if n:
-                go = s[0].double() - c * n < lam
+                go = torch.as_tensor(s[0].cpu().numpy().astype(float) - c * n < lam, device=dB.device)
                 i = on[go].cpu().numpy()
                 out[:, i] = np.stack([-dB[:, on].gather(2, y.argmax(-1, keepdim=True))[0, :, 0][go].cpu().numpy(), np.full(len(i), n), np.full(len(i), k)])
                 on, read, z = on[~go], read[:, ~go], z[:, ~go]
