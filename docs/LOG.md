@@ -1,3 +1,7 @@
+## 2026-12-29 | OJ-COMS chosen, journal version built
+
+No new result. `paper/unseen/make_ojcoms.py` writes the paper into the official template: 16 pages. From 1 February 2027 the journal allows 14 (rule read on 25 December), so submit in January or cut. D120.
+
 ## 2026-12-29 | Title changed: 5G and the original theme
 
 No new result. Title is now "Power-Aware Conformal Risk Control Under Deployment Shift: 5G mmWave Beam Search From Simulated Cities to New Sites" (D119). Checked against the owner's CV: goal and method match. The CV names ICTP 2027 as the venue, the records OJ-COMS: open.

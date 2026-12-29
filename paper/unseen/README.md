@@ -2,6 +2,8 @@
 
 Draft 10 withdraws the claim that the stopping threshold cannot be copied ([G61](../../Paper2/G61/REPORT.md), [review of draft 9](REVIEW9.md)). Copied with a margin it works on the six used sites; set with 19 local users it has a bound for mixed drives but misses more in recorded order. `tab_main.tex`, `tab_copy.tex` and `fig_threshold` come from G61.
 
+**Journal version:** `ojcoms/main.pdf` for IEEE OJ-COMS, same text in the official template. It is generated: edit only `main.tex`, then run `python3 paper/unseen/make_ojcoms.py; cd paper/unseen/ojcoms && tectonic main.tex`. The preprint stays `main.pdf`, because the journal template prints the journal's logo and dates.
+
 ## Draft 9
 
 Draft 9 cuts the paper to one message: the search can be reused, its stopping threshold cannot. The main text is about five pages with one results table (`tab_main.tex`). That second half is withdrawn. Settings, noisy readings, per-site tables, recorded order, time and rate, simulated cities and further limits are in Appendices A to G. No result was changed or dropped.
