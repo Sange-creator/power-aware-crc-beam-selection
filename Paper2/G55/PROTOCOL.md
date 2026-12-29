@@ -29,3 +29,8 @@ All of it is exploratory: every site was used by earlier work. All failures are 
 ## Amendment 1 (the one allowed revision), written after V1 and V2 on A, B and E
 Seen: with request-dependent length and one round, V2 costs 20.2 / 29.7 / 20.9 at A / B / E against 21.5 / 23.6 / 23.4 for the G51 list. The two-round version loses (27.8 on average). At B the learned order is as good as the list's, but it was cut off at 24 beams, so that a hard calibration user forced a full scan.
 Revision (V3): order and length model run over all 64 beams. **The main version is now one round with a length per request**; two rounds and the common length stay as ablations. Spacing is chosen for the one-round cost on the SIMULATED development towers. Models are trained as V2. If V3 has a lower mean cost at 14 than the G51 list on A, B, E, it is frozen, fitted once on simulation plus A, B, E, and run once on F, H, C. If not, no frozen run.
+
+## Amendment 2, written after the frozen run and three reviews, before these runs
+The two secondary tests that were still open. No model or setting changes. Amendment 1 was written before V3 was run (file time 17:58, results 18:04) but committed only with the freeze.
+1. **Recorded order** (windows of G44): trees with own length, trees with common length, G51 list. Arms "never renewed" and "one new sweep per drive". Sites A, B, E use the models and lists that left the site out; F, H, C the frozen ones. Mark, as in G43 and G44: at most 12% misses at 5 of 6 sites.
+2. **Computing time**: ranking to served list, trees against list, 300 requests at A, B, E (10 splits, 10 requests), one thread, median of 3. Reported without a mark.

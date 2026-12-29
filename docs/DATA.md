@@ -177,3 +177,7 @@ Owner asked for new measured data. Needed: received power of **all** beams at ev
 ## 2026-12-29 · Draft 5 eligibility review
 
 G51–53 used development sites A, B and E only. No new dataset was added. [Scenario 31](https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-31) is also on McAllister Ave and the download requires sign-in. Independent location and drive count remain unverified. The published [Scenario 35](https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35) base coordinates (33.41766367, −111.9265825) are about 75 m from the Site 2 coordinates in G42, below the 100 m screen. Scenario 41 still fails the [prior audit](../Paper2/G42/AUDIT_REPORT.md). No reserve power files opened.
+
+## 2026-12-29 · Search for fresh measured sites, second pass (descriptions only, nothing downloaded)
+
+The full DeepSense scenario list ends at 44. Scenarios 42 to 44 are indoor sensing recordings without user position. NSF POWDER 28 GHz (Zenodo 7178597) steers a horn mechanically and stores no reading of every beam. An indoor 60 GHz set ([arXiv 2605.05824](https://arxiv.org/abs/2605.05824), IEEE DataPort 10.21227/bv69-n602) has 350 positions with 63 x 63 sweeps in one 1.95 x 3.60 m area; beams form a 21 x 3 grid. It is not a street site. No set found can confirm the method.

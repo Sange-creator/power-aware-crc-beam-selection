@@ -1,3 +1,9 @@
+## 2026-12-29 | G55: one round, sized per request
+
+[G55](../Paper2/G55/REPORT.md), MEASURED, exploratory, frozen run on used sites F, H, C (run 77 s, training 119 s). Cost at 14: 19.60 against 22.58 for the tuned one-round list, misses 10.07 against 9.11%. The mark for "beats" failed: modeled rate higher in 8 of 12 cases. Nearly all of the gain is at C. The planned second round failed twice (29.7 and 27.8 against 22.8 on A, B, E); one round was chosen after seeing those sites. D112.
+
+Data search: no fresh fitting measured site. DeepSense 42 to 44 have no user position; an indoor 60 GHz set (arXiv 2605.05824, 350 positions, 63 x 63 sweeps in a 2 x 3.6 m area) is not a street site. Nothing was downloaded.
+
 ## 2026-12-29 | Draft 5 checked and pushed
 
 Recomputed from the stored arrays: readings and cost at 14 for the three development sites, and the paired split interval of the mean gap (1.39, [0.75, 2.10] with another seed; paper 0.74 to 2.07). Rebuilt the paper in a scratch copy: 11 pages, no undefined references, no overfull boxes. G49 to G53 were not run again in full. G54 exists as a protocol only and was not run: it is a new method on used measured sites.
