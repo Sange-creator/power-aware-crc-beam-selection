@@ -2,7 +2,7 @@
 
 Dear Editor,
 
-please consider our manuscript "Train in Simulated Cities, Stop With a Margin: Beam Search at New mmWave Sites".
+please consider our manuscript "Power-Aware Conformal Risk Control Under Deployment Shift: 5G mmWave Beam Search From Simulated Cities to New Sites".
 
 The paper has one message: a beam search trained in simulated cities can be used at new sites, and so can its stopping threshold if it is set with a margin.
 
