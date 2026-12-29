@@ -2,7 +2,7 @@
 
 Dear Editor of the IEEE Open Journal of the Communications Society,
 
-please consider our manuscript "Power-Aware Conformal Risk Control Under Deployment Shift: 5G mmWave Beam Search From Simulated Cities to New Sites".
+please consider our manuscript "Does a Beam Search Trained in Simulated Cities Know When to Stop? 5G mmWave Tests at Measured Sites".
 
 The paper asks whether a beam search trained in simulated cities can be used at new sites, and whether it knows there when to stop. The search transfers. Its stopping threshold worked only when it was strict.
 

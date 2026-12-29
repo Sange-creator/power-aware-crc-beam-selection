@@ -2,7 +2,7 @@
 
 - **Upload type:** Publication, Preprint
 - **File:** `paper/unseen/main.pdf` (the final version, no red notes)
-- **Title:** Power-Aware Conformal Risk Control Under Deployment Shift: 5G mmWave Beam Search From Simulated Cities to New Sites
+- **Title:** Does a Beam Search Trained in Simulated Cities Know When to Stop? 5G mmWave Tests at Measured Sites
 - **Authors:** Tamang, Saange; Kandel, Sulav. Affiliation for both: Paschimanchal Campus, Institute of Engineering, Tribhuvan University, Pokhara, Nepal
 - **Description** appears below. Check it against the author-approved PDF after any edits.
 - **Keywords:** 5G beam management; beam alignment; conformal risk control; distribution shift; millimeter wave; sequential search; simulation-to-real transfer

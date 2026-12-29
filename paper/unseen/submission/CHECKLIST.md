@@ -17,7 +17,7 @@
 - [ ] The [position paper](../../journal/main.tex) had the same target. It stays on hold while this one is under review
 - [ ] Review the [G48 findings](../../../Paper2/G48/REPORT.md), especially the timing correction, modeled rates and the tower exception in recorded order.
 
-- [ ] Read draft 12, with the frozen test (G62) and the corrected Site 6 (G63). The title (D119) and main claim changed after the review of draft 9 ([REVIEW9](../REVIEW9.md)). It has not been scored since.
+- [ ] Read draft 12, with the frozen test (G62) and the corrected Site 6 (G63). The title (D123) and main claim changed after the review of draft 9 ([REVIEW9](../REVIEW9.md)). It has not been scored since.
 - [ ] Read the [draft 7 reviews](../REVIEW7.md) and [G57](../../../Paper2/G57/REPORT.md), [G55](../../../Paper2/G55/REPORT.md).
 - [ ] Check [draft 5 scores and limitations](../REVIEW5.md), including G49–G53. Confirm the separately tuned baseline, conditional intervals and timing scope. Verify that the public code link includes the latest scripts and reports.
 

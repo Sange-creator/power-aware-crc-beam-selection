@@ -1,3 +1,7 @@
+## 2026-12-30 | New title
+
+No new result. New title of the unseen-city paper: "Does a Beam Search Trained in Simulated Cities Know When to Stop? 5G mmWave Tests at Measured Sites" (D123, owner approved). It names what the paper now shows. The project and the repository keep their name.
+
 ## 2026-12-30 | Three reviews of draft 11, G63, draft 12
 
 Three fresh reviewers scored draft 11: 6 and 5.5 of 10 for OJ-COMS (major revision), 4 and 3.5 for TWC (reject), and 7.5 for reproducibility with no wrong number found. Draft 12 answers what needs no new data. Site 6 was replayed with the right beam direction (G63): the saving falls to 17% over GP-EI and 21% over the best list, and one-round lists are now clearly cheaper when a round costs 14 readings. The paper now says that the threshold worked only when strict and that no rule for the level is confirmed. Open: a new measured place, length (17 pages), title. MEASURED, post hoc. The reviewers caught a false sentence in draft 11: it said the direction fault at Site 6 was noticed after the frozen test, but the protocol of G62 already names it. Corrected (E43). D122.
