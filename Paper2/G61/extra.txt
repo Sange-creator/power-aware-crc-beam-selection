@@ -1,0 +1,23 @@
+Amendment 1. Sites A B E F H C
+net: copied threshold, 180 simulated tasks: misses mean 8.8, by task quantiles 10/50/90/max [ 0.7  8.8 17.5 23.2]
+   tower means if task index // n: [ 0.7  1.1  5.1  5.6  6.6  7.6  9.7 10.2 10.5 11.  11.5 11.7 12.  13.3
+ 15.9] above 10% at 8 of 15
+   tower means if task index % 15: [ 6.1  6.2  7.   7.3  7.4  8.   8.5  8.8  9.4  9.7  9.9 10.3 10.6 11.
+ 12. ] above 10% at 4 of 15
+   recorded order, second smallest of 19, first sweeps: misses [20.1 19.8 10.2 27.3 20.3 10.8] mean 18.1, readings 4.60
+      random splits reach this six-site mean with share 0.0001; without Site 4 (16.2) 0.0001
+   recorded order, second smallest of 19, renewed: misses [12.2 11.7 10.9 24.2  8.2  9.8] mean 12.8, readings 5.17
+      random splits reach this six-site mean with share 0.0217; without Site 4 (10.5) 0.1094
+   recorded order, smallest of 19, first sweeps: misses [16.8 14.4  6.2 16.1 10.6  6. ] mean 11.7, readings 6.46
+   recorded order, smallest of 19, renewed: misses [ 7.2  6.6  5.6 13.2  4.2  5. ] mean 7.0, readings 7.20
+gp: copied threshold, 180 simulated tasks: misses mean 9.4, by task quantiles 10/50/90/max [ 1.2  9.5 17.7 30.8]
+   tower means if task index // n: [ 1.3  1.9  4.7  6.2  6.9  7.6  8.5 10.4 11.  11.7 11.8 13.4 13.5 15.5
+ 17.2] above 10% at 8 of 15
+   tower means if task index % 15: [ 7.   7.2  7.7  8.4  8.4  8.6  9.1  9.7  9.8 10.2 10.2 10.6 10.8 12.1
+ 12.1] above 10% at 6 of 15
+   recorded order, second smallest of 19, first sweeps: misses [15.8 17.2 11.7 11.3 11.7 11.6] mean 13.2, readings 6.46
+      random splits reach this six-site mean with share 0.0629; without Site 4 (13.6) 0.0454
+   recorded order, second smallest of 19, renewed: misses [10.2 11.4  9.8  9.8  9.4 10.8] mean 10.2, readings 6.84
+      random splits reach this six-site mean with share 0.3540; without Site 4 (10.3) 0.3408
+   recorded order, smallest of 19, first sweeps: misses [5.3 7.  7.1 6.3 3.4 3.1] mean 5.4, readings 10.62
+   recorded order, smallest of 19, renewed: misses [5.4 6.1 5.1 4.5 4.8 4.5] mean 5.1, readings 10.34
