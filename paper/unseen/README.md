@@ -1,8 +1,8 @@
-# Unseen-city paper, draft 5 (2026-12-29)
+# Unseen-city paper, draft 6 (2026-12-29)
 
 `main.tex`, `refs.bib`, PDF `main.pdf`. Plan and claims: [OUTLINE.md](OUTLINE.md).
 
-[Draft 5 review](REVIEW5.md) and [G51–G53 reproduction instructions](../../Paper2/G51/REPRODUCE.md). The separately tuned list and timing comparisons cover Sites 1–3 only. The six-site tables retain the original comparator tuned for climbing.
+[Draft 6 review](REVIEW6.md), [draft 5 review](REVIEW5.md) and [G51–G53 reproduction instructions](../../Paper2/G51/REPRODUCE.md). The separately tuned list and timing comparisons cover Sites 1–3 only. The six-site tables retain the original comparator tuned for climbing.
 
 [Draft 4 review](REVIEW4.md). The two new exploratory checks appear in the measured section. [G49](../../Paper2/G49/REPORT.md) computes consecutive-drive windows and a post hoc draw-count check from stored summaries. [G50](../../Paper2/G50/REPORT.md) freezes the initial network ranking on three development sites. Run `python3 Paper2/G49/g49.py` and `python3 Paper2/G50/g50.py` to reproduce their text results. G50 needs the local measured data, model weights and G37 traces. Neither is needed to compile the PDF.
 

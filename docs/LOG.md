@@ -2,6 +2,8 @@
 
 [G55](../Paper2/G55/REPORT.md), MEASURED, exploratory, frozen run on used sites F, H, C (run 77 s, training 119 s). Cost at 14: 19.60 against 22.58 for the tuned one-round list, misses 10.07 against 9.11%. The mark for "beats" failed: modeled rate higher in 8 of 12 cases. Nearly all of the gain is at C. The planned second round failed twice (29.7 and 27.8 against 22.8 on A, B, E); one round was chosen after seeing those sites. D112.
 
+After three [fresh reviews](../paper/unseen/REVIEW6.md) (5.5, 6.0, 7.0): recorded order (34 s) and timing (4 s) for the frozen methods. All one-round lists miss more than the network over time; the length per request stays within 12% at 1 of 6 sites. Draft 6 has one comparison table, 12 pages. D113.
+
 Data search: no fresh fitting measured site. DeepSense 42 to 44 have no user position; an indoor 60 GHz set (arXiv 2605.05824, 350 positions, 63 x 63 sweeps in a 2 x 3.6 m area) is not a street site. Nothing was downloaded.
 
 ## 2026-12-29 | Draft 5 checked and pushed
