@@ -1,3 +1,29 @@
+## 2026-12-29 | Draft 5 checked and pushed
+
+Recomputed from the stored arrays: readings and cost at 14 for the three development sites, and the paired split interval of the mean gap (1.39, [0.75, 2.10] with another seed; paper 0.74 to 2.07). Rebuilt the paper in a scratch copy: 11 pages, no undefined references, no overfull boxes. G49 to G53 were not run again in full. G54 exists as a protocol only and was not run: it is a new method on used measured sites.
+
+## 2026-12-29 | Draft 5 and fresh TWC review
+
+- [G51](../Paper2/G51/REPORT.md) MEASURED exploratory, 20.5 s. Tuned a one-round kernel on the other two development sites. Primary check failed at all three. Mean cost at 14 was 24.21 for the network against 22.82. Added a conditional bootstrap after review. The mean rate across 12 settings has no independent replication interpretation.
+- [G52](../Paper2/G52/REPORT.md) and [G53](../Paper2/G53/REPORT.md), M1 software replay, 3.0 and 2.7 s after imports. Both primary checks failed. Cached no-wait means including modeled readings were 2.22 vs 0.14 ms. The G52 harness gained a cache option and separate calibration fallback after its run. The development-only helper matched original G37 calibration rows for all 30 splits.
+- [Fresh scores](../paper/unseen/REVIEW5.md), D111. Rebuilt 11 pages, synchronized release drafts. No new measured data, locked-site runs, radio test or publication.
+
+## 2026-12-29 | Draft 4 and independent model reviews
+
+Three fresh reviewers assessed the same draft before and after revision. See [scores and responses](../paper/unseen/REVIEW4.md). Corrected the rate equation to match the existing per-request zero floor, the low-cost method ranking, interpretation of the shift bound and recorded-order draw counts. Added the fallback repetition rule and separated the 10% target from the 12% tolerance.
+
+- [G49](../Paper2/G49/REPORT.md), MEASURED, exploratory, 0.2 s. Saved drive means reveal ten-drive peaks of 25.7% for the renewed network and 22.3% for renewed GP-EI at Site 2. The fixed-search peak at Site 5 was 12.6%, falling to 10.25% in the post hoc matched-count check.
+- [G50](../Paper2/G50/REPORT.md), MEASURED, exploratory, about 80 s. All three development sites needed fewer readings with updated order. Re-aggregated all 540 weighted split, model and policy cells. No tuning, new sites or confirmation. Both protocols preceded computation of the primary results.
+- Rebuilt the 11-page paper and updated the release materials. No author attestations or external release.
+
+## 2026-12-29 | G48 documentation and release checks
+
+Recorded D109 and synchronized the project summary, both READMEs, author checklist and Zenodo description with the 11-page draft. Regenerated the rate table and both G48 summaries from stored results in a temporary directory. All three matched byte for byte. Extracted the 250-word description from the PDF. No new experiments or external release.
+
+## 2026-12-29 | Compared the two manuscripts before release
+
+Checked the shared baselines against both sets of tables. The means round to the same readings over 500 versus 100 splits, with slightly different miss rates. Added an [overlap note](../paper/unseen/submission/OVERLAP.md), revised the draft cover letter and flagged manuscript status for author confirmation. No experiments, manuscript changes or submissions.
+
 ## 2026-12-29 | Unseen-city paper: review answers applied, no new runs
 
 - **Correction.** The limit of 19 readings per round, "computing included", was wrong: the one-round list needs no computing after its readings. With computing c and waiting w, the network is ahead only if 1.3c + 0.3w is below about 5.8. Paper and [G48 report](../Paper2/G48/REPORT.md) corrected.

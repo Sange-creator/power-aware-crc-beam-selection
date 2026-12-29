@@ -1,0 +1,3 @@
+# G53 · Cached input sensitivity
+
+Exploratory, measured replay, written after G52 before G53. Use the identical 300 development requests, environment settings, methods, thresholds, hardware, timing boundaries and checks of G52. Move context-only kernel operations (normalization, smoothing, prior, slope, range and offset transformations) outside the timed section. Query geometry is prepared for both methods. Keep query-dependent weighting, ranking and selection timed, with original code for the network. Verify each cached ranking equals the reference ranking. The primary check is whether the neural request has lower mean time after adding one 120 kHz symbol per reading and zero waiting. Report protocol failures. No radio inference. No tuning.

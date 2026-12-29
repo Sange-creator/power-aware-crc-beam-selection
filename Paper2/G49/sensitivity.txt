@@ -1,0 +1,5 @@
+Post hoc fixed search, first 10 draws (4 at H), no renewal.
+A max 5.800% above 12% 0/28
+B max 4.900% above 12% 0/90
+E max 4.333% above 12% 0/28
+H max 10.250% above 12% 0/185

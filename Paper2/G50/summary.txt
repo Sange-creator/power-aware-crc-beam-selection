@@ -1,0 +1,10 @@
+MEASURED exploratory. Columns: readings, miss %.
+A adaptive 5.0841 8.7432
+A frozen 6.7184 8.4730
+A one 11.6000 6.5586
+B adaptive 5.6270 7.3992
+B frozen 10.5444 8.1771
+B one 18.3333 6.9065
+E adaptive 5.4600 9.4103
+E frozen 11.5086 9.6590
+E one 20.5333 8.3406

@@ -1,0 +1,8 @@
+A network minus tuned cost at 14, mean and split 10th/90th percentiles 1.3268108108107983 [-4.59459459  5.53567568]
+B network minus tuned cost at 14, mean and split 10th/90th percentiles 0.6400286195285623 [-5.5173064   6.27111111]
+E network minus tuned cost at 14, mean and split 10th/90th percentiles 2.2117027027027087 [-2.93905405  8.35432432]
+network higher rate at 14, cases per site [0 0 0]
+rate case winners after dropping one site [0, 0, 0]
+network faster in software 0 of 300
+neural software median/p95 [1.9241255 3.7144875] mean with readings 2.3472895052380953
+static software median/p95 [0.1324165  0.50867705] mean with readings 0.31849506190476184

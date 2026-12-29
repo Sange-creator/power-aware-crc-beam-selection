@@ -1,0 +1,7 @@
+300 paired requests, medians across three repeats. Milliseconds.
+neural readings 5.3467 rounds 1.3367 mismatches 0.0
+total mean 2.299551 median 1.924126 p95 3.714488 incl 0,14 [2.34729, 2.514373]
+after mean 1.244575 median 0.892208 p95 2.509002 incl 0,14 [1.292313, 1.459396]
+static readings 9.0333 rounds 1.0000 mismatches 0.0
+total mean 0.237840 median 0.132416 p95 0.508677 incl 0,14 [0.318495, 0.443495]
+after mean 0.001105 median 0.000916 p95 0.001919 incl 0,14 [0.08176, 0.20676]

@@ -4,12 +4,18 @@
 >
 > | Test | Result |
 > |---|---|
-> | MEASURED, six used 60 GHz sites, 64 beams | 5.2 beams read per request, 18% fewer than the best Bayesian search (exploratory) |
-> | SIMULATED, four cities outside the training set, 256 beams | 12 to 21% fewer readings at up to 0.5 dB noise, no clear gain at 1 dB (exploratory) |
-> | Training cities | 3 do nearly as well as 23; networks that never saw Tempe, the city of most measured sites, do equally well |
-> | Recorded time order | The 10% miss target fails at five of six sites |
+> | MEASURED, six previously used sites, mixed drives | With four beams per round the network read 5.2 beams on average against 6.3 for GP-EI, an 18% saving. Misses averaged 8.3% and 9.5%, respectively. |
+> | MEASURED, drives in recorded order | Network misses reached 27.3%. With one new sweep per drive, four of six sites were within 12% for the network and all six for GP-EI, though one GP-EI tower exceeded 12%. The fixed search stayed below 10% at each site without renewal. |
+> | MEASURED, loss and timing | On misses the network lost 2.5 recorded dB on average against 1.6 for the fixed search. Its median of 1.1 ms per round on one M1 core exceeds the roughly 0.04 ms budget to beat the one-round list even with free feedback. |
+> | MODELED rate, excluding computing | Against the best rival the change ranged from −5.0% to +2.6% when a round cost 14 readings. There was no average lead at 0 or 28. |
+> | SIMULATED, four held-out cities, 256 beams, noise-free sweeps | With one beam per round the saving over GP-EI was 17–21% through 0.5 dB noise. With four jointly picked beams the exploratory estimate at 0.5 dB was 12%, uncertain across cities. No clear gain at 1 dB. |
+> | Training cities | On the measured sites, three cities did nearly as well as 23. Excluding Tempe made little difference. |
 >
-> Code: `Paper2/` (search, rivals, tests), `paper/unseen/figures.py` (tables and figures). Corrections: [docs/ERRATA.md](docs/ERRATA.md). The measured data are not included; see the data table below for sources and licences. **Sections below are older and kept as a record; where they differ, this box holds.**
+> [G49](Paper2/G49/REPORT.md) checks ten consecutive drives. Even with renewal, both learned and Bayesian searches exceeded 12% in some windows at all four eligible sites. [G50](Paper2/G50/REPORT.md) finds that updating beam order reduced readings on each of three development sites.
+>
+> **Draft 5.** At three development sites the [one-round list tuned separately](Paper2/G51/REPORT.md) beat the network in all 12 modeled rate settings at each site when a round cost 14 readings. The six-site results above used a different list tuned for climbing. [Request timing](Paper2/G52/REPORT.md) and [cached replay](Paper2/G53/REPORT.md) also favored the tuned list. [Fresh AI review](paper/unseen/REVIEW5.md).
+>
+> These comparisons are exploratory. See the [G48 report](Paper2/G48/REPORT.md), [tables and build instructions](paper/unseen/README.md) and [experiment code](Paper2/). Corrections: [docs/ERRATA.md](docs/ERRATA.md). The measured data are not included; see the data table below for sources and licences. **Sections below are older and kept as a record; where they differ, this box holds.**
 
 **2026-12-23 review:** [review/](review/REPORT.md) contains the referee report, checks and candidate fix. [Week14/](Week14/REPORT.md) quantifies the simulated fallback cost. [Replay](review/README.md).
 
@@ -104,6 +110,10 @@ Experiment folders, briefly:
 | `Week12–13` | Baselines and calibrated search | Model-free coarse search uses fewer readings than any list. |
 | `P0` | Audit before new theory | Claims robust; scenario 3 has ~6.5 m GPS lag. |
 | `Letter` | Six pre-registered letter claims | Consolidation of earlier results, not independent confirmation (ERRATA E5). |
+| `Paper2/G51` | Does adaptive search beat a separately tuned list at 14? | No at all three development sites. |
+| `Paper2/G52` and `G53` | Is the network faster in software? | No with either caching setup. |
+| `Paper2/G49` | Do site averages hide short runs of misses? | Yes, including after renewal. |
+| `Paper2/G50` | Does updating the beam order reduce readings? | Yes on three development sites, with the same trained model. |
 | `Paper2/G0` | Is there room to improve at 128/256 beams? | Yes (PASS); theory bound valid but 3–8× loose. |
 | `Paper2/G1` | Can a city-map model aim well in an unseen city? | No (7–40° error vs 2–5° needed): NO-GO. |
 | `BM/E0–E7` | New formulation (3GPP BM-Case1): read 8 beams, network ranks rest, conformal K | ~15 readings at 1–2% misses; beats coarse search at equal readings, not 20-reading search; see `BM/CLAIMS.md`. |

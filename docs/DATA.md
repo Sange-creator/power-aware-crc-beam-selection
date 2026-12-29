@@ -173,3 +173,7 @@ Owner asked for new measured data. Needed: received power of **all** beams at ev
 | 5G BEAMS (Minnesota), Vienna drive tests (arXiv 2603.02638) | Commercial 5G | Pages could not be read; not judged |
 
 **Seen before the test:** the web pages of scenarios 31 and 41 show the best beam and its power for the first rows of drive 1, and the page of 35 for its first rows. Leave drive 1 out of any test on these scenarios. Do not read other power values before a protocol is frozen.
+
+## 2026-12-29 · Draft 5 eligibility review
+
+G51–53 used development sites A, B and E only. No new dataset was added. [Scenario 31](https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-31) is also on McAllister Ave and the download requires sign-in. Independent location and drive count remain unverified. The published [Scenario 35](https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35) base coordinates (33.41766367, −111.9265825) are about 75 m from the Site 2 coordinates in G42, below the 100 m screen. Scenario 41 still fails the [prior audit](../Paper2/G42/AUDIT_REPORT.md). No reserve power files opened.

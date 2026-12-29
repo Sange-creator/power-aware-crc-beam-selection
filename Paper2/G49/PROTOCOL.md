@@ -1,0 +1,5 @@
+# G49 · Consecutive drives, 29 December 2026
+
+Exploratory, MEASURED. Written before computing windows, after seeing G44 site means and its earlier half-drive diagnostic. No tuning, training, fresh data or independence assumptions. Use stored G44 network and GP-EI with and without one sweep per drive and G22 fixed without renewal. Retain the same whole-drive order after the initial 25 drives, seven towers at six sites. Average within drive over saved draws and seeds first.
+
+Primary descriptive check for each method at each eligible tower — does every contiguous window of ten later drives stay within the G44 tolerance of 12%? Ten is a short local horizon below the 19-drive calibration length. Report maximum and number above 12% over all overlapping windows. For towers with fewer than ten later drives report only the whole series mean and length. Compare whole series means to the draft table at one decimal place, averaging Site 6 towers equally. No pooled window fraction, test, population inference or rule selection. This diagnostic cannot establish drift or give a window guarantee.
