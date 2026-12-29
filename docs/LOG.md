@@ -1,3 +1,7 @@
+## 2026-12-29 | G61 and draft 10: headline corrected
+
+Three AI reviewers read draft 9: 6/10 for OJ-COMS and 4/10 for TWC from both scoring reviewers ([REVIEW9](../paper/unseen/REVIEW9.md)). [G61](../Paper2/G61/REPORT.md), MEASURED, exploratory: marks A and B met, C, D and E failed. The search trained in simulation works at the six used sites, and so does its stopping threshold if it is set with a margin. Copied at 10% it misses 12.7% (worst site 19.5%). Copied at 5% it misses 5.0% on mixed drives and 9.5% in recorded order (worst 12.2%) with 5.6 readings; at 2%, 2.2% (worst 4.2%) with 8.0. The threshold from 19 local users misses 18.1% in recorded order. The margin has no guarantee and was found after looking: it needs fresh drives. No speed gain. GP-EI needs the 1% level. Paper, title, cover letter and Zenodo text rewritten. D118, E41.
+
 ## 2026-12-29 | Draft 9: paper cut to one message
 
 No new experiment. Main text about five pages (was about eleven with everything in it), 13 pages with appendices. New Theorem 1 covers the case without noise with a short proof; the general version is Theorem 2 in Appendix B. New `tab_main.tex` from stored G37, G39, G44, G46 results. Failed tests stay in the paper: main text for recorded order, the joint-pick condition and speed, appendices for the rest. Cover letter and Zenodo text rewritten to match. D117.

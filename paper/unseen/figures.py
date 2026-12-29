@@ -27,22 +27,34 @@ def save(f, name):
     plt.close(f)
 
 
+def g61(m):
+    """G61: site x rule (local, copied at 10, 5, 2, 1%) x (miss, readings, rounds) on mixed drives, and x (miss, readings) in recorded order"""
+    z = np.load(P / f"G61/mixed_{m}.npz")
+    x = np.array([[z[g][:, :, i].mean((0, 1)) for i in range(5)] for g in ("A", "B", "E", "F", "H", "C1", "C2")])
+    s = (P / "G61/summary.txt").read_text().split(f"\n{m}: RECORDED order")[1].split("\n\n")[0]
+    r = []
+    for k in ("local, first sweeps", *(f"copied, {a}% in simulation, first sweeps" for a in (10, 5, 2, 1))):
+        v, n = re.search(rf"^{re.escape(k)} +\[(.*?)\].*\| ([\d.]+)$", s, re.M).groups()
+        r.append(([float(q) for q in v.split()], float(n)))
+    return np.concatenate([x[:5], x[5:].mean(0, keepdims=True)]), np.array([v[0] for v in r]).T, np.array([v[1] for v in r])
+
+
 def threshold():
-    f, ax = plt.subplots(1, 2, figsize=(3.45, 1.85), sharey=True)
-    for a, k, t in ((ax[0], "net4", "Network, 4 per round"), (ax[1], "ei4", "GP-EI, 4 per round")):
-        x = np.arange(6)
-        a.vlines(x, 100 * M[k][:, 0, 0], 100 * M[k][:, 2, 0], color="#cccccc", lw=1.2, zorder=1)
-        a.plot(x, 100 * M[k][:, 2, 0], "D", color=OR, ms=4.5, label="copied from simulation")
-        a.plot(x, 100 * M[k][:, 0, 0], "o", color=BL, ms=4.5, label="19 local users")
+    x, r, _ = g61("net")
+    f, ax = plt.subplots(1, 2, figsize=(3.45, 1.95), sharey=True)
+    S = ((1, "copied, 10%", OR, "D"), (0, "19 local users", GR, "s"), (2, "copied, 5%", BL, "o"))
+    for a, v, t in ((ax[0], 100 * x[:, :, 0], "Mixed drives"), (ax[1], r, "Recorded order")):
+        for i, n, c, k in S:
+            a.plot(np.arange(6), v[:, i], k, color=c, ms=4.5, label=n)
         a.axhline(10, color=INK, lw=.7, ls=(0, (4, 3)))
-        a.set_xticks(x, range(1, 7))
+        a.set_xticks(range(6), range(1, 7))
         a.set_xlabel("Measured site")
         a.set_title(t, fontsize=8)
         a.grid(axis="y", color="#eeeeee", lw=.6)
         a.set_axisbelow(True)
     ax[0].set_ylabel("Misses (%)")
-    ax[0].set_ylim(0, 25)
-    f.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(.53, -.13), handletextpad=.2)
+    ax[0].set_ylim(0, 32)
+    f.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(.53, -.12), handletextpad=.1, columnspacing=.9)
     f.tight_layout(w_pad=.8)
     save(f, "fig_threshold")
 
@@ -89,11 +101,11 @@ def method():
     box(.13, .93, 1.22, .55, "Train the search\nin 24 cities")
     word(.74, .48, "Not trained again\nat the new site", style="italic")
     box(1.77, .93, 1.3, .55, "25 context sweeps\ndescribe the site", BL)
-    box(1.77, .16, 1.3, .55, "19 calibration users\nset the threshold", OR)
+    box(1.77, .16, 1.3, .55, "Threshold: copied, or\nset with 19 users", OR)
     box(3.49, .93, .92, .55, "Read\nfour beams", BL)
     box(4.72, .93, 1.02, .55, "Estimate the\nmiss chance", BL)
     box(6.05, .93, .98, .55, "Serve\none beam", lw=1.4)
-    box(4.72, .16, 1.02, .55, "Below the local\nthreshold?", OR)
+    box(4.72, .16, 1.02, .55, "Below the\nthreshold?", OR)
     box(6.05, .16, .98, .55, "Fallback:\nscan the beams")
     arrow((1.35, 1.205), (1.77, 1.205))
     arrow((3.07, 1.205), (3.49, 1.205), col=BL)
@@ -217,22 +229,36 @@ def order():
 
 
 def main_table():
-    """The one table of the main text: mixed drives (G37, G39, G46), copied threshold, recorded order (tab_order.tex, so run order() first)."""
+    """The one table of the main text (G61, G37, G44, G46), the table of all copied levels, and the numbers of G61. After order()."""
     o = {}
     for line in (H / "tab_order.tex").read_text().splitlines():
         c = [x.strip(" \\") for x in line.split("&")]
         if len(c) == 10 and c[1] in ("no", "yes"):
-            o[c[0], c[1]] = np.mean([float(x) for x in c[2:8]])
-    fx = re.search(r"Fixed search & (.*?) \\\\.*Fixed search & (.*?) \\\\", (H / "tab_real.tex").read_text(), re.S)
-    fr, fm = ([float(x) for x in s.split("&") if x.strip()] for s in fx.groups())
-    L = [r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule", r"& & & \multicolumn{4}{c}{Misses (\%)} \\ \cmidrule(l){4-7}", r"& & & \multicolumn{2}{c}{Mixed drives} & \multicolumn{2}{c}{Recorded order} \\ \cmidrule(lr){4-5}\cmidrule(l){6-7}", r"Search & Read. & Rounds & local & copied & fixed & renewed \\", r"\midrule"]
-    for k, n, q in (("net4", "Network", "Network"), ("ei4", "GP-EI", "GP-EI")):
-        m = M[k].mean(0)
-        L.append(f"{n} & {m[0, 1]:.1f} & {m[0, 2]:.1f} & {100 * m[0, 0]:.1f} & {100 * m[2, 0]:.1f} ({100 * M[k][:, 2, 0].max():.1f}) & {o[q, 'no']:.1f} & {o[q, 'yes']:.1f} " + r"\\")
-    b = LIST.mean(0)
-    L.append(f"Best list & {b[1]:.1f} & {b[2]:.1f} & {100 * b[0]:.1f} & -- & {o['Best list', 'no']:.1f} & {o['Best list', 'yes']:.1f} " + r"\\")
-    L.append(f"Fixed search & {fr[6]:.1f} & {fr[7]:.1f} & {fm[6]:.1f} & -- & {o['Fixed search', 'no']:.1f} & {o['Fixed search', 'yes']:.1f} " + r"\\")
+            v = [float(x) for x in c[2:8]]
+            o[c[0], c[1]] = f"{np.mean(v):.1f} ({max(v):.1f}) & {c[9]}"
+    fx = [[float(x) for x in s.split("&") if x.strip()] for s in re.findall(r"Fixed search & (.*?) \\\\", (H / "tab_real.tex").read_text())]
+    mw = lambda v: f"{np.mean(v):.1f} ({max(v):.1f})"  # noqa: E731
+    L = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule", r"& & \multicolumn{2}{c}{Mixed drives} & \multicolumn{2}{c}{Recorded order} \\ \cmidrule(lr){3-4}\cmidrule(l){5-6}", r"Search & Threshold & Misses (\%) & Read. & Misses (\%) & Read. \\", r"\midrule"]
+    K, N = [r"\begin{tabular}{@{}llrrrrrrrr@{}}", r"\toprule", r"Search & Level & 1 & 2 & 3 & 4 & 5 & 6 & Mean & Read. \\"], []
+    for m, n, pre in (("net", "Network", "c"), ("gp", "GP-EI", "g")):
+        x, r, rd = g61(m)
+        for i, w in ((1, r"copied, 10\%"), (2, r"copied, 5\%"), (3, r"copied, 2\%"), (4, r"copied, 1\%"), (0, "local")):
+            if (m, i) != ("net", 4):
+                L.append(f"{n} & {w} & {mw(100 * x[:, i, 0])} & {x[:, i, 1].mean():.1f} & {mw(r[:, i])} & {rd[i]:.1f} " + r"\\")
+        L += [f"{n} & local, renewed & -- & -- & {o[n, 'yes']} " + r"\\", r"\midrule"]
+        for t, v, q in (("Mixed", 100 * x[:, :, 0], x[:, :, 1].mean(0)), ("Order", r, rd)):
+            K.append(r"\midrule")
+            for i, a in ((1, 10), (2, 5), (3, 2), (4, 1)):
+                K.append(f"{n if i == 1 else ''} & {t}, {a}\\% & " + " & ".join(f"{u:.1f}" for u in v[:, i]) + f" & {v[:, i].mean():.1f} & {q[i]:.1f} " + r"\\")
+        for i, w in ((1, "Ten"), (2, "Five"), (3, "Two")):
+            N += [f"\\newcommand{{\\{pre}{w}{k}}}{{{v:.1f}}}" for k, v in (("M", 100 * x[:, i, 0].mean()), ("W", 100 * x[:, i, 0].max()), ("R", x[:, i, 1].mean()))]
+    b = LIST
+    L.append(f"Best list & local & {mw(100 * b[:, 0])} & {b[:, 1].mean():.1f} & {o['Best list', 'no']} " + r"\\")
+    L.append(f"Fixed search & local & {mw(fx[1][:6])} & {fx[0][6]:.1f} & {o['Fixed search', 'no']} " + r"\\")
     (H / "tab_main.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+    (H / "tab_copy.tex").write_text("\n".join(K + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+    with open(H / "numbers.tex", "a") as f:
+        f.write("\n".join(N) + "\n")
 
 
 def ranges():
@@ -302,5 +328,5 @@ def numbers():
 
 
 if __name__ == "__main__":
-    threshold(), cost(), method(), sim(), table(), budget(), order(), main_table(), ranges(), ablation(), numbers()
+    threshold(), cost(), method(), sim(), table(), budget(), order(), ranges(), ablation(), numbers(), main_table()
     print(*((H / f"tab_{k}.tex").read_text() for k in ("main", "real", "sim", "budget", "order", "range", "abl")))

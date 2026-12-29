@@ -2,15 +2,15 @@
 
 Dear Editor,
 
-please consider our manuscript "Train in Simulated Cities, Stop With Local Data: Calibrated Beam Search at New mmWave Sites".
+please consider our manuscript "Train in Simulated Cities, Stop With a Margin: Beam Search at New mmWave Sites".
 
-The paper has one message: a beam search trained in simulated cities can be reused at a new site, but its stopping threshold cannot.
+The paper has one message: a beam search trained in simulated cities can be used at new sites, and so can its stopping threshold if it is set with a margin.
 
-We train a network in simulation, keep its weights fixed, and replay it at six measured 60 GHz sites. With 25 local sweeps as input and 19 to set the threshold, it reads 5.2 of 64 beams on randomly mixed drives, 18% fewer than a Bayesian search with the same calibration, and misses the 1 dB target on 8.3% of requests. With the threshold copied from simulation, it misses more than 10% at four of the six sites, up to 19.5%.
+We train a network in simulation, keep its weights fixed, and replay it at six measured 60 GHz sites with 25 local sweeps as input. With the threshold set for 10% misses in simulation, it misses the 1 dB target (recorded scale) on more than 10% of requests at four sites, up to 19.5%. Set for 5%, it misses 5.0% on randomly mixed drives with 5.6 of 64 readings, and 9.5% in recorded order, up to 12.2% at a site. Set for 2%, it misses 2.2% in recorded order with 8.0 readings.
 
-Local calibration has a limit that we report in full. With drives in recorded order, misses average 18.1%, and 12.8% with one new sweep per drive. A fixed search that reads 11.3 beams stays below 10% at every site.
+Nineteen more local sweeps give a conformal bound for mixed drives (8.3% misses, 5.2 readings, 18% fewer than a Bayesian search with the same calibration). In recorded order this threshold misses 18.1%. The margin has no guarantee, and we examined it after an earlier claim, that the threshold cannot be copied, had failed.
 
-We do not claim a faster search. When a feedback round costs 14 readings, lists read in a single round cost about the same or less. All timings are from software.
+We do not claim a faster search. When a feedback round costs 14 readings, lists read in a single round cost less. All timings are from software.
 
 All six sites had been used in our earlier work, and three informed the simulated signal ranges, so the results are exploratory. We found no unused public recording that fits. The main text is about five pages; the appendices hold the settings, the extension to noisy readings, the simulated cities, and the tests that failed.
 

@@ -11,7 +11,7 @@
 - [ ] Journal chosen; its fee and its preprint policy checked
 - [ ] Review the [G48 findings](../../../Paper2/G48/REPORT.md), especially the timing correction, modeled rates and the tower exception in recorded order.
 
-- [ ] Read draft 9 (one message, side checks in appendices). It has not been reviewed since the cut.
+- [ ] Read draft 10. Its title and main claim changed after the review of draft 9 ([REVIEW9](../REVIEW9.md)). It has not been scored since.
 - [ ] Read the [draft 7 reviews](../REVIEW7.md) and [G57](../../../Paper2/G57/REPORT.md), [G55](../../../Paper2/G55/REPORT.md).
 - [ ] Check [draft 5 scores and limitations](../REVIEW5.md), including G49–G53. Confirm the separately tuned baseline, conditional intervals and timing scope. Verify that the public code link includes the latest scripts and reports.
 

@@ -1,0 +1,53 @@
+MEASURED, exploratory, used sites A B E F H C. misses % by site, mean | readings
+
+net: MIXED drives, calibration users as test users
+copied, 10% in simulation                      [10.8 15.4 21.2 16.1  9.5  8. ] mean 13.5, at most 10% at 2 | 4.31
+copied, 5% in simulation                       [4.1 5.7 7.8 5.1 4.5 4.3] mean 5.3, at most 10% at 6 | 5.57
+copied, 2% in simulation                       [1.5 1.1 1.2 1.2 2.1 1.1] mean 1.4, at most 10% at 6 | 7.95
+copied, 1% in simulation                       [0.9 0.3 0.3 0.5 1.4 0.4] mean 0.6, at most 10% at 6 | 10.21
+pooled from other sites                        [ 7.9 12.  18.9 12.3  7.2  6.7] mean 10.9, at most 10% at 3 | 4.59
+pooled, same street left out                   [ 7.6 12.  18.9 11.1  7.2  6.7] mean 10.6, at most 10% at 3 | 4.62
+
+net: RECORDED order
+local, first sweeps                            [20.1 19.8 10.2 27.3 20.3 10.8] mean 18.1, at most 10% at 0 | 4.60
+local, renewed                                 [12.2 11.7 10.9 24.2  8.2  9.8] mean 12.8, at most 10% at 2 | 5.17
+copied, 10% in simulation, first sweeps        [20.3 15.3 17.8 29.5 24.2 15. ] mean 20.4, at most 10% at 0 | 4.21
+copied, 10% in simulation, renewed             [22.  16.8 19.2 31.2 10.2 14.8] mean 19.0, at most 10% at 0 | 4.26
+copied, 5% in simulation, first sweeps         [12.2  4.9  6.3 11.1 11.4 11. ] mean 9.5, at most 10% at 2 | 5.57
+copied, 5% in simulation, renewed              [11.7  6.9  8.3 13.   4.9  9.5] mean 9.1, at most 10% at 4 | 5.56
+copied, 2% in simulation, first sweeps         [3.3 0.9 0.8 1.7 4.2 2.5] mean 2.2, at most 10% at 6 | 8.03
+copied, 2% in simulation, renewed              [3.5 1.6 1.5 2.4 2.7 2.2] mean 2.3, at most 10% at 6 | 8.05
+copied, 1% in simulation, first sweeps         [1.  0.2 0.1 0.5 2.  0.6] mean 0.7, at most 10% at 6 | 10.32
+copied, 1% in simulation, renewed              [1.2 0.4 0.3 0.6 1.7 0.6] mean 0.8, at most 10% at 6 | 10.35
+pooled from other sites, first sweeps          [18.4 11.6 15.7 25.4 19.5 13.9] mean 17.4, at most 10% at 0 | 4.49
+pooled from other sites, renewed               [19.4 13.6 17.3 26.4  8.  12.9] mean 16.3, at most 10% at 1 | 4.55
+pooled, same street left out, first sweeps     [18.2 11.6 15.7 23.8 19.2 13.9] mean 17.1, at most 10% at 0 | 4.52
+pooled, same street left out, renewed          [19.1 13.6 17.3 24.3  7.8 12.9] mean 15.8, at most 10% at 1 | 4.58
+
+gp: MIXED drives, calibration users as test users
+copied, 10% in simulation                      [10.1 13.6 23.8 19.6 15.5  9.3] mean 15.3, at most 10% at 1 | 4.83
+copied, 5% in simulation                       [ 4.7  8.1 21.5 12.2  8.8  5.1] mean 10.1, at most 10% at 4 | 6.02
+copied, 2% in simulation                       [ 2.4  3.2 16.5  5.2  5.2  1.6] mean 5.7, at most 10% at 5 | 7.55
+copied, 1% in simulation                       [1.7 0.9 8.1 1.8 3.3 0.7] mean 2.7, at most 10% at 6 | 9.19
+pooled from other sites                        [ 4.6  8.5 23.6 13.9  9.3  4.4] mean 10.7, at most 10% at 4 | 5.96
+pooled, same street left out                   [ 4.7  8.5 23.6 12.3  9.   4.4] mean 10.4, at most 10% at 4 | 6.01
+
+gp: RECORDED order
+local, first sweeps                            [15.8 17.2 11.7 11.3 11.7 11.6] mean 13.2, at most 10% at 0 | 6.46
+local, renewed                                 [10.2 11.4  9.8  9.8  9.4 10.8] mean 10.2, at most 10% at 3 | 6.84
+copied, 10% in simulation, first sweeps        [13.8 13.7 21.4 24.5 26.9 21. ] mean 20.2, at most 10% at 0 | 4.62
+copied, 10% in simulation, renewed             [15.7 15.8 21.5 25.3 16.8 21.1] mean 19.4, at most 10% at 0 | 4.72
+copied, 5% in simulation, first sweeps         [ 6.5  6.5 20.2 16.5 18.2 16.5] mean 14.1, at most 10% at 2 | 5.83
+copied, 5% in simulation, renewed              [ 6.4  8.8 19.5 17.7 11.8 16.3] mean 13.4, at most 10% at 2 | 5.85
+copied, 2% in simulation, first sweeps         [ 2.6  2.6 15.9  8.   8.5  8.9] mean 7.8, at most 10% at 5 | 7.50
+copied, 2% in simulation, renewed              [ 2.1  3.3 14.9  8.3  7.   8.1] mean 7.3, at most 10% at 5 | 7.50
+copied, 1% in simulation, first sweeps         [1.3 1.3 7.1 3.  5.  3.7] mean 3.6, at most 10% at 6 | 9.19
+copied, 1% in simulation, renewed              [0.9 1.8 6.9 2.7 4.6 3.1] mean 3.3, at most 10% at 6 | 9.19
+pooled from other sites, first sweeps          [ 6.4  6.9 21.4 18.  19.2 15. ] mean 14.5, at most 10% at 2 | 5.79
+pooled from other sites, renewed               [ 6.4  9.3 21.5 19.  12.2 15.3] mean 13.9, at most 10% at 2 | 5.81
+pooled, same street left out, first sweeps     [ 6.6  6.9 21.4 16.8 18.5 15. ] mean 14.2, at most 10% at 2 | 5.83
+pooled, same street left out, renewed          [ 6.8  9.3 21.5 18.  11.8 15.3] mean 13.8, at most 10% at 2 | 5.86
+MARK A: local minus copied, points [-0.2  4.5 -7.7 -2.2 -3.9 -4.2] mean -2.3: MET
+MARK B: local minus copied, points [-9.7 -5.1 -8.3 -7.  -2.  -5. ] mean -6.2: MET
+MARK C: FAILED, levels that hold at every site with fewer than 11.3 readings: ['copied, 5% in simulation', 'copied, 2% in simulation', 'copied, 1% in simulation']
+score 1 s
