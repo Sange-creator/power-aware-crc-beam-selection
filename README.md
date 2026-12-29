@@ -1,10 +1,10 @@
 # Power-Aware Conformal Risk Control Under Deployment Shift
 
-> **Current state (2026-12-29).** We train a beam search in simulated cities and set its stopping rule at a new mmWave site with 44 local sweeps, by conformal risk control. Read the [draft paper](paper/unseen/main.pdf) (preprint in preparation, not peer reviewed).
+> **Current state (2026-12-30).** We train a beam search in simulated cities and use it at new mmWave sites. Its stopping rule is copied from simulation at a strict level, or set with 19 local sweeps by conformal risk control. Read the [draft paper](paper/unseen/main.pdf) (preprint in preparation, not peer reviewed).
 >
 > | Test | Result |
 > |---|---|
-> | MEASURED, six previously used sites, mixed drives | With four beams per round the network read 5.2 beams on average against 6.3 for GP-EI, an 18% saving. Misses averaged 8.3% and 9.5%, respectively. |
+> | MEASURED, six previously used sites, mixed drives | With four beams per round the network read 5.1 beams on average against 6.2 for GP-EI, a 17% saving. Misses averaged 7.9% and 8.7%, respectively. |
 > | MEASURED, drives in recorded order | Network misses reached 27.3%. With one new sweep per drive, four of six sites were within 12% for the network and all six for GP-EI, though one GP-EI tower exceeded 12%. The fixed search stayed below 10% at each site without renewal. |
 > | MEASURED, loss and timing | On misses the network lost 2.5 recorded dB on average against 1.6 for the fixed search. Its median of 1.1 ms per round on one M1 core exceeds the roughly 0.04 ms budget to beat the one-round list even with free feedback. |
 > | MODELED rate, excluding computing | Against the best rival the change ranged from −5.0% to +2.6% when a round cost 14 readings. There was no average lead at 0 or 28. |
@@ -12,6 +12,8 @@
 > | Training cities | On the measured sites, three cities did nearly as well as 23. Excluding Tempe made little difference. |
 >
 > [G49](Paper2/G49/REPORT.md) checks ten consecutive drives. Even with renewal, both learned and Bayesian searches exceeded 12% in some windows at all four eligible sites. [G50](Paper2/G50/REPORT.md) finds that updating beam order reduced readings on each of three development sites.
+>
+> **Draft 12: reviewed and corrected** ([scores](paper/unseen/REVIEW11.md), [G63](Paper2/G63/REPORT.md)). Three fresh reviewers scored draft 11: 6 and 5.5 of 10 for OJ-COMS (major revision), 4 and 3.5 for TWC (reject), and 7.5 for reproducibility with no wrong number found. Draft 12 answers what needs no new data. Site 6 was replayed with the right beam direction (G63): the saving falls to 17% over GP-EI and 21% over the best list, and one-round lists are now clearly cheaper when a round costs 14 readings. The paper now says that the threshold worked only when strict and that no rule for the level is confirmed. Open: a new measured place, length (17 pages), title.
 >
 > **Draft 11: frozen test** ([G62](Paper2/G62/REPORT.md)). One frozen test on DeepSense scenario 41, fresh recordings on a used street, 47 m from the tower of Site 1: with the threshold copied at 2% the network missed 3.9% with 6.8 readings and met the primary mark. The 5% level failed (11.8%), 19 local passes gave 12.0%. With the mirrored beam order corrected, a planned side check, 1.4% and 3.7%. A new place is still untested.
 >
@@ -119,6 +121,7 @@ Experiment folders, briefly:
 | `P0` | Audit before new theory | Claims robust; scenario 3 has ~6.5 m GPS lag. |
 | `Letter` | Six pre-registered letter claims | Consolidation of earlier results, not independent confirmation (ERRATA E5). |
 | `Paper2/G59` | Does any frozen configuration meet both the 20.86 cost budget and 10% at each site at ten requests per drive? | No. [Next strategy](docs/METHOD_STRATEGY.md) |
+| `Paper2/G63` | Site 6 with the right beam direction (measured, post hoc) | Thresholds behave as before; rivals gain more than the network |
 | `Paper2/G62` | Does the copied margin hold on recordings never used before? (measured, frozen, one run) | Yes at the 2% level, no at 5%. Same street as Site 1 |
 | `Paper2/G61` | Can the stopping threshold be copied from simulation? (measured, used sites) | Yes with a margin, for the network. Not at the 10% level |
 | `Paper2/G60` | Does choosing beams from whole predicted profiles shorten a one-round list? (simulated) | No. 21% more costly than the G55 trees, stopped |
@@ -132,7 +135,7 @@ Experiment folders, briefly:
 
 ## Rules everyone follows
 
-1. **Locked sites.** DeepSense scenarios 5, 8, 9 were used once for confirmation; never tune on them. Scenario 6 is still unread.
+1. **Locked sites.** DeepSense scenarios 5, 8, 9 were used once for confirmation; never tune on them. Scenarios 6, 32 to 34 and 41 were also used once. No unread measured site is left.
 2. **Sites, not scenarios.** {1,2}, {3,4}, {8,9} share a tower: treat each pair as one site.
 3. **Split by whole drives (sequences)**, never random rows.
 4. **Protocol before results.** Every experiment folder has a `PROTOCOL.md` committed before the run. Anything found after looking is labelled exploratory.

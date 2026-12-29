@@ -1,0 +1,7 @@
+FROZEN.json
+batch_net.npz
+cpu.npz
+mixed_net.npz
+order_net.npz
+roll.npz
+*.log

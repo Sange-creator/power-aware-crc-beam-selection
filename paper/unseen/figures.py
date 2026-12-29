@@ -17,6 +17,11 @@ M = {k: T[k].mean(1) for k in ("net1", "net4", "count1", "gp1", "gp4")}  # site 
 X = np.load(P / "G39/table64.npz")  # GP-EI, site x rule x split x 3
 M |= {k: X[k].mean(2) for k in ("ei1", "ei4")}
 _r = np.load(P / "G46/rounds.npz")["R"]  # settings x site x (with climb, one round) x (miss, readings, rounds)
+S6 = np.load(P / "G63/table.npz")  # Site 6 with the right direction (E42); the other searches keep their old Site 6 values
+_r = S6["lists"]
+for _k, _m in (("net4", "net_mixed"), ("ei4", "gp_mixed")):
+    for _j, _i in ((0, 0), (2, 1)):  # local, copied at 10%
+        M[_k][5, _j] = S6[_m][5:, _i].mean(0)
 LIST, ONE = [min(_r[:, :, i], key=lambda v: v[:, 1].mean()) for i in (0, 1)]  # the stronger of the two tuned versions
 ROW = (("net4", "Network, 4 per round"), ("ei4", "GP-EI, 4 per round"), ("gp4", "GP-UCB, 4 per round"), ("net1", "Network, 1 per round"), ("count1", "BeamCount, 1 per round"), ("ei1", "GP-EI, 1 per round"), ("gp1", "GP-UCB, 1 per round"))
 
@@ -28,21 +33,16 @@ def save(f, name):
 
 
 def g61(m):
-    """G61: site x rule (local, copied at 10, 5, 2, 1%) x (miss, readings, rounds) on mixed drives, and x (miss, readings) in recorded order"""
-    z = np.load(P / f"G61/mixed_{m}.npz")
-    x = np.array([[z[g][:, :, i].mean((0, 1)) for i in range(5)] for g in ("A", "B", "E", "F", "H", "C1", "C2")])
-    s = (P / "G61/summary.txt").read_text().split(f"\n{m}: RECORDED order")[1].split("\n\n")[0]
-    r = []
-    for k in ("local, first sweeps", *(f"copied, {a}% in simulation, first sweeps" for a in (10, 5, 2, 1))):
-        v, n = re.search(rf"^{re.escape(k)} +\[(.*?)\].*\| ([\d.]+)$", s, re.M).groups()
-        r.append(([float(q) for q in v.split()], float(n)))
-    return np.concatenate([x[:5], x[5:].mean(0, keepdims=True)]), np.array([v[0] for v in r]).T, np.array([v[1] for v in r])
+    """G61 with Site 6 from G63: site x rule (local, copied at 10, 5, 2, 1%, local strict) x (miss, readings, rounds) on mixed drives (no strict rule), and x miss % and mean readings in recorded order"""
+    six = lambda v: np.concatenate([v[:5], v[5:].mean(0, keepdims=True)])  # noqa: E731
+    r = six(S6[f"{m}_order"][:, :, 0])
+    return six(S6[f"{m}_mixed"]), 100 * r[..., 0], r[..., 1].mean(0)
 
 
 def threshold():
     x, r, _ = g61("net")
     f, ax = plt.subplots(1, 2, figsize=(3.45, 1.95), sharey=True)
-    S = ((1, "copied, 10%", OR, "D"), (0, "19 local users", GR, "s"), (2, "copied, 5%", BL, "o"))
+    S = ((1, "copied, 10%", OR, "D"), (0, "19 local users", GR, "s"), (2, "copied, 5%", BL, "o"), (3, "copied, 2%", INK, "^"))
     for a, v, t in ((ax[0], 100 * x[:, :, 0], "Mixed drives"), (ax[1], r, "Recorded order")):
         for i, n, c, k in S:
             a.plot(np.arange(6), v[:, i], k, color=c, ms=4.5, label=n)
@@ -54,7 +54,7 @@ def threshold():
         a.set_axisbelow(True)
     ax[0].set_ylabel("Misses (%)")
     ax[0].set_ylim(0, 32)
-    f.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(.53, -.12), handletextpad=.1, columnspacing=.9)
+    f.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(.53, -.19), handletextpad=.1, columnspacing=.9)
     f.tight_layout(w_pad=.8)
     save(f, "fig_threshold")
 
@@ -70,7 +70,7 @@ def cost():
     x = (ONE[:, 1] - n[:, 1]) / (n[:, 2] - 1)  # crossing with the one-round list, by site; the axis ends at 30
     for q in (14, 28):
         a.axvline(q, color=GR, lw=.8, ls=(0, (1, 2)))
-    a.plot([x.min(), min(x.max(), 30)], [3, 3], color=GR, lw=3, solid_capstyle="butt", alpha=.6)
+    a.plot([max(x.min(), 0), min(x.max(), 30)], [3, 3], color=GR, lw=3, solid_capstyle="butt", alpha=.6)
     a.plot((ONE[:, 1].mean() - n[:, 1].mean()) / (n[:, 2].mean() - 1), 3, "|", color=INK, ms=7)
     a.set(xlim=(0, 30), ylim=(0, 60), xlabel="Cost of one feedback round (in beam readings)", ylabel="Total cost (readings)")
     a.grid(color="#eeeeee", lw=.6)
@@ -220,6 +220,13 @@ def order():
             m, c, r = re.search(rf"^ +{k} +{a} +misses \[(.*?)\] kept at (\d) of 6 \| readings \[.*?\] mean ([\d.]+)", t, re.M).groups()
             v = [float(x) for x in m.split()]
             assert len(v) == 6 and sum(x <= 12 for x in v) == int(c)
+            i = int(a != "never")
+            if k in ("network", "GP-EI"):  # Site 6 from G63
+                u = S6["net_order" if k == "network" else "gp_order"][:, 0, i]
+                r, v[5] = np.r_[u[:5, 1], u[5:, 1].mean()].mean(), 100 * u[5:, 0].mean()
+            if k == "list":
+                r, v[5] = S6[f"best list_roll{i}"][:, 1].mean(), 100 * S6[f"best list_roll{i}"][5, 0]
+            c = sum(x <= 12 for x in v)
             L.append(f"{n} & {w} & " + " & ".join(f"{x:.1f}" for x in v) + f" & {c} & {float(r):.1f} " + r"\\")
     z = np.load(P / "G48/order.npz")  # BeamCount, one beam per round: draw x run x drive x arm x (miss, readings, rounds, loss)
     q = {g: z[g].mean((0, 1, 2)) for g in z.files}
@@ -245,6 +252,7 @@ def main_table():
         for i, w in ((1, r"copied, 10\%"), (2, r"copied, 5\%"), (3, r"copied, 2\%"), (4, r"copied, 1\%"), (0, "local")):
             if (m, i) != ("net", 4):
                 L.append(f"{n} & {w} & {mw(100 * x[:, i, 0])} & {x[:, i, 1].mean():.1f} & {mw(r[:, i])} & {rd[i]:.1f} " + r"\\")
+        L.append(f"{n} & local, strict & -- & -- & {mw(r[:, 5])} & {rd[5]:.1f} " + r"\\")
         L += [f"{n} & local, renewed & -- & -- & {o[n, 'yes']} " + r"\\", r"\midrule"]
         for t, v, q in (("Mixed", 100 * x[:, :, 0], x[:, :, 1].mean(0)), ("Order", r, rd)):
             K.append(r"\midrule")
@@ -256,6 +264,18 @@ def main_table():
     L.append(f"Best list & local & {mw(100 * b[:, 0])} & {b[:, 1].mean():.1f} & {o['Best list', 'no']} " + r"\\")
     L.append(f"Fixed search & local & {mw(fx[1][:6])} & {fx[0][6]:.1f} & {o['Fixed search', 'no']} " + r"\\")
     (H / "tab_main.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+    C = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule", r"& & \multicolumn{2}{c}{Mirrored} & \multicolumn{2}{c}{Right direction} \\ \cmidrule(lr){3-4}\cmidrule(l){5-6}", r"Search & Drives, threshold & Misses (\%) & Read. & Misses (\%) & Read. \\", r"\midrule"]
+    for m, n in (("net", "Network"), ("gp", "GP-EI")):
+        a = np.load(P / f"G61/mixed_{m}.npz")
+        for d, u, v in (("mixed", np.array([a[g].mean((0, 1)) for g in ("C1", "C2")]), S6[f"{m}_mixed"][5:]), ("order", S6[f"{m}_order_old"][5:, :, 0], S6[f"{m}_order"][5:, :, 0])):
+            for i, w in ((0, "local"), (2, r"5\%"), (3, r"2\%")):
+                x, y = u[:, i].mean(0), v[:, i].mean(0)
+                C.append(f"{n} & {d}, {w} & {100 * x[0]:.1f} & {x[1]:.1f} & {100 * y[0]:.1f} & {y[1]:.1f} " + r"\\")
+    old = np.load(P / "G46/rounds.npz")["R"][1, 5]
+    for i, n in enumerate(("Best list", "One-round list")):
+        x, y = old[i], S6["lists"][1, 5, i]
+        C.append(f"{n} & mixed, local & {100 * x[0]:.1f} & {x[1]:.1f} & {100 * y[0]:.1f} & {y[1]:.1f} " + r"\\")
+    (H / "tab_six.tex").write_text("\n".join(C + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     (H / "tab_copy.tex").write_text("\n".join(K + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     with open(H / "numbers.tex", "a") as f:
         f.write("\n".join(N) + "\n")

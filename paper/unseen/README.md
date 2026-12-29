@@ -1,4 +1,8 @@
-# Unseen-city paper, draft 11 (2026-12-30)
+# Unseen-city paper, draft 12 (2026-12-30)
+
+Draft 12 answers the [reviews of draft 11](REVIEW11.md): Site 6 with the right direction ([G63](../../Paper2/G63/REPORT.md)), thresholds compared at equal strictness, the frozen test reported in full, narrower claims.
+
+## Draft 11 (2026-12-30)
 
 Draft 11 adds the frozen test on scenario 41 ([G62](../../Paper2/G62/REPORT.md); `tab_fresh.tex` from `python3 Paper2/G62/table.py`) and states that the direction input at Site 6 was mirrored (E42).
 

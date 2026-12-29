@@ -1,0 +1,12 @@
+first sweeps: network [20.1 19.8 10.2 27.3 20.3 10.3], GP-EI [15.8 17.2 11.7 11.3 11.7  7.3]; difference 5.5 [-0.9, 11.9], without Site 4 3.4; towers C1 C2 network [17.7  3. ] GP-EI [13.1  1.5]; within 12% network 2 GP-EI 4; at most 10% 0 1; local below copied 10% at 5
+renewed: network [12.2 11.7 10.9 24.2  8.2  8.5], GP-EI [10.2 11.4  9.8  9.8  9.4  7.2]; difference 2.9 [-3.1, 9.0], without Site 4 0.6; towers C1 C2 network [13.7  3.2] GP-EI [12.5  2. ]; within 12% network 4 GP-EI 6; at most 10% 2 4; local below copied 10% at 6
+first sweeps, 10%: mean without Site 4, network 18.5, GP-EI 17.6; five towers with 37 or more drives 19.4
+first sweeps, 5%: mean without Site 4, network 9.2, GP-EI 12.5; five towers with 37 or more drives 8.7
+first sweeps, 2%: mean without Site 4, network 2.6, GP-EI 7.2; five towers with 37 or more drives 2.3
+first sweeps, 1%: mean without Site 4, network 0.8, GP-EI 3.6; five towers with 37 or more drives 0.8
+first sweeps, smallest of 19: mean without Site 4, network 10.8, GP-EI 5.4; five towers with 37 or more drives 12.0
+first sweeps, local: mean without Site 4, network 16.1, GP-EI 12.8; five towers with 37 or more drives 17.6
+saving over GP-EI sites 1-3 15%, 4-6 19%
+network, 4 per round, cost at 14 [22.8 24.2 25.6 22.9 23.8 19.1]: sites 1-3 24.2, 4-6 21.9, all 23.1, misses 4-6 7.1; one-round list [28.  24.1 21.8 23.6 30.9 17. ]: network cheaper at 3 at 14, at 28 2, means 41.0 38.2
+scenario 41, copied 5%: run 3 (9 passes) 12.9, run 4 (14 passes) 11.2
+scenario 41, copied 2%: run 3 (9 passes) 4.3, run 4 (14 passes) 3.6
