@@ -18,3 +18,9 @@ MEASURED, exploratory, used sites. Written 2026-12-29 before any run. A reviewer
 - C. *"Cannot be copied"*: no simulated level (10, 5, 2, 1%) keeps every site at 10% or less on mixed drives with fewer readings than the fixed search (11.3). If some level does, the word "cannot" goes, and that level is reported with its readings.
 
 All are reported whatever they show.
+
+## Amendment 1, written while the replay was running, before any of its results were seen
+A second reviewer (statistician) asked for three more checks. Stored results only, no marks.
+1. **Simulated spread.** Miss rate of the copied threshold at each of the 15 simulated development towers it was set on. How unusual are the six measured sites among them?
+2. **Calibration luck.** Recorded order uses one calibration set per tower. How often does a random mixed split give a six-site mean as high as in recorded order (G37 and G39 splits, one random split per tower, 20,000 draws)? The random splits have more test drives than Site 4, 6 in recorded order, so this understates the spread; the comparison is also given without Site 4.
+3. **Equal caution.** Local threshold as the smallest of 19 (bound 5%) in recorded order, with misses and readings, against the fixed search.
