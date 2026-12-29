@@ -1,0 +1,22 @@
+MEASURED, exploratory, used sites A B E F H C, mixed drives, 100 splits. {"net14": {"a": 5, "b": 4, "c": 0, "sim_cost": 21.777, "sim": [0.062, 5.617, 1.154]}, "net28": {"a": 7, "b": 6, "c": 0, "sim_cost": 37.254, "sim": [0.05, 7.398, 1.066]}, "gp14": {"a": 8, "b": 4, "c": 0.05, "sim_cost": 24.756, "sim": [0.058, 8.612, 1.153]}, "gp28": {"a": 9, "b": 8, "c": 0.05, "sim_cost": 40.412, "sim": [0.054, 9.758, 1.095]}}
+NETWORK, sizes for 14  cost14 [21.6 22.9 24.5 21.8 23.7 20.7] ABE 23.00 FHC 22.08 all 22.54 | misses [6.9 8.7 8.7 7.9 7.1 5. ] mean 7.37 | readings 5.79 rounds 1.20 loss 0.32 | cost 0 28 56 112 224: [5.8, 39.3, 72.8, 139.8, 273.7]
+network, sizes for 28  cost14 [22.3 22.4 23.6 22.1 23.3 21.6] ABE 22.77 FHC 22.35 all 22.56 | misses [4.5 7.3 8.  6.  5.  3.1] mean 5.65 | readings 7.48 rounds 1.08 loss 0.26 | cost 0 28 56 112 224: [7.5, 37.6, 67.8, 128.1, 248.8]
+GP-EI, sizes for 14    cost14 [25.7 24.  25.9 25.  30.1 23.2] ABE 25.19 FHC 26.11 all 25.65 | misses [6.7 7.2 7.9 8.  7.9 4. ] mean 6.97 | readings 8.81 rounds 1.20 loss 0.31 | cost 0 28 56 112 224: [8.8, 42.5, 76.2, 143.5, 278.3]
+GP-EI, sizes for 28    cost14 [25.5 24.6 25.9 25.4 28.2 23.7] ABE 25.32 FHC 25.76 all 25.54 | misses [6.1 6.5 6.9 7.6 7.7 3.1] mean 6.34 | readings 9.92 rounds 1.12 loss 0.29 | cost 0 28 56 112 224: [9.9, 41.2, 72.4, 134.9, 259.8]
+network, 4 per round   cost14 [22.8 24.2 25.6 22.9 23.8 20.9] ABE 24.21 FHC 22.55 all 23.38 | misses [8.3 9.1 8.9 8.6 8.6 6.3] mean 8.28 | readings 5.20 rounds 1.30 loss 0.35 | cost 0 28 56 112 224: [5.2, 41.6, 77.9, 150.7, 296.2]
+tuned list             cost14 [21.5 23.6 23.4 19.7 19.9 28.2] ABE 22.82 FHC 22.58 all 22.70 | misses [ 7.7  8.4  8.2 10.7  8.2  8.5] mean 8.60 | readings 8.70 rounds 1.00 loss 0.34 | cost 0 28 56 112 224: [8.7, 36.7, 64.7, 120.7, 232.7]
+trees, common length   cost14 [20.3 28.2 21.7 19.7 20.7 20.5] ABE 23.38 FHC 20.31 all 21.85 | misses [8.2 8.4 8.5 9.3 8.6 8.1] mean 8.52 | readings 7.85 rounds 1.00 loss 0.35 | cost 0 28 56 112 224: [7.8, 35.8, 63.8, 119.8, 231.8]
+trees, own length      cost14 [19.7 27.2 19.4 19.2 19.9 19.7] ABE 22.12 FHC 19.60 all 20.86 | misses [ 9.7  9.1  9.8 10.8  9.7  9.7] mean 9.81 | readings 6.86 rounds 1.00 loss 0.39 | cost 0 28 56 112 224: [6.9, 34.9, 62.9, 118.9, 230.9]
+cost at 14 minus tuned list by site [ 0.09 -0.71  1.18  2.16  3.86 -7.54], FHC -0.51, all -0.16; misses FHC 6.67
+PRIMARY FAILED
+rate against tuned list at 14, 12 cases: [0.24 0.22 0.12 0.23 0.29 0.28 0.17 0.28 0.49 0.5  0.35 0.47]
+BEATS THE LIST FAILED
+cost at 14 minus GP-EI, sizes for 14: [-4.05 -1.11 -1.4  -3.19 -6.38 -2.55] mean -3.11; rate higher in 12 of 12, 0.13 to 3.60
+cost at 14 minus network, 4 per round: [-1.24 -1.35 -1.03 -1.1  -0.05 -0.29] mean -0.84; rate higher in 12 of 12, 0.21 to 1.59
+cost at 14 minus trees, common length: [ 1.33 -5.3   2.83  2.13  3.05  0.13] mean 0.69; rate higher in 8 of 12, -0.41 to 0.95
+cost at 14 minus trees, own length: [ 1.88 -4.32  5.09  2.65  3.82  0.97] mean 1.68; rate higher in 8 of 12, -1.12 to 1.97
+sites redrawn, cost minus tuned list: [-3.36  2.28]; by training run [22.95, 22.43, 22.24]
+recorded order, net never renewed        misses [14.1 21.5 11.2 22.4 18.5  8.9] mean 16.1, within 12% at 2 of 6 | readings 5.64 rounds 1.16
+recorded order, net one sweep per drive  misses [ 9.4 14.1 10.  20.8  7.3  7.9] mean 11.6, within 12% at 4 of 6 | readings 6.07 rounds 1.27
+recorded order, gp  never renewed        misses [ 8.7 12.5  9.1 13.2  8.3  4.8] mean 9.4, within 12% at 4 of 6 | readings 9.66 rounds 1.41
+recorded order, gp  one sweep per drive  misses [ 7.9  9.1  8.  12.   7.7  5.4] mean 8.3, within 12% at 6 of 6 | readings 9.29 rounds 1.32

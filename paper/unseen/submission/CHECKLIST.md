@@ -11,7 +11,7 @@
 - [ ] Journal chosen; its fee and its preprint policy checked
 - [ ] Review the [G48 findings](../../../Paper2/G48/REPORT.md), especially the timing correction, modeled rates and the tower exception in recorded order.
 
-- [ ] Read the [draft 6 reviews](../REVIEW6.md) and [G55](../../../Paper2/G55/REPORT.md).
+- [ ] Read the [draft 7 reviews](../REVIEW7.md) and [G57](../../../Paper2/G57/REPORT.md), [G55](../../../Paper2/G55/REPORT.md).
 - [ ] Check [draft 5 scores and limitations](../REVIEW5.md), including G49–G53. Confirm the separately tuned baseline, conditional intervals and timing scope. Verify that the public code link includes the latest scripts and reports.
 
 ## Final files and submission

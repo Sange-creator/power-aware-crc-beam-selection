@@ -1,0 +1,11 @@
+MEASURED, exploratory, recorded order, one new sweep per drive
+network, 4 per round     fixed 10% level  misses [12.2 14.4 11.  24.5  8.3  9.6] mean 13.3, within 12% at 3 of 6, readings [5.  7.2 5.3 5.2 5.2 5.2] mean 5.5
+network, 4 per round     adaptive level   misses [ 8.2 10.4  9.4 20.4  8.4  8.9] mean 11.0, within 12% at 5 of 6, readings [12.8 15.5  7.3  6.1  7.2  6.6] mean 9.2
+network, sizes for 14    fixed 10% level  misses [ 9.4 14.1 10.  20.8  7.3  7.9] mean 11.6, within 12% at 4 of 6, readings [5.8 7.5 5.9 5.8 5.8 5.7] mean 6.1
+network, sizes for 14    adaptive level   misses [ 6.7 10.3  8.8 19.   8.1  7.4] mean 10.0, within 12% at 5 of 6, readings [10.9 15.5  7.2  6.5  6.4  7.2] mean 8.9
+trees, common length     fixed 10% level  misses [11.  12.7  9.4 44.   9.3 10.3] mean 16.1, within 12% at 4 of 6, readings [ 7.9 11.1  6.5  3.4  6.1  6.6] mean 6.9
+trees, common length     adaptive level   misses [ 7.6 11.2  8.9 35.  10.8  9.3] mean 13.8, within 12% at 5 of 6, readings [13.5 15.6  8.5  6.4  7.5  7.5] mean 9.8
+tuned list               fixed 10% level  misses [10.7 12.7  8.8 56.   9.1  7. ] mean 17.4, within 12% at 4 of 6, readings [ 7.5 12.8  8.7  3.2  5.9 14.2] mean 8.7
+tuned list               adaptive level   misses [ 6.8 10.7  8.9 36.2 11.2  6.7] mean 13.4, within 12% at 5 of 6, readings [13.3 20.1 10.9  8.1  5.9 16.3] mean 12.4
+trees, own length        fixed 10% level  misses [12.7 15.1 13.3 50.3 11.  12.4] mean 19.1, within 12% at 1 of 6, readings [6.9 9.7 4.5 2.9 5.3 7.4] mean 6.1
+trees, own length        adaptive level   misses [ 9.9 11.4 11.8 37.  11.1  9.5] mean 15.1, within 12% at 5 of 6, readings [13.2 17.4  6.3  5.   8.2  9.7] mean 10.0

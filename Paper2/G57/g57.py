@@ -18,6 +18,10 @@ P2 = H.parent
 sys.path[1:1] = [str(P2 / d) for d in ("G44", "G39", "G36", "G35", "G37", "G33")]
 import g37  # noqa: E402  (repairs scenario 3)
 import data64 as D  # noqa: E402
+import g44  # noqa: E402  (loads a second copy of the same repair)
+
+g37.s2.load = g37.load  # one repair only (E39)
+assert len(g44.G.site("B")["r"]) == 3042, "scenario 3 repaired twice"
 
 SITES = ("A", "B", "E", "F", "H", "C1", "C2")
 AS, BS, CS, T = range(2, 11), (2, 4, 6, 8), (0, .05, .1, .2, .4), 48
@@ -275,7 +279,7 @@ def score():
     old, V3, Fz = {g: np.load(P2 / f"G51/{g}.npz") for g in "ABE"}, np.load(P2 / "G55/dev_V3.npz"), np.load(P2 / "G55/frozen.npz")
     X = {"NETWORK, sizes for 14": six(lambda g: Z["net"][f"{g}_14"].mean(0)), "network, sizes for 28": six(lambda g: Z["net"][f"{g}_28"].mean(0)),
          "GP-EI, sizes for 14": six(lambda g: Z["gp"][f"{g}_14"][0]), "GP-EI, sizes for 28": six(lambda g: Z["gp"][f"{g}_28"][0]),
-         "network, 4 per round": six(lambda g: old[g]["net4"] if g in "ABE" else Fz[g][:, 4]), "tuned list": six(lambda g: old[g]["tuned"] if g in "ABE" else Fz[g][:, 3]),
+         "network, 4 per round": six(lambda g: old[g]["net4"].reshape(100, 3, -1).mean(1) if g in "ABE" else Fz[g][:, 4]), "tuned list": six(lambda g: old[g]["tuned"] if g in "ABE" else Fz[g][:, 3]),
          "trees, common length": six(lambda g: (V3 if g in "ABE" else Fz)[g][:, 2]), "trees, own length": six(lambda g: (V3 if g in "ABE" else Fz)[g][:, 1])}
     L = ["MEASURED, exploratory, used sites A B E F H C, mixed drives, 100 splits. " + json.dumps(json.load(open(H / "FROZEN.json")))]
     for k, v in X.items():

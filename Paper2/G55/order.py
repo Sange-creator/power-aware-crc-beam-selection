@@ -15,6 +15,9 @@ import g51  # noqa: E402
 sys.path.insert(1, str(M.P2 / "G44"))
 import g44 as O  # noqa: E402
 
+g51.g37.s2.load = g51.g37.load  # one repair of scenario 3 only (E39)
+assert len(g51.G.site("B")["r"]) == 3042, "scenario 3 repaired twice"
+
 fold = lambda g: g if g in "ABE" else "all"  # noqa: E731
 kern = lambda g: (json.load(open(M.P2 / "G51/picks.json"))[g] if g in "ABE" else json.load(open(M.H / "list_all.json")))["kernel"]  # noqa: E731
 

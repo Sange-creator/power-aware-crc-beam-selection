@@ -6,6 +6,8 @@ Date: 2026-12-22 (updates to 2026-12-28 below). Written for a new collaborator, 
 comes from a `REPORT.md` in the experiment folder named next to it (for example `Week8/`,
 `Letter/`, `Paper2/G1/`).
 
+> **Update 2026-12-29 (batch sizes, newest):** the search network used to read four beams per round whatever a round costs. With batch sizes chosen in simulation it ties the best simple list when a feedback round costs as much as 14 readings (22.5 against 22.7) on six used sites. It did not pass its own test, which asked for a win at two of three sites. Over time it misses 10.9% of requests against 17.4% for the list. Most of that gap is Site 4, with four later drives; without it 8.9% against 9.7%. A fresh measured site is still needed. See [G57](../Paper2/G57/REPORT.md) and [G56](../Paper2/G56/REPORT.md).
+
 > **Audit 2026-12-22:** a whole-project audit corrected several claims below (efficiency vs full sweep, "borrowed unsafe" on the held-out site, D4 bound, L2 "confirmed", G2 numbers provisional). See [ERRATA.md](ERRATA.md) and [Paper2/AUDIT/SYNTHESIS.md](../Paper2/AUDIT/SYNTHESIS.md).
 
 > **Update 2026-12-23 (E11, newest lead):** the "best beam" label is itself unreliable. Two cars at the same spot get the same best beam only 18–41% of the time, so no position-only model can name it more than 42–64% of the time. Overlapping beams cause much of this: keeping 16 of the 64 beams raises the cap to 65–89% ([E12](../BM/E12/REPORT.md)). Today's commercial networks use wide beams, where the problem is much smaller ([E13](../BM/E13/REPORT.md)). This held in a frozen repeat on six more scenarios. Earlier method claims were withdrawn after E8–E10. See [E11](../BM/E11/REPORT.md).

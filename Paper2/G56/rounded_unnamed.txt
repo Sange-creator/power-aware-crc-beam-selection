@@ -1,0 +1,5 @@
+MEASURED, exploratory, one training run, 12 to 25 splits per site
+4 per round   exact: readings [5.7 5.6 5.6 5.1 6.2 4.7] mean 5.48, rounds 1.37, misses [7.9 8.5 9.5 8.8 8.8 7. ] mean 8.4, cost at 14 24.65
+4 per round   rounded reports: readings [54.8 51.9 47.5 53.9 49.7 42.8] mean 50.12, rounds 11.16, misses [ 7.   7.4  7.1  6.  10.   7.6] mean 7.5, cost at 14 206.34
+sizes for 14  exact: readings [5.9 6.1 6.2 5.7 6.8 5.4] mean 6.03, rounds 1.26, misses [6.6 7.8 9.2 8.2 7.5 5.4] mean 7.4, cost at 14 23.61
+sizes for 14  rounded reports: readings [49.7 48.9 49.5 46.9 43.7 41. ] mean 46.61, rounds 9.40, misses [5.2 5.8 5.7 7.3 8.  7.3] mean 6.6, cost at 14 178.28

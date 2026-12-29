@@ -85,7 +85,7 @@ def list_job(a):
         t = g44.task(g, cx, ca, te)
         q, o = O.rank(m, h, t)
         T = G.site(g)["dB"][np.r_[ca, te]]
-        o2 = O.g51.order(G.site(g), k, O.src(g), cx, np.r_[ca, te])
+        o2 = O.g51.order(G.site(g), k, N.src(g), cx, np.r_[ca, te])
         for i, (oo, x) in enumerate(((o, t["dB"]), (o2, T))):
             best = np.maximum.accumulate(np.take_along_axis(x, oo, 1), 1)
             need = (best >= -1).argmax(1) + 1.
@@ -114,7 +114,7 @@ def aci_list():
 
 
 def rounded():
-    """Reports: strongest read beam in 1 dB, the others in 2 dB steps below it. First 50 splits, one run."""
+    """Reports: strongest read beam, named, in 1 dB; the others in 2 dB steps below it. 12 or 25 splits, one run."""
     import torch
     nets, pack, g36, h = N.nets()
     m, L = nets[0], []
@@ -128,7 +128,8 @@ def rounded():
                 if on and n:
                     top = v.max(-1, keepdim=True)[0]
                     tq = torch.floor(top)
-                    v = torch.where(read, (tq - 2 * torch.floor((top - v) / 2)).clamp(min=0), 0.)
+                    q = (tq - 1 - 2 * torch.floor((top - v) / 2)).clamp(min=0)  # middle of the 2 dB step
+                    v = torch.where(read, torch.where(v == top, tq, q), 0.)  # a report names its strongest beam
                 z, s, y = m(dict(b, obs=read.float(), val=v))
                 if n:
                     Ls.append(-dB.gather(2, y.argmax(-1, keepdim=True))[0, :, 0]), S.append(s[0])

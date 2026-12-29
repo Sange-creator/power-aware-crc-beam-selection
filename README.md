@@ -13,6 +13,8 @@
 >
 > [G49](Paper2/G49/REPORT.md) checks ten consecutive drives. Even with renewal, both learned and Bayesian searches exceeded 12% in some windows at all four eligible sites. [G50](Paper2/G50/REPORT.md) finds that updating beam order reduced readings on each of three development sites.
 >
+> **Draft 7.** With batch sizes chosen in simulation ([G57](Paper2/G57/REPORT.md)) the network ties the tuned one-round list on used sites when a round costs 14 readings (22.5 against 22.7); its primary mark failed. In recorded order it misses 10.9% against 17.4%. Most of that gap is Site 4, with four later drives; without it 8.9% against 9.7%. [What limits it](Paper2/G56/REPORT.md). [Reviews](paper/unseen/REVIEW7.md).
+>
 > **Draft 6.** A learned one-round list ([G55](Paper2/G55/REPORT.md)) has a lower mean cost on three used sites but misses more in recorded order. [Reviews](paper/unseen/REVIEW6.md). At three development sites the [one-round list tuned separately](Paper2/G51/REPORT.md) beat the network in all 12 modeled rate settings at each site when a round cost 14 readings. The six-site results above used a different list tuned for climbing. [Request timing](Paper2/G52/REPORT.md) and [cached replay](Paper2/G53/REPORT.md) also favored the tuned list. [Fresh AI review](paper/unseen/REVIEW5.md).
 >
 > These comparisons are exploratory. See the [G48 report](Paper2/G48/REPORT.md), [tables and build instructions](paper/unseen/README.md) and [experiment code](Paper2/). Corrections: [docs/ERRATA.md](docs/ERRATA.md). The measured data are not included; see the data table below for sources and licences. **Sections below are older and kept as a record; where they differ, this box holds.**

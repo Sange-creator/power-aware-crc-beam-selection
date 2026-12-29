@@ -39,17 +39,19 @@ V3 passed the gate by 0.7 and loses clearly at B.
 
 ## Limits
 Used sites, and only three. The interval above redraws splits, not sites; over sites the standard error is about 2.8.
-Found by the audit, not repaired: the two halves used to train the later trees share towers and sites (`g55c.py:172`), so the length model may be overconfident; development folds take the direction slope partly from the left-out site; the older one-round list costs 21.8 at C, so the rival's 28.2 there is poor transfer of its settings (on average the older list is worse, 25.4).
+Found by the audit (repaired on development sites in [G56](../G56/REPORT.md), no effect): the two halves used to train the later trees share towers and sites (`g55c.py:172`), so the length model may be overconfident; development folds take the direction slope partly from the left-out site; the older one-round list costs 21.8 at C, so the rival's 28.2 there is poor transfer of its settings (on average the older list is worse, 25.4).
 
 ## Recorded order and time (Amendment 2, run after the reviews)
+**Corrected 2026-12-29 (E39):** Site B was repaired twice in the first run. Old table: `../G57/lag_twice/g55_order.txt`. Common length now passes the mark (5 of 6, was 4).
+
 | One new sweep per drive | A | B | E | F | H | C | Mean misses | Within 12% | Readings |
 |---|---|---|---|---|---|---|---|---|---|
-| Trees, own length | 12.7 | 15.1 | 13.3 | 50.3 | 11.0 | 12.4 | 19.1 | **1 of 6** | 6.1 |
-| Trees, common length | 11.0 | 12.7 | 9.4 | 44.0 | 9.3 | 10.3 | 16.1 | 4 of 6 | 6.9 |
-| G51 list | 10.7 | 12.7 | 8.8 | 56.0 | 9.1 | 7.0 | 17.4 | 4 of 6 | 8.7 |
+| Trees, own length | 12.9 | 14.1 | 13.6 | 50.3 | 11.6 | 13.2 | 19.3 | **1 of 6** | 5.6 |
+| Trees, common length | 11.4 | 11.3 | 9.4 | 41.7 | 9.5 | 10.5 | 15.6 | 5 of 6 | 6.6 |
+| G51 list | 10.7 | 12.4 | 8.8 | 56.3 | 9.0 | 7.4 | 17.4 | 4 of 6 | 8.1 |
 | Network (G44) | 12.2 | 11.7 | 10.9 | 24.2 | 8.2 | 9.8 | 12.8 | 4 of 6 | 5.2 |
 
-**Mark (5 of 6) failed for all.** Without new sweeps each one-round method keeps 12% at 1 of 6. F has only four later drives. Median time per request, one thread: trees 3.04 ms, list 0.09 ms.
+**Mark (5 of 6): met by the common length only.** Without new sweeps the methods keep 12% at 1, 1 and 2 of 6. F has only four later drives. Median time per request, one thread: trees 3.04 ms, list 0.09 ms.
 
 So the length per request is the weak part: it saves 0.7 readings and is the least stable over time.
 

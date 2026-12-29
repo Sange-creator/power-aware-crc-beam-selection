@@ -1,3 +1,10 @@
+## 2026-12-29 | G56 to G58: what limits the search, batch sizes, open review findings
+
+- [G56](../Paper2/G56/REPORT.md), MEASURED, exploratory. Of the cost at 14 (22 to 24), 15 cannot be avoided. Wrong batch size about 2, ranking at an unseen site about 3.7 readings, calibration from 19 users 1.3 to 1.8. Adaptive level: 12% kept at 5 of 6 sites by all methods tested, with more readings. Rounded reports cost almost nothing (5.57 against 5.48 readings). Repair of the G55 training defects: no effect (22.20 against 22.12).
+- [G57](../Paper2/G57/REPORT.md), batch sizes chosen in SIMULATION, frozen, then MEASURED, exploratory. Network 22.54 against 22.70 for the tuned list: a tie. Primary mark **failed** (cheaper at 1 of 3 sites). Recorded order with renewal: 10.9% misses, mark met at 5 of 6. The tuned list misses 17.4%. Most of that gap is Site 4, with four later drives; without it 8.9% against 9.7%. Measured network runs 18 minutes.
+- [G58](../Paper2/G58/REPORT.md), SIMULATED: training on whole batches gains 0.1, gate **failed**, stopped.
+- E39: Site 2 repaired twice in recorded-order runs of G55, G56 and G57. Corrected and rerun. E40: a wrong first version of the rounding test. D114.
+
 ## 2026-12-29 | G55: one round, sized per request
 
 [G55](../Paper2/G55/REPORT.md), MEASURED, exploratory, frozen run on used sites F, H, C (run 77 s, training 119 s). Cost at 14: 19.60 against 22.58 for the tuned one-round list, misses 10.07 against 9.11%. The mark for "beats" failed: modeled rate higher in 8 of 12 cases. Nearly all of the gain is at C. The planned second round failed twice (29.7 and 27.8 against 22.8 on A, B, E); one round was chosen after seeing those sites. D112.
