@@ -1,4 +1,8 @@
-# Unseen-city paper, draft 12 (2026-12-30)
+# Unseen-city paper, draft 13 (2026-12-30)
+
+Draft 13 has a new title (D125) and 14 pages in the journal version. Controls, recorded order by site, time and rate moved unchanged to [supplement.pdf](supplement.pdf). Build all three PDFs with `python3 paper/unseen/build.py`; it also checks the references between them.
+
+## Draft 12 (2026-12-30)
 
 Draft 12 answers the [reviews of draft 11](REVIEW11.md): Site 6 with the right direction ([G63](../../Paper2/G63/REPORT.md)), thresholds compared at equal strictness, the frozen test reported in full, narrower claims.
 
@@ -10,7 +14,7 @@ Draft 11 adds the frozen test on scenario 41 ([G62](../../Paper2/G62/REPORT.md);
 
 Draft 10 withdraws the claim that the stopping threshold cannot be copied ([G61](../../Paper2/G61/REPORT.md), [review of draft 9](REVIEW9.md)). Copied with a margin it works on the six used sites; set with 19 local users it has a bound for mixed drives but misses more in recorded order. `tab_main.tex`, `tab_copy.tex` and `fig_threshold` come from G61.
 
-**Journal version:** `ojcoms/main.pdf` for IEEE OJ-COMS, same text in the official template. It is generated: edit only `main.tex`, then run `python3 paper/unseen/make_ojcoms.py; cd paper/unseen/ojcoms && tectonic main.tex`. The preprint stays `main.pdf`, because the journal template prints the journal's logo and dates.
+**Journal version:** `ojcoms/main.pdf` for IEEE OJ-COMS, same text in the official template. It is generated: edit only `main.tex`, then run `python3 paper/unseen/build.py`. The preprint stays `main.pdf`, because the journal template prints the journal's logo and dates.
 
 ## Draft 9
 
@@ -29,7 +33,7 @@ From the repository root with the stored experiment outputs available, regenerat
     python3 Paper2/G48/g48.py table    # tab_rate.tex from stored G48 results
     python3 paper/unseen/checks.py      # checks.txt: numbers quoted only in the text, from stored files of G22, G37, G39, G44, G47, G48 (after the results); run before figures.py
     python3 paper/unseen/figures.py     # figures, tables and numbers.tex from Paper2/G35, G37, G38, G39, G40, G44 to G48 and checks.txt
-    cd paper/unseen && tectonic main.tex
+    python3 paper/unseen/build.py
 
 [G48](../../Paper2/G48/REPORT.md) supplies the served-beam loss, modeled rate, timing and BeamCount results in recorded order. The rates exclude computing. The 19-reading crossover assumes equal round costs. For a list ranked in advance, use the separate computing and waiting costs in the paper.
 

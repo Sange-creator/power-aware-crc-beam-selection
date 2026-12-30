@@ -1,3 +1,7 @@
+## 2026-12-30 | Draft 13: title, 14 pages, supplement
+
+No new result. Draft 13: new title "Simulation-Trained Neural Beam Search for 5G mmWave: Transfer to Measured Sites With a Strict Stopping Rule" (D125, owner approved). The journal version now has 14 pages, the OJ-COMS limit from 1 February 2027. Controls, fewer sweeps, recorded order by site, time and rate moved to a 4-page supplement. No result changed and no number was dropped. Not scored yet. Checked by comparing every number and sentence of drafts 12 and 13. New `paper/unseen/build.py`.
+
 ## 2026-12-30 | Handover to Codex
 
 No new result. Codex takes over experiments, code and data; the other agent validates results and drafts the paper (D124, [HANDOVER.md](../HANDOVER.md)).

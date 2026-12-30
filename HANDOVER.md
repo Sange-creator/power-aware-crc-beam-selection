@@ -17,7 +17,7 @@ Neither edits the other's files. A result enters the paper only after validation
 ## Where the project stands
 
 - Goal: a beam search trained on many cities that works in an unseen place with few local sweeps, with a controlled miss rate. 5G mmWave only.
-- Paper: draft 12, for IEEE OJ-COMS, 17 pages in the journal version. Not scored yet. Draft 11 got 6 and 5.5 of 10 (major revision), see [REVIEW11](paper/unseen/REVIEW11.md).
+- Paper: draft 13, for IEEE OJ-COMS, 14 pages in the journal version plus a [supplement](paper/unseen/supplement.pdf). Not scored yet. Draft 11 got 6 and 5.5 of 10 (major revision), see [REVIEW11](paper/unseen/REVIEW11.md).
 - MEASURED, six used sites, mixed drives, same local calibration: network 5.1 readings of 64, GP-EI 6.2, best list 6.5, fixed search 11.3 ([G63](Paper2/G63/REPORT.md)).
 - MEASURED, later drives: the threshold copied at the 2% level misses 2.4% with 7.9 readings; the local 10% threshold misses 18.0%.
 - MEASURED, one frozen test on scenario 41: 2% level 3.9% misses (passed), 5% level 11.8% (failed) ([G62](Paper2/G62/REPORT.md)).
@@ -52,7 +52,7 @@ python3 paper/unseen/figures.py
 ```
 
 ```bash
-cd paper/unseen && tectonic main.tex && python3 make_ojcoms.py && cd ojcoms && tectonic main.tex
+python3 paper/unseen/build.py
 ```
 
 Never edit `paper/unseen/ojcoms/` by hand; `make_ojcoms.py` writes it. Simulation uses `Sim/.venv`; the measured experiments use the system `python3`.

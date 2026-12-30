@@ -22,4 +22,4 @@ Three independent AI reviewers without access to earlier reviews. Not peer revie
 | Later drives per site, Site 4 | Counts and means without Site 4 added |
 | Stale README lines, training details | Fixed |
 
-**Open.** A new measured place (no such data). 17 pages after the additions, with a limit of 14 from 1 February 2027. (Both reviewers also objected to the title; it was changed afterwards, D123.) The main tables are not repeated with a 0.5 recorded-dB miss. A few side numbers are not covered by `checks.py`. Draft 12 has not been scored.
+**Open.** A new measured place (no such data). (Length: draft 13 has 14 pages and a supplement.) (Both reviewers also objected to the title; it was changed afterwards, D123 and D125.) The main tables are not repeated with a 0.5 recorded-dB miss. A few side numbers are not covered by `checks.py`. Drafts 12 and 13 have not been scored.
