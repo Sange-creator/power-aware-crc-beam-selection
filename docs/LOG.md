@@ -1,3 +1,7 @@
+## 2026-12-30 | G65 half-dB sensitivity and reproducibility
+
+MEASURED exploratory. [G65](../Paper2/G65/REPORT.md) recalibrated at half a recorded dB. The network at 2% misses 3.51% on later drives (worst 6.59%) with 11.98 readings. On mixed drives with local calibration the climbing list uses 7.07 readings, network 8.07, GP-EI 13.02. The network loses its mean reading advantage over the list. [Public checks](../Paper2/G65/REPRODUCE.md) now run without recordings. The table generator rounds once for renewed GP-EI (9.7% vs 9.6%). Paper validation pending.
+
 ## 2026-12-30 | G64 Site 6 replay
 
 MEASURED, exploratory. [G64](../Paper2/G64/REPORT.md) reproduces G63. One-beam saving over BeamCount is 2.3% [−7.9, 11.2]. Pooled measured thresholds miss 18.6% in recorded order. Renewed network first costs less than unrenewed GP-EI at 13 requests per drive. Original outputs preserved. Independent validation pending.
