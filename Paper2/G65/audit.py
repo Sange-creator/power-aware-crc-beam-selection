@@ -1,4 +1,4 @@
-"""Verify the draft 13 main table and additional claims with tracked site arrays."""
+"""Verify the draft 14 main table and additional claims with tracked site arrays."""
 
 from pathlib import Path
 import numpy as np
@@ -54,19 +54,6 @@ def check_table():
         if line.startswith(("Network &", "GP-EI &", "Best list &", "Fixed search &")):
             method, rule, *values = line.rstrip(" \\").replace(r"\%", "%").split(" & ")
             expected = rows.pop((method, rule))
-            if (method, rule) == ("GP-EI", "local, renewed") and values != expected:
-                # Draft 13 averaged site percentages already rounded to one decimal.
-                v = 100 * six(z["gp_order"])[:, 0, 1, 0]
-                rounded = f"{np.round(v, 1).mean():.1f} ({v.max():.1f})"
-                print(
-                    "Rounding discrepancy:",
-                    method,
-                    rule,
-                    rounded,
-                    "vs full precision",
-                    expected[2],
-                )
-                expected[2] = rounded
             if values != expected:
                 raise ValueError((method, rule, values, expected))
     if rows:
@@ -96,6 +83,15 @@ def check_claims():
         np.testing.assert_allclose(
             g64[k + "_local"][:, :2], g64[k[:-1] + "_25_19"][:, :2], atol=1e-5
         )
+    grid = np.load(P / "G64/rate_grid.npz")
+    for k in grid.files:
+        if k not in ("fixed", "full"):
+            np.testing.assert_allclose(grid[k][..., [0, 2]], g64["rate_"+k], atol=1e-9)
+    best = np.maximum.reduce([grid[k].mean(0) for k in grid.files if k != "net4"])
+    wins = (grid["net4"].mean(0) > best).sum(axis=(0, 1, 2))
+    np.testing.assert_array_equal(wins, [0, 9, 10, 0])
+    costs = g64["ei840"][:,3].mean() - (g64["net541"][:,3].mean()-6.4)
+    np.testing.assert_equal(np.ceil(64/costs), 13)
     print("Verified main table, Scenario 41 summaries, round costs and G64 controls.")
 
 

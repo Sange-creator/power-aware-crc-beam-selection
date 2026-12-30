@@ -13,8 +13,7 @@ checks.txt including the historical values that used the original Site 6
 orientation. Its small check_inputs.npz contains tower means of first-round
 misses and AUC and site means of modeled rates for four round prices. It
 checks the two overlapping price settings against G48. The second checks
-the main table, extra stored claims and corrected G64 controls. It flags a
-known rounding difference in the draft. The third recomputes G65 from
+the main table, extra stored claims and corrected G64 controls. It verifies that draft 14 uses full precision before rounding. The third recomputes G65 from
 results.csv.gz, compares 1 dB controls by site and checks summary.txt.
 All three commands exit with an error on unexpected discrepancies.
 

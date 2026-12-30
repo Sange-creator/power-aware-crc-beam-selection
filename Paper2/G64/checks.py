@@ -35,6 +35,7 @@ rates["full"] = np.tile(
     * np.log2(1 + np.array(g48.SNR))[None, :, None, None],
     (6, 2, 1, 1, 1),
 )
+np.savez_compressed(H / "rate_grid.npz", **rates)
 for r, cost in enumerate(g48.RHO):
     best = np.maximum.reduce(
         [a.mean(0)[..., r] for k, a in rates.items() if k != "net4"]

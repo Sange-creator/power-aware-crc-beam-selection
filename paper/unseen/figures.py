@@ -9,19 +9,14 @@ import numpy as np
 
 H = Path(__file__).resolve().parent
 P = H.parents[1] / "Paper2"
-T = np.load(P / "G37/table.npz")
 OR, BL, GR, INK = "#f47230", "#257de0", "#8a8a8a", "#191919"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .6,
                      "axes.edgecolor": "#666666", "xtick.color": INK, "ytick.color": INK, "pdf.fonttype": 42})
-M = {k: T[k].mean(1) for k in ("net1", "net4", "count1", "gp1", "gp4")}  # site x (local, common, copied) x (miss, readings, rounds)
-X = np.load(P / "G39/table64.npz")  # GP-EI, site x rule x split x 3
-M |= {k: X[k].mean(2) for k in ("ei1", "ei4")}
-_r = np.load(P / "G46/rounds.npz")["R"]  # settings x site x (with climb, one round) x (miss, readings, rounds)
-S6 = np.load(P / "G63/table.npz")  # Site 6 with the right direction (E42); the other searches keep their old Site 6 values
+G64 = np.load(P / "G64/table.npz")
+S6 = np.load(P / "G63/table.npz")
 _r = S6["lists"]
-for _k, _m in (("net4", "net_mixed"), ("ei4", "gp_mixed")):
-    for _j, _i in ((0, 0), (2, 1)):  # local, copied at 10%
-        M[_k][5, _j] = S6[_m][5:, _i].mean(0)
+M = {key: np.stack([G64[f"{key}_{rule}"] for rule in ("local", "common", "copied")], axis=1)
+     for key in ("net1","net4","count1","gp1","gp4","ei1","ei4")}
 LIST, ONE = [min(_r[:, :, i], key=lambda v: v[:, 1].mean()) for i in (0, 1)]  # the stronger of the two tuned versions
 ROW = (("net4", "Network, 4 per round"), ("ei4", "GP-EI, 4 per round"), ("gp4", "GP-UCB, 4 per round"), ("net1", "Network, 1 per round"), ("count1", "BeamCount, 1 per round"), ("ei1", "GP-EI, 1 per round"), ("gp1", "GP-UCB, 1 per round"))
 
@@ -200,38 +195,26 @@ def table():
 
 
 def budget():
-    """G40: local sweeps"""
-    t, e = np.load(P / "G40/table.npz"), np.load(P / "G40/table_ei.npz")["ei"]
-    sl = {9: slice(1, 11), 19: slice(0, 1)}
-    f = {k: (lambda i, n, k=k: t[k][i][:, :, sl[n]].mean((1, 2))) for k in ("net", "gp", "list")} | {"ei": lambda i, n: e[i][:, :, :, sl[n]].mean((1, 2, 3))}
     L = [r"\begin{tabular}{@{}rrrrrrr@{}}", r"\toprule", r"Context & Calibr. & Total & Network & GP-EI & GP-UCB & Best list \\", r"\midrule"]
     for c, n in sorted(((c, n) for c in (3, 6, 12, 25) for n in (9, 19)), key=sum):
-        i = (3, 6, 12, 25).index(c)
-        L.append(f"{c} & {n} & {c + n} & " + " & ".join(f"{f[k](i, n)[:, 1].mean():.1f}" for k in ("net", "ei", "gp", "list")) + r" \\")
+        values = [G64[f"{k}_{c}_{n}"][:, 1].mean() for k in ("net","ei","gp","list")]
+        L.append(f"{c} & {n} & {c+n} & " + " & ".join(f"{v:.1f}" for v in values) + r" \\")
     (H / "tab_budget.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
 def order():
-    """G44: recorded order"""
-    t = (P / "G44/summary.txt").read_text()
     L = [r"\begin{tabular}{@{}llrrrrrrrr@{}}", r"\toprule", r"& New & \multicolumn{6}{c}{Misses at site (\%)} & Sites & \\ \cmidrule(lr){3-8}", r"Search & sweeps & 1 & 2 & 3 & 4 & 5 & 6 & kept & Read. \\", r"\midrule"]
-    for k, n in (("network", "Network"), ("GP-EI", "GP-EI"), ("list", "Best list"), ("fixed search", "Fixed search")):
-        for a, w in (("never", "no"), ("every drive", "yes")):
-            m, c, r = re.search(rf"^ +{k} +{a} +misses \[(.*?)\] kept at (\d) of 6 \| readings \[.*?\] mean ([\d.]+)", t, re.M).groups()
-            v = [float(x) for x in m.split()]
-            assert len(v) == 6 and sum(x <= 12 for x in v) == int(c)
-            i = int(a != "never")
-            if k in ("network", "GP-EI"):  # Site 6 from G63
-                u = S6["net_order" if k == "network" else "gp_order"][:, 0, i]
-                r, v[5] = np.r_[u[:5, 1], u[5:, 1].mean()].mean(), 100 * u[5:, 0].mean()
-            if k == "list":
-                r, v[5] = S6[f"best list_roll{i}"][:, 1].mean(), 100 * S6[f"best list_roll{i}"][5, 0]
-            c = sum(x <= 12 for x in v)
-            L.append(f"{n} & {w} & " + " & ".join(f"{x:.1f}" for x in v) + f" & {c} & {float(r):.1f} " + r"\\")
-    z = np.load(P / "G48/order.npz")  # BeamCount, one beam per round: draw x run x drive x arm x (miss, readings, rounds, loss)
-    q = {g: z[g].mean((0, 1, 2)) for g in z.files}
-    v = np.array([q[g] for g in "ABEFH"] + [(q["C1"] + q["C2"]) / 2])
-    L[9:9] = [f"BeamCount & {w} & " + " & ".join(f"{100 * x:.1f}" for x in v[:, i, 0]) + f" & {(v[:, i, 0] <= .12).sum()} & {v[:, i, 1].mean():.1f} " + r"\\" for i, w in ((0, "no"), (2, "yes"))]  # after GP-EI
+    for key, name in (("net","Network"), ("gp","GP-EI"), ("count","BeamCount"), ("best list","Best list"), ("fixed search","Fixed search")):
+        for i,label in enumerate(("no","yes")):
+            if key in ("net","gp"):
+                t = S6[key+"_order"][:,0,i]
+                v = np.vstack([t[:5], t[5:].mean(0)])
+            elif key == "count":
+                v = G64[f"count{i}"]
+            else:
+                v = S6[f"{key}_roll{i}"]
+            misses = " & ".join(f"{100*x:.1f}" for x in v[:,0])
+            L.append(f"{name} & {label} & {misses} & {(v[:,0]<=.12).sum()} & {v[:,1].mean():.1f} " + r"\\")
     (H / "tab_order.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
@@ -284,33 +267,52 @@ def main_table():
         f.write("\n".join(N) + "\n")
 
 
+def rate_table():
+    base = np.load(P / "G48/table.npz")
+    KEYS = ("net4","ei4","net1","count1","ei1","list","oneround","fixed")
+    X, Y = ({k: (base if k in ("fixed","full") else G64)[f"{metric}_{k}"]
+             for k in (*KEYS,"full")} for metric in ("loss","rate"))
+    ch = lambda k, ref, a, q, x, r: 100 * (Y[k][:, a, q, x, r].mean() / Y[ref][:, a, q, x, r].mean() - 1)  # noqa: E731
+    f = lambda v: f"${v:+.1f}$" if abs(v) >= .05 else "$0.0$"  # noqa: E731
+    T = [r"\begin{tabular}{@{}lrrrrrrrrr@{}}", r"\toprule", r"& \multicolumn{3}{c}{Loss} & \multicolumn{3}{c}{Rate (\%), rounds} & \multicolumn{3}{c@{}}{Rate (\%), a round} \\",
+         r"& Mean & Miss & $>3$ & \multicolumn{3}{c}{are free} & \multicolumn{3}{c@{}}{costs 14 readings} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}",
+         r"Search & (dB) & (dB) & (\%) & 5\% & 20\% & 50\% & 5\% & 20\% & 50\% \\", r"\midrule"]
+    S = dict(net4="Network, 4", ei4="GP-EI, 4", net1="Network, 1", count1="BeamCount, 1", ei1="GP-EI, 1", list="Best list", oneround="One-round list", fixed="Fixed search", full="Full scan")
+    for k in (*KEYS, "full"):
+        m = X[k]
+        a = [f"{m[:, 0].mean():.2f}", f"{m[:, 2].sum() / m[:, 3].sum():.1f}", f"{100 * m[:, 4].mean():.1f}"] if k != "full" else ["0", "--", "0"]
+        T.append(f"{S[k]} & " + " & ".join(a + ([f(ch(k, "fixed", 1, 0, x, r)) for r in (0, 1) for x in range(3)] if k != "fixed" else ["--"] * 6)) + r" \\")
+    T += [r"\bottomrule", r"\end{tabular}"]
+    (H / "tab_rate.tex").write_text("\n".join(T) + "\n")
+
+
 def ranges():
-    """MODEL of G48: smallest and largest change of the rate of the network over the four cases, from its stored table; the row for 28 readings from checks.txt"""
-    z = np.load(P / "G48/table.npz")
-    Y = {k[5:]: z[k].mean(0) for k in z.files if k.startswith("rate_")}  # dB meaning x SNR x share x cost of a round (0, 14)
+    grid = np.load(P / "G64/rate_grid.npz")
+    Y = {k: grid[k].mean(0) for k in grid.files}
     best = np.max([v for k, v in Y.items() if k != "net4"], 0)
     L = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule", r"Against & Round & $x=5\%$ & $x=20\%$ & $x=50\%$ \\", r"\midrule"]
     for ref, n in ((best, ("Best other", "search")), (Y["oneround"], ("One-round", "list")), (Y["full"], ("Full scan", ""))):
         for r in (0, 1):
-            c = 100 * (Y["net4"] / ref - 1)[..., r].reshape(4, 3)
+            c = 100 * (Y["net4"] / ref - 1)[..., 2*r].reshape(4, 3)
             f = lambda v: f"${v:+.0f}$" if abs(v) >= 50 else f"${v:+.1f}$"  # noqa: E731
             L.append(f"{n[r]} & {(0, 14)[r]} & " + " & ".join(f"{f(a)} to {f(b)}" for a, b in zip(c.min(0), c.max(0))) + r" \\")
-        if ref is best:  # 28 readings: only in checks.txt
-            t = re.search(r"best other search, a round costs 28 readings: .*?; x 5% \[(.*?)\], 20% \[(.*?)\], 50% \[(.*?)\]", (H / "checks.txt").read_text()).groups()
-            L.append(" & 28 & " + " & ".join(f"{f(min(v))} to {f(max(v))}" for v in ([float(x) for x in s.split()] for s in t)) + r" \\")
+        if ref is best:
+            c = 100 * (Y["net4"] / ref - 1)[...,3].reshape(4,3)
+            L.append(" & 28 & " + " & ".join(f"{f(a)} to {f(b)}" for a,b in zip(c.min(0),c.max(0))) + r" \\")
     (H / "tab_range.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
 def ablation():
     """G38"""
-    a, b = (P / "G38/summary64.txt").read_text(), (P / "G38/summary256.txt").read_text()
+    b = (P / "G38/summary256.txt").read_text()
     L = [r"\begin{tabular}{@{}lrr@{}}", r"\toprule", r"Left out & Readings & Change \\", r"\midrule", r"\multicolumn{3}{@{}l}{\emph{MEASURED, 64 beams, three runs each}} \\"]
-    q = float(re.search(r"^full +readings ([\d.]+)", a, re.M)[1])
-    L.append(rf"Nothing & {q:.1f} & \\")
-    pm = lambda x: f"${100 * float(x) + 1e-6:.0f}$"  # noqa: E731
+    base = G64["net4_local"][:,1]
+    ix = np.random.default_rng(0).integers(0,6,(4000,6))
+    L.append(rf"Nothing & {base.mean():.1f} & \\")
     for v, t in (("plain", "Varied signals in training"), ("noattn", "Exchange between beam groups"), ("nomatch", "Matching readings to context")):
-        c = re.search(rf"^{v} against full: ([+-][\d.]+)% \[ *(-?[\d.]+) +(-?[\d.]+) *\]", a, re.M).groups()
-        L.append(f"{t} & {float(re.search(rf'^{v} +readings ([\d.]+)', a, re.M)[1]):.1f} & ${float(c[0]):+.0f}$\\% [{pm(c[1])}, {pm(c[2])}] " + r"\\")
+        a = G64[v+"_local"][:,1]
+        lo,hi = np.percentile(100*(a[ix].mean(1)/base[ix].mean(1)-1),[2.5,97.5])
+        L.append(rf"{t} & {a.mean():.1f} & ${100*(a.mean()/base.mean()-1):+.0f}$\% [${lo:.0f}$, ${hi:.0f}$] \\")
     for s in ("1.0", "0.5"):
         z = re.split(r"\n(?=noise )", b)[1 if s == "1.0" else 2]
         assert z.startswith(f"noise {s}")
@@ -341,7 +343,7 @@ def numbers():
              leadR=f"{lead.mean():.1f}", leadRounds=f"{mean('net4', 0, 2):.1f}", listR=f"{li.mean():.1f}", gpfR=f"{gp.mean():.1f}", saveList=sl, saveListCI=cl, saveGP=sg, saveGPCI=cg, netCount=sc, netCountCI=cc.replace('-', '$-$'),
              sitesFewer={6: "all six", 5: "five of six", 4: "four of six"}.get(int(((lead < li) & (lead < gp)).sum()), "some"), netOne=f"{mean('net1'):.1f}", countOne=f"{mean('count1'):.1f}", gpOne=f"{mean('ei1'):.1f}", ucbR=f"{mean('gp4'):.1f}", ucbOne=f"{mean('gp1'):.1f}", saveUCB=save_(lead, M["gp4"][:, 0, 1])[0],
              commonR=f"{mean('net4', 1):.1f}", commonMiss=f"{100 * M['net4'][:, 1, 0].min():.0f} to {100 * M['net4'][:, 1, 0].max():.0f}", breakeven=f"{(ONE[:, 1].mean() - lead.mean()) / (mean('net4', 0, 2) - 1):.0f}",
-             breakCI=f"[{be[0]:.0f}, {be[1]:.0f}]", breakRange=f"{by.min():.0f} to {by.max():.0f}", breakOne=f"{(ONE[:, 1].mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", noTempe=f"{np.load(P / 'G45/table64.npz')['c23'][:, :, 0, 1].mean():.1f}", listRounds=f"{LIST[:, 2].mean():.1f}", oneR=f"{ONE[:, 1].mean():.1f}", saveOne=save_(lead, ONE[:, 1])[0], saveOneCI=save_(lead, ONE[:, 1])[1], compMax=f"{(ONE[:, 1].mean() - lead.mean()) / mean('net4', 0, 2):.1f}", compFirst=f"{(ONE[:, 1].mean() - lead.mean()) / (mean('net4', 0, 2) + 1):.1f}", payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
+             breakCI=f"[{be[0]:.0f}, {be[1]:.0f}]", breakRange=f"{by.min():.0f} to {by.max():.0f}", breakOne=f"{(ONE[:, 1].mean() - mean('net1')) / (mean('net1', 0, 2) - 1):.1f}", noTempe=f"{G64['c23_local'][:, 1].mean():.1f}", listRounds=f"{LIST[:, 2].mean():.1f}", oneR=f"{ONE[:, 1].mean():.1f}", saveOne=save_(lead, ONE[:, 1])[0], saveOneCI=save_(lead, ONE[:, 1])[1], compMax=f"{(ONE[:, 1].mean() - lead.mean()) / mean('net4', 0, 2):.1f}", compFirst=f"{(ONE[:, 1].mean() - lead.mean()) / (mean('net4', 0, 2) + 1):.1f}", payback=f"{44 * 64 / (64 - lead.mean()):.0f}")
     # sites 1, 4, 5 (A, F, H) have towers 38 to 153 m apart on one street: count them as one place, leaving four (added 2026-12-29, after the results)
     pl = lambda v: np.array([v[[0, 3, 4]].mean(), v[1], v[2], v[5]])  # noqa: E731
     f = lambda b: (f"{100 * (1 - pl(lead).mean() / pl(b).mean()):.0f}", "{:.0f} to {:.0f}".format(*(100 * np.sort(1 - pl(lead) / pl(b))[[0, -1]])))  # noqa: E731
@@ -351,5 +353,5 @@ def numbers():
 
 
 if __name__ == "__main__":
-    threshold(), cost(), method(), sim(), table(), budget(), order(), ranges(), ablation(), numbers(), main_table()
+    threshold(), cost(), method(), sim(), table(), budget(), order(), rate_table(), ranges(), ablation(), numbers(), main_table()
     print(*((H / f"tab_{k}.tex").read_text() for k in ("main", "real", "sim", "budget", "order", "range", "abl")))
