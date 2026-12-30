@@ -1,0 +1,51 @@
+net4 round shares 1, 2, later [0.77347 0.18492 0.04162]
+ei4 round shares 1, 2, later [0.58186 0.3315  0.08663]
+net1 round shares 1, 2, later [0.14483 0.19813 0.65704]
+count1 round shares 1, 2, later [0.1411  0.16995 0.68894]
+ei1 round shares 1, 2, later [0.10933 0.07346 0.81721]
+list round shares 1, 2, later [0.      0.21848 0.78152]
+oneround round shares 1, 2, later [1. 0. 0.]
+fixed round shares 1, 2, later [0.01667 0.98333 0.     ]
+Round cost 0: network leads 0/12, range -4.406 to -0.263%
+Round cost 7: network leads 9/12, range -4.532 to 3.878%
+Round cost 14: network leads 10/12, range -4.660 to 2.136%
+Round cost 28: network leads 0/12, range -4.919 to -0.069%
+3+19 _old gp 8.300, net 8.459, ei 8.472, list 9.252
+3+19 corrected gp 7.511, ei 7.655, net 7.821, list 7.935
+3+9 _old net 9.276, gp 9.758, list 10.070, ei 10.129
+3+9 corrected net 8.631, list 8.743, gp 8.959, ei 9.334
+6+19 _old net 6.961, ei 7.717, gp 7.818, list 8.499
+6+19 corrected net 6.576, ei 7.122, gp 7.176, list 7.338
+6+9 _old net 7.722, gp 8.928, ei 9.164, list 9.398
+6+9 corrected net 7.308, list 8.209, gp 8.347, ei 8.607
+12+19 _old net 5.817, ei 7.093, gp 7.513, list 7.793
+12+19 corrected net 5.629, ei 6.712, list 6.806, gp 7.050
+12+9 _old net 6.589, ei 8.552, list 8.685, gp 8.953
+12+9 corrected net 6.371, list 7.655, ei 8.169, gp 8.487
+25+19 _old net 5.196, ei 6.346, gp 6.860, list 7.106
+25+19 corrected net 5.128, ei 6.164, list 6.452, gp 6.596
+25+9 _old net 5.861, ei 7.509, gp 7.997, list 8.009
+25+9 corrected net 5.758, list 7.250, ei 7.329, gp 7.741
+variable renew 0 within 12% 1 sites, joint pass False
+variable renew 1 within 12% 2 sites, joint pass False
+common renew 0 within 12% 1 sites, joint pass False
+common renew 1 within 12% 5 sites, joint pass False
+kernel renew 0 within 12% 2 sites, joint pass False
+kernel renew 1 within 12% 4 sites, joint pass False
+net54 renew 0 within 12% 2 sites, joint pass False
+net54 renew 1 within 12% 5 sites, joint pass False
+ei84 renew 0 within 12% 5 sites, joint pass False
+ei84 renew 1 within 12% 5 sites, joint pass False
+count renew 0 within 12% 0 sites, joint pass False
+count renew 1 within 12% 2 sites, joint pass False
+pooled mixed first renewed worst [0.20789 0.275   0.2875 ]
+net4_5 worst [0.07825]
+64_c23_5 worst [0.07053]
+64_c3_5 worst [0.08263]
+64_plain_5 worst [0.07842]
+original free rounds vs list: intervals below zero 7, above 1
+original net4 round fractions [0.76029 0.19521 0.04451]
+original ei4 round fractions [0.5448  0.36008 0.09512]
+corrected free rounds vs list: intervals below zero 9, above 1
+corrected net4 round fractions [0.77347 0.18492 0.04162]
+corrected ei4 round fractions [0.58186 0.3315  0.08663]

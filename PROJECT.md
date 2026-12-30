@@ -1,3 +1,7 @@
+> **2026-12-30 · G64 Site 6 replay.**
+
+MEASURED, exploratory. [G64](Paper2/G64/REPORT.md) reproduces G63. One-beam saving over BeamCount is 2.3% [−7.9, 11.2]. Pooled measured thresholds miss 18.6% in recorded order. Renewed network first costs less than unrenewed GP-EI at 13 requests per drive. Original outputs preserved. Independent validation pending.
+
 > **2026-12-30 · Draft 13.** Draft 13: new title "Simulation-Trained Neural Beam Search for 5G mmWave: Transfer to Measured Sites With a Strict Stopping Rule" (D125, owner approved). The journal version now has 14 pages, the OJ-COMS limit from 1 February 2027. Controls, fewer sweeps, recorded order by site, time and rate moved to a 4-page supplement. No result changed and no number was dropped. Not scored yet. [Paper](paper/unseen/ojcoms/main.pdf), [supplement](paper/unseen/supplement.pdf).
 >
 > **2026-12-30 · Handover.** Codex runs experiments, code and data; the other agent validates and drafts the paper ([HANDOVER.md](HANDOVER.md), D124).
