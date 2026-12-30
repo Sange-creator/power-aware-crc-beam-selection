@@ -96,3 +96,7 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 **E42, follow-up (2026-12-30).** Site 6 was replayed with the right direction in G63. Main-table changes: network 5.2 to 5.1 readings, GP-EI 6.3 to 6.2, best list 7.1 to 6.5; savings 18 to 17% and 27 to 21%; cost at 14 per round 22.5 against 22.7 becomes 22.4 against 21.0, so "no clear difference" to the tuned list was wrong.
 
 **E43 (2026-12-30), draft 11, false timing.** Appendix C said the mirrored direction at Site 6 was noticed only after the frozen test. It was noticed before the test on the same day, and the protocol of G62 names it. Draft 12 says so. Found by a reviewer.
+
+**E44 (2026-12-31), draft 13, averaging rounded percentages.** Renewed GP-EI in the main table averaged site misses already rounded to one decimal place. The full-precision mean is 9.65569%, printed as 9.7% in draft 14 instead of 9.6%. The site count and decisions are unchanged.
+
+**E42, second follow-up (2026-12-31).** G64 repairs the remaining standard measured comparisons for both Site 6 towers. The one-beam advantage over BeamCount falls from 5.0% to 2.3%, and mean later-drive misses with thresholds pooled from other measured towers rise from 17.4% to 18.6%. The renewed chosen network first costs less than unrenewed GP-EI at 13 requests per drive. The adaptive-level column and the 56/224 cost example retain their original orientation and carry explicit labels.

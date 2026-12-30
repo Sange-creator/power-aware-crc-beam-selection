@@ -1,3 +1,7 @@
+## 2026-12-31 | Draft 14, validation of G64 and G65
+
+[Review](../paper/unseen/REVIEW14.md), D126, E42 and E44. Incorporated corrected orientation and the half-dB sensitivity. The 2% level passes at both tolerances on later drives after recalibration. Reusing the original 1 dB cutoff fails at Site 5 under the stricter definition. The network loses its mean advantage over the climbing list at 0.5 dB. No new experiment.
+
 ## 2026-12-30 | G65 half-dB sensitivity and reproducibility
 
 MEASURED exploratory. [G65](../Paper2/G65/REPORT.md) recalibrated at half a recorded dB. The network at 2% misses 3.51% on later drives (worst 6.59%) with 11.98 readings. On mixed drives with local calibration the climbing list uses 7.07 readings, network 8.07, GP-EI 13.02. The network loses its mean reading advantage over the list. [Public checks](../Paper2/G65/REPRODUCE.md) now run without recordings. The table generator rounds once for renewed GP-EI (9.7% vs 9.6%). Paper validation pending.

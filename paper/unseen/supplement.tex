@@ -12,14 +12,39 @@
 \author{Saange~Tamang and Sulav~Kandel}
 \markboth{Supplement}{Tamang and Kandel: Simulation-Trained Neural Beam Search for 5G mmWave}
 \maketitle
-Terms, sites and searches are those of the paper. Sections, tables, equations and theorems without the letter S are in the paper. Some results keep the mirrored direction at Site~6, which Appendix~\mref{app:real} of the paper explains: the controls on stopping per user and fewer sweeps (Table~\ref{tab:budget}), BeamCount, chosen batch sizes and one-round lists in recorded order (Table~\ref{tab:one}), and loss and rate (Tables~\ref{tab:range} and~\ref{tab:rate}).
+Terms, sites and searches follow the paper. References without the letter S point to the paper. The primary tolerance is 1 recorded dB.
 
 \section{Controls and Fewer Local Sweeps}\label{app:ctrl}
 \textbf{Does updating the beam order help?} In an exploratory control at development Sites~1--3 we froze the initial network logits, masked read beams and kept the joint rule within each batch. The serving and stopping heads still saw all readings. First-round success indicators matched exactly and stop scores agreed within numerical tolerance. We recalibrated each policy separately on the same drives (first 20 splits, three training runs). Updating the order reduced readings from 6.7 to 5.1, 10.5 to 5.6 and 11.5 to 5.5, respectively. Misses changed from 8.5 to 8.7\%, 8.2 to 7.4\% and 9.7 to 9.4\%. A single round using the frozen order in groups of four, calibrated to serve the strongest read beam, needed 11.6, 18.3 and 20.5 readings (6.6, 6.9 and 8.3\% misses). This tests the value of updating for this network, without retraining a static competitor or matching achieved risks.
 
-\textbf{Stopping per user matters.} If the same neural search uses one length for all users, set by the same rule as for the list, it needs \commonR{} readings instead of 5.2. Part of this gap arises because one length changes in steps of four readings, which leaves misses at \commonMiss\%.
+\textbf{Stopping per user matters.} If the same neural search uses one length for all users, set by the same rule as for the list, it needs \commonR{} readings instead of \leadR. Part of this gap arises because one length changes in steps of four readings, which leaves misses at \commonMiss\%.
 
-\textbf{Fewer local sweeps.} Table~\ref{tab:budget} repeats the test with fewer sweeps; the direction of the array and the noise floor are then also estimated from fewer. Misses stay near or below 10\%, with site averages of at most 10.9\% for the neural search. Its lead over the best rival is 18 to 23\% from 12 context sweeps on, about 10 to 14\% with 6, and not clear with 3. With one beam per round and no context sweeps, BeamCount is clearly better: 5.4 readings against 8.2 to 8.7 (before the repair of scenario~3; direction and noise floor still from 25 sweeps). The network was trained with varying numbers of sweeps, the rivals were tuned for 25, which may explain part of the lead. Two conditions set before the run failed: the network is not 10\% ahead with 3 context sweeps, nor with 6 and 19 (9.8\%), and with 15 sweeps it does not beat the best list with 44 (7.7 readings against 7.1). Fewer calibration users make single sites less certain: with 12 context sweeps, the share of splits with more than 20\% misses at a site is 7\% with 9 users and 4\% with 19.
+\textbf{Fewer local sweeps.} We hold the array orientation fixed and estimate the offset and floor with the available context sweeps (Table~\ref{tab:budget}). Network misses average at most 10.9\% per site. From 12 context sweeps on, the network saves 16--21\% over the best rival. With 6 it saves 8--11\%. With 3 context and 19 calibration sweeps GP-UCB wins. Our conditions failed. The network saves less than 10\% with 3 context sweeps or with 6 and 19 (7.7\%), and its 15-sweep result does not beat the list with 44 sweeps (7.3 against 6.5 readings). The network trained with varying budgets, while rivals were tuned for 25 context sweeps.
+
+\textbf{Half a recorded dB.} We kept the weights and beam selection rules fixed. First we rescored the original decisions. Then we recomputed the local cutoff with the same 19 users or the copied cutoff with the same simulated users. The 2\% level after recalibration meets the target at every site in both designs (Table~\ref{tab:half}). The 5\% level exceeds it at Site~5 in both. On mixed drives the network saves 38\% [32, 42] over GP-EI and uses 14\% more readings than the climbing list (saving $-14$\% [$-30$, 1], 4,000 site resamples). Each needs fewer readings at three sites. With one beam per round BeamCount now needs fewer readings, 5.5 against 7.7, but exceeds 10\% misses at two sites while the network stays below at all six.
+
+\begin{table}[t]
+\caption{MEASURED, exploratory, 0.5 recorded dB. Mean misses in \% (worst site) before and after recalibration, then mean readings after recalibration. Network and GP-EI use four beams per round. Later drives use the first sweeps only.}
+\label{tab:half}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Search and rule & Original cutoff & Recalibrated & Readings\\
+\midrule
+\multicolumn{4}{@{}l}{Mixed drives}\\
+Network, local & 16.2 (20.1) & 9.0 (9.9) & 8.1\\
+GP-EI, local & 21.1 (24.3) & 9.4 (10.1) & 13.0\\
+Best list, local & 7.1 (8.6) & 6.2 (7.9) & 7.1\\
+Network, copied 5\% & 12.1 (16.3) & 6.0 (10.6) & 8.0\\
+Network, copied 2\% & 6.2 (10.8) & 3.2 (6.3) & 11.9\\
+\midrule
+\multicolumn{4}{@{}l}{Later drives}\\
+Network, local & 27.2 (38.8) & 13.7 (21.6) & 8.2\\
+Network, copied 5\% & 17.8 (23.5) & 7.3 (12.4) & 8.1\\
+Network, copied 2\% & 7.7 (12.8) & 3.5 (6.6) & 12.0\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \caption{MEASURED. Readings per request with fewer local sweeps, four beams per round, mean of six sites. With 9 calibration users the threshold is the smallest $C_i$.}
@@ -33,7 +58,7 @@ Terms, sites and searches are those of the paper. Sections, tables, equations an
 
 With renewal, observed means were at most 10\% at two sites for the network and four for GP-EI. At 12\% the network again failed its five-site criterion (four passed). GP-EI passed at all six, but the two towers of Site~6 averaged 12.5 and 2.0\% for GP-EI and 13.7 and 3.2\% for the network. Without renewal, fixed-search tower means were 3.4, 5.0, 4.1, 6.6, 8.6, 6.3 and 2.9\%.
 
-\textbf{Sensitivity to site and drive order.} Renewed network and GP-EI misses averaged 12.6 and 9.6\%. The paired difference was 2.9 percentage points (exploratory 95\% $t$ interval over six sites $[-3.1,9.0]$), against 5.5 $[-0.9,11.9]$ without renewal. Omitting Site~4 with only four later drives reduced the renewed gap to 0.6 points. Adjacent drives share calibration histories, so resampling individual drives would miss this dependence.
+\textbf{Sensitivity to site and drive order.} Renewed network and GP-EI misses averaged 12.6 and 9.7\%. The paired difference was 2.9 percentage points (exploratory 95\% $t$ interval over six sites $[-3.1,9.0]$), against 5.5 $[-0.9,11.9]$ without renewal. Omitting Site~4 with only four later drives reduced the renewed gap to 0.6 points. Adjacent drives share calibration histories, so resampling individual drives would miss this dependence.
 
 \textbf{Short runs of misses.} With local thresholds, after seeing site means we checked every window of ten consecutive later drives at Sites~1, 2, 3 and 5, the only eligible sites. At each, both renewed searches exceeded 12\% in some window. At Site~2 the network averaged 11.7\% yet exceeded 12\% in 42 of 90 windows, peaking at 25.7\%. GP-EI did so in 36, peaking at 22.3\%. The fixed search without renewal exceeded 12\% only at Site~5 (6 of 185 windows, peak 12.6\%). These windows overlap and depend on averaging. In a post hoc check matching draw counts, using only the first four fixed-search draws at Site~5 reduced its peak to 10.25\%.
 
@@ -48,11 +73,11 @@ Theorem~\mref{thm} does not cover a moving window when the site changes. Our ada
 \input{tab_order}
 \end{table}
 
-\textbf{Other batch sizes and lists over time.} These searches are described in Section~\ref{app:time}. With renewal and a local threshold, the network with chosen sizes misses 10.9\% and the tuned list 17.4\%. At the 10\% target the network, GP-EI, tuned list, common-length trees and variable-length trees pass at 4, 5, 3, 2 and 0 sites, respectively. Site~4 has only four later drives (20.9 versus 56.3\%). Without it the means are 8.9 and 9.7\%, against 10.4\% for common-length trees and 13.1\% for variable-length trees. We corrected a double time-shift repair at Site~2. The network with chosen sizes stays within 12\% at five sites (four before this correction). An adaptive level (step 0.05, updated from the newest sweep) reduces its mean to 10.2\% but still misses 19.4\% at Site~4. Every method tested with this update exceeds 12\% there.
+\textbf{Other batch sizes and lists over time.} With renewal the chosen network, GP-EI, tuned list, common-length trees and variable-length trees stay within 10\% at 4, 5, 3, 3 and 1 sites respectively. At Site~4 the chosen network and tuned list miss 20.9 and 56.3\%. Omitting its four later drives lowers the means to 8.5 and 9.2\%. The corresponding tree means are 9.6 and 12.1\%. The exploratory adaptive update (step 0.05) uses the newest sweep. All tested methods still exceed 12\% at Site~4.
 
 \section{Time, Computing and Rate}\label{app:time}
 \begin{table}[t]
-\caption{MEASURED, exploratory. Cost at $\rho=14$ on mixed drives, and misses in recorded order with one new sweep per drive (mean of six sites), at the fixed 10\% level and with an adaptive level. In brackets: misses in \% for the cost, readings for recorded order. ``Kept'': sites within 12\% at the fixed level; with the adaptive level all kept five. New sweeps are not counted in the readings. Costs have the right direction at Site~6, recorded order has not.}
+\caption{MEASURED, exploratory. Cost at $\rho=14$ on mixed drives, and misses in recorded order with one new sweep per drive (mean of six sites), at the fixed 10\% level and with an adaptive level. In brackets: misses in \% for the cost, readings for recorded order. ``Kept'': sites within 12\% at the fixed level; with the adaptive level all kept five. New sweeps are not counted in the readings. Only the adaptive column retains the mirrored Site~6 input.}
 \label{tab:one}
 \centering\scriptsize\setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{}lccccc@{}}
@@ -60,17 +85,17 @@ Theorem~\mref{thm} does not cover a moving window when the site changes. Our ada
 & \multicolumn{2}{c}{Cost (misses), sites} & \multicolumn{3}{c}{Recorded order, misses (read.)} \\
 Search & 1--3 & 4--6 & fixed & kept & adaptive \\
 \midrule
-Network, 4 per round & 24.2 (8.7) & 21.9 (7.1) & 12.8 (5.2) & 4 & 11.1 (7.8) \\
-Network, chosen sizes & 23.0 (8.1) & 21.7 (5.9) & 10.9 (5.8) & 5 & 10.2 (7.6) \\
-GP-EI, chosen sizes & 25.2 (7.3) & 25.8 (5.8) & 8.3 (9.1) & 5 & -- \\
-Tuned list & 22.8 (8.1) & 19.1 (8.2) & 17.4 (8.1) & 4 & 13.4 (12.2) \\
-Trees, common length & 23.4 (8.4) & 19.0 (7.5) & 15.6 (6.6) & 5 & 13.5 (9.8) \\
-Trees, length per request & 22.1 (9.5) & 18.8 (9.1) & 19.3 (5.6) & 1 & 15.1 (10.0) \\
+Network, 4 per round & 24.2 (8.7) & 21.9 (7.1) & 12.6 (5.2) & 4 & 11.1 (7.8) \\
+Network, chosen sizes & 23.0 (8.1) & 21.7 (5.9) & 10.6 (5.8) & 5 & 10.2 (7.6) \\
+GP-EI, chosen sizes & 25.2 (7.3) & 25.8 (5.8) & 8.2 (9.0) & 5 & -- \\
+Tuned list & 22.8 (8.1) & 19.1 (8.2) & 17.1 (6.9) & 4 & 13.4 (12.2) \\
+Trees, common length & 23.4 (8.4) & 19.0 (7.5) & 14.9 (6.3) & 5 & 13.5 (9.8) \\
+Trees, length per request & 22.1 (9.5) & 18.8 (9.1) & 18.5 (5.8) & 2 & 15.1 (10.0) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Time.} Ignoring computing, cost equals readings plus $\rho$ times rounds (Fig.~\ref{fig:cost}). Across six sites the one-beam network leads below $\rho\approx0.5$, then the four-beam network up to \breakeven{} (95\% interval \breakCI), then the original one-round list. At 120~kHz, 5G devices report delays of 14, 28 or 56 symbols from measurement to report, so 14 is a lower bound, with at least 14 additional symbols from trigger to signal for receive-beam switching~\cite{ts38331}. Assuming one symbol per reading, the four-beam network beats the original list at three sites at 14 and loses on average at 28. At Site~6 this list is cheaper at any $\rho$. Local receive measurements may need no report.
+\textbf{Time.} Ignoring computing, cost equals readings plus $\rho$ times rounds (Fig.~\ref{fig:cost}). Across six sites the one-beam network leads below $\rho\approx0.6$, then the four-beam network up to \breakeven{} (95\% interval \breakCI), then the original one-round list. At 120~kHz, 5G devices report delays of 14, 28 or 56 symbols from measurement to report, so 14 is a lower bound, with at least 14 additional symbols from trigger to signal for receive-beam switching~\cite{ts38331}. Assuming one symbol per reading, the four-beam network beats the original list at three sites at 14 and loses on average at 28. At Site~6 this list is cheaper at any $\rho$. Local receive measurements may need no report.
 
 \begin{figure}[t]
 \centering
@@ -87,7 +112,7 @@ Trees, length per request & 22.1 (9.5) & 18.8 (9.1) & 19.3 (5.6) & 1 & 15.1 (10.
 
 \textbf{Slower rounds.} Before the correction at Site~6, at $\rho=56$ the tuned list costs 64.7 and the network 67.8 with sizes chosen for 28; at 224 these are 232.7 and 248.8.
 
-\textbf{Cost in recorded order.} These values keep the mirrored direction at Site~6. We exclude 2,816 startup readings per tower for each method. In a post hoc replay calculation we add $64/Q$ readings for renewal at $Q$ requests per drive, ignoring any extra reporting cost. At $Q=10$ and $\rho=14$, the renewed network with chosen sizes costs 28.96 including rounds, versus 28.01 for GP-EI with chosen sizes and no renewal (8.9\% mean misses, 12.25\% worst site). The renewed network first costs less at 12 requests per drive. At ten requests, none of the ten configurations (five methods with or without renewal) met both checks: cost below the mixed-drive tree reference of 20.86 and observed misses at most 10\% at every site. The renewed variable-length tree model costs 25.98 but misses 19.3\%. These workloads are hypothetical. The fixed search costs 11.3 in readings alone before feedback.
+\textbf{Cost in recorded order.} We exclude 2,816 startup readings per tower for each method. In a post hoc replay calculation we add $64/Q$ readings for renewal at $Q$ requests per drive, ignoring any extra reporting cost. At $Q=10$ and $\rho=14$, the renewed network with chosen sizes costs 28.89 including rounds, versus 27.73 for GP-EI with chosen sizes and no renewal (8.9\% mean misses, 12.25\% worst site). The renewed network first costs less at 13 requests per drive. At ten requests, none of the ten configurations (five methods with or without renewal) met both checks: cost below the mixed-drive tree reference of 20.86 and observed misses at most 10\% at every site. The renewed variable-length tree model costs 26.21 but misses 18.5\%. These workloads are hypothetical. The fixed search costs 11.3 in readings alone before feedback.
 
 \textbf{Reports in steps.} We gave the network the strongest beam read so far by name and to 1~dB, and the others in 2~dB steps below it, in calibration and use (one training run, 12 or 25 splits per site). With four per round it needs 5.57 readings instead of 5.48, with 8.4\% misses in both cases. With chosen sizes the cost at 14 rises by 0.9. All earlier readings are stepped again from their exact values in each round, which real reports do not allow, so this may be optimistic. If the strongest beam is not named, the network needs about 50 readings.
 
@@ -95,11 +120,11 @@ Trees, length per request & 22.1 (9.5) & 18.8 (9.1) & 19.3 (5.6) & 1 & 15.1 (10.
 
 \textbf{Request timing.} On one M1 CPU thread we timed ranking through service for 300 paired requests (first ten test positions in each of ten splits at Sites~1--3, one network seed, median of three warm runs). Positions cluster by drive. Median software times were 1.92~ms for the network and 0.13 for the tuned list (95th percentiles 3.71 and 0.51). The network saved 3.69 readings, worth only 33~$\mu$s. Its inputs were prepared in advance. Caching the list's context too gave no-wait means of 2.22 and 0.14~ms. Radio hardware and scheduling were excluded.
 
-\textbf{What a miss costs.} We played the same searches again and kept the recorded power of the beam they serve (Table~\ref{tab:rate}, exploratory). With four beams per round the neural search serves a beam 0.35~dB below the best on average, against 0.23~dB for the fixed search and 0.24~dB for the best list. Its misses lose 2.5~dB on average and 2.6\% of its users lose more than 3~dB, more than for the fixed search and GP-EI.
+\textbf{What a miss costs.} We played the same searches again and kept the recorded power of the beam they serve (Table~\ref{tab:rate}, exploratory). With four beams per round the neural search serves a beam 0.34~dB below the best on average, against 0.23~dB for the fixed search and 0.22~dB for the best list. Its misses lose 2.5~dB on average and 2.6\% of its users lose more than 3~dB, more than for the fixed search and GP-EI.
 
 \textbf{From readings to rate.} A simple model combines losses, readings and rounds. Let $x$ be the time share of 64 readings alone. A search with $n$ readings and $d$ rounds, serving a beam with a fraction $g$ of the best power, then has the rate $[1-x(n+\rho d)/64]_+\log_2(1+g\,\mathrm{SNR})$. An overrun yields zero data for that request before averaging. A full scan has $n=64$ and $d=1$. In each case the best rival is the other row of Table~\ref{tab:rate} with highest mean rate across sites, including the full scan. The recorded power includes the noise floor, so $g$ is too high and the true losses are larger, above all at weak sites such as Site~3. The term $\rho d$ counts waiting as lost time; if the station serves other users meanwhile, only the readings count, as with $\rho=0$. At one symbol of 120~kHz per reading, $x=5$, 20 and 50\% mean one search every 11.4, 2.9 and 1.1~ms. The last is hardly realistic for one vehicle. We take 0 and 20~dB for the SNR of the best beam and both meanings of the recorded dB, and give ranges over these four cases. They cover neither sampling error nor the noise floor.
 
-Against the six-site rivals (Table~\ref{tab:range}), the network leads in none of the 12 cases at zero cost, in ten at 14 (by at most 2.6\%) and in none at 28 (post hoc). At 14 all site intervals against the original one-round list include zero. Against GP-EI alone the modeled gain is 0.2 to 6.9\% at 0 and 14.
+Against the six-site rivals (Table~\ref{tab:range}), the network leads in none of the 12 cases at zero cost, in ten at 14 (by at most 2.1\%) and in none at 28 (post hoc). At 14 all site intervals against the original one-round list include zero. Against GP-EI alone the modeled gain is 0.2 to 6.1\% at 0 and 14.
 
 \begin{table}[t]
 \caption{MODEL, from measured powers. Change of the rate of the network (four beams per round) in \%, smallest to largest over the four cases, by share $x$ and cost of a round in readings. The one-round list was tuned for climbing.}

@@ -1,4 +1,17 @@
-# Unseen-city paper, draft 13 (2026-12-30)
+# Unseen-city paper, draft 14 (2026-12-31)
+
+[Validation](REVIEW14.md) covers the remaining [Site 6 corrections](../../Paper2/G64/REPORT.md) and [half-dB sensitivity](../../Paper2/G65/REPORT.md). The [journal manuscript](ojcoms/main.pdf) keeps 1 recorded dB as primary. The [supplement](supplement.pdf) separates rescoring unchanged decisions from recalibration at 0.5 dB.
+
+Run these commands from the repository root. The first three check the historical 32 values, main table and controls, and sensitivity rows respectively. See [reproduction instructions](../../Paper2/G65/REPRODUCE.md) for local replay requirements. Generating figures requires Matplotlib. Building the preprint, journal version and supplement requires Tectonic.
+
+    python3 paper/unseen/checks.py --verify
+    python3 Paper2/G65/audit.py
+    python3 Paper2/G65/summarize.py --verify
+    python3 paper/unseen/figures.py
+    python3 paper/unseen/build.py
+
+## Draft 13 (2026-12-30)
+
 
 Draft 13 has a new title (D125) and 14 pages in the journal version. Controls, recorded order by site, time and rate moved unchanged to [supplement.pdf](supplement.pdf). Build all three PDFs with `python3 paper/unseen/build.py`; it also checks the references between them.
 
@@ -28,14 +41,7 @@ Draft 9 cuts the paper to one message: the search can be reused, its stopping th
 
 [Draft 4 review](REVIEW4.md). The two new exploratory checks appear in the measured section. [G49](../../Paper2/G49/REPORT.md) computes consecutive-drive windows and a post hoc draw-count check from stored summaries. [G50](../../Paper2/G50/REPORT.md) freezes the initial network ranking on three development sites. Run `python3 Paper2/G49/g49.py` and `python3 Paper2/G50/g50.py` to reproduce their text results. G50 needs the local measured data, model weights and G37 traces. Neither is needed to compile the PDF.
 
-From the repository root with the stored experiment outputs available, regenerate the rate table before building the paper. The first command also rewrites the G48 range and combined summaries.
-
-    python3 Paper2/G48/g48.py table    # tab_rate.tex from stored G48 results
-    python3 paper/unseen/checks.py      # checks.txt: numbers quoted only in the text, from stored files of G22, G37, G39, G44, G47, G48 (after the results); run before figures.py
-    python3 paper/unseen/figures.py     # figures, tables and numbers.tex from Paper2/G35, G37, G38, G39, G40, G44 to G48 and checks.txt
-    python3 paper/unseen/build.py
-
-[G48](../../Paper2/G48/REPORT.md) supplies the served-beam loss, modeled rate, timing and BeamCount results in recorded order. The rates exclude computing. The 19-reading crossover assumes equal round costs. For a list ranked in advance, use the separate computing and waiting costs in the paper.
+[G48](../../Paper2/G48/REPORT.md) supplies the served-beam loss, modeled rate, timing and BeamCount results in recorded order. The rates exclude computing. The historical G48 results precede the Site 6 correction. Use the G64 results for current comparisons. For a list ranked in advance, use the separate computing and waiting costs in the paper.
 
 Measured numbers come from [G37](../../Paper2/G37/REPORT.md) (scenario 3 repaired), rivals from [G39](../../Paper2/G39/REPORT.md), ablations from [G38](../../Paper2/G38/REPORT.md), fewer local sweeps from [G40](../../Paper2/G40/REPORT.md), recorded order from [G44](../../Paper2/G44/REPORT.md), number of cities from [G45](../../Paper2/G45/REPORT.md), joint picks in Nepal from [G47](../../Paper2/G47/REPORT.md), list rounds from [G46](../../Paper2/G46/rounds.py), other simulated ones from G30 to G32, G35, G36 and STRESS_G30. Sites 1 to 6 are A, B, E, F, H, C in the code. Red marks in the PDF are open points: contact e-mail, funding, AI-use statement.
 
