@@ -1,3 +1,5 @@
+> **2026-12-31 · Draft 14 (D126).** [Validation](paper/unseen/REVIEW14.md), [14-page journal paper](paper/unseen/ojcoms/main.pdf), [four-page supplement](paper/unseen/supplement.pdf). The main analysis uses 1 recorded dB with corrected Site 6 comparisons. At half a recorded dB, the recalibrated 2% rule met the observed target at all six sites. On mixed drives the climbing list overtook the network on mean readings. A new measured location remains untested.
+
 > **2026-12-30 · G65 half-dB sensitivity and reproducibility**
 
 MEASURED exploratory. [G65](Paper2/G65/REPORT.md) recalibrated at half a recorded dB. The network at 2% misses 3.51% on later drives (worst 6.59%) with 11.98 readings. On mixed drives with local calibration the climbing list uses 7.07 readings, network 8.07, GP-EI 13.02. The network loses its mean reading advantage over the list. [Public checks](Paper2/G65/REPRODUCE.md) now run without recordings. The table generator rounds once for renewed GP-EI (9.7% vs 9.6%). Paper validation pending.
