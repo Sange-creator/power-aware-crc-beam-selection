@@ -237,14 +237,17 @@ def order():
 
 def main_table():
     """The one table of the main text (G61, G37, G44, G46), the table of all copied levels, and the numbers of G61. After order()."""
-    o = {}
-    for line in (H / "tab_order.tex").read_text().splitlines():
-        c = [x.strip(" \\") for x in line.split("&")]
-        if len(c) == 10 and c[1] in ("no", "yes"):
-            v = [float(x) for x in c[2:8]]
-            o[c[0], c[1]] = f"{np.mean(v):.1f} ({max(v):.1f}) & {c[9]}"
-    fx = [[float(x) for x in s.split("&") if x.strip()] for s in re.findall(r"Fixed search & (.*?) \\\\", (H / "tab_real.tex").read_text())]
+    # Average full-precision site values before rounding for display.
     mw = lambda v: f"{np.mean(v):.1f} ({max(v):.1f})"  # noqa: E731
+
+    def results(v):
+        return f"{mw(100 * v[:, 0])} & {v[:, 1].mean():.1f}"
+
+    fixed = np.load(P / "G48/table.npz")["loss_fixed"][:, [3, 5]]
+    renewed = {}
+    for key in ("net", "gp"):
+        towers = S6[f"{key}_order"][:, 0, 1]
+        renewed[key] = np.vstack([towers[:5], towers[5:].mean(0)])
     L = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule", r"& & \multicolumn{2}{c}{Mixed drives} & \multicolumn{2}{c}{Recorded order} \\ \cmidrule(lr){3-4}\cmidrule(l){5-6}", r"Search & Threshold & Misses (\%) & Read. & Misses (\%) & Read. \\", r"\midrule"]
     K, N = [r"\begin{tabular}{@{}llrrrrrrrr@{}}", r"\toprule", r"Search & Level & 1 & 2 & 3 & 4 & 5 & 6 & Mean & Read. \\"], []
     for m, n, pre in (("net", "Network", "c"), ("gp", "GP-EI", "g")):
@@ -253,7 +256,7 @@ def main_table():
             if (m, i) != ("net", 4):
                 L.append(f"{n} & {w} & {mw(100 * x[:, i, 0])} & {x[:, i, 1].mean():.1f} & {mw(r[:, i])} & {rd[i]:.1f} " + r"\\")
         L.append(f"{n} & local, strict & -- & -- & {mw(r[:, 5])} & {rd[5]:.1f} " + r"\\")
-        L += [f"{n} & local, renewed & -- & -- & {o[n, 'yes']} " + r"\\", r"\midrule"]
+        L += [f"{n} & local, renewed & -- & -- & {results(renewed[m])} " + r"\\", r"\midrule"]
         for t, v, q in (("Mixed", 100 * x[:, :, 0], x[:, :, 1].mean(0)), ("Order", r, rd)):
             K.append(r"\midrule")
             for i, a in ((1, 10), (2, 5), (3, 2), (4, 1)):
@@ -261,8 +264,8 @@ def main_table():
         for i, w in ((1, "Ten"), (2, "Five"), (3, "Two")):
             N += [f"\\newcommand{{\\{pre}{w}{k}}}{{{v:.1f}}}" for k, v in (("M", 100 * x[:, i, 0].mean()), ("W", 100 * x[:, i, 0].max()), ("R", x[:, i, 1].mean()))]
     b = LIST
-    L.append(f"Best list & local & {mw(100 * b[:, 0])} & {b[:, 1].mean():.1f} & {o['Best list', 'no']} " + r"\\")
-    L.append(f"Fixed search & local & {mw(fx[1][:6])} & {fx[0][6]:.1f} & {o['Fixed search', 'no']} " + r"\\")
+    L.append(f"Best list & local & {mw(100 * b[:, 0])} & {b[:, 1].mean():.1f} & {results(S6['best list_roll0'])} " + r"\\")
+    L.append(f"Fixed search & local & {results(fixed)} & {results(S6['fixed search_roll0'])} " + r"\\")
     (H / "tab_main.tex").write_text("\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     C = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule", r"& & \multicolumn{2}{c}{Mirrored} & \multicolumn{2}{c}{Right direction} \\ \cmidrule(lr){3-4}\cmidrule(l){5-6}", r"Search & Drives, threshold & Misses (\%) & Read. & Misses (\%) & Read. \\", r"\midrule"]
     for m, n in (("net", "Network"), ("gp", "GP-EI")):

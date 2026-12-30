@@ -1,5 +1,9 @@
-"""Numbers quoted in the text only, from stored files, computed after the results (exploratory). Nothing is run or tuned. python3 checks.py -> checks.txt
-Needs the stored plays of ../../Paper2/G48, the traces of G37 and G39 and the tables of G22, G37, G39, G44, G47. Run it before figures.py, which reads the row for 28 readings."""
+"""Recompute draft 13 checks from public summaries. Use --raw to rebuild
+first-round and rate inputs from the original local G37/G39/G48 traces.
+Run --verify to compare with the tracked checks.txt without writing it.
+G64 and G65 are separate pending validation.
+"""
+import argparse
 import sys
 from pathlib import Path
 
@@ -10,7 +14,12 @@ sys.dont_write_bytecode = True
 sys.path.insert(1, str(P / "G48"))
 import g48 as G  # noqa: E402
 
-W, six = G.weights(), G.six
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--raw", action="store_true")
+parser.add_argument("--verify", action="store_true")
+args = parser.parse_args()
+six = G.six
+cache = P / "G65/check_inputs.npz"
 L = ["Added 2026-12-29 after the results. Mean of six sites (site 6: mean of its two towers), 100 splits, drives count the same."]
 
 # loss of the served beam, split into misses and the other users
@@ -30,33 +39,49 @@ def auc(p, bad, w):
     return (h * (np.cumsum(g) - g / 2)).sum() / (h.sum() * g.sum())
 
 
-# after the first round, for all test users: is the beam it would serve a miss, and does p tell?
-for k, f in (("net4", "G37/trace_net4_"), ("ei4", "G39/trace_ei4_")):
-    M, A = [], []
-    for g in G.SITES:
-        z, m, a = np.load(P / f"{f}{g}.npz"), [], []
-        for j in range(G.NS):
-            ok, p = (np.atleast_3d(v) if v.ndim == 3 else v[None] for v in (z[f"ok{j}"], z[f"p{j}"]))
-            for r in range(len(ok)):
-                bad = ~ok[r, 19:, 0]
-                m.append((W[g][j] * bad).sum()), a.append(auc(p[r, 19:, 0].astype(float), bad, W[g][j]))
-        M.append(np.mean(m)), A.append(np.nanmean(a))
-    M, A = np.array(M), np.array(A)
+RHO = np.array([0, 7, 14, 28.])
+
+def raw_inputs():
+    W, arrays, Y = G.weights(), {}, {}
+    for k, f in (("net4", "G37/trace_net4_"), ("ei4", "G39/trace_ei4_")):
+        M, A = [], []
+        for g in G.SITES:
+            z, m, a = np.load(P / f"{f}{g}.npz"), [], []
+            for j in range(G.NS):
+                ok, p = (np.atleast_3d(v) if v.ndim == 3 else v[None] for v in (z[f"ok{j}"], z[f"p{j}"]))
+                for r in range(len(ok)):
+                    bad = ~ok[r, 19:, 0]
+                    m.append((W[g][j] * bad).sum()), a.append(auc(p[r, 19:, 0].astype(float), bad, W[g][j]))
+            M.append(np.mean(m)), A.append(np.nanmean(a))
+        M, A = np.array(M), np.array(A)
+        arrays["first_"+k] = np.stack([M,A])
+    for k in G.KEYS:
+        Q = []
+        for g in G.SITES:
+            z, c = np.load(P / f"G48/play_{k}_{g}.npz"), []
+            for j in range(G.NS):
+                for v in z[str(j)].astype(float):
+                    time_ = np.maximum(1 - np.array(G.SHARE)[:, None, None] * (v[1] + RHO[:, None] * v[2]) / G.B, 0)  # share, cost, user
+                    c.append([[(time_ * np.log2(1 + s * 10 ** (-a * v[0] / 10)) * W[g][j]).sum(-1) for s in G.SNR] for a in G.READ])
+            Q.append(np.mean(c, 0))
+        Y[k] = six(np.array(Q))
+        assert np.allclose(Y[k][..., [0, 2]], t[f"rate_{k}"], atol=1e-9), k  # same as the stored rates at 0 and 14
+        arrays["rate_"+k] = Y[k]
+    return arrays
+
+if args.raw:
+    arrays = raw_inputs()
+    if not cache.exists():
+        np.savez_compressed(cache, **arrays)
+else:
+    arrays = np.load(cache, allow_pickle=False)
+for k in ("net4","ei4"):
+    M,A=arrays["first_"+k]
     L.append(f"MEASURED first round, {G.NAMES[k]}: served beam would be a miss for {100 * six(M).mean():.1f}% | area under ROC of p {six(A).mean():.3f}, by tower {A.round(2)}")
 
-# rate model of g48.py at other costs of a round
-RHO, Y = np.array([0, 7, 14, 28.]), {}
+Y = {k: arrays["rate_"+k] for k in G.KEYS}
 for k in G.KEYS:
-    Q = []
-    for g in G.SITES:
-        z, c = np.load(P / f"G48/play_{k}_{g}.npz"), []
-        for j in range(G.NS):
-            for v in z[str(j)].astype(float):
-                time_ = np.maximum(1 - np.array(G.SHARE)[:, None, None] * (v[1] + RHO[:, None] * v[2]) / G.B, 0)  # share, cost, user
-                c.append([[(time_ * np.log2(1 + s * 10 ** (-a * v[0] / 10)) * W[g][j]).sum(-1) for s in G.SNR] for a in G.READ])
-        Q.append(np.mean(c, 0))
-    Y[k] = six(np.array(Q))
-    assert np.allclose(Y[k][..., [0, 2]], t[f"rate_{k}"], atol=1e-9), k  # same as the stored rates at 0 and 14
+    np.testing.assert_allclose(Y[k][...,[0,2]], t["rate_"+k], atol=1e-9)
 Y["full"] = np.tile(np.maximum(1 - np.array(G.SHARE)[:, None] * (G.B + RHO) / G.B, 0) * np.log2(1 + np.array(G.SNR))[None, :, None, None], (6, 2, 1, 1, 1))
 for r, rho in enumerate(RHO):
     o = np.array([[Y["net4"][:, a, q, x, r].mean() / max(Y[k][:, a, q, x, r].mean() for k in Y if k != "net4") - 1 for a in (0, 1) for q in (0, 1)] for x in range(3)]) * 100
@@ -106,5 +131,16 @@ ix = np.random.default_rng(0).integers(0, 6, (4000, 6))
 c = np.array([[np.percentile(t["rate_net4"][:, a, q, x, 0][ix].mean(1) / t["rate_list"][:, a, q, x, 0][ix].mean(1) - 1, [2.5, 97.5]) for a in (0, 1) for q in (0, 1)] for x in range(3)]) * 100
 L.append(f"MODEL rate, network 4 against the best list, free rounds, 95% intervals: below zero in {(c[..., 1] < 0).sum()}, above zero in {(c[..., 0] > 0).sum()} of 12; x 5, 20, 50%: {c.round(2).tolist()}")
 
-Path(__file__).with_name("checks.txt").write_text("\n".join(L) + "\n")
-print("\n".join(L))
+output = Path(__file__).with_name("checks.txt")
+report = "\n".join(L)+"\n"
+if args.verify:
+    if report != output.read_text():
+        raise SystemExit("Computed values differ from checks.txt")
+    if args.raw:
+        with np.load(cache) as stored:
+            for key,value in arrays.items():
+                np.testing.assert_allclose(value,stored[key],atol=1e-9)
+    print("All",len(L)-1,"draft 13 checks matched.")
+else:
+    output.write_text(report)
+    print(report,end="")
