@@ -1,3 +1,7 @@
+## 2026-12-30 | Handover to Codex
+
+No new result. Codex takes over experiments, code and data; the other agent validates results and drafts the paper (D124, [HANDOVER.md](../HANDOVER.md)).
+
 ## 2026-12-30 | New title
 
 No new result. New title of the unseen-city paper: "Does a Beam Search Trained in Simulated Cities Know When to Stop? 5G mmWave Tests at Measured Sites" (D123, owner approved). It names what the paper now shows. The project and the repository keep their name.

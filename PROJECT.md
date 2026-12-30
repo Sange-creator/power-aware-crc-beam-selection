@@ -1,3 +1,5 @@
+> **2026-12-30 · Handover.** Codex runs experiments, code and data; the other agent validates and drafts the paper ([HANDOVER.md](HANDOVER.md), D124).
+>
 > **2026-12-30 · New title.** New title of the unseen-city paper: "Does a Beam Search Trained in Simulated Cities Know When to Stop? 5G mmWave Tests at Measured Sites" (D123, owner approved). It names what the paper now shows. The project and the repository keep their name.
 >
 > **2026-12-30 · Draft 12 after three reviews** ([scores](paper/unseen/REVIEW11.md), [G63](Paper2/G63/REPORT.md), D122). Three fresh reviewers scored draft 11: 6 and 5.5 of 10 for OJ-COMS (major revision), 4 and 3.5 for TWC (reject), and 7.5 for reproducibility with no wrong number found. Draft 12 answers what needs no new data. Site 6 was replayed with the right beam direction (G63): the saving falls to 17% over GP-EI and 21% over the best list, and one-round lists are now clearly cheaper when a round costs 14 readings. The paper now says that the threshold worked only when strict and that no rule for the level is confirmed. Open: a new measured place, length (17 pages).
