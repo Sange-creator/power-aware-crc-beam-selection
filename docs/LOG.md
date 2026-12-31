@@ -1,3 +1,11 @@
+## 2026-12-31 | G66 automatic stopping diagnosis
+
+[Exploratory diagnosis](../Paper2/G66/REPORT.md), protocol ddcaec2. SIMULATED: 5% passed by tower average, but 15 of 180 draws exceeded 10%. MEASURED: four corrected sites exceeded 10% on later drives. First-round stops accounted for 82.3% of the difference from 2%. The planned direction correction changed the outcome on scenario 41. Only existing traces and summaries were used.
+
+## 2026-12-31 | OJ-COMS research priority (D127)
+
+IEEE OJ-COMS remains the target. The owner prioritizes automatic selection of the stopping level. The G61 rule chose 5%, which missed 11.8% in G62. The 2% setting missed 3.9%. The next proposed test should compare a frozen selector with that fixed baseline, including any extra sweeps in the cost. No new experiment has been run.
+
 ## 2026-12-31 | Draft 14, validation of G64 and G65
 
 [Review](../paper/unseen/REVIEW14.md), D126, E42 and E44. Incorporated corrected orientation and the half-dB sensitivity. The 2% level passes at both tolerances on later drives after recalibration. Reusing the original 1 dB cutoff fails at Site 5 under the stricter definition. The network loses its mean advantage over the climbing list at 0.5 dB. No new experiment.
