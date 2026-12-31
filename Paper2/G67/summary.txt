@@ -1,0 +1,8 @@
+SIMULATED development. Held-out cities: ['columbus', 'g9_dhaka', 'g9_nairobi', 'g9_prague', 'sanfrancisco']
+fixed2: mean 1.727%, worst draw 7.298%, over 10% 0/180, individual runs over 10% 1/540, readings 7.1140, full scans 0.00%, saving 0.00%, cities cheaper 0/5
+fixed5: mean 4.451%, worst draw 14.881%, over 10% 17/180, individual runs over 10% 59/540, readings 5.2498, full scans 0.00%, saving 26.20%, cities cheaper 5/5
+legacy: mean 4.451%, worst draw 14.881%, over 10% 17/180, individual runs over 10% 59/540, readings 5.2498, full scans 0.00%, saving 26.20%, cities cheaper 5/5
+common: mean 1.749%, worst draw 7.298%, over 10% 0/180, individual runs over 10% 1/540, readings 7.0027, full scans 0.00%, saving 1.56%, cities cheaper 1/5
+split: mean 1.784%, worst draw 7.298%, over 10% 0/180, individual runs over 10% 1/540, readings 7.0340, full scans 0.00%, saving 1.12%, cities cheaper 2/5
+split_strict: mean 0.991%, worst draw 6.509%, over 10% 0/180, individual runs over 10% 0/540, readings 8.3287, full scans 0.00%, saving -17.07%, cities cheaper 0/5
+Development FAIL
