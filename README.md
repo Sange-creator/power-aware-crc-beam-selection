@@ -112,6 +112,7 @@ Experiment folders, briefly:
 
 | Folder | Question | Answer in one line |
 |---|---|---|
+| [G67](Paper2/G67/REPORT.md), [G68](Paper2/G68/REPORT.md), [G69](Paper2/G69/REPORT.md) | Can automatic stopping save readings versus fixed 2%? | SIMULATED only. Delayed relaxation saved 1.38% on fresh draws at existing towers. |
 | `Week1` | Where to take pilot sweeps? | Spread them along the route; clustering hurts. |
 | `Week2–3` | Does a model trained elsewhere beat local lookup? | Mostly no; small hint at 3 sweeps (exploratory). |
 | `Week4–5` | Variable-length conformal lists; how to split sweeps | Local calibration keeps 10%; borrowed cutoff misses up to 26%; 6 fit + 9 cal best. |

@@ -1,3 +1,7 @@
+## 2026-12-31 | G67–G69 automatic stopping
+
+SIMULATED only. [G67](../Paper2/G67/REPORT.md) failed three selection tests. [G68](../Paper2/G68/REPORT.md) retained strict stopping for the first four beams and automatically chose a small relaxation later. [G69](../Paper2/G69/REPORT.md) passed on 180 fresh draws at the same towers, saving 1.38% versus fixed 2% with misses rising from 1.451% to 1.523%. No extra sweeps. Keep fixed 2% as reference until a new measured location tests the frozen rule.
+
 ## 2026-12-31 | G66 automatic stopping diagnosis
 
 [Exploratory diagnosis](../Paper2/G66/REPORT.md), protocol ddcaec2. SIMULATED: 5% passed by tower average, but 15 of 180 draws exceeded 10%. MEASURED: four corrected sites exceeded 10% on later drives. First-round stops accounted for 82.3% of the difference from 2%. The planned direction correction changed the outcome on scenario 41. Only existing traces and summaries were used.
