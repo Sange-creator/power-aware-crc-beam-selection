@@ -143,3 +143,7 @@ Each decision: date, what, why, who decided, what would change it. Newest last. 
 ## 2026-12-24 · Measured letter
 
 WCL1. Use descriptive paired whole-drive refits and deletion sensitivity. Withdraw the earlier bootstrap success count from the revised letter. No inferred guarantee under deployment shift or priority claim.
+
+## 2027-01-01 · G73 Boston FLASH
+
+Exclude from direct 64-beam validation after checking the processed and raw RF files. Reconsider for a separate adaptation only with documented sector geometry, units, coverage and synchronization. See [audit](../Paper2/G73/REPORT.md).

@@ -192,3 +192,7 @@ Paper2/G69/check.py generates 180 tasks from seeds [69, tower, draw].
 Paper2/G69/traces.npz holds per-user success and stopping scores for
 three networks and twelve rounds. Repeat with the G33 models, G36 rule
 and G68 frozen thresholds. Reused locations limit generalization.
+
+## 2027-01-01 · Boston FLASH
+
+[G73](../Paper2/G73/REPORT.md). Approved selective download to ignored data/flash_boston, 421 processed members plus 179 raw RF logs. Northeastern repository, in copyright. No redistribution. Structural inspection only, incompatible with unchanged 64-beam validation.

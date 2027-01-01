@@ -1,3 +1,7 @@
+## 2027-01-01 · Boston FLASH download and structural check
+
+[ G73 ](../Paper2/G73/REPORT.md). MEASURED, structural audit only. All 210 RF/GPS episode pairs and 179 available raw RF logs checked. No complete 64-sector sweeps. Excluded for unchanged G68 validation. No model scores.
+
 ## 2026-12-31 | G67–G69 automatic stopping
 
 SIMULATED only. [G67](../Paper2/G67/REPORT.md) failed three selection tests. [G68](../Paper2/G68/REPORT.md) retained strict stopping for the first four beams and automatically chose a small relaxation later. [G69](../Paper2/G69/REPORT.md) passed on 180 fresh draws at the same towers, saving 1.38% versus fixed 2% with misses rising from 1.451% to 1.523%. No extra sweeps. Keep fixed 2% as reference until a new measured location tests the frozen rule.

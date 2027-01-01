@@ -1,0 +1,18 @@
+spreadsheet FLASH_Dataset_3_Processed/Cat2/ped_left_to_right/Extract/Cat2_15mph_lr_opposite/episode_1/Synchornized_data.xlsx 165
+episodes 210
+category rows Counter({'Cat1': 9729, 'Cat3': 8174, 'Cat2': 7968, 'Cat4': 6052}) shapes (31923, 64) (31923, 2) finite True True
+RF range 0.0 509568.0 GPS range [-6534.60400674 -2354.22849519] [1740.0220253  9747.62973519] GPS repeated consecutive 6315 of 31713
+nonzero counts by sector [  158 12245 13657 15078 19012  7289 14760 17165 17986 13503 19659  8749
+ 19355  5886  5206 16792 20412 16894 13562 20120 19150 10572 19322 20093
+ 18454  9804 22239 16436 14372 20397 23914  4538     0     0    55     0
+    10    10    40     0     0    10    31   121    47    11    19    50
+    87    98    49     0    30    40    69     0    85     9    30  5480
+  7859 18606  5201 17132]
+nonzero per row min/median/max 0 20.0 36 all 34 217 empty 411
+episodes per category Counter({'Cat3': 60, 'Cat1': 60, 'Cat2': 50, 'Cat4': 40})
+nonzero at all nominal IDs 738
+rows with nonzero outside nominal IDs 11171
+raw RF error placeholders 31
+raw RF Counter({'sweeps': 4511, 'duplicates': 4161, 'zero_present': 2606, 'outside_nominal': 1565, 'logs': 179, 'all_nominal': 117, 'all_64': 0}) UTC days ['2021-06-27', '2021-06-28', '2021-06-29', '2021-06-30']
+identical adjacent RF vectors 29393 of 31713
+rows with both nominal completeness and no extra IDs 0
