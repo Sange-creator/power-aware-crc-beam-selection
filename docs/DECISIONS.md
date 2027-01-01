@@ -151,3 +151,7 @@ Exclude from direct 64-beam validation after checking the processed and raw RF f
 ## 2027-01-01 · G74
 
 Keep the count-independent list as a software baseline. Do not use selected Boston complete cases to validate the paper. See [evidence](../Paper2/G74/REPORT.md).
+
+## 2027-01-01 · G75
+
+Separate the variable-size ranking result from adaptive list length. The latter lost to fixed neural length at both sizes. No deployment or G68 change. See [report](../Paper2/G75/REPORT.md).

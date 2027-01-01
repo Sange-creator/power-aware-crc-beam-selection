@@ -198,3 +198,5 @@ and G68 frozen thresholds. Reused locations limit generalization.
 [G73](../Paper2/G73/REPORT.md). Approved selective download to ignored data/flash_boston, 421 processed members plus 179 raw RF logs. Northeastern repository, in copyright. No redistribution. Structural inspection only, incompatible with unchanged 64-beam validation.
 
 G74 reused G73 raw RF logs only for coverage counts. No new files obtained. See [report](../Paper2/G74/REPORT.md).
+
+G75 uses the existing simulated G33 cache only. Paired 34-direction subset and original 64 directions. See [split and checkpoints](../Paper2/G75/frozen.json). No new downloads.

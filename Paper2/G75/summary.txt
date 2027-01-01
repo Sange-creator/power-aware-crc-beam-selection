@@ -1,0 +1,33 @@
+SIMULATED G75 | one round | paired test requests per size and seed 19174
+K method readings loss_dB miss_pct worst_city_pct parent_loss_dB coverage_loss_dB
+34 adaptive 10.169 0.4202 9.438 11.009 0.4728 0.0526
+34 fixed 9.919 0.3848 7.827 9.351 0.4374 0.0526
+34 kernel 13.583 0.4414 7.589 8.836 0.4940 0.0526
+34 geometry 17.283 0.3600 8.494 9.169 0.4126 0.0526
+34 frequency 17.322 0.4212 8.267 9.090 0.4738 0.0526
+city | readings / miss % in order adaptive fixed kernel geometry frequency
+columbus 6.03/8.72 5.17/7.45 7.72/8.15 21.53/6.65 8.69/7.65
+g9_dhaka 10.52/11.01 10.56/9.35 15.86/8.84 12.86/9.17 21.03/8.92
+g9_nairobi 9.09/9.52 9.52/7.09 12.92/7.46 16.06/8.95 19.69/9.09
+g9_prague 13.11/10.21 12.49/8.45 16.81/6.72 15.44/8.74 20.97/7.15
+sanfrancisco 12.10/7.73 11.85/6.80 14.61/6.79 20.53/8.97 16.22/8.53
+adaptive seed 7501 readings 10.034 miss 9.635%
+adaptive seed 7502 readings 10.125 miss 9.458%
+adaptive seed 7503 readings 10.350 miss 9.221%
+adaptive savings % vs fixed and best non-neural -2.53 25.13
+64 adaptive 17.484 0.4335 9.414 11.413 0.4335 0.0000
+64 fixed 16.576 0.4173 8.559 9.532 0.4173 0.0000
+64 kernel 22.156 0.4758 8.291 10.091 0.4758 0.0000
+64 geometry 31.422 0.3830 9.123 9.859 0.3830 0.0000
+64 frequency 26.222 0.4330 8.356 9.429 0.4330 0.0000
+city | readings / miss % in order adaptive fixed kernel geometry frequency
+columbus 10.08/8.30 8.19/8.61 12.44/8.88 39.69/7.73 12.81/6.93
+g9_dhaka 17.66/11.41 17.70/9.53 24.97/10.09 23.47/9.43 33.53/9.15
+g9_nairobi 16.08/10.15 16.51/7.99 22.03/8.52 29.72/9.17 30.25/9.00
+g9_prague 22.58/10.00 21.44/8.74 26.94/6.99 27.28/9.43 31.44/7.28
+sanfrancisco 21.02/7.21 19.04/7.91 24.39/6.97 36.94/9.86 23.08/9.43
+adaptive seed 7501 readings 17.328 miss 9.568%
+adaptive seed 7502 readings 17.369 miss 9.457%
+adaptive seed 7503 readings 17.756 miss 9.217%
+adaptive savings % vs fixed and best non-neural -5.48 21.09
+joint performance gate True

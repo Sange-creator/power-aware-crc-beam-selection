@@ -1,0 +1,6 @@
+Matched all 5400 rows for readings, misses and losses.
+Above 10% (34, 'adaptive', 'g9_dhaka') 11.009298514200475
+Above 10% (34, 'adaptive', 'g9_prague') 10.208691831189004
+Above 10% (64, 'adaptive', 'g9_dhaka') 11.412712276546701
+Above 10% (64, 'adaptive', 'g9_nairobi') 10.152522601341499
+Above 10% (64, 'kernel', 'g9_dhaka') 10.090608582438646

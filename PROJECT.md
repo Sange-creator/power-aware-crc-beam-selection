@@ -1,3 +1,7 @@
+## 2027-01-01 · G75 shared neural ranker
+
+[SIMULATED only](Paper2/G75/REPORT.md). Same weights at 34 and 64 beams. Adaptive met the mean gate but fixed neural lists used fewer readings and missed less. No Boston test or paper edits.
+
 ## 2027-01-01 · Variable beam count feasibility
 
 [G74](Paper2/G74/REPORT.md). Synthetic baseline works at 1, 7, 34 and 64 IDs. Boston has zero exact nominal ID sets and at most eight positive-coverage records in any six available raw episode files. No performance evaluation or paper changes.
