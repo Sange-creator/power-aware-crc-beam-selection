@@ -21,7 +21,7 @@ Terms, sites and searches follow the paper. References without the letter S poin
 
 \textbf{Fewer local sweeps.} We hold the array orientation fixed and estimate the offset and floor with the available context sweeps (Table~\ref{tab:budget}). Network misses average at most 10.9\% per site. From 12 context sweeps on, the network saves 16--21\% over the best rival. With 6 it saves 8--11\%. With 3 context and 19 calibration sweeps GP-UCB wins. Our conditions failed. The network saves less than 10\% with 3 context sweeps or with 6 and 19 (7.7\%), and its 15-sweep result does not beat the list with 44 sweeps (7.3 against 6.5 readings). The network trained with varying budgets, while rivals were tuned for 25 context sweeps.
 
-\textbf{Half a recorded dB.} We kept the weights and beam selection rules fixed. First we rescored the original decisions. Then we recomputed the local cutoff with the same 19 users or the copied cutoff with the same simulated users. The 2\% level after recalibration meets the target at every site in both designs (Table~\ref{tab:half}). The 5\% level exceeds it at Site~5 in both. On mixed drives the network saves 38\% [32, 42] over GP-EI and uses 14\% more readings than the climbing list (saving $-14$\% [$-30$, 1], 4,000 site resamples). Each needs fewer readings at three sites. With one beam per round BeamCount now needs fewer readings, 5.5 against 7.7, but exceeds 10\% misses at two sites while the network stays below at all six.
+\textbf{Half a recorded dB.} We kept the weights and beam selection rules, which were fitted for 1 recorded dB. First we rescored the original decisions. Then we recomputed the local cutoff with the same 19 users or the copied cutoff with the same simulated users. The 2\% level after recalibration meets the target at every site in both designs (Table~\ref{tab:half}). The 5\% level exceeds it at Site~5 in both. On mixed drives the network saves 38\% [32, 42] over GP-EI and uses 14\% more readings than the climbing list (saving $-14$\% [$-30$, 1], 4,000 site resamples). Each needs fewer readings at three sites. With one beam per round BeamCount now needs fewer readings, 5.5 against 7.7, but exceeds 10\% misses at two sites while the network stays below at all six.
 
 \begin{table}[t]
 \caption{MEASURED, exploratory, 0.5 recorded dB. Mean misses in \% (worst site) before and after recalibration, then mean readings after recalibration. Network and GP-EI use four beams per round. Later drives use the first sweeps only.}
@@ -42,6 +42,7 @@ Network, copied 2\% & 6.2 (10.8) & 3.2 (6.3) & 11.9\\
 Network, local & 27.2 (38.8) & 13.7 (21.6) & 8.2\\
 Network, copied 5\% & 17.8 (23.5) & 7.3 (12.4) & 8.1\\
 Network, copied 2\% & 7.7 (12.8) & 3.5 (6.6) & 12.0\\
+Fixed search, local & 14.9 (19.7) & 5.6 (8.3) & 12.9\\
 \bottomrule
 \end{tabular}
 \end{table}

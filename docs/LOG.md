@@ -1,3 +1,7 @@
+## 2027-01-02 | Validation of G64 to G75, draft 15
+
+No new result. Codex's results G64 to G75 and draft 14 were checked again, G65 partly from the recordings with new code at two towers. No wrong number. Draft 15 adds three things draft 14 left out: at 0.5 dB the copied 2% network's lead over the fixed search falls from 30 to 7%, nothing was refitted for 0.5 dB, and the rule that chose 5% hid 15 of 180 simulated tasks above 10% (none at 2%). Still 14 pages plus 4. Not scored yet. [Review](../paper/unseen/REVIEW15.md).
+
 ## 2027-01-02 | Repository tidied
 
 No new result. Codex's short front page and experiment index are merged. Earlier work (Week1 to Week20, BM, P0, Letter, archive, review, reviewer, two zip files) moved to `history/`. Links keep old scripts and frozen paths working. No result file changed.

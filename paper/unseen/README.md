@@ -1,4 +1,8 @@
-# Unseen-city paper, draft 14 (2026-12-31)
+# Unseen-city paper, draft 15 (2027-01-02)
+
+Draft 15 adds what draft 14 left out about the 0.5 dB test and about the rule that chose 5%. [Validation](REVIEW15.md).
+
+## Unseen-city paper, draft 14 (2026-12-31)
 
 [Validation](REVIEW14.md) covers the remaining [Site 6 corrections](../../Paper2/G64/REPORT.md) and [half-dB sensitivity](../../Paper2/G65/REPORT.md). The [journal manuscript](ojcoms/main.pdf) keeps 1 recorded dB as primary. The [supplement](supplement.pdf) separates rescoring unchanged decisions from recalibration at 0.5 dB.
 

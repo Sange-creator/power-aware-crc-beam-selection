@@ -6,7 +6,9 @@ Date: 2026-12-22 (updates to 2026-12-28 below). Written for a new collaborator, 
 comes from a `REPORT.md` in the experiment folder named next to it (for example `Week8/`,
 `Letter/`, `Paper2/G1/`).
 
-> **Update 2026-12-30 (draft 13, newest):** Draft 13: new title "Simulation-Trained Neural Beam Search for 5G mmWave: Transfer to Measured Sites With a Strict Stopping Rule" (D125, owner approved). The journal version now has 14 pages, the OJ-COMS limit from 1 February 2027. Controls, fewer sweeps, recorded order by site, time and rate moved to a 4-page supplement. No result changed and no number was dropped. Not scored yet.
+> **Update 2027-01-02 (draft 15, newest):** Codex's results G64 to G75 and draft 14 were checked again, G65 partly from the recordings with new code at two towers. No wrong number. Draft 15 adds three things draft 14 left out: at 0.5 dB the copied 2% network's lead over the fixed search falls from 30 to 7%, nothing was refitted for 0.5 dB, and the rule that chose 5% hid 15 of 180 simulated tasks above 10% (none at 2%). Still 14 pages plus 4. Not scored yet.
+
+> **Update 2026-12-30 (draft 13):** Draft 13: new title "Simulation-Trained Neural Beam Search for 5G mmWave: Transfer to Measured Sites With a Strict Stopping Rule" (D125, owner approved). The journal version now has 14 pages, the OJ-COMS limit from 1 February 2027. Controls, fewer sweeps, recorded order by site, time and rate moved to a 4-page supplement. No result changed and no number was dropped. Not scored yet.
 
 > **Update 2026-12-30 (draft 12):** Three fresh reviewers scored draft 11: 6 and 5.5 of 10 for OJ-COMS (major revision), 4 and 3.5 for TWC (reject), and 7.5 for reproducibility with no wrong number found. Draft 12 answers what needs no new data. Site 6 was replayed with the right beam direction (G63): the saving falls to 17% over GP-EI and 21% over the best list, and one-round lists are now clearly cheaper when a round costs 14 readings. The paper now says that the threshold worked only when strict and that no rule for the level is confirmed. Open: a new measured place. See [G63](../Paper2/G63/REPORT.md).
 

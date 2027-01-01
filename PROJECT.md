@@ -18,6 +18,8 @@ SIMULATED only. [G67](Paper2/G67/REPORT.md) failed three selection tests. [G68](
 
 [Exploratory diagnosis](Paper2/G66/REPORT.md), protocol ddcaec2. SIMULATED: 5% passed by tower average, but 15 of 180 draws exceeded 10%. MEASURED: four corrected sites exceeded 10% on later drives. First-round stops accounted for 82.3% of the difference from 2%. The planned direction correction changed the outcome on scenario 41. Only existing traces and summaries were used.
 
+> **2027-01-02 · Draft 15.** Codex's results G64 to G75 and draft 14 were checked again, G65 partly from the recordings with new code at two towers. No wrong number. Draft 15 adds three things draft 14 left out: at 0.5 dB the copied 2% network's lead over the fixed search falls from 30 to 7%, nothing was refitted for 0.5 dB, and the rule that chose 5% hid 15 of 180 simulated tasks above 10% (none at 2%). Still 14 pages plus 4. Not scored yet. [Review](paper/unseen/REVIEW15.md).
+
 > **2026-12-31 · Research priority (D127).**
 
 IEEE OJ-COMS remains the target. The owner prioritizes automatic selection of the stopping level. The G61 rule chose 5%, which missed 11.8% in G62. The 2% setting missed 3.9%. The next proposed test should compare a frozen selector with that fixed baseline, including any extra sweeps in the cost. No new experiment has been run.
