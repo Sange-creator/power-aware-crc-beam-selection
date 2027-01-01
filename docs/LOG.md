@@ -1,3 +1,7 @@
+## 2027-01-02 | Repository tidied
+
+No new result. Codex's short front page and experiment index are merged. Earlier work (Week1 to Week20, BM, P0, Letter, archive, review, reviewer, two zip files) moved to `history/`. Links keep old scripts and frozen paths working. No result file changed.
+
 ## 2027-01-01 · G75 shared neural ranker
 
 [SIMULATED only](../Paper2/G75/REPORT.md). Same weights at 34 and 64 beams. Adaptive met the mean gate but fixed neural lists used fewer readings and missed less. No Boston test or paper edits.
@@ -240,7 +244,7 @@ Owner approved ("Yes, train and try"). Three networks for 64 beams, trained in s
 
 ## 2026-12-27 | Strict review and stress test of the search network (SIMULATED, exploratory)
 
-User asked for a strict review of everything. [Review](STRICT_REVIEW.md): not ready for TWC or TCCN (nothing measured, no published rival, no ablation). [Stress test](../Paper2/STRESS_G30/REPORT.md), protocol first: with a **calibrated fallback** (its failures count in the same 10% budget) the network needs 37.3 readings against 68.1 in the Nepal cities at 1 dB, 4 per round, 45.2% fewer [41.3, 49.2], misses 8.7%; under the G31 rule 95.5 against 153.4 in the same recount. Runs 44% to 47%. Noisy local sweeps and wrong noise sizes do not break it (receiver noise: 28% to 30%). **Calibration labels from one noisy scan remove the whole saving at 1 dB.** Fresh clone could not rerun G31; [pack and check script](../reviewer/unseen/README.md) made, passes from a clean clone, pack not yet public. Training does not repeat from its seed. During this work the frozen protocol of G31 was overwritten by mistake for about a minute (in commit 3369d75, restored in fdb9d3d); all frozen hashes check.
+User asked for a strict review of everything. [Review](STRICT_REVIEW.md): not ready for TWC or TCCN (nothing measured, no published rival, no ablation). [Stress test](../Paper2/STRESS_G30/REPORT.md), protocol first: with a **calibrated fallback** (its failures count in the same 10% budget) the network needs 37.3 readings against 68.1 in the Nepal cities at 1 dB, 4 per round, 45.2% fewer [41.3, 49.2], misses 8.7%; under the G31 rule 95.5 against 153.4 in the same recount. Runs 44% to 47%. Noisy local sweeps and wrong noise sizes do not break it (receiver noise: 28% to 30%). **Calibration labels from one noisy scan remove the whole saving at 1 dB.** Fresh clone could not rerun G31; [pack and check script](../history/reviewer/unseen/README.md) made, passes from a clean clone, pack not yet public. Training does not repeat from its seed. During this work the frozen protocol of G31 was overwritten by mistake for about a minute (in commit 3369d75, restored in fdb9d3d); all frozen hashes check.
 
 ## 2026-12-27 | Commit messages rewritten, all commit numbers changed
 
@@ -266,23 +270,23 @@ The owner lifted the training pause ("Yes, train it"). Three training runs of a 
 
 ## 2026-12-26 | Week20, SIMULATED development and measured manuscript review
 
-Matched v1 vs BeamCount. At 0.5 dB v1 missed 4.607% but cost 48.00% more. Noiseless 24.62% savings reproduced. The 1 dB primary policy cost thousands of reads. Risk and cost accounting, randomized follow-up and paired batches are in [Week20](../Week20/REPORT.md). No training or new test sites. [Measured review draft](../paper/journal/revision/README.md) corrects retrospective alignment, noisy loss, uncertainty and target language. Original preserved.
+Matched v1 vs BeamCount. At 0.5 dB v1 missed 4.607% but cost 48.00% more. Noiseless 24.62% savings reproduced. The 1 dB primary policy cost thousands of reads. Risk and cost accounting, randomized follow-up and paired batches are in [Week20](../history/Week20/REPORT.md). No training or new test sites. [Measured review draft](../paper/journal/revision/README.md) corrects retrospective alignment, noisy loss, uncertainty and target language. Original preserved.
 
 ## 2026-12-24 | Week19, simulated development
-Initial tile check stopped at Paris before training. Amended test size to 94 everywhere. Trained nine MLPs and compared six other policies, 3,600 paired splits. Miss 9.01%, 34.49 reads vs nested 32.79. Hindsight saving bound 2.55% (exploratory). [Report](../Week19/REPORT.md). No external data opened.
+Initial tile check stopped at Paris before training. Amended test size to 94 everywhere. Trained nine MLPs and compared six other policies, 3,600 paired splits. Miss 9.01%, 34.49 reads vs nested 32.79. Hindsight saving bound 2.55% (exploratory). [Report](../history/Week19/REPORT.md). No external data opened.
 
 ## 2026-12-23 | Week18 SIMULATED external test
-Approved and verified frozen sources. One OSM snapshot per city. Six towers passed eligibility. [Result](../Week18/REPORT.md) failed joint savings gate. Extracted NepalConfirmation.zip replay matched cached input hashes, all 1,200 split-method rows and accounting. Archive SHA256 d30413452329936b0e70546a4e6458ca8f4a9d6faee75dba62c4f02c747e1f7d.
+Approved and verified frozen sources. One OSM snapshot per city. Six towers passed eligibility. [Result](../history/Week18/REPORT.md) failed joint savings gate. Extracted NepalConfirmation.zip replay matched cached input hashes, all 1,200 split-method rows and accounting. Archive SHA256 d30413452329936b0e70546a4e6458ca8f4a9d6faee75dba62c4f02c747e1f7d.
 
 ## 2026-12-23 | E28 follow-up
-- [Week15](../Week15/REPORT.md) post-hoc SIMULATED adjustment. 28/900 infinite Pokhara GPS3 splits. Cost rises 5.8824 for each rule. Corrected savings against Hybrid about 18.4%. G8 and G9 historical checks in history.txt.
-- [Week16](../Week16/REPORT.md) SIMULATED dev. Nested Hybrid 31.59 vs safe coarse 43.71. New neural cost scorer fails. Sequential checks 336/336.
-- [Week17](../Week17/REPORT.md) MEASURED development refits, five scenarios. P-named shorter on average but 10.67% misses in scenario 4. No external confirmation.
+- [Week15](../history/Week15/REPORT.md) post-hoc SIMULATED adjustment. 28/900 infinite Pokhara GPS3 splits. Cost rises 5.8824 for each rule. Corrected savings against Hybrid about 18.4%. G8 and G9 historical checks in history.txt.
+- [Week16](../history/Week16/REPORT.md) SIMULATED dev. Nested Hybrid 31.59 vs safe coarse 43.71. New neural cost scorer fails. Sequential checks 336/336.
+- [Week17](../history/Week17/REPORT.md) MEASURED development refits, five scenarios. P-named shorter on average but 10.67% misses in scenario 4. No external confirmation.
 - Built a replay bundle and checked 5,780 rows in a separate extraction. Week18 protocol and code hashes frozen; no new city accessed.
 
 # Research log
 
-- **2026-12-23, independent review, E28.** [Checks](../review/check.txt) reproduce an infinite-cutoff failure. [Week14](../Week14/REPORT.md), SIMULATED G9 post-hoc, adds 20.776789 reads with exhaustive fallback. Both savings thresholds fail. Letter arithmetic checked from archived tables. No new locked tests or changes to frozen code.
+- **2026-12-23, independent review, E28.** [Checks](../history/review/check.txt) reproduce an infinite-cutoff failure. [Week14](../history/Week14/REPORT.md), SIMULATED G9 post-hoc, adds 20.776789 reads with exhaustive fallback. Both savings thresholds fail. Letter arithmetic checked from archived tables. No new locked tests or changes to frozen code.
 
 Newest first. One entry per run, result, data change or decision. Each entry: what was done, result in one or two lines, where the files are, what it changed.
 

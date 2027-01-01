@@ -29,8 +29,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path.insert(0, str(ROOT / "Week6"))
-sys.path.insert(0, str(ROOT / "Week3"))
+sys.path.insert(0, str(ROOT / "history/Week6"))
+sys.path.insert(0, str(ROOT / "history/Week3"))
 import calibrate  # noqa: E402
 import difficulty as w6  # noqa: E402
 

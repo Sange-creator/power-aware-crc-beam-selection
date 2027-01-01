@@ -27,7 +27,7 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 | E14 (m16) | "Scenario 6 unread" | Week 1 loops loaded shape and metadata for scenarios 5, 6, 8 and 9 (no beam analysis). The statement is literally false; disclosed here. |
 | E15 (m18, m19) | README pre-registration wording; ranges "13–17%" and "up to 24%" | Weeks 1–4 and 9 were not pre-registered in the strict sense. The ranges should read 11.2–15.2% and 26.9%. |
 
-## Review 3 (2026-12-22, exploratory evidence, [BM/REVIEW3/REVIEW.md](../BM/REVIEW3/REVIEW.md))
+## Review 3 (2026-12-22, exploratory evidence, [BM/REVIEW3/REVIEW.md](../history/BM/REVIEW3/REVIEW.md))
 
 | ID | Claim (where) | Correction |
 |---|---|---|
@@ -48,7 +48,7 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 - The G2-c **city-shift** finding: borrowing for a per-site guarantee broke when new cities differed from source cities. This is SIMULATED and robust to E9.
 - The G2 certificates and proofs are correct as stated within their assumptions.
 
-## Corrected numbers (E0, 2026-12-22, MEASURED dev, [BM/E0/REPORT.md](../BM/E0/REPORT.md))
+## Corrected numbers (E0, 2026-12-22, MEASURED dev, [BM/E0/REPORT.md](../history/BM/E0/REPORT.md))
 
 - **E4:** tower E local miss is 0.090 (two-level CI [0.081, 0.099]), not 0.113.
 - **E6:** cross-fitted transfer borrowed miss is 0.058 / 0.148 / 0.082 (A / B / E). It was 0.115 / 0.239 / 0.129 in-sample. It still misses α in both directions, so K2 does not trigger.
@@ -58,9 +58,9 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 - **E26 (2026-12-23), E16:** "same model" was too strong. Named-beam and power-aware lists use the same type of model and rule, but neighbour settings were tuned separately for each goal. Numbers unchanged.
 - **E27 (2026-12-23), G4 to G6 and the first run of G8:** the model-free search was chosen among several on the 19 calibration sweeps without the conformal correction, and lists longer than 43 reads were replaced by it on the same sweeps. The 10% guarantee does not cover these steps; true misses can be about 11 to 12%. Old numbers are kept as reported. Corrected runs: `Paper2/G8/fixed_*.txt`. The order of the methods is the same on the towers rerun (G4 gate towers and New York; the dev cities of G5 and G6 were not rerun).
 
-**E28 (2026-12-23), G8 fixed.py and downstream G9/G10.** The earlier assurance about conformal code does not extend to the infinite cutoff clipped to 64 coarse starts. A terminal action may still miss. Free fallback is hardcoded to zero in the summary. [Reproduced counterexample](../review/check.txt), [G9 cost sensitivity](../Week14/REPORT.md). Retain historical numbers as empirical only. No G10 inference from G9.
+**E28 (2026-12-23), G8 fixed.py and downstream G9/G10.** The earlier assurance about conformal code does not extend to the infinite cutoff clipped to 64 coarse starts. A terminal action may still miss. Free fallback is hardcoded to zero in the summary. [Reproduced counterexample](../history/review/check.txt), [G9 cost sensitivity](../history/Week14/REPORT.md). Retain historical numbers as empirical only. No G10 inference from G9.
 
-**E28 follow-up, 2026-12-23.** [Week15](../Week15/REPORT.md) supersedes fixed.py efficiency and validity wording for GPS3 Pokhara and audited G8/G9 scenes. Archived code retains historical behavior; use [safe search](../Week16/search.py) for new work. Week17 addresses E17 fixed-fit intervals via a separate refit sensitivity and does not replace the historical estimand.
+**E28 follow-up, 2026-12-23.** [Week15](../history/Week15/REPORT.md) supersedes fixed.py efficiency and validity wording for GPS3 Pokhara and audited G8/G9 scenes. Archived code retains historical behavior; use [safe search](../history/Week16/search.py) for new work. Week17 addresses E17 fixed-fit intervals via a separate refit sensitivity and does not replace the historical estimand.
 
 **E28 confirmed, 2026-12-24.** An independent recount in `Paper2/G11` gives the same extra cost (20.78 readings in Biratnagar, 5.88 in Pokhara). Verdicts: G9 savings marks no longer met (8.4% and 29.1%), G10 marks still met (18.4% and 41.4%). The G9 and G10 reports had been written without noticing E28; both now carry a correction.
 
@@ -69,7 +69,7 @@ The audit ran across 8 areas, and an adversarial verifier checked every finding.
 **E30 (2026-12-24), G12 to G19 and journal draft 1:** Site B was used with the 6-sample (6.5 m) position lag of scenario 3 that P0 had found on 2026-12-19. Draft 1 presented 29.2% misses at B as the site changing over time; about 70% of the excess over the target is this fault (`Paper2/G21`). Lookup's missing gain at B (12.2 against 11.4 readings) also comes from it (10.1 against 11.3 without the lag). The old numbers stand as results on the data as recorded. Corrected numbers: `Paper2/G22/REPORT.md`.
 
 
-**E31 (2026-12-26), G28 SIMULATED.** One exhaustive noisy scan is not a safe terminal selection. The G28 noiseless order argument does not extend to noisy argmax. Previously reported unmatched noisy comparisons do not establish reliability. [Week20](../Week20/REPORT.md) pairs prefix observations, charges independent terminal repetitions, and preserves actual legacy errors for diagnosis. The 48% figure used an older baseline. The initial positive-noise efficiency result fails with the prespecified correction.
+**E31 (2026-12-26), G28 SIMULATED.** One exhaustive noisy scan is not a safe terminal selection. The G28 noiseless order argument does not extend to noisy argmax. Previously reported unmatched noisy comparisons do not establish reliability. [Week20](../history/Week20/REPORT.md) pairs prefix observations, charges independent terminal repetitions, and preserves actual legacy errors for diagnosis. The 48% figure used an older baseline. The initial positive-noise efficiency result fails with the prespecified correction.
 
 **E32 (2026-12-26), measured journal.** [Alternative draft](../paper/journal/revision/README.md) separates retrospective alignment, recorded and noisy loss, empirical target crossings, overlapping drive fits, acquisition and feedback costs. The former tolerance of two standard errors is a historical screen only. The old abstract and submission materials must not be used as a statement of the revised evidence.
 

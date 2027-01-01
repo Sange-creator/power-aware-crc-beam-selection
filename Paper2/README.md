@@ -92,4 +92,17 @@ Each experiment keeps its original ID. A protocol records the intended test. A r
 | [G61](G61/) | Thresholds copied from simulation | [Protocol](G61/PROTOCOL.md) · [Report](G61/REPORT.md) |
 | [G62](G62/) | Frozen test on scenario 41 | [Protocol](G62/PROTOCOL.md) · [Report](G62/REPORT.md) |
 | [G63](G63/) | Site 6 antenna direction | [Protocol](G63/PROTOCOL.md) · [Report](G63/REPORT.md) |
-| [G64](G64/) | Additional Site 6 comparisons | [Protocol](G64/PROTOCOL.md) |
+| [G64](G64/) | Additional Site 6 comparisons | [Protocol](G64/PROTOCOL.md) · [Report](G64/REPORT.md) |
+| [G65](G65/) | Misses judged at half a recorded dB | [Protocol](G65/PROTOCOL.md) · [Report](G65/REPORT.md) |
+| [G66](G66/) | Why the automatic rule chose 5% | [Protocol](G66/PROTOCOL.md) · [Report](G66/REPORT.md) |
+| [G67](G67/) | Automatic stop selection, simulated | [Protocol](G67/PROTOCOL.md) · [Report](G67/REPORT.md) |
+| [G68](G68/) | Delayed threshold, simulated | [Protocol](G68/PROTOCOL.md) · [Report](G68/REPORT.md) |
+| [G69](G69/) | Frozen check on fresh simulated draws | [Protocol](G69/PROTOCOL.md) · [Report](G69/REPORT.md) |
+
+## Changing the number of beams
+
+| ID | Question or topic | Evidence |
+| --- | --- | --- |
+| [G73](G73/) | Boston FLASH recordings: do they fit? | [Protocol](G73/PROTOCOL.md) · [Report](G73/REPORT.md) |
+| [G74](G74/) | Lists for different beam counts | [Protocol](G74/PROTOCOL.md) · [Report](G74/REPORT.md) |
+| [G75](G75/) | One network for 34 and 64 beams, simulated | [Protocol](G75/PROTOCOL.md) · [Report](G75/REPORT.md) |

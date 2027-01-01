@@ -42,7 +42,7 @@ The three training runs now agree (44% to 47%, before 27% to 45%). The rule need
 ### Code and process faults found
 | Fault | Effect | Status |
 |---|---|---|
-| The main result could **not** be rerun from GitHub: weights, fitted rivals, city files and `historical_score.py` were missing, and the frozen hashes of `data.py` and `kstop.py` belonged to edits not committed | An outside check of G31 would fail | Pack and check script made: [reviewer/unseen](../reviewer/unseen/README.md). From a fresh clone plus the pack: PASS. Small files committed 2026-12-27. **The pack with the city files still needs a public home** |
+| The main result could **not** be rerun from GitHub: weights, fitted rivals, city files and `historical_score.py` were missing, and the frozen hashes of `data.py` and `kstop.py` belonged to edits not committed | An outside check of G31 would fail | Pack and check script made: [reviewer/unseen](../history/reviewer/unseen/README.md). From a fresh clone plus the pack: PASS. Small files committed 2026-12-27. **The pack with the city files still needs a public home** |
 | `requirements.txt` lacked scipy and scikit-learn | Clean install fails | Fixed |
 | Training is not repeatable from its seed on the Apple GPU | Weights differ after 100 steps | Documented; publish the weights |
 | `G30/run.py` silently loads an unfinished `.part` file if the final weights are missing | A half-trained network could be scored without notice | Not changed (frozen file); fix in the next version |

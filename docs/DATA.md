@@ -129,7 +129,7 @@ The recorded best beam is not repeatable: 18–41% agreement between drives with
 
 2026-12-23 — Week15/original preserves G10 approval, script, protocol, map receipt, trace, areas and GPS3 summary. Cached simulated Sionna features, maps © OpenStreetMap contributors ODbL. Week15/inputs.txt and Week16/run.log record original hashes. Week17/run.log lists DeepSense development decoded arrays. BeamReview.zip includes reduced simulated data, derived statistics and new model weights only; DeepSense raw data excluded. Review rights before redistribution. New confirmation data still locked.
 
-2026-12-23 — Week18, SIMULATED, Bharatpur and Butwal now spent. © OpenStreetMap contributors, ODbL. Snapshot records [Bharatpur](../Week18/bharatpur.json), [Butwal](../Week18/butwal.json). Scenes Sim/out/g18 and cached arrays Sim/out/deepmimo/g18_*; configuration and hashes in Week18. No field data.
+2026-12-23 — Week18, SIMULATED, Bharatpur and Butwal now spent. © OpenStreetMap contributors, ODbL. Snapshot records [Bharatpur](../history/Week18/bharatpur.json), [Butwal](../history/Week18/butwal.json). Scenes Sim/out/g18 and cached arrays Sim/out/deepmimo/g18_*; configuration and hashes in Week18. No field data.
 
 ## Pokhara (MAP and SIMULATED, 2026-12-23)
 
@@ -144,7 +144,7 @@ paper/wcl/INPUTS identifies the exact processed files from entry 1 by SHA-256. D
 
 ## Week20 | 2026-12-26 | SIMULATED only
 
-Reused 15 development towers in Nairobi, Prague, Dhaka, San Francisco and Columbus, with G4 gps3 input arrays, G1 power references for the floor audit and the fixed G28 checkpoint, tree and priors. Derived traces, model fingerprints and site file hashes live in Paper2/G28/matched. See [provenance](../Week20/README.md) and [floor audit](../Week20/floors.csv). Eight paired splits per tower at 0, 0.5 and 1 dB plus a 0.5 dB four-probe sensitivity. No new data licence. Original upstream terms apply. Archives for private checking only. No new measured or external data.
+Reused 15 development towers in Nairobi, Prague, Dhaka, San Francisco and Columbus, with G4 gps3 input arrays, G1 power references for the floor audit and the fixed G28 checkpoint, tree and priors. Derived traces, model fingerprints and site file hashes live in Paper2/G28/matched. See [provenance](../history/Week20/README.md) and [floor audit](../history/Week20/floors.csv). Eight paired splits per tower at 0, 0.5 and 1 dB plus a 0.5 dB four-probe sensitivity. No new data licence. Original upstream terms apply. Archives for private checking only. No new measured or external data.
 
 ## 2026-12-27 · G31, use of the simulated Nepal cities
 Pokhara (areas 4, 5, 8), Biratnagar, Bharatpur and Butwal, 18 towers, 3 m position files, were used once for the test of the frozen search network ([G31](../Paper2/G31/REPORT.md)). They are used up for this method as well: no tuning on them. No download. The locked cities of `Paper2/G1/CITIES.md` stay closed.

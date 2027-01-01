@@ -1,4 +1,4 @@
-> **2026-12-26 update.** The 48% reduction used the former rival. See [matched results](../../Week20/REPORT.md) for BeamCount, corrected single-beam selection and charged terminal repeats. Historical noisy numbers below are withdrawn as evidence of reliability.
+> **2026-12-26 update.** The 48% reduction used the former rival. See [matched results](../../history/Week20/REPORT.md) for BeamCount, corrected single-beam selection and charged terminal repeats. Historical noisy numbers below are withdrawn as evidence of reliability.
 
 # G28 status and strict review (SIMULATED, development only, 2026-12-25)
 

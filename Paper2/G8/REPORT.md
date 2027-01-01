@@ -1,6 +1,6 @@
 # G8 report: the order of the methods survives a change of simulator, after a repair of our calibration (SIMULATED)
 
-> **Corrected 2026-12-24 (E28).** The "corrected calibration" used here (`fixed.py`) was still flawed: with no safe length it read 64 beams instead of 256. Repaired savings against Hybrid in New York, from the [Week 15 audit](../../Week15/REPORT.md): about 12.9% (Sionna) and 9.3% (DeepMIMO), instead of 17.9% and 15.7%. Use `Week16/search.py` for new work.
+> **Corrected 2026-12-24 (E28).** The "corrected calibration" used here (`fixed.py`) was still flawed: with no safe length it read 64 beams instead of 256. Repaired savings against Hybrid in New York, from the [Week 15 audit](../../history/Week15/REPORT.md): about 12.9% (Sionna) and 9.3% (DeepMIMO), instead of 17.9% and 15.7%. Use `Week16/search.py` for new work.
 
 
 Rules: [PROTOCOL.md](PROTOCOL.md) with amendment 1. Outputs: `gps3.txt`, `exact.txt` (as first written), `misses.txt`, `fixed_*.txt` (corrected). 2026-12-23. The model was trained on 16 DeepMIMO US cities **without New York**.

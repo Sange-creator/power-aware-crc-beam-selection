@@ -22,6 +22,7 @@ The percentages in the rule names describe how the thresholds were set in simula
 | See how the search works | [Neural model](Paper2/G33/net64.py) · [Choosing four beams together](Paper2/G36/REPORT.md) |
 | Compare simulation and measurements | [Simulated cities](Paper2/G31/REPORT.md) · [Recorded drives](Paper2/G61/REPORT.md) |
 | Check a result | [Reproduction guide](docs/README.md#reproduce-a-result) · [Corrections](docs/ERRATA.md) |
+| See earlier studies | [Weekly experiments, audits and beam management](history/README.md) |
 | Follow the project history | [Research log](docs/LOG.md) · [Decisions](docs/DECISIONS.md) |
 
 ## Quick check
@@ -29,7 +30,7 @@ The percentages in the rule names describe how the thresholds were set in simula
 From the repository root, run an integrity and arithmetic check on the archived Week 14 results. It uses only the Python standard library.
 
 ```sh
-python3 review/verify.py
+python3 history/review/verify.py
 ```
 
 Look for `verified` on the first line. This check covers one historical audit. For the paper's data dependencies, see the [research guide](docs/README.md).

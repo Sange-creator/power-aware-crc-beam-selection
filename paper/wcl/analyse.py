@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np,pandas as pd,hashlib,sys
 from scipy.spatial import cKDTree
 D=Path(__file__).resolve().parent
-root=Path(sys.argv[1]) if len(sys.argv)>1 else D.parents[1]/'Week1/data/Gathered_data_DEV'
+root=Path(sys.argv[1]) if len(sys.argv)>1 else D.parents[1]/'history/Week1/data/Gathered_data_DEV'
 rows=[];pairs=[]; hashes=[]
 for i in (1,2,3,4,7):
  def get(k):

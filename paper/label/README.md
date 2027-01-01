@@ -1,4 +1,4 @@
-> **2026-12-23 review:** Read [Week17](../../Week17/REPORT.md) before submission. The original letter is preserved. Its fixed-fit intervals and retrospective 8/11 finding require explicit qualification. The alternative drive-level sensitivity has wide split ranges.
+> **2026-12-23 review:** Read [Week17](../../history/Week17/REPORT.md) before submission. The original letter is preserved. Its fixed-fit intervals and retrospective 8/11 finding require explicit qualification. The alternative drive-level sensitivity has wide split ranges.
 
 # Letter draft: a study of limits
 

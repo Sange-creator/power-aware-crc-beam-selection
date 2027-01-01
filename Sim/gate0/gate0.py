@@ -16,7 +16,7 @@ import trimesh
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-DS = ROOT / "Week1/data/Gathered_data_DEV"
+DS = ROOT / "history/Week1/data/Gathered_data_DEV"
 OUT = ROOT / "Sim/out/gate0"
 LOCKED = (5, 6, 8, 9)
 SITES = {"tempe_bs12": (1, 2), "tempe_bs34": (3, 4), "chandler_bs7": (7,)}

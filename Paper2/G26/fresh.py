@@ -12,7 +12,7 @@ import lag as K  # noqa: E402
 
 G, Q, A, B = K.G, K.Q, K.A, 64
 N = ["Lookup, leave-one-out", "Chosen fixed search", "Fixed order", "Lookup, split", "Kernel, leave-one-out"]
-DATA = H.parents[1] / "Week1/data/Gathered_data_DEV"
+DATA = H.parents[1] / "history/Week1/data/Gathered_data_DEV"
 FILES = [H / "PROTOCOL.md", H / "fresh.py"]
 _T = {}
 

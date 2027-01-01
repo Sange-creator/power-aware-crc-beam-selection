@@ -1,4 +1,4 @@
-> **2026-12-26 clarification.** The monotonicity and perfect-terminal argument below is restricted to noiseless selection. For the updated noisy policy use [SAFE_STOP.md](SAFE_STOP.md) and the [Week20 protocol](../../Week20/PROTOCOL.md). Prior plan retained.
+> **2026-12-26 clarification.** The monotonicity and perfect-terminal argument below is restricted to noiseless selection. For the updated noisy policy use [SAFE_STOP.md](SAFE_STOP.md) and the [Week20 protocol](../../history/Week20/PROTOCOL.md). Prior plan retained.
 
 # G28 protocol: a search model that learns in many cities and adapts while it searches (SIMULATED)
 

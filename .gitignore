@@ -1,7 +1,7 @@
 # Third-party data: cloned separately, licence CC BY-NC-SA (see README)
-Week1/data/
+history/Week1/data/
 # Duplicate archives of folders already in the repo
-archive/zips/
+history/archive/zips/
 __pycache__/
 .DS_Store
 Sim/.venv/
@@ -15,13 +15,13 @@ Sim/out/deepmimo/**/*_beams.npz
 Sim/out/deepmimo/*/e3_bs*.npz
 
 # E4 development dry run (regenerable with e4.py --dry)
-BM/E4/dry/results.csv.gz
+history/BM/E4/dry/results.csv.gz
 
 # E9 reading orders (regenerable with BM/E9/learners.py, about 55 min)
-BM/E9/scores/
+history/BM/E9/scores/
 
 # E10 per-job scores (regenerable with BM/E10/e10.py)
-BM/E10/scores/
+history/BM/E10/scores/
 
 # G4 regenerable maps, inputs and model weights (Paper2/G4)
 Sim/out/deepmimo/*/g4_bs*

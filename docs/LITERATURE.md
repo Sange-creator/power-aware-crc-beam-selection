@@ -98,7 +98,7 @@ Working notes for the related-work section. "Read" says how deeply each item was
 - **arXiv 2602.09685:** 16 coarse powers to fine beams, tested across cities. No map or local sweeps.
 - Not found: building map + few local sweeps + unseen city + miss-rate control + strong local baselines. Quick search, not a full review.
 
-2026-12-23 audit, methods excerpts checked (partial): [SCAN-BEST](https://arxiv.org/abs/2503.13801), [ICL+CVCP](https://arxiv.org/abs/2611.07306), [position-aided prediction](https://arxiv.org/abs/2205.09054). Split and evaluation comparison in [review](../review/REPORT.md).
+2026-12-23 audit, methods excerpts checked (partial): [SCAN-BEST](https://arxiv.org/abs/2503.13801), [ICL+CVCP](https://arxiv.org/abs/2611.07306), [position-aided prediction](https://arxiv.org/abs/2205.09054). Split and evaluation comparison in [review](../history/review/REPORT.md).
 
 ## For the journal outline (2026-12-24, search summaries only, to be read in full)
 - **Va, Choi, Shimizu, Bansal, Heath, IEEE Trans. Veh. Technol. 67(5), 2018 (arXiv 1705.05942):** position-indexed fingerprint database gives candidate beam pairs, chosen with a power-loss probability; ray-traced channels. **Close to our Lookup; must be credited and used as a rival.**

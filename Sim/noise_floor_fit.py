@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-DS = ROOT / "Week1/data/Gathered_data_DEV"
+DS = ROOT / "history/Week1/data/Gathered_data_DEV"
 DEV = (1, 2, 3, 4, 7)
 LOCKED = (5, 6, 8, 9)
 KEEP_DB = 10.0  # user selection; without it a single floor cannot match (see docs/LOG.md 2026-12-18)

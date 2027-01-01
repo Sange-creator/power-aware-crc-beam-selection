@@ -1,6 +1,6 @@
 # G29 protocol: a cheap fallback for noisy beam search (SIMULATED, exploratory)
 
-Written 2026-12-26, before any code or result of this step. It follows [Week20](../../Week20/REPORT.md), which showed that the guarantee under noise needs a fallback that can itself be trusted, and that repeating all 256 beams 7 to 52 times costs too much. No training, no new site. Only the saved traces in `../G28/matched` are read. The idea comes after the Week20 results were known, so everything here is exploratory.
+Written 2026-12-26, before any code or result of this step. It follows [Week20](../../history/Week20/REPORT.md), which showed that the guarantee under noise needs a fallback that can itself be trusted, and that repeating all 256 beams 7 to 52 times costs too much. No training, no new site. Only the saved traces in `../G28/matched` are read. The idea comes after the Week20 results were known, so everything here is exploratory.
 
 ## Idea
 After one fresh scan, most beams are far below the top and cannot be the best. Only the few beams near the top need repeating.

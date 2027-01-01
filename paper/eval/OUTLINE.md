@@ -3,11 +3,11 @@
 **2026-12-23, outline v1.** Replaces the direction of `paper/bm/DRAFT.md` (do not submit). Follows the rule fixed in the E8 protocol.
 **Status words:** *have* = committed result; *gap* = must be run or checked before submission.
 
-> **STOPPED, 2026-12-23.** E9 ended with "it depends", so this message is dropped by the rule in section 4. [Review 4](../../BM/REVIEW4/REVIEW.md) advises returning to the project's original question. Kept for the record.
+> **STOPPED, 2026-12-23.** E9 ended with "it depends", so this message is dropped by the rule in section 4. [Review 4](../../history/BM/REVIEW4/REVIEW.md) advises returning to the project's original question. Kept for the record.
 
 ## 1. The message
 
-> **Correction, 2026-12-23 (found while writing the E9 rules):** the message below is true for the **calibrated** list only. With a fixed list of 2 extra beams, the same network reads 10 beams at A and B and misses 0.0176 / 0.0169, where the best simple search needs 13. That is a saving of 3, not "less than 2". It still loses at E. The final wording waits for [E9](../../BM/E9/PROTOCOL.md); the likely message is "savings depend on the site".
+> **Correction, 2026-12-23 (found while writing the E9 rules):** the message below is true for the **calibrated** list only. With a fixed list of 2 extra beams, the same network reads 10 beams at A and B and misses 0.0176 / 0.0169, where the best simple search needs 13. That is a saving of 3, not "less than 2". It still loses at E. The final wording waits for [E9](../../history/BM/E9/PROTOCOL.md); the likely message is "savings depend on the site".
 
 > On a measured 60 GHz codebook with heavily overlapping beams, a 13-reading search with no training misses the 1 dB target in at most 1% of requests at three towers. A calibrated network saves less than 2 readings at two of them and costs 7.5 more at the third. Learned beam prediction should be judged against the best simple search, not a convenient one.
 
@@ -63,7 +63,7 @@ Source: `BM/E8/summary.txt`. MEASURED, development data.
 
 | ID | Gap | Why a reviewer rejects without it | Test | What could happen |
 |---|---|---|---|---|
-| **G1** (rules: [E9](../../BM/E9/PROTOCOL.md)) | **The learned side is too weak** | "You beat one small network." This is the mirror image of our old mistake: a weak opponent, now on the other side | Dev only, protocol first. A family of learners as broad as the search family: larger networks, boosted trees, training with added noise to cover weak signals, the interpolated peak as an input, several read patterns. Same rule: best learner against best search | **It can end this paper.** If a learner saves 2 or more readings at all three towers, the message is wrong and we say so |
+| **G1** (rules: [E9](../../history/BM/E9/PROTOCOL.md)) | **The learned side is too weak** | "You beat one small network." This is the mirror image of our old mistake: a weak opponent, now on the other side | Dev only, protocol first. A family of learners as broad as the search family: larger networks, boosted trees, training with added noise to cover weak signals, the interpolated peak as an input, several read patterns. Same rule: best learner against best search | **It can end this paper.** If a learner saves 2 or more readings at all three towers, the message is wrong and we say so |
 | **G2** | The 13-reading search was the best of 925 on the same data | Selection bias | Freeze it, then one run on unseen data. It needs no calibration, so **scenario 6 (915 samples, 12 drives) is large enough to try it**, with wide intervals. A calibrated network cannot be tested there (it needs 49 calibration sweeps, one per drive) | It may miss more than 2% |
 | **G3** | One codebook | "Of course overlapping beams are easy" | Existing 51 simulated towers, labelled SIMULATED: vary the overlap. The measured 16-beam subset stays as the only measured point | It may show where networks start to win. That would be the most useful figure |
 | **G4** | Prior work not settled | "Known" | Section 5 | Contribution 1 may shrink |

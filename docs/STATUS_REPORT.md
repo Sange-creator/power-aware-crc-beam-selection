@@ -20,11 +20,11 @@ comes from a `REPORT.md` in the experiment folder named next to it (for example 
 
 > **Audit 2026-12-22:** a whole-project audit corrected several claims below (efficiency vs full sweep, "borrowed unsafe" on the held-out site, D4 bound, L2 "confirmed", G2 numbers provisional). See [ERRATA.md](ERRATA.md) and [Paper2/AUDIT/SYNTHESIS.md](../Paper2/AUDIT/SYNTHESIS.md).
 
-> **Update 2026-12-23 (E11, newest lead):** the "best beam" label is itself unreliable. Two cars at the same spot get the same best beam only 18–41% of the time, so no position-only model can name it more than 42–64% of the time. Overlapping beams cause much of this: keeping 16 of the 64 beams raises the cap to 65–89% ([E12](../BM/E12/REPORT.md)). Today's commercial networks use wide beams, where the problem is much smaller ([E13](../BM/E13/REPORT.md)). This held in a frozen repeat on six more scenarios. Earlier method claims were withdrawn after E8–E10. See [E11](../BM/E11/REPORT.md).
+> **Update 2026-12-23 (E11, newest lead):** the "best beam" label is itself unreliable. Two cars at the same spot get the same best beam only 18–41% of the time, so no position-only model can name it more than 42–64% of the time. Overlapping beams cause much of this: keeping 16 of the 64 beams raises the cap to 65–89% ([E12](../history/BM/E12/REPORT.md)). Today's commercial networks use wide beams, where the problem is much smaller ([E13](../history/BM/E13/REPORT.md)). This held in a frozen repeat on six more scenarios. Earlier method claims were withdrawn after E8–E10. See [E11](../history/BM/E11/REPORT.md).
 
 > **Update 2026-12-23 (letter):** the letter is drafted (4 pages, [PDF](../paper/label/main.pdf)) as a study of limits. The original goal, a model for unseen cities, failed its first small test and is planned as the later journal paper.
 >
-> **Update 2026-12-23 (E16):** a list that must contain the exact best beam has a minimum length that no position-only model can beat. Accepting a beam within 1 dB gives lists below that minimum in 9 of 11 scenarios with 64 beams (4 of 11 with 16), for 0.1–0.45 dB. Our own new method failed its frozen test and was dropped. See [E16](../BM/E16/REPORT.md) and the [letter outline](../paper/label/OUTLINE.md).
+> **Update 2026-12-23 (E16):** a list that must contain the exact best beam has a minimum length that no position-only model can beat. Accepting a beam within 1 dB gives lists below that minimum in 9 of 11 scenarios with 64 beams (4 of 11 with 16), for 0.1–0.45 dB. Our own new method failed its frozen test and was dropped. See [E16](../history/BM/E16/REPORT.md) and the [letter outline](../paper/label/OUTLINE.md).
 
 > **Update 2026-12-23 (G4, main line again, simulated):** a new model for unseen cities needs 20.3 and 8.0 beam readings in San Francisco and Columbus, against 22.5 and 10.4 for the best untrained rule. It narrowly failed its gate (9.6% saving, 10% needed). See [G4](../Paper2/G4/REPORT.md) and the plain-language [full story](FULL_STORY.pdf).
 
@@ -259,13 +259,13 @@ Each experiment had its rules committed before code. An independent agent then r
   - Simple searches we had never tried need 17 readings with almost no misses, so most of our saving disappears.
   - At College Ave, reading every 4th beam does as well as our network at 16 readings.
   - Tuning the network on 6 local sweeps makes it worse. Without tuning it needs only 11–12 readings at towers A and B: our best lead, not yet confirmed.
-  - Full review: [BM/REVIEW3/REVIEW.md](../BM/REVIEW3/REVIEW.md).
+  - Full review: [BM/REVIEW3/REVIEW.md](../history/BM/REVIEW3/REVIEW.md).
 - **E8 (2026-12-23), untuned network against the best of 925 simple searches: failed at all three towers.**
   - With a calibrated list it saved 1.0 and 1.8 beam readings at towers A and B (2 were needed) and used 7.5 more at tower E. With a fixed list it saves about 3 at A and B, and still loses at E.
   - A 13-reading search with a classical curve-fitting trick misses 1.0%, 0.2% and 0.1%, with no training or calibration.
   - By the rule set in advance, the next step is an honest paper on this negative result.
 
-What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
+What may and may not be claimed: [BM/CLAIMS.md](../history/BM/CLAIMS.md).
 
 ## 5. Is it good enough? Honest assessment
 
@@ -298,9 +298,9 @@ What may and may not be claimed: [BM/CLAIMS.md](../BM/CLAIMS.md).
 00. **Before that (site A was later corrected, see the report above):** the kernel method needs fewer beam readings than the best rival at two of three real development sites (32% and 15% fewer) and about the same at the third (7% fewer), with 5 to 8% misses ([report](../Paper2/G12/REPORT.md)). Next: the same frozen settings on three more real sites.
 0. **Newest (2026-12-24, simulated): a classical method does as well as our neural network.** A kernel method tuned on the same 12 cities needs 27.5 beam readings in Pokhara, the network 27.7, the best simple rule 35.2 ([report](../Paper2/G11/REPORT.md)). So the network is not needed; learning from many cities still helps. A flaw in our calibration (E28) was also repaired: the network's saving over the simple rule is 18.4% in Pokhara (was 21.5%, still passed) and 8.4% in Biratnagar (was 13%, **no longer passed**). **Older text, before the repair:** the unseen-city model was trained on 12 cities and tested once in Biratnagar. It needs 13% fewer beam readings than the best simple rule, with 9.3% misses ([report](../Paper2/G9/REPORT.md)). One city is not enough for a general claim. The older points below remain for the letter and the records.
 1. Scenario 6: opened once on 2026-12-24, test passed.
-2. **Owner decision (newest):** Review 4 advises stopping the evaluation paper and returning to the original question: is a list length borrowed from other sites safe? See [BM/REVIEW4/REVIEW.md](../BM/REVIEW4/REVIEW.md). E9 has been run: networks save 3 / 2 / 0 readings at A / B / E. The user chose to return to the original question; that noise test has been run ([BM/E10/REPORT.md](../BM/E10/REPORT.md)). Local calibration is safe, borrowing fails at one of three towers, and a simple search still does better. The data supports no main claim any more. Choice now: a technical report, or new measured sites. The next lines describe the stopped plan.
-   Evaluation paper: outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper. That test is E9 ([report](../BM/E9/REPORT.md)), and it did stop the paper.
-3. **Write the paper** around [BM/CLAIMS.md](../BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
+2. **Owner decision (newest):** Review 4 advises stopping the evaluation paper and returning to the original question: is a list length borrowed from other sites safe? See [BM/REVIEW4/REVIEW.md](../history/BM/REVIEW4/REVIEW.md). E9 has been run: networks save 3 / 2 / 0 readings at A / B / E. The user chose to return to the original question; that noise test has been run ([BM/E10/REPORT.md](../history/BM/E10/REPORT.md)). Local calibration is safe, borrowing fails at one of three towers, and a simple search still does better. The data supports no main claim any more. Choice now: a technical report, or new measured sites. The next lines describe the stopped plan.
+   Evaluation paper: outline ready in [paper/eval/OUTLINE.md](../paper/eval/OUTLINE.md). Before writing, settle prior work and test stronger learned models, because either can stop the paper. That test is E9 ([report](../history/BM/E9/REPORT.md)), and it did stop the paper.
+3. **Write the paper** around [BM/CLAIMS.md](../history/BM/CLAIMS.md). Target IEEE TMLCN, or WCL for a short version. Then run three mock reviews.
 
 ## 8. How to collaborate on this repository
 

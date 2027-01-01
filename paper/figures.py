@@ -39,7 +39,7 @@ def mc(v):
 
 def fig_shift():
     """Week 5: local vs borrowed cutoff miss rate, transfer ranker, 5 fit + 10 calibration."""
-    df = pd.read_csv(ROOT / "Week5/results.csv.gz")
+    df = pd.read_csv(ROOT / "history/Week5/results.csv.gz")
     d = df[(df.budget == 15) & (df.fit == 5) & (df.ranker == "transfer")]
     g = d.groupby(["group", "split", "rule"]).failure.mean().reset_index()
     series = []
@@ -55,7 +55,7 @@ def fig_shift():
 
 def fig_hard():
     """Week 7: miss rate on the hardest third of requests, lookup ranker, 6 + 9."""
-    df = pd.read_csv(ROOT / "Week7/results.csv.gz")
+    df = pd.read_csv(ROOT / "history/Week7/results.csv.gz")
     d = df[(df.budget == 15) & (df.ranker == "lookup") & (df.stratum == "far")]
     g = d.groupby(["group", "split", "method"]).miss.mean().reset_index()
     series = []
@@ -72,7 +72,7 @@ def fig_hard():
 
 def fig_confirm():
     """Week 8: locked site 8/9. List size and hardest-third miss, fixed length vs ours."""
-    df = pd.read_csv(ROOT / "Week8/results.csv.gz")
+    df = pd.read_csv(ROOT / "history/Week8/results.csv.gz")
     d = df[df.group == "8/9"]
     g = d.groupby(["split", "budget", "ranker", "method"])[["size", "far_miss", "miss"]].mean().reset_index()
     cells = [(15, "lookup"), (15, "transfer"), (25, "lookup"), (25, "transfer")]

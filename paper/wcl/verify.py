@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np,pandas as pd, tempfile,sys,subprocess,shutil,hashlib,re
 D=Path(__file__).resolve().parent
-src=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else D.parents[1]/'Week1/data/Gathered_data_DEV'
+src=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else D.parents[1]/'history/Week1/data/Gathered_data_DEV'
 if not __debug__:raise RuntimeError('Use Python without -O')
 for line in (D/'INPUTS').read_text().splitlines():
     key,name=line.split('  ',1)

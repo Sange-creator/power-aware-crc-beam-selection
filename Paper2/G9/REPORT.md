@@ -1,6 +1,6 @@
 # G9 report: a model trained on 12 Sionna cities, tested once in unseen Biratnagar (SIMULATED, 2026-12-23)
 
-> **Corrected 2026-12-24 (E28).** Where the calibration found no safe length, the code read 64 beams instead of all 256. Repaired: 8.4% fewer than Hybrid (10% needed) and 29.1% fewer than model-free (30% needed), misses 8.9%. **The savings marks are not met.** The numbers below are the original ones. See [G11](../G11/REPORT.md) and [Week 14](../../Week14/REPORT.md).
+> **Corrected 2026-12-24 (E28).** Where the calibration found no safe length, the code read 64 beams instead of all 256. Repaired: 8.4% fewer than Hybrid (10% needed) and 29.1% fewer than model-free (30% needed), misses 8.9%. **The savings marks are not met.** The numbers below are the original ones. See [G11](../G11/REPORT.md) and [Week 14](../../history/Week14/REPORT.md).
 
 
 ## Verdict

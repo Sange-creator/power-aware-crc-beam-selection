@@ -18,7 +18,7 @@ Research code and records for a paper on beam selection at a new mmWave site. Re
 4. **Split by whole sequences** (drives), never random rows.
 5. **Write the protocol before the results.** Each experiment folder has `PROTOCOL.md` written before running. Results found after looking are labelled exploratory.
 6. **Simulated is always labelled** and never pooled with measured results.
-7. **Report failures.** Keep old results; never overwrite a reported number without saying why (see `Week1/raw_gps/`).
+7. **Report failures.** Keep old results; never overwrite a reported number without saying why (see `history/Week1/raw_gps/`).
 8. **Records are part of the work.** After any experiment, data change or decision, update the records below in the same session.
 
 ## Where things are
@@ -33,10 +33,11 @@ Research code and records for a paper on beam selection at a new mmWave site. Re
 | `docs/RESEARCH_PLAN.md` | Reviewer-driven plan from 2026-12-19: directions, gates, phases |
 | `docs/PAPER2_PLAN.md` | Proposed big-paper plan (multi-city → Pokhara, D4 theory, measured anchor) |
 | `docs/SIM_PLAN.md` | Simulation plan: roles, Gate 0, how many sites, splits |
-| `SUPERVISOR_REVIEW.md` | Review and gated plan (2026-12-18) |
-| `Week1/` … `Week4/` | Experiments; each has PROTOCOL/REPORT, code and outputs |
+| `docs/SUPERVISOR_REVIEW.md` | Review and gated plan (2026-12-18) |
+| `Paper2/` | Current experiments, `G0` onward; each has PROTOCOL/REPORT, code and outputs |
+| `history/` | Earlier work: `Week1`–`Week20`, `BM`, `P0`, `Letter`, reviews. Top-level `BM` and `Week16` are links into it; do not remove them |
 | `Sim/` | Sionna ray-tracing pipeline (simulated data) |
-| `archive/` | Early synthetic studies; reference only, not for claims |
+| `history/archive/` | Early synthetic studies; reference only, not for claims |
 | `.claude/skills/` | Project skills: how to run an experiment, the simulation, and keep records |
 
 ## Environments
