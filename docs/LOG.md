@@ -1,3 +1,7 @@
+## 2027-01-01 · Variable beam count feasibility
+
+[G74](../Paper2/G74/REPORT.md). Synthetic baseline works at 1, 7, 34 and 64 IDs. Boston has zero exact nominal ID sets and at most eight positive-coverage records in any six available raw episode files. No performance evaluation or paper changes.
+
 ## 2027-01-01 · Boston FLASH download and structural check
 
 [ G73 ](../Paper2/G73/REPORT.md). MEASURED, structural audit only. All 210 RF/GPS episode pairs and 179 available raw RF logs checked. No complete 64-sector sweeps. Excluded for unchanged G68 validation. No model scores.

@@ -1,0 +1,12 @@
+Synthetic API checks passed, K = 1
+Synthetic API checks passed, K = 7
+Synthetic API checks passed, K = 34
+Synthetic API checks passed, K = 64
+Boston raw structural counts | sweeps | episode files | UTC dates
+all 4511 179 4
+coverage 117 106 4
+exact_set 0 0 0
+unique_exact 0 0 0
+strict 0 0 0
+positive_permissive 69 67 4
+Most permissive positive sweeps in any six episode files 8

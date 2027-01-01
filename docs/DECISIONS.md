@@ -147,3 +147,7 @@ WCL1. Use descriptive paired whole-drive refits and deletion sensitivity. Withdr
 ## 2027-01-01 · G73 Boston FLASH
 
 Exclude from direct 64-beam validation after checking the processed and raw RF files. Reconsider for a separate adaptation only with documented sector geometry, units, coverage and synchronization. See [audit](../Paper2/G73/REPORT.md).
+
+## 2027-01-01 · G74
+
+Keep the count-independent list as a software baseline. Do not use selected Boston complete cases to validate the paper. See [evidence](../Paper2/G74/REPORT.md).
