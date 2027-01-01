@@ -1,0 +1,5 @@
+# G73 · Boston FLASH compatibility audit
+
+Approved download and inspection. Before opening measurements, inspect the Northeastern processed ZIP directory by HTTP ranges. The first tail request confirmed byte ranges and size only. Keep data in ignored data/flash_boston. Retrieve the complete relevant RF, GPS and episode metadata when feasible. Skip imagery and lidar. Use the raw release if processed files omit signal values. Check CRCs and archive ranges. No training, tuning, beam ranking, threshold scoring, or changes to the manuscript.
+
+Check sector IDs, missing or padded readings, dB interpretation, coordinate and timestamp fields, tower identification, and whether independent sessions can be established. Summarize structural counts only. Keep episodes intact. Do not infer true dB from a numeric RSSI label. Direct compatibility requires 64 ordered physical beam measurements, known power scale and geometry, position and independent recording groups. Distinguish adaptation potential from validation of the unchanged method. Record exclusions and uncertainties.
